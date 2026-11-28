@@ -106,14 +106,17 @@ blocks:
     blocks:
       # Sam (28 November 2026): a CV, not a website, so rows like the employment list and no pictures.
       - type: "intro"
-        heading: "My open source projects"
-        lead: "Don't just take my word for it, you can see all these skills demonstrated in my [open source pieces of software](/software/)."
+        heading: "Personal projects"
+        lead: "Don't just take my word for it, you can see all these skills demonstrated in my [personal projects](/software/)."
       - type: "indexList"
         variant: "ruled"
         items:
           - title: "xStatic for Umbraco"
             meta: ["Umbraco package", "Umbraco Package Award, best newcomer 2021"]
             text: "A free package that generates static HTML sites from Umbraco content, so simple sites can be hosted cheaply and served fast. [See xStatic for Umbraco](/software/xstatic-for-umbraco/)"
+          - title: "Is Baby In A Book?"
+            meta: ["Website"]
+            text: "A website that helps parents find books with their baby's name in them. We built it after struggling to find any for our twins. [See Is Baby In A Book?](/software/is-baby-in-a-book/)"
           - title: "PostCapture"
             meta: ["Capture One plugin and program"]
             text: "A Capture One plugin and standalone program that adds watermarks and borders to photos based on their EXIF data. [See PostCapture](/software/postcapture/)"
