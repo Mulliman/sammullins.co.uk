@@ -376,6 +376,17 @@ const idBase = nextId('logo');
   :global(:root[data-theme]) .logos--badges .logos__item:only-child {
     width: min(13rem, 65%);
   }
+  /* A lone badge in a band of its own (the CV's AI band): a seal between the intro and what follows,
+     not a poster, with room before the next block. */
+  .logos--badges:has(> .logos__item:only-child):not(:global(.split__col) *) {
+    margin-bottom: var(--space-m);
+  }
+  @media (min-width: 40rem) {
+    .logos--badges .logos__item:only-child:not(:global(.split__col) *),
+    :global(:root[data-theme]) .logos--badges .logos__item:only-child:not(:global(.split__col) *) {
+      width: min(8.5rem, 45%);
+    }
+  }
   /* Beside text in a split (509-symmetry): small, on one line. */
   @media (min-width: 40rem) {
     :global(.split__col) .logos--badges .logos__item:not(:only-child),

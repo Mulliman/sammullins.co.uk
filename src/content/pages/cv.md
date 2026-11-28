@@ -4,39 +4,43 @@ description: "Sitecore Team Lead at Tata Consultancy Services. A C# and TypeScri
 authorship: "sam-ai"
 blocks:
   # 1405 (symmetry, 27 November 2026): centred hero and band intros, newest employment first, icons on the skills.
+  # Sam (28 November 2026): AI first, education near the end as it matters less each year.
   - type: "hero"
     variant: "plain"
     align: "center"
     heading: "CV"
-    subheading: "A C# and TypeScript web developer since 2010, certified in Sitecore and Umbraco."
+    subheading: "A C# and TypeScript Sitecore & Umbraco web developer moving into AI development as a Claude Code certified Architect."
+  - type: "section"
+    surface: "muted"
+    blocks:
+      # Sam (28 November 2026): market the AI skills prominently, so they come straight after the hero.
+      - type: "intro"
+        heading: "AI development"
+        lead: "From local models at home to an AI-first team at work, and a Claude Certified Architect along the way."
+      - type: "logoWall"
+        variant: "badges"
+        logos:
+          - name: "Claude Certified Architect, Foundations badge on Credly"
+            logo: "../../assets/media/badges/cca-f.avif"
+            href: "https://www.credly.com/badges/fd2ce096-8dd2-40df-90cd-421011cfa5b2/public_url"
+      - type: "indexList"
+        variant: "columns"
+        items:
+          - title: "Agentic coding"
+            icon: "bot"
+            text: "Writing real application code with Claude Code, GitHub Copilot, Antigravity and OpenCode. This site is one of those projects, and every page says whether I wrote it alone or with AI."
+          - title: "Local models"
+            icon: "server"
+            text: "Running local models such as Qwen, generating images with ComfyUI and trying local agents with Hermes."
+          - title: "AI-first teams"
+            icon: "users"
+            text: "With our tech lead, moving my team to an AI-first workflow, with people reviewing the work and a shared marketplace of Claude skills."
   - type: "section"
     surface: "default"
     blocks:
       - type: "intro"
-        heading: "Education"
-      - type: "cards"
-        variant: "text"
-        columns: 2
-        items:
-          - title: "Poole Grammar School (2002 to 2008)"
-            text: |-
-              **12 GCSEs**: all A\*-C, including A grades in Maths and English
-
-              **1 AS Level**: Media Studies (B)
-
-              **4 A Levels**: General Studies (A), Computing (B), Business Studies (B), Product Design (Graphics) (B)
-          - title: "Bournemouth University (2008 to 2012)"
-            text: |-
-              **BSc (Hons) Computing, 1st class**
-
-              Specialised in Advanced Development, Web Development, and Software Product Design.
-      - type: "prose"
-        markdown: "Sitecore Team Lead at Tata Consultancy Services (TCS), leading the team on the Allianz account, with over a dozen production websites built, onboarded or supported."
-  - type: "section"
-    surface: "muted"
-    blocks:
-      - type: "intro"
         heading: "Employment"
+        lead: "Sitecore Team Lead at Tata Consultancy Services (TCS), leading the team on the Allianz account, with over a dozen production websites built, onboarded or supported."
       # Sam (28 November 2026): one job per row; company and dates under the title, the text level with it.
       - type: "indexList"
         variant: "ruled"
@@ -70,7 +74,7 @@ blocks:
             text: |-
                 Built a variety of websites using Umbraco and Sitecore. Also built internal web applications and components. Worked for clients such as Aviagen Turkeys and Action on Hearing Loss.
   - type: "section"
-    surface: "default"
+    surface: "muted"
     blocks:
       - type: "intro"
         heading: "Technical skills"
@@ -98,7 +102,7 @@ blocks:
       - type: "prose"
         markdown: "Don't just take my word for it, you can see all these skills demonstrated in my [open source pieces of software](/software/)."
   - type: "section"
-    surface: "muted"
+    surface: "default"
     blocks:
       - type: "intro"
         heading: "Soft skills"
@@ -115,7 +119,7 @@ blocks:
             icon: "pen-line"
             text: "I have strong written English skills, shown over the years in technical specifications, proposals, and articles on the company blog."
   - type: "section"
-    surface: "default"
+    surface: "muted"
     blocks:
       - type: "intro"
         heading: "My open source projects"
@@ -165,10 +169,31 @@ blocks:
           label: "See all my software"
           href: "/software/"
   - type: "section"
+    surface: "default"
+    blocks:
+      - type: "intro"
+        heading: "Education"
+      - type: "cards"
+        variant: "text"
+        columns: 2
+        items:
+          - title: "Poole Grammar School (2002 to 2008)"
+            text: |-
+              **12 GCSEs**: all A\*-C, including A grades in Maths and English
+
+              **1 AS Level**: Media Studies (B)
+
+              **4 A Levels**: General Studies (A), Computing (B), Business Studies (B), Product Design (Graphics) (B)
+          - title: "Bournemouth University (2008 to 2012)"
+            text: |-
+              **BSc (Hons) Computing, 1st class**
+
+              Specialised in Advanced Development, Web Development, and Software Product Design.
+  - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
         heading: "A bit about me"
       - type: "prose"
-        markdown: "Born and bred in Dorset I currently live on the outskirts of Bournemouth. I'm a scratch handicap golfer and member at Dudsbury Golf Club. I like photography and photo editing and relax by walking around with a camera (or two) listening to audiobooks."
+        markdown: "Born and bred in Dorset I currently live on the outskirts of Bournemouth. I'm a dad to twin boys and a low handicap golfer that rushes to the course to shoot under par rounds once the lads are in bed."
 ---
