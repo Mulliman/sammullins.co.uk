@@ -37,8 +37,6 @@ blocks:
           - title: "HTML, CSS and data"
             icon: "database"
             text: "Markup and styling since I started, with Sass on commercial and open source projects. Microsoft SQL Server for years, and Azure Cosmos DB as a NoSQL store."
-      - type: "prose"
-        markdown: "Don't just take my word for it, you can see all these skills demonstrated in my [open source pieces of software](/software/)."
   - type: "section"
     surface: "muted"
     blocks:
@@ -93,7 +91,7 @@ blocks:
             text: "Line managing and mentoring developers since my Redweb days, helping each of them grow their technical and business skills."
           - title: "Agile delivery"
             icon: "iteration"
-            text: "Scrum Master for almost a year, and lining up changes that cross teams, environments and workstreams."
+            text: "Acting as Scrum Master for almost a year, and lining up changes that cross teams, environments and workstreams."
           - title: "Clients and stakeholders"
             icon: "translate"
             text: "Turning what the business asks for into work developers can ship, and giving clients training and consultancy."
@@ -106,53 +104,25 @@ blocks:
   - type: "section"
     surface: "muted"
     blocks:
+      # Sam (28 November 2026): a CV, not a website, so rows like the employment list and no pictures.
       - type: "intro"
         heading: "My open source projects"
-      - type: "cards"
-        variant: "full"
-        columns: 1
+        lead: "Don't just take my word for it, you can see all these skills demonstrated in my [open source pieces of software](/software/)."
+      - type: "indexList"
+        variant: "ruled"
         items:
           - title: "xStatic for Umbraco"
-            text: "A free package that generates static HTML sites from Umbraco content, so simple sites can be hosted cheaply and served fast."
-            href: "/software/xstatic-for-umbraco/"
-            cta: "See the package"
-            award:
-              label: "Winner"
-              title: "Umbraco Package Award"
-              detail: "Best newcomer 2021"
-            image:
-              src: "../../assets/media/egdifrhl/banner.avif"
-              alt: ""
-              decorative: true
-      - type: "cards"
-        variant: "row"
-        columns: 2
-        items:
+            meta: ["Umbraco package", "Umbraco Package Award, best newcomer 2021"]
+            text: "A free package that generates static HTML sites from Umbraco content, so simple sites can be hosted cheaply and served fast. [See xStatic for Umbraco](/software/xstatic-for-umbraco/)"
           - title: "PostCapture"
-            text: "A Capture One plugin and standalone program that adds watermarks and borders to photos based on their EXIF data."
-            href: "/software/postcapture/"
-            image:
-              src: "../../assets/media/irbdcjra/postcapture.avif"
-              alt: ""
-              decorative: true
+            meta: ["Capture One plugin and program"]
+            text: "A Capture One plugin and standalone program that adds watermarks and borders to photos based on their EXIF data. [See PostCapture](/software/postcapture/)"
           - title: "PanoCapture"
-            text: "A free and open source plugin for Capture One that makes panoramas from several photos."
-            href: "/software/panocapture/"
-            image:
-              src: "../../assets/media/tolji2b5/panocapture.avif"
-              alt: ""
-              decorative: true
+            meta: ["Capture One plugin"]
+            text: "A free and open source plugin for Capture One that makes panoramas from several photos. [See PanoCapture](/software/panocapture/)"
           - title: "Party games"
-            text: "Four games for a room full of people, each on their own phone: The Imposter, It All Ends In Tiers, Blowhard and Spoof."
-            href: "/party-games/"
-            image:
-              src: "../../assets/media/party-games/party-games.avif"
-              alt: ""
-              decorative: true
-      - type: "intro"
-        cta:
-          label: "See all my software"
-          href: "/software/"
+            meta: ["Games for phones"]
+            text: "Four games for a room full of people, each on their own phone: The Imposter, It All Ends In Tiers, Blowhard and Spoof. [See the party games](/party-games/)"
   - type: "section"
     surface: "default"
     blocks:
