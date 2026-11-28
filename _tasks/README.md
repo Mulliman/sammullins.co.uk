@@ -130,6 +130,7 @@ The whole rebuild of sammullins.co.uk, specified as tickets. Decisions behind th
 | [1408](1408-software-pages-symmetry.md) | Software product and docs pages in the symmetry design | p1 | M | agent | 1402, 1404 |
 | [1409](1409-article-template-symmetry.md) | Article pages and the 404 in the symmetry design | p1 | M | agent | 1402 |
 | [1410](1410-symmetry-consistency-review.md) | Whole-site consistency review against the home page | p1 | M | agent | 1403, 1405, 1406, 1407, 1408, 1409 |
+| [1411](1411-xstatic-articles-not-archived.md) | xStatic articles and the xStatic 14 page out of the archive | p1 | S | agent | 1404 |
 
 ## Suggested order
 

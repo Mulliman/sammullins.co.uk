@@ -6,7 +6,7 @@ cover:
   src: "../../assets/media/youtube/xstatic-14-get-started.avif"
   alt: "Video thumbnail for xStatic 14 - Get Started"
 authorship: "sam-ai"
-archived: true
+archived: false
 tags: ["video", "umbraco", "xstatic"]
 blocks:
   - type: "hero"

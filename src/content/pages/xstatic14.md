@@ -2,7 +2,7 @@
 title: "xStatic 14"
 description: "Rebuilt to be headless on Umbraco 14, xStatic is now more secure, flexible, and global than ever. By following the steps detailed in this page you can be deploying your Umbraco 14 site to…"
 authorship: "sam"
-archived: true
+archived: false
 blocks:
   - type: "body"
     surface: "muted"

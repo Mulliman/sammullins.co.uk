@@ -6,7 +6,7 @@ cover:
   src: "../../assets/media/nsipcjdg/banner.avif"
   alt: "The xStatic logo above the words xStatic v3"
 authorship: "sam"
-archived: true
+archived: false
 blocks:
   - type: "hero"
     variant: "plain"

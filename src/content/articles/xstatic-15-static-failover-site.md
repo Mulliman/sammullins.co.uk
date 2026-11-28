@@ -6,7 +6,7 @@ cover:
   src: "../../assets/media/youtube/xstatic-15-static-failover-site.avif"
   alt: "Video thumbnail for xStatic for Umbraco 15 - No more server down pages with a static failover site"
 authorship: "sam-ai"
-archived: true
+archived: false
 tags: ["video", "umbraco", "xstatic", "aspire"]
 blocks:
   - type: "hero"

@@ -6,7 +6,7 @@ cover:
   src: "../../assets/media/xunjqeqi/xstatic2.avif"
   alt: "The xStatic logo above the words What's new in xStatic 2?"
 authorship: "sam"
-archived: true
+archived: false
 blocks:
   - type: "hero"
     variant: "plain"
