@@ -5,13 +5,14 @@ cover:
   src: "../../../assets/media/nsipcjdg/banner.avif"
   alt: "The xStatic logo above the words xStatic v3"
 authorship: "sam"
-status: "legacy"
-archived: true
+status: "active"
+archived: false
 series: "xstatic-for-umbraco"
 order: 8
 blocks:
   - type: "hero"
     variant: "plain"
+    align: "center"
     heading: "Extending xStatic v2+"
     subheading: "You can extend xStatic even more with the version 2 upgrade and this is the place to find out how."
   - type: "cards"

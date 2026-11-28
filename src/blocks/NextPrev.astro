@@ -57,22 +57,34 @@ const { prev, next } = block;
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
-    min-height: 8rem;
-    padding: var(--space-m) clamp(var(--space-s), 4vw, var(--space-l));
+    /* Ticket 210: tiles that firm up and nudge their arrow on hover, instead of grey slabs.
+       509-symmetry: no border; a soft shadow at rest, a firmer one on hover. */
+    padding: var(--space-s-m) var(--space-m);
     min-width: 0;
     overflow-wrap: anywhere;
-    background: var(--color-bg-muted);
+    background: var(--color-surface);
     color: var(--color-text);
-    border-radius: var(--radius);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-card-rest);
     text-decoration: none;
-    transition: background var(--dur-fast) var(--ease);
+    transition: box-shadow var(--dur) var(--ease-out);
   }
   .nextprev__tile--next {
     text-align: right;
     align-items: flex-end;
   }
   .nextprev__tile:hover {
-    background: var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+  .nextprev__label > span {
+    display: inline-block;
+    transition: translate var(--dur) var(--ease-out);
+  }
+  .nextprev__tile--prev:hover .nextprev__label > span {
+    translate: -0.25em 0;
+  }
+  .nextprev__tile--next:hover .nextprev__label > span {
+    translate: 0.25em 0;
   }
   .nextprev__tile:hover .nextprev__title {
     text-decoration: underline;

@@ -5,13 +5,14 @@ cover:
   src: "../../../assets/media/egdifrhl/banner.avif"
   alt: "The xStatic logo in pink and orange on a dark purple background"
 authorship: "sam"
-status: "legacy"
-archived: true
+status: "active"
+archived: false
 series: "xstatic-for-umbraco"
 order: 4
 blocks:
   - type: "hero"
     variant: "plain"
+    align: "center"
     heading: "Deploying to FTP server"
     subheading: "if you have an existing server with FTP access, this may an easy option. xStatic will update the remote server to mirror the files built locally; this seems to be slower than the Git and Netlify deployment methods."
   - type: "body"

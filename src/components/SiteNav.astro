@@ -34,7 +34,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   <details class="nav nav--mobile">
     <summary>
       <span class="nav__burger" aria-hidden="true" />
-      <span>Menu</span>
+      <span class="visually-hidden">Menu</span>
     </summary>
     <nav aria-label="Main (mobile)">
       <ul>
@@ -59,6 +59,10 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       menu.querySelector('summary')?.focus();
     }
   });
+  // A tap or click anywhere outside the open menu closes it (509-symmetry).
+  document.addEventListener('click', (e) => {
+    if (menu?.open && e.target instanceof Node && !menu.contains(e.target)) menu.open = false;
+  });
 </script>
 
 <style>
@@ -81,7 +85,27 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   }
   .nav a[aria-current='page'] {
     color: var(--color-text-strong);
-    font-weight: var(--weight-strong);
+  }
+  /* Ticket 210: a hairline sweeps in under a link on hover and stays under the current page. */
+  .nav--desktop a {
+    position: relative;
+  }
+  .nav--desktop a::after {
+    content: '';
+    position: absolute;
+    left: var(--space-xs);
+    right: var(--space-xs);
+    bottom: 0.15rem;
+    height: 1px;
+    background: currentColor;
+    scale: 0 1;
+    transform-origin: right;
+    transition: scale var(--dur) var(--ease-out);
+  }
+  .nav--desktop a:hover::after,
+  .nav--desktop a[aria-current='page']::after {
+    scale: 1 1;
+    transform-origin: left;
   }
 
   .nav--mobile {
@@ -96,7 +120,13 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     font-family: var(--font-display);
     font-size: var(--step--1);
     font-weight: var(--weight-strong);
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     padding: var(--space-2xs);
+  }
+  .nav--mobile summary:focus-visible {
+    outline-offset: -3px;
   }
   .nav--mobile summary::-webkit-details-marker {
     display: none;
@@ -121,16 +151,52 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   .nav__burger::after {
     top: 0.375rem;
   }
+  /* The menu drops from its own button, so it sits just under the bar when the header is stuck too. */
+  .nav--mobile {
+    position: relative;
+  }
   .nav--mobile nav {
     position: absolute;
     right: 0;
-    top: 100%;
+    top: calc(100% + var(--space-3xs));
     z-index: 20;
     background: var(--color-bg);
     padding: var(--space-s) var(--space-m);
     border: 1px solid var(--color-border);
-    box-shadow: var(--shadow-soft);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-card);
     min-width: 12rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav--mobile[open] nav {
+      animation: menu-in var(--dur) var(--ease-out);
+    }
+    .nav__burger,
+    .nav__burger::before,
+    .nav__burger::after {
+      transition:
+        rotate var(--dur) var(--ease-out),
+        top var(--dur) var(--ease-out),
+        background-color var(--dur-fast);
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+  /* The burger turns into a cross when the menu is open. */
+  .nav--mobile[open] .nav__burger {
+    background-color: transparent;
+  }
+  .nav--mobile[open] .nav__burger::before {
+    top: 0;
+    rotate: 45deg;
+  }
+  .nav--mobile[open] .nav__burger::after {
+    top: 0;
+    rotate: -45deg;
   }
   .nav--mobile ul {
     flex-direction: column;

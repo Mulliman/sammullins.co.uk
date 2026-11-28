@@ -75,7 +75,7 @@ blocks:
 Markdown body (long-form text, code blocks get Prism highlighting).
 ```
 
-Block types: `hero`, `intro`, `prose`, `body`, `callout`, `image`, `gallery`, `cards`, `listing`, `logoWall`, `quote`, `code`, `nextPrev`, `timeline`, `embed`, `steps`, `split`, `disclosure`, `section`. Use `steps` for numbered instructions with commands (each gets a Copy button) and `disclosure` for rows that open on click. Use a `section` to put a heading and its content in one band (background and spacing), as the original site did. Full field reference with an example of each: [`_docs/content-model.md`](_docs/content-model.md). Live examples: the unlisted [components page](/style-guide/components/), with examples in `src/content/style-guide/components.yaml`.
+Block types: `hero`, `intro`, `prose`, `body`, `callout`, `image`, `gallery`, `cards`, `listing`, `logoWall`, `quote`, `code`, `nextPrev`, `timeline`, `embed`, `steps`, `figures`, `indexList`, `statement`, `split`, `disclosure`, `section`. Use `steps` for numbered instructions with commands (each gets a Copy button) and `disclosure` for rows that open on click. Use a `section` to put a heading and its content in one band (background and spacing), as the original site did. Full field reference with an example of each: [`_docs/content-model.md`](_docs/content-model.md). Live examples: the unlisted [components page](/style-guide/components/), with examples in `src/content/style-guide/components.yaml`.
 
 Where things go:
 
@@ -83,6 +83,10 @@ Where things go:
 - A note is the same, with `kind: note`.
 - A software page or docs lives at `src/content/software/<product>[/<doc>].md`. Docs set `series` and `order` to get prev/next automatically.
 - Images: put masters in `src/assets/media/<folder>/` (use the `add-images` skill) and reference them **relative to the .md file**.
+
+## Design
+
+Every page follows the symmetry design rules in [`_docs/decisions.md`](_docs/decisions.md) ("Symmetry design rules"): centred headings with short subtitles, left-aligned longer text, balanced components, no hairlines, compact images on phones. The home page (`src/content/pages/home.md`) is the reference: copy its band recipe.
 
 ## Voice
 

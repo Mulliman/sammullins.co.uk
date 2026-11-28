@@ -1,157 +1,157 @@
 ---
 title: "CV"
-description: "Sitecore Team Lead at Allianz Technology. A C# and TypeScript web developer since 2010, certified in Sitecore and Umbraco, with over a dozen production websites built, onboarded or supported."
+description: "Sitecore Team Lead at Tata Consultancy Services. A C# and TypeScript web developer since 2010, certified in Sitecore and Umbraco, with over a dozen production websites built, onboarded or supported."
 authorship: "sam-ai"
 blocks:
+  # 1405 (symmetry, 27 November 2026): centred hero and band intros, newest employment first, icons on the skills.
+  # Sam (28 November 2026): skills first, AI within them, education near the end as it matters less each year.
   - type: "hero"
     variant: "plain"
+    align: "center"
     heading: "CV"
-    subheading: "Sitecore Team Lead at Allianz Technology. A C# and TypeScript web developer since 2010, certified in Sitecore and Umbraco, with over a dozen production websites built, onboarded or supported."
+    subheading: "A C# and TypeScript Sitecore & Umbraco web developer moving into AI development as a Claude Code certified Architect."
+  - type: "section"
+    surface: "default"
+    blocks:
+      # Sam (28 November 2026): skills first and scannable, AI inside them rather than a band of its own.
+      - type: "intro"
+        heading: "Technical skills"
+      - type: "indexList"
+        variant: "columns"
+        items:
+          - title: "AI-assisted development"
+            icon: "bot"
+            text: "A Claude Certified Architect, Foundations (CCA-F). I write real application code with Claude Code, GitHub Copilot, Antigravity and OpenCode, and share Claude skills across my team."
+          - title: "C# and .NET"
+            icon: "braces"
+            text: "Over a decade of C# on .NET Framework and .NET Core: MVC, Web API, WebForms, SignalR and some WPF."
+          - title: "TypeScript and JavaScript"
+            icon: "file-code"
+            text: "TypeScript by preference, with code in production using React, Next.js, Angular, Lit and Ionic. Before that, jQuery and AngularJS."
+          - title: "Sitecore and Umbraco"
+            icon: "layers"
+            text: "Certified in both, with over ten years on each. Upgrades to Sitecore 10.2 on Docker and Managed Cloud, and Umbraco packages including the award-winning xStatic."
+          - title: "Azure and DevOps"
+            icon: "cloud"
+            text: "Azure infrastructure for everything from small projects to Sitecore Experience Platform, with automated releases through Azure DevOps and Octopus Deploy."
+          - title: "HTML, CSS and data"
+            icon: "database"
+            text: "Markup and styling since I started, with Sass on commercial and open source projects. Microsoft SQL Server for years, and Azure Cosmos DB as a NoSQL store."
+  - type: "section"
+    surface: "muted"
+    blocks:
+      - type: "intro"
+        heading: "Employment"
+        lead: "Sitecore Team Lead at Tata Consultancy Services (TCS), leading the team on the Allianz account, with over a dozen production websites built, onboarded or supported."
+      # Sam (28 November 2026): one job per row; company and dates under the title, the text level with it.
+      - type: "indexList"
+        variant: "ruled"
+        items:
+          - title: "Sitecore team lead"
+            meta: ["Tata Consultancy Services (TCS)", "2025 to present"]
+            text: |-
+                My role moved to Tata Consultancy Services under TUPE in 2025, and I carried on leading the team on the Allianz account.
+          - title: "Sitecore team lead"
+            meta: ["Allianz Technology", "2023 to 2025"]
+            text: |-
+                My role moved to Allianz Technology under TUPE in 2023, where I was the Sitecore team lead. Leader of a team of 7 Sitecore developers, supporting, mentoring, and managing them so that we could reliably maintain and deliver new functionality on our existing Sitecore estate.
+          - title: "Senior analyst developer"
+            meta: ["LV=", "2021 to 2023"]
+            text: |-
+                Main developer creating the new ElectriX website with Sitecore and React.Js. Part of the team upgrading the entire platform to Sitecore 10.2 and moving to Docker and Managed Cloud.
+          - title: "Mid-level web developer"
+            meta: ["Redweb", "2016 to 2021"]
+            text: |-
+                Built, onboarded, upgraded and supported a portfolio of Sitecore sites. Mentored and line managed up to three developers. Provided training and consultancy services for clients. Clients include The RNLI, The Royal College of Surgeons, Mace Group, and Guide Dogs.
+          - title: "Web developer"
+            meta: ["Redweb", "2013 to 2016"]
+            text: |-
+                Created large ecommerce integrated Sitecore projects with integration to an array of 3rd party and internal system. Worked off site in a contracting role to create an API for a client's internal system. Mentored student developers. Clients included The Royal College of Surgeons, City & Guilds, Farrow & Ball, and Action on Hearing Loss.
+          - title: "Graduate developer"
+            meta: ["Redweb", "2012 to 2013"]
+            text: |-
+                Built Sitecore and Umbraco sites as well as standalone web applications. Clients included Insight Vacations.
+          - title: "Student developer"
+            meta: ["Redweb", "2010 to 2011"]
+            text: |-
+                Built a variety of websites using Umbraco and Sitecore. Also built internal web applications and components. Worked for clients such as Aviagen Turkeys and Action on Hearing Loss.
+  - type: "section"
+    surface: "default"
+    blocks:
+      - type: "intro"
+        heading: "Professional skills"
+      - type: "indexList"
+        variant: "columns"
+        items:
+          - title: "Team leadership"
+            icon: "users"
+            text: "Leading a team of seven Sitecore developers on the Allianz account, keeping several streams of work moving at once."
+          - title: "Mentoring and line management"
+            icon: "sprout"
+            text: "Line managing and mentoring developers since my Redweb days, helping each of them grow their technical and business skills."
+          - title: "Agile delivery"
+            icon: "iteration"
+            text: "Acting as Scrum Master for almost a year, and lining up changes that cross teams, environments and workstreams."
+          - title: "Clients and stakeholders"
+            icon: "translate"
+            text: "Turning what the business asks for into work developers can ship, and giving clients training and consultancy."
+          - title: "Public speaking"
+            icon: "mic"
+            text: "Presenting to rooms of around 100 people, and giving demonstrations to remote audiences over video calls."
+          - title: "Written communication"
+            icon: "pen-line"
+            text: "Technical specifications, proposals and articles, for clients, colleagues and this site."
+  - type: "section"
+    surface: "muted"
+    blocks:
+      # Sam (28 November 2026): a CV, not a website, so rows like the employment list and no pictures.
+      - type: "intro"
+        heading: "Personal projects"
+        lead: "Don't just take my word for it, you can see all these skills demonstrated in my [personal projects](/software/)."
+      - type: "indexList"
+        variant: "ruled"
+        items:
+          - title: "xStatic for Umbraco"
+            meta: ["Umbraco package", "Umbraco Package Award, best newcomer 2021"]
+            text: "A free package that generates static HTML sites from Umbraco content, so simple sites can be hosted cheaply and served fast. [See xStatic for Umbraco](/software/xstatic-for-umbraco/)"
+          - title: "Is Baby In A Book?"
+            meta: ["Website"]
+            text: "A website that helps parents find books with their baby's name in them. We built it after struggling to find any for our twins. [See Is Baby In A Book?](/software/is-baby-in-a-book/)"
+          - title: "PostCapture"
+            meta: ["Capture One plugin and program"]
+            text: "A Capture One plugin and standalone program that adds watermarks and borders to photos based on their EXIF data. [See PostCapture](/software/postcapture/)"
+          - title: "PanoCapture"
+            meta: ["Capture One plugin"]
+            text: "A free and open source plugin for Capture One that makes panoramas from several photos. [See PanoCapture](/software/panocapture/)"
+          - title: "Party games"
+            meta: ["Games for phones"]
+            text: "Four games for a room full of people, each on their own phone: The Imposter, It All Ends In Tiers, Blowhard and Spoof. [See the party games](/party-games/)"
   - type: "section"
     surface: "default"
     blocks:
       - type: "intro"
         heading: "Education"
-        align: "center"
       - type: "cards"
         variant: "text"
         columns: 2
         items:
-          - title: "Poole Grammar School (2002-2008)"
+          - title: "Poole Grammar School (2002 to 2008)"
             text: |-
-              **12 GCSEs** - All A\*-C, including A grades in Maths and English
+              **12 GCSEs**: all A\*-C, including A grades in Maths and English
 
-              **1 AS Level** - Media Studies (B)
+              **1 AS Level**: Media Studies (B)
 
-              **4 A Levels** - General Studies (A), Computing (B), Business Studies (B), Product Design - Graphics (B)
-          - title: "Bournemouth University (2008-2012)"
+              **4 A Levels**: General Studies (A), Computing (B), Business Studies (B), Product Design (Graphics) (B)
+          - title: "Bournemouth University (2008 to 2012)"
             text: |-
-              **BSc (Hons) Computing - 1st class**
+              **BSc (Hons) Computing, 1st class**
 
               Specialised in Advanced Development, Web Development, and Software Product Design.
   - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
-        heading: "Employment"
-        align: "center"
-      - type: "cards"
-        variant: "text"
-        columns: 2
-        items:
-          - title: "Student Developer (2010-2011)"
-            text: |-
-              **Redweb**
-
-              Built a variety of websites using Umbraco and Sitecore. Also built internal web applications and components. Worked for clients such as Aviagen Turkeys and Action on Hearing Loss.
-          - title: "Graduate Developer (2012-2013)"
-            text: |-
-              **Redweb**
-
-              Built Sitecore and Umbraco sites as well as standalone web applications. Clients included Insight Vacations.
-          - title: "Web Developer (2013-2016)"
-            text: |-
-              **Redweb**
-
-              Created large ecommerce integrated Sitecore projects with integration to an array of 3rd party and internal system. Worked off site in a contracting role to create an API for a client's internal system. Mentored student developers. Clients included The Royal College of Surgeons, City & Guilds, Farrow & Ball, and Action on Hearing Loss.
-          - title: "Mid-level Web Developer (2016-2021)"
-            text: |-
-              **Redweb**
-
-              Built, onboarded, upgraded and supported a portfolio of Sitecore sites. Mentored and line managed up to three developers. Provided training and consultancy services for clients. Clients include The RNLI, The Royal College of Surgeons, Mace Group, and Guide Dogs.
-          - title: "Senior Analyst Developer (2021-2023)"
-            text: |-
-              **LV=**
-
-              Main developer creating the new ElectriX website with Sitecore and React.Js. Part of the team upgrading the entire platform to Sitecore 10.2 and moving to Docker and Managed Cloud.
-          - title: "Sitecore Team Lead (2023-Present)"
-            text: |-
-              **Allianz Technology**
-
-              Leader of a team of 7 Sitecore developers, supporting, mentoring, and managing them so that we could reliably maintain and deliver new functionality on our existing Sitecore estate.
-  - type: "section"
-    surface: "default"
-    blocks:
-      - type: "intro"
-        heading: "Technical Skills"
-        align: "center"
-      - type: "cards"
-        variant: "text"
-        columns: 3
-        items:
-          - title: "C#"
-            text: |-
-              I've written C# code for over a decade using both .Net Framework and .Net Core. I've got experience using WebForms, MVC, Web API, SignalR and a limited amount of WPF.
-          - title: "JavaScript & TypeScript"
-            text: |-
-              I've been using JavaScript for more than 10 years with frameworks such as jQuery and AngularJS. I now prefer to use TypeScript and have code in production using Angular, React, Next.js, Lit, and Ionic.
-          - title: "HTML & CSS"
-            text: |-
-              I've created markup and styling ever since I started programming. I've also used Sass for both commercial and open source projects.
-          - title: "Content Management Systems"
-            text: |-
-              I've now reached my 10 year anniversary using Umbraco and Sitecore, and I'm certified in both. I've released open source packages for Umbraco, most notably xStatic.
-          - title: "Databases"
-            text: |-
-              I've been using Microsoft SQL Server for years and have recently used Azure Cosmos DB for the first time as a NoSQL alternative.
-          - title: "DevOps & Azure"
-            text: |-
-              I've been involved in creating and managing the Azure infrastructure of both small personal projects and large Sitecore Experience Platform solutions. I've used both Azure DevOps and Octopus Deploy for automated releases.
-      - type: "body"
-  - type: "section"
-    surface: "muted"
-    blocks:
-      - type: "intro"
-        heading: "Soft Skills"
-        align: "center"
-      - type: "cards"
-        variant: "text"
-        columns: 3
-        items:
-          - title: "Mentoring & Line Management"
-            text: |-
-              I've been lucky enough to manage and mentor some talented developers over the years, helping them improve their technical and business skills.
-          - title: "Public Speaking"
-            text: |-
-              I have presented on multiple occasions to crowds of roughly 100 people and recently have remotely delivered demonstrations to crowds over video conferencing.
-          - title: "Written communication"
-            text: |-
-              I have strong written English skills, shown over the years in technical  specifications, proposals, and articles on the company blog.
-  - type: "section"
-    surface: "default"
-    blocks:
-      - type: "intro"
-        heading: "My Open Source Projects"
-        align: "center"
-      - type: "cards"
-        variant: "text"
-        columns: 3
-        items:
-          - title: "For Developers"
-            text: |-
-              I've created two open source offerings for Umbraco. [UmbracoFolio](/software/umbracofolio/ "UmbracoFolio") contains all of the components I built for my website as can be used as a starterkit base build. [xStatic](/software/xstatic-for-umbraco/ "xStatic for Umbraco") is a static site generator for Umbraco that allows you to deploy Umbraco to Netlify for super fast and cheap hosting.
-            href: "/software/xstatic-for-umbraco/"
-          - title: "For Photographers"
-            text: |-
-              I've created 2 plugins (so far) for the photo editor CaptureOne. [PostCapture](/software/postcapture/ "PostCapture") is a WCF app that allows users to add multiple borders and watermarks. [PanoCapture](/software/panocapture/ "PanoCapture") is a warpper around Hugin that adds panorama and image stacking functionality to CaptureOne.
-            href: "/software/postcapture/"
-          - title: "For Everyone"
-            text: |-
-              '[The Imposter](/software/the-imposter/ "The Imposter")' is my most complex personal project; a progressive web app (PWA) party game that uses Ionic, Angular, .Net Core, SignalR, and Cosmos DB to provide a native feeling, real time experience.
-            href: "/software/the-imposter/"
+        heading: "A bit about me"
       - type: "prose"
-        markdown: |-
-          ## A bit about me
-
-          Born and bred in Dorset I currently live on the outskirts of Bournemouth. I'm a scratch handicap golfer and member at Dudsbury Golf Club. I like photography and photo editing and relax by walking around with a camera (or two) listening to audiobooks.
-
-          ## Contact me
-
-          X: [\_SamMullins\_](https://x.com/_SamMullins_)
-
-          GitHub: [Mulliman](https://github.com/Mulliman)
-
-          LinkedIn: [sam-mullins-31471425](https://www.linkedin.com/in/sam-mullins-31471425/)
+        markdown: "Born and bred in Dorset I currently live on the outskirts of Bournemouth. I'm a dad to twin boys and a low handicap golfer that rushes to the course to shoot under par rounds once the lads are in bed."
 ---
-
-Don't just take my word for it, you can see all these skills demonstrated in my [open source pieces of software](/software/).

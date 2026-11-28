@@ -5,13 +5,14 @@ cover:
   src: "../../../assets/media/egdifrhl/banner.avif"
   alt: "The xStatic logo in pink and orange on a dark purple background"
 authorship: "sam"
-status: "legacy"
-archived: true
+status: "active"
+archived: false
 series: "xstatic-for-umbraco"
 order: 7
 blocks:
   - type: "hero"
     variant: "plain"
+    align: "center"
     heading: "Extending xStatic v1"
     subheading: "You can extend xStatic to generate and transform the output to fit your specific requirements."
   - type: "body"

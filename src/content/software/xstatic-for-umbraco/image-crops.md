@@ -5,13 +5,14 @@ cover:
   src: "../../../assets/media/egdifrhl/banner.avif"
   alt: "The xStatic logo in pink and orange on a dark purple background"
 authorship: "sam"
-status: "legacy"
-archived: true
+status: "active"
+archived: false
 series: "xstatic-for-umbraco"
 order: 5
 blocks:
   - type: "hero"
     variant: "plain"
+    align: "center"
     heading: "Image crops"
     subheading: "xStatic works with the built in Umbraco image cropping functionality, but you do need to do a little bit of configuration."
   - type: "body"

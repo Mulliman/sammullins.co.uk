@@ -77,11 +77,11 @@ const showTitle = Boolean(title) && title !== label;
 <style>
   .callout {
     --accent: var(--color-note);
-    background: var(--color-surface);
+    /* Ticket 210: a faint wash of the tone, instead of a boxed admonition. 509-symmetry: no edge at all;
+       the icon and the label carry the tone, so the box is a tonal surface with a radius. */
+    background: color-mix(in srgb, var(--accent) 6%, var(--color-surface));
     color: var(--color-text);
-    border: 1px solid var(--color-border);
-    border-left: 6px solid var(--accent);
-    border-radius: var(--radius);
+    border-radius: var(--radius-m);
     padding: var(--space-s) var(--space-m);
   }
   .callout--tip {
@@ -93,9 +93,6 @@ const showTitle = Boolean(title) && title !== label;
   .callout--legacy {
     --accent: var(--brand-orange);
     background: var(--color-bg-muted);
-    border-style: solid;
-    border-color: var(--color-border);
-    border-left-color: var(--accent);
   }
 
   .callout__label {

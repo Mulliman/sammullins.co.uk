@@ -5,13 +5,14 @@ cover:
   src: "../../../assets/media/egdifrhl/banner.avif"
   alt: "The xStatic logo in pink and orange on a dark purple background"
 authorship: "sam"
-status: "legacy"
-archived: true
+status: "active"
+archived: false
 series: "xstatic-for-umbraco"
 order: 1
 blocks:
   - type: "hero"
     variant: "plain"
+    align: "center"
     heading: "Building your first static site"
     subheading: "Setting up xStatic is easy, and following these steps you can configure your first static site within minutes."
   - type: "body"

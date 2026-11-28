@@ -5,13 +5,14 @@ cover:
   src: "../../../assets/media/egdifrhl/banner.avif"
   alt: "The xStatic logo in pink and orange on a dark purple background"
 authorship: "sam"
-status: "legacy"
-archived: true
+status: "active"
+archived: false
 series: "xstatic-for-umbraco"
 order: 3
 blocks:
   - type: "hero"
     variant: "plain"
+    align: "center"
     heading: "Deploying using Git"
     subheading: "Using Git to deploy your static site means that you can easily release to GitHub Pages, as well as any other continuous deployment platform."
   - type: "body"
