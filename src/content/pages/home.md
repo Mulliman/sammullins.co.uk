@@ -196,21 +196,14 @@ blocks:
               alt: ""
               decorative: true
       - type: "cards"
-        variant: "row"
-        columns: 2
+        variant: "full"
+        columns: 3
         items:
           - title: "Is Baby In A Book?"
             text: "A website that helps parents find books with their baby's name in them. We built it after struggling to find any for our twins."
             href: "/software/is-baby-in-a-book/"
             image:
               src: "../../assets/media/ycspud32/biab-sam-site.avif"
-              alt: ""
-              decorative: true
-          - title: "Party games"
-            text: "Four games for a room full of people, each on their own phone: The Imposter, It All Ends In Tiers, Blowhard and Spoof."
-            href: "/party-games/"
-            image:
-              src: "../../assets/media/party-games/party-games.avif"
               alt: ""
               decorative: true
           - title: "PanoCapture"
@@ -225,6 +218,38 @@ blocks:
             href: "/software/postcapture/"
             image:
               src: "../../assets/media/irbdcjra/postcapture.avif"
+              alt: ""
+              decorative: true
+      - type: "cards"
+        variant: "row"
+        columns: 2
+        items:
+          - title: "The Imposter"
+            text: "Everyone knows the secret word except one. Find them."
+            href: "/party-games/the-imposter/"
+            image:
+              src: "../../assets/media/party-games/imposter.avif"
+              alt: ""
+              decorative: true
+          - title: "It All Ends In Tiers"
+            text: "Rank five things. Guess how your friends rank them. In beta."
+            href: "/party-games/tiers/"
+            image:
+              src: "../../assets/media/party-games/tiers.avif"
+              alt: ""
+              decorative: true
+          - title: "Blowhard"
+            text: "Invent a convincing fake answer. Spot the truth among the bluffs. In beta."
+            href: "/party-games/blowhard/"
+            image:
+              src: "../../assets/media/party-games/blowhard.avif"
+              alt: ""
+              decorative: true
+          - title: "Spoof"
+            text: "Hide some coins. Call the total. Don't be the last one left. In beta."
+            href: "/party-games/spoof/"
+            image:
+              src: "../../assets/media/party-games/spoof.avif"
               alt: ""
               decorative: true
       - type: "intro"
