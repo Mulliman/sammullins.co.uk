@@ -1,6 +1,6 @@
 ---
 title: "The new site: the stack and why"
-description: "Why I rebuilt this site on Astro rather than my own Umbraco tool, how agents built it, and how AI helps me write without losing my voice."
+description: "What's in the rebuilt site: typed blocks, agents kept honest by checks, pages made for AI readers too, and how AI helps me write without losing my voice."
 date: "2026-12-01"
 authorship: "sam-ai"
 archived: false
@@ -12,7 +12,7 @@ blocks:
   - type: "hero"
     variant: "plain"
     heading: "The new site: the stack and why"
-    subheading: "Why I rebuilt this site on Astro rather than my own Umbraco tool, how agents built it, and how AI helps me write without losing my voice."
+    subheading: "What's in the rebuilt site: typed blocks, agents kept honest by checks, pages made for AI readers too, and how AI helps me write without losing my voice."
   - type: "body"
     surface: "default"
   - type: "cards"
@@ -30,40 +30,32 @@ blocks:
         cta: "Read more"
 ---
 
-I've maintained [xStatic](https://github.com/Mulliman/xStatic-for-Umbraco), a static site generator for Umbraco, for years. My own site was built with it, and yet the newest written article on it was from December 2022. That's not a great advert, so I've rebuilt it, and this first day of a 24-day advent calendar is about why the new one doesn't run on my own product.
+This site used to run on [xStatic](https://github.com/Mulliman/xStatic-for-Umbraco), the static site generator for Umbraco that I maintain, and the newest written article on it was from December 2022. Publishing one article meant logging into the CMS, building the page from components, then running a build and a deploy, and that was enough to stop me writing at all. So I've rebuilt it on [Astro](https://astro.build/) 7: Markdown files in a repo, built into static HTML. This first day of the calendar is about what's in it.
 
-## Too much ceremony for one article
+## Built from blocks
 
-Every article meant loading the site, logging into Umbraco, adding the components, styling them, putting them on the page and checking it all worked, then running the xStatic build and deploying it. That was enough friction to stop me writing at all, and that's before upgrading Umbraco. I never did: the site stayed on Umbraco 8, probably on the very first version of xStatic. I kept updating xStatic for the people who used it while not using it myself.
+Every page is a list of blocks in its front matter, and every block has a schema (Zod), so the build fails if anyone, human or agent, writes a page the site can't render. Let an agent write HTML however it likes and every page comes out looking a bit different. With a fixed set of blocks, articles are quick to write and the site still looks like one site.
 
-Umbraco could have done the job. It's good at what it's for, which is a team sharing a content environment, with permissions, workflow and logging. I don't share my site with anyone, so I didn't need any of that. The simplest tool for the job is normally a good principle, and for one person who mostly writes, that was [Astro](https://astro.build/) 7: Markdown files in a repo, with Astro components, built into static HTML.
+It also makes the fun pages cheap. The calendar you came from is one new block and a Christmas theme, and every colour on the site lives in one folder, so a theme is a file rather than a redesign.
 
-## The first attempt stalled
+## Agents did the building, checks do the reviewing
 
-This isn't the first go at a rebuild. My first attempt used the early Gemini 3 models, as a straight port of the old UIkit design, going through it one component at a time. It was hard work, and I made it harder by trying to keep the old style structure when it really needed rebuilding from the ground up. It got about a tenth of the way before the build broke: the content was in MDX, but the MDX integration was never installed, so only five pages came out. Porting the content across went even worse.
+I built it with Claude Opus 5.5. Before it wrote any code, I spent a session being questioned about what the site was for, and the answers became a decisions record and a set of tickets. It worked from those, and it got the majority of the site across in pretty much one shot.
 
-This time I used Claude Opus 5.5 and started fresh. Before it wrote any code, I spent a session being questioned about what the site was for, and the answers became a decisions record and a set of tickets. That's what it worked from. It got the majority of the site across in pretty much one shot. Most of the time since has gone on the aesthetic side, both the architecture behind the scenes and bringing the front end up to date for 2026, rather than on getting it to work at all.
+The repo is public, so it has to hold up. Every pull request runs axe against WCAG 2.2 AA on every page, plus Lighthouse budgets and HTML validation, and pnpm won't install a package version less than a week old. Agents merge their own code once every check is green, but anything touching content, hosting or the rules they follow waits for my approval.
 
-## What I kept from Umbraco
+## Made for people and for agents
 
-The habit I kept is content architecture. Pages are built from blocks, and blocks can contain other blocks, which is what the banded sections on this site are. Each page is a list of blocks in its front matter, and every block has a schema (Zod), so the build fails if an agent writes a page the site can't render.
-
-That matters more with agents than it did with people. Let an agent write the HTML however it likes and every page comes out looking a bit different. With a fixed set of blocks, articles are quick to write and the site still looks like one site. It also leaves room for pages that look completely different on purpose: the home page is a bit more snazzy, and this advent calendar gets its own theme, without rebuilding anything.
-
-## The guardrails
-
-The repo is public, so it has to hold up: every pull request runs axe against WCAG 2.2 AA on every page, plus Lighthouse budgets, and pnpm won't install a package version less than a week old. Agents work from tickets on branches and merge code themselves once every check is green, but anything touching content, hosting, CI or the rules still waits for my approval label.
+Every page has a Markdown twin, which is what a language model would rather read than HTML, and the **Agent view** button at the bottom of each page flips it to that version. The footer also says who wrote the words: me, or "Sam + AI". This piece is the second kind. And if you're the sort of developer who opens the browser console on other people's sites, there's something in there for you.
 
 ## Writing with AI without losing my voice
 
-The site was only half the friction. The other half was the writing, and that's where most of the AI in this calendar sits. I didn't want a model writing for me; I wanted the words to still sound like me. So I took what I'd already published, my old articles and my YouTube videos, and had it distil them into a voice guide: how I open a piece, the words I never use, British spellings, no em dashes, one dry joke at most. Every writing skill in my content workflow loads that guide before it touches a draft.
+Most of the AI in this calendar sits in the writing. I didn't want a model writing for me; I wanted the words to still sound like me. So I took what I'd already published, my old articles and my YouTube videos, and had it distil them into a voice guide: how I open a piece, the words I never use, British spellings, one dry joke at most. Every writing skill in my content workflow loads it before it touches a draft.
 
-Each piece then goes the same way. I dictate the idea, usually rambling, and the model asks clarifying questions until it knows what the piece is actually about. It drafts, I push back, and we adjust. A fact-check lists every claim and what backs it, which is how I found out my old site ran Umbraco 8, not the 7 I remembered. Then the site's article skill lays the text out in blocks, it goes up as a pull request, and it's published when I merge it.
-
-The rule underneath all of it is that the model can't invent anything. If it doesn't know a version or a date, it leaves a gap in square brackets and asks me.
+Each piece then goes the same way. I dictate the idea, the model asks clarifying questions until it knows what the piece is about, it drafts, and we adjust. A fact-check lists every claim and what backs it, which is how I found out my old site ran Umbraco 8, not the 7 I remembered. Then the site's article skill lays it out in blocks, and it's published when I merge it. The model isn't allowed to invent anything: if it doesn't know a version or a date, it leaves a gap and asks me.
 
 ## Give it a go
 
-If you're rebuilding a site with agents, give them your building blocks rather than a blank page. With a fixed set of typed blocks, checked when the site builds, the agent can write a page quickly without it coming out looking like a different site.
+If you're building a site with agents, give them building blocks rather than a blank page. A fixed set of typed blocks, checked when the site builds, lets an agent write a page quickly without it looking like a different site.
 
-The code is [on GitHub](https://github.com/Mulliman/sammullins.co.uk), and [the rest of this calendar](/aidvent-calendar/) is the first real test of how quick it is to write for.
+The code is [on GitHub](https://github.com/Mulliman/sammullins.co.uk), and [the rest of this calendar](/aidvent-calendar/) is the real test of how quick it is to write for.
