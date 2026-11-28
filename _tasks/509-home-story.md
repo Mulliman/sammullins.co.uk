@@ -2,7 +2,7 @@
 id: "509"
 title: "Home page story: from the 2011 question to a Sam of several software skills"
 epic: Migration
-status: in-progress
+status: done
 priority: p0
 size: M
 owner: pair

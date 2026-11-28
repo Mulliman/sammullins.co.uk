@@ -170,7 +170,7 @@ blocks:
           - title: "Coordinating"
             icon: "network"
             text: "Lining up changes that crossed teams, environments and workstreams."
-          - title: "Scrum Master"
+          - title: "Agile delivery"
             icon: "iteration"
             text: "Acted as Scrum Master for almost a year."
   - type: "section"
