@@ -1,0 +1,34 @@
+---
+id: "1502"
+title: "AIdvent calendar page and day 1"
+epic: Campaigns
+status: done
+priority: p0
+size: S
+owner: agent
+depends_on: ["1501"]
+---
+
+## Why
+
+AIdvent 2026 starts on Tuesday 1 December. It needs the /aidvent-calendar/ page, plus day 1 as the first door.
+
+## Scope
+
+- `src/content/pages/aidvent-calendar.md`: christmas theme, a plain hero, the `adventCalendar` block (`aidvent-2026`, from 2026-12-01), and a line pointing at /articles/.
+- `src/content/articles/the-new-site-stack.md`: day 1, from the content workspace draft, `advent: { calendar: aidvent-2026, day: 1 }`, dated 2026-12-01.
+
+## Acceptance criteria
+
+- [x] /aidvent-calendar/ builds, with door 1 open and doors 2 to 24 shut.
+- [x] Day 1 is listed on /articles/ like any other article.
+- [x] `/aidvent-calendar/?day=1` opens door 1.
+
+## Out of scope
+
+- Days 2 to 24: each is its own content PR, merged on its day.
+- A nav link (Sam's call).
+
+## Notes
+
+How a day is released: the day's article gets `advent: { calendar: aidvent-2026, day: N }` and `date: 2026-12-NN`, goes up as a content PR, and its door opens when Sam merges it.
