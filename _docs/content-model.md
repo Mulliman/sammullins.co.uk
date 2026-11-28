@@ -501,7 +501,7 @@ Gotchas: a `split` cannot contain another `split`. Columns hold only leaf blocks
 
 ### `adventCalendar`
 
-A grid of doors, one per day of a campaign (ticket 1501). An article joins it with `advent: { calendar, day }`; its door can be opened once the article is on the site, and the rest stay shut and show the date they open, so releasing a day is merging that day's article. Opening a door swings it back and shows a dialog with the article's title, description, `##` headings and reading time, and a button that reads it in a new tab. `?day=N` on the page URL opens door N on arrival (share `/aidvent-calendar/?day=3`). Without JS each door links straight to its article.
+A grid of doors, one per day of a campaign (ticket 1501). An article joins it with `advent: { calendar, day }`; its door can be opened once the article is on the site, and the rest stay shut and show the date they open, so releasing a day is merging that day's article. Opening a door swings it back and shows a dialog with the article's title, description, `##` headings and reading time, and a button that reads it in a new tab. `?day=N` on the page URL opens door N on arrival (share `/aidvent-calendar/?day=3`). A shut door rattles and opens a dialog telling the visitor off for being early (or, if its date has passed, that the day is running late), with a button to open the latest day instead. Without JS each open door links straight to its article. Colours come from the `--color-advent-*` tokens, so a page theme can restyle the board.
 
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
@@ -511,7 +511,7 @@ A grid of doors, one per day of a campaign (ticket 1501). An article joins it wi
 | `doors` | integer, 1 to 31 | no | `24` | How many doors |
 | `surface` | `default`, `muted` or `inverse` | no | `muted` | Background of the band |
 
-Gotchas: the article's own `date` is what listings show; keep it the same as its door's date. A shut door has no link and no dialog, so nothing about an unreleased day is in the page.
+Gotchas: the article's own `date` is what listings show; keep it the same as its door's date. A shut door has no link, title or outline, so nothing about an unreleased day is in the page. A 24-door calendar gets big doors for days 1 and 24 and a few wide and tall ones; other door counts are a plain grid.
 
 ```yaml
 - type: adventCalendar

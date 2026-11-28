@@ -77,6 +77,20 @@
     --color-on-play: #111111;
     --color-logo-tile: #ffffff; /* client logos are drawn on white */
 
+    /* The advent calendar block (ticket 1501): a dark board with doors in four colours */
+    --color-advent-board: #1c1c1c;
+    --color-advent-snow: rgb(255 255 255 / 0.35);
+    --color-advent-door-1: #da7d03;
+    --color-advent-door-1-text: #000000;
+    --color-advent-door-2: #f2f2f2;
+    --color-advent-door-2-text: #6e3a00;
+    --color-advent-door-3: #333333;
+    --color-advent-door-3-text: #ffffff;
+    --color-advent-door-4: #9a5200;
+    --color-advent-door-4-text: #ffffff;
+    --color-advent-inside: #000000;
+    --color-advent-inside-text: #f2a43c;
+
     /* The logo's two colours (ticket 209): the S and SAM, then the M and MULLINS */
     --logo-primary: #000000;
     --logo-secondary: #3d3f43;

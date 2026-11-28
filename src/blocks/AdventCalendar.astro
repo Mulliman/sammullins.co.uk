@@ -1,16 +1,18 @@
 ---
 /**
- * `adventCalendar` block (ticket 1501): a grid of doors, one per day of a campaign.
+ * `adventCalendar` block (ticket 1501): a board of doors, one per day of a campaign.
  *
  * Articles join a calendar with `advent: { calendar, day }` in their front matter. A door whose article
  * is on the site (merged and not hidden) can be opened; the rest stay shut and show the date they open.
  * Releasing a day is therefore just merging that day's article: nothing is scheduled.
  *
- * Opening a door swings it open, then shows a modal <dialog> with the day's outline (title, description,
+ * Opening a door swings it ajar, then shows a modal <dialog> with the day's outline (title, description,
  * its `##` headings and reading time) and a link that reads the article in a new tab. `?day=N` in the URL
  * opens door N on arrival, and opening a door writes it into the URL so the address can be shared.
- * Without JS each door is a plain link to its article. Doors a visitor has opened stay open for them
- * (localStorage, a per-viewer nicety only).
+ * A shut door rattles and tells the visitor off for being impatient, in one shared dialog whose words
+ * change each time. Shut doors carry no title, link or outline, so nothing about an unreleased day is in
+ * the HTML. Without JS each open door is a plain link to its article. Doors a visitor has opened stay
+ * open for them (localStorage, a per-viewer nicety only).
  */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Section from '../components/Section.astro';
@@ -44,6 +46,21 @@ const london = { timeZone: 'Europe/London' } as const;
 const fmtLong = new Intl.DateTimeFormat('en-GB', { ...london, weekday: 'long', day: 'numeric', month: 'long' });
 const fmtShort = new Intl.DateTimeFormat('en-GB', { ...london, day: 'numeric', month: 'short' });
 
+// A classic 24-door calendar has a few big doors. The sizes below fill each layout's last row exactly.
+const classic = block.doors === 24;
+const sizeOf = (day: number) => {
+  if (!classic) return '';
+  if (day === 1) return 'is-first';
+  if (day === 24) return 'is-finale';
+  if ([5, 11, 15, 20].includes(day)) return 'is-wide';
+  if ([8, 14].includes(day)) return 'is-tall';
+  return '';
+};
+// Four door colours; neighbours (across and down) never share one.
+const tintOf = (day: number) => `tint-${((day * 3) % 4) + 1}`;
+const icons = ['star', 'tree', 'bauble', 'gift', 'snowflake', 'bell'] as const;
+const iconOf = (day: number) => icons[(day * 5) % icons.length];
+
 const doors = await Promise.all(
   Array.from({ length: block.doors }, async (_, i) => {
     const day = i + 1;
@@ -54,6 +71,8 @@ const doors = await Promise.all(
       iso: opens.toISOString().slice(0, 10),
       long: fmtLong.format(opens),
       short: fmtShort.format(opens),
+      cls: [sizeOf(day), tintOf(day)],
+      icon: iconOf(day),
     };
     if (!entry) return { ...base, entry: undefined };
     const { headings } = await render(entry);
@@ -67,43 +86,76 @@ const doors = await Promise.all(
     };
   }),
 );
+const latest = [...doors].reverse().find((d) => d.entry);
+const nopeId = `${idBase}-nope`;
 ---
 
 <Section nested={nested} surface={block.surface} class="advent-band">
   {block.heading && <h2 class="advent__heading">{block.heading}</h2>}
-  <ol class="advent" data-advent={block.calendar}>
-    {doors.map((d) => (
-      <li class="advent__cell" data-day={d.day} data-opens={d.iso}>
-        {d.entry ? (
-          <a class="advent__door" href={d.href} data-advent-door={d.dialogId} aria-haspopup="dialog">
-            <span class="advent__inside" aria-hidden="true">
-              <span class="advent__inside-title">{d.entry.data.title}</span>
-            </span>
-            <span class="advent__leaf" aria-hidden="true">
-              <span class="advent__num">{d.day}</span>
-            </span>
-            <span class="visually-hidden">
-              Day {d.day}: {d.entry.data.title}
-            </span>
-          </a>
-        ) : (
-          <div class="advent__door advent__door--shut">
-            <span class="advent__leaf">
-              <span class="advent__num" aria-hidden="true">
-                {d.day}
+  <div class="advent-board">
+    <ol class:list={['advent', { 'advent--classic': classic }]} data-advent={block.calendar} data-nope={nopeId}>
+      {doors.map((d) => (
+        <li class:list={['advent__cell', ...d.cls]} data-day={d.day} data-opens={d.iso}>
+          {d.entry ? (
+            <a class="advent__door" href={d.href} data-advent-door={d.dialogId} aria-haspopup="dialog">
+              <span class="advent__inside" aria-hidden="true">
+                <span class="advent__inside-title">{d.entry.data.title}</span>
               </span>
-              <span class="advent__when" aria-hidden="true">
-                {d.short}
+              <span class="advent__leaf" aria-hidden="true">
+                <svg class="advent__icon" viewBox="0 0 24 24" focusable="false">
+                  <use href={`#${idBase}-icon-${d.icon}`} />
+                </svg>
+                <span class="advent__num">{d.day}</span>
+                <span class="advent__tag">Open me</span>
               </span>
               <span class="visually-hidden">
-                Day {d.day} opens on {d.long}
+                Day {d.day}: {d.entry.data.title}
               </span>
-            </span>
-          </div>
-        )}
-      </li>
-    ))}
-  </ol>
+            </a>
+          ) : (
+            <button
+              class="advent__door advent__door--shut"
+              type="button"
+              data-advent-shut={d.long}
+              aria-haspopup="dialog"
+            >
+              <span class="advent__leaf" aria-hidden="true">
+                <svg class="advent__icon" viewBox="0 0 24 24" focusable="false">
+                  <use href={`#${idBase}-icon-${d.icon}`} />
+                </svg>
+                <span class="advent__num">{d.day}</span>
+                <span class="advent__when">{d.short}</span>
+              </span>
+              <span class="visually-hidden">
+                Day {d.day}, opens on {d.long}
+              </span>
+            </button>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <svg class="advent__sprite" aria-hidden="true" focusable="false">
+    <symbol id={`${idBase}-icon-star`} viewBox="0 0 24 24">
+      <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path>
+    </symbol>
+    <symbol id={`${idBase}-icon-tree`} viewBox="0 0 24 24">
+      <path d="M12 2l5 7h-2.5l4 5.5H15l4.5 5.5h-15L9 14.5H5.5l4-5.5H7z M10.5 20h3v2.5h-3z"></path>
+    </symbol>
+    <symbol id={`${idBase}-icon-bauble`} viewBox="0 0 24 24">
+      <path d="M10 3h4v3h-4z M12 7a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15z"></path>
+    </symbol>
+    <symbol id={`${idBase}-icon-gift`} viewBox="0 0 24 24">
+      <path d="M3 9h18v4H3z M4.5 14h6.5v8H4.5z M13 14h6.5v8H13z M12 8.5C9 4 5.5 5 6.5 7.5 7.2 9 12 8.5 12 8.5z M12 8.5c3-4.5 6.5-3.5 5.5-1-.7 1.5-5.5 1-5.5 1z"></path>
+    </symbol>
+    <symbol id={`${idBase}-icon-snowflake`} viewBox="0 0 24 24">
+      <path d="M11 2h2v20h-2z M2 11h20v2H2z M4.2 5.6l1.4-1.4 14.2 14.2-1.4 1.4z M18.4 4.2l1.4 1.4L5.6 19.8l-1.4-1.4z"></path>
+    </symbol>
+    <symbol id={`${idBase}-icon-bell`} viewBox="0 0 24 24">
+      <path d="M12 2.5c3.6 0 6 2.8 6 6.5v5l2.5 3.5h-17L6 14V9c0-3.7 2.4-6.5 6-6.5z M9.5 19h5a2.5 2.5 0 0 1-5 0z"></path>
+    </symbol>
+  </svg>
 
   {doors.map(
     (d) =>
@@ -115,9 +167,14 @@ const doors = await Promise.all(
           closedby="any"
           aria-labelledby={`${d.dialogId}-title`}
         >
-          <h2 class="advent-pop__title" id={`${d.dialogId}-title`}>
-            {d.entry.data.title}
-          </h2>
+          <div class="advent-pop__head">
+            <span class:list={['advent-pop__badge', tintOf(d.day)]} aria-hidden="true">
+              {d.day}
+            </span>
+            <h2 class="advent-pop__title" id={`${d.dialogId}-title`}>
+              {d.entry.data.title}
+            </h2>
+          </div>
           <p class="advent-pop__meta">
             Day {d.day} · {d.long} · {d.minutes} min read
           </p>
@@ -147,12 +204,51 @@ const doors = await Promise.all(
         </dialog>
       ),
   )}
+
+  <dialog class="advent-pop advent-pop--nope" id={nopeId} closedby="any" aria-labelledby={`${nopeId}-title`}>
+    <div class="advent-pop__head">
+      <span class="advent-pop__badge advent-pop__badge--shut" aria-hidden="true" data-nope-day></span>
+      <h2 class="advent-pop__title" id={`${nopeId}-title`} data-nope-title>
+        Not yet!
+      </h2>
+    </div>
+    <p class="advent-pop__desc" data-nope-text></p>
+    {latest && (
+      <p class="advent-pop__actions">
+        <button class="button" type="button" data-nope-latest={latest.day}>
+          Open day {latest.day} instead
+        </button>
+      </p>
+    )}
+    <form method="dialog" class="advent-pop__close-form">
+      <button class="advent-pop__close" type="submit">
+        <span class="visually-hidden">Close</span>
+        <span aria-hidden="true">×</span>
+      </button>
+    </form>
+  </dialog>
 </Section>
 
 <script>
   const STORE = 'advent-opened';
+  const DAY_MS = 86_400_000;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const londonToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+
+  // Told off for opening a door early. {n} is the day, {date} when it opens, {wait} how long that is.
+  const SCOLDS: [string, string][] = [
+    ['Nice try.', 'Day {n} doesn’t open until {date}. That’s {wait}.'],
+    ['Patience!', 'Day {n} is {wait}. The elves are still fact-checking it.'],
+    ['No peeking.', 'This door stays shut until {date}. Yes, I know everyone opens them early. Still no.'],
+    ['Oi!', 'Put day {n} down. It opens on {date}, same as for everyone else.'],
+    ['Too keen.', 'Day {n} is still being written. Come back on {date}.'],
+  ];
+  // A door whose date has come, but whose article isn't up yet.
+  const LATE: [string, string] = [
+    'Running late.',
+    'Day {n} should be open by now, so I’m probably still writing it. Try again later today.',
+  ];
 
   function remembered(cal: string): Set<number> {
     try {
@@ -192,16 +288,27 @@ const doors = await Promise.all(
     });
   }
 
+  function rattle(cell: HTMLElement) {
+    cell.classList.remove('is-rattling');
+    void cell.offsetWidth; // restart the animation on a second click
+    cell.classList.add('is-rattling');
+  }
+
   for (const grid of document.querySelectorAll<HTMLElement>('[data-advent]')) {
     const cal = grid.dataset.advent!;
     const band = grid.closest('.advent-band') ?? document;
     const opened = remembered(cal);
-    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+    const today = londonToday();
+    let scolds = 0;
 
     for (const cell of grid.querySelectorAll<HTMLElement>('.advent__cell')) {
       const day = Number(cell.dataset.day);
       if (cell.dataset.opens === today) cell.classList.add('is-today');
       if (opened.has(day) && cell.querySelector('[data-advent-door]')) cell.classList.add('is-open', 'is-instant');
+      cell.addEventListener('animationend', (e) => {
+        if (e.animationName.includes('advent-rattle')) cell.classList.remove('is-rattling');
+        if (e.animationName.includes('advent-pop')) cell.classList.remove('is-popping');
+      });
     }
 
     async function openDoor(link: HTMLAnchorElement, { arriving = false } = {}) {
@@ -216,11 +323,32 @@ const doors = await Promise.all(
         await wait(reduced() ? 0 : 450);
       }
       cell.classList.add('is-open');
+      if (!alreadyOpen) cell.classList.add('is-popping');
       remember(cal, day);
       // Let the door swing before the dialog covers it.
-      if (!alreadyOpen && !reduced()) await wait(700);
+      if (!alreadyOpen && !reduced()) await wait(750);
       dialog.showModal();
       setDayParam(day);
+    }
+
+    const nope = band.querySelector<HTMLDialogElement>(`#${grid.dataset.nope}`);
+    async function scold(button: HTMLButtonElement) {
+      const cell = button.closest<HTMLElement>('.advent__cell')!;
+      if (!nope) return;
+      const day = Number(cell.dataset.day);
+      const days = Math.round((Date.parse(cell.dataset.opens!) - Date.parse(londonToday())) / DAY_MS);
+      const [title, text] = days <= 0 ? LATE : SCOLDS[scolds++ % SCOLDS.length]!;
+      const fill = (s: string) =>
+        s
+          .replace('{n}', String(day))
+          .replace('{date}', button.dataset.adventShut!)
+          .replace('{wait}', days === 1 ? 'tomorrow' : `${days} days away`);
+      nope.querySelector('[data-nope-title]')!.textContent = fill(title);
+      nope.querySelector('[data-nope-text]')!.textContent = fill(text);
+      nope.querySelector('[data-nope-day]')!.textContent = String(day);
+      rattle(cell);
+      if (!reduced()) await wait(450);
+      nope.showModal();
     }
 
     for (const link of grid.querySelectorAll<HTMLAnchorElement>('[data-advent-door]')) {
@@ -231,23 +359,33 @@ const doors = await Promise.all(
         void openDoor(link);
       });
     }
+    for (const button of grid.querySelectorAll<HTMLButtonElement>('[data-advent-shut]')) {
+      button.addEventListener('click', () => void scold(button));
+    }
 
     for (const dialog of band.querySelectorAll<HTMLDialogElement>('dialog.advent-pop')) {
       lightDismissFallback(dialog);
-      dialog.addEventListener('close', () => setDayParam(null));
+      if (dialog !== nope) dialog.addEventListener('close', () => setDayParam(null));
     }
 
-    // Arriving from a shared link: /aidvent-calendar/?day=3 opens door 3.
+    // "Open day N instead", from the telling-off.
+    nope?.querySelector<HTMLButtonElement>('[data-nope-latest]')?.addEventListener('click', (e) => {
+      const day = (e.currentTarget as HTMLButtonElement).dataset.nopeLatest;
+      const link = grid.querySelector<HTMLAnchorElement>(`.advent__cell[data-day="${day}"] [data-advent-door]`);
+      nope.close();
+      if (link) void openDoor(link, { arriving: true });
+    });
+
+    // Arriving from a shared link: /aidvent-calendar/?day=3 opens door 3, or tells you off if it's early.
     const wanted = Number(new URLSearchParams(location.search).get('day'));
     if (Number.isInteger(wanted) && wanted > 0) {
       const cell = grid.querySelector<HTMLElement>(`.advent__cell[data-day="${wanted}"]`);
       const link = cell?.querySelector<HTMLAnchorElement>('[data-advent-door]');
+      const shut = cell?.querySelector<HTMLButtonElement>('[data-advent-shut]');
       if (link) void openDoor(link, { arriving: true });
-      else if (cell) {
-        // Not open yet: show which door it is, and give it a little rattle.
+      else if (cell && shut) {
         cell.scrollIntoView({ block: 'center' });
-        cell.classList.add('is-rattling');
-        cell.addEventListener('animationend', () => cell.classList.remove('is-rattling'), { once: true });
+        void scold(shut);
       }
     }
   }
@@ -258,48 +396,143 @@ const doors = await Promise.all(
     margin-bottom: var(--space-m);
     text-align: center;
   }
+  .advent__sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
 
-  /* Six across on a desktop (four rows of six for 24 doors), four on a tablet, three on a phone. */
+  /* The board: a dark card with snow drifting down it. */
+  .advent-board {
+    position: relative;
+    padding: var(--space-s);
+    overflow: hidden;
+    border-radius: calc(var(--radius-m) * 2);
+    background: var(--color-advent-board);
+    box-shadow: var(--shadow-card);
+    isolation: isolate;
+  }
+  .advent-board::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      radial-gradient(circle at 20% 30%, var(--color-advent-snow) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 70% 60%, var(--color-advent-snow) 0 1px, transparent 2px),
+      radial-gradient(circle at 45% 85%, var(--color-advent-snow) 0 2px, transparent 3px);
+    background-size:
+      7rem 7rem,
+      5rem 5rem,
+      11rem 11rem;
+  }
+  @media (min-width: 40rem) {
+    .advent-board {
+      padding: var(--space-m);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .advent-board::before {
+      animation: advent-snow 28s linear infinite;
+    }
+  }
+  @keyframes advent-snow {
+    to {
+      background-position:
+        1rem 7rem,
+        -1rem 10rem,
+        2rem 11rem;
+    }
+  }
+
+  /* Three across on a phone, four on a tablet, six on a desktop. */
   .advent {
     --cols: 3;
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-    gap: var(--space-s);
+    grid-auto-rows: 6.5rem;
+    grid-auto-flow: dense;
+    gap: var(--space-xs);
     margin: 0;
     padding: 0;
     list-style: none;
-    counter-reset: none;
+  }
+  .advent--classic .is-first {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
   }
   @media (min-width: 40rem) {
     .advent {
       --cols: 4;
-      gap: var(--space-m);
+      grid-auto-rows: 7.5rem;
+      gap: var(--space-s);
+    }
+    .advent--classic .is-finale {
+      grid-column: span 2;
     }
   }
   @media (min-width: 64rem) {
     .advent {
       --cols: 6;
+      grid-auto-rows: 8rem;
+    }
+    /* Day 24 takes the bottom-right corner, so the board ends on the big door. */
+    .advent--classic .is-finale {
+      grid-column: 5 / span 2;
+      grid-row: 5 / span 2;
+    }
+    .advent--classic .is-wide {
+      grid-column: span 2;
+    }
+    .advent--classic .is-tall {
+      grid-row: span 2;
     }
   }
 
   .advent__cell {
-    aspect-ratio: 4 / 5;
-    perspective: 900px;
+    perspective: 1000px;
+  }
+  .tint-1 {
+    --door: var(--color-advent-door-1);
+    --door-text: var(--color-advent-door-1-text);
+  }
+  .tint-2 {
+    --door: var(--color-advent-door-2);
+    --door-text: var(--color-advent-door-2-text);
+  }
+  .tint-3 {
+    --door: var(--color-advent-door-3);
+    --door-text: var(--color-advent-door-3-text);
+  }
+  .tint-4 {
+    --door: var(--color-advent-door-4);
+    --door-text: var(--color-advent-door-4-text);
   }
 
   .advent__door {
     position: relative;
     display: block;
+    width: 100%;
     height: 100%;
+    padding: 0;
+    border: 0;
     border-radius: var(--radius-m);
-    color: inherit;
+    background: none;
+    color: var(--door-text);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .advent__door:hover {
     text-decoration: none;
   }
-  a.advent__door:hover {
-    text-decoration: none;
+  .advent__door:focus-visible {
+    outline: 3px solid var(--color-advent-inside-text);
+    outline-offset: 3px;
   }
 
-  /* What's behind the door: a dark window with the day's title. */
+  /* What's behind the door: a dark window with the day's title in gold. */
   .advent__inside {
     position: absolute;
     inset: 0;
@@ -307,8 +540,8 @@ const doors = await Promise.all(
     place-items: center;
     padding: var(--space-xs);
     border-radius: var(--radius-m);
-    background: var(--color-bg-inverse);
-    color: var(--color-link-inverse);
+    background: var(--color-advent-inside);
+    color: var(--color-advent-inside-text);
     box-shadow: var(--shadow-inset);
     text-align: center;
   }
@@ -323,8 +556,13 @@ const doors = await Promise.all(
     font-weight: var(--weight-strong);
     line-height: var(--leading-small);
   }
+  .is-first .advent__inside-title,
+  .is-finale .advent__inside-title {
+    font-size: var(--step-1);
+    line-height: var(--leading-heading);
+  }
 
-  /* The door itself: card stock with a dashed perforation, hinged on its left edge. */
+  /* The door: coloured card with a dashed perforation just inside its edge, hinged on the left. */
   .advent__leaf {
     position: absolute;
     inset: 0;
@@ -333,87 +571,144 @@ const doors = await Promise.all(
     align-items: center;
     justify-content: center;
     gap: var(--space-3xs);
-    border: 2px dashed var(--color-border-strong);
     border-radius: var(--radius-m);
-    background: var(--color-surface);
+    background: var(--door);
+    color: var(--door-text);
     box-shadow: var(--shadow-card-rest);
     transform-origin: left center;
+  }
+  .advent__leaf::before {
+    content: '';
+    position: absolute;
+    inset: var(--space-3xs);
+    border: 2px dashed color-mix(in srgb, var(--door-text) 35%, transparent);
+    border-radius: calc(var(--radius-m) - 3px);
+    pointer-events: none;
   }
   .advent__num {
     font-family: var(--font-display);
     font-size: var(--step-3);
     font-weight: var(--weight-heading);
     line-height: var(--leading-hero);
-    color: var(--color-link);
     font-variant-numeric: tabular-nums;
+  }
+  .is-first .advent__num {
+    font-size: var(--step-6);
+  }
+  @media (min-width: 64rem) {
+    .advent--classic .is-finale .advent__num {
+      font-size: var(--step-6);
+    }
+    .advent--classic .is-finale .advent__icon {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
   }
   .advent__when {
     font-size: var(--step--1);
-    color: var(--color-text-muted);
+    font-weight: var(--weight-strong);
   }
-
-  /* A door that can be opened: solid edge, and it lifts and cracks open a little on hover. */
-  a.advent__door .advent__leaf {
-    border-style: solid;
-    border-color: var(--color-link);
+  .advent__icon {
+    position: absolute;
+    inset: var(--space-xs) var(--space-xs) auto auto;
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: currentColor;
+    opacity: 0.85;
   }
-  a.advent__door:focus-visible {
-    outline: 3px solid var(--color-focus);
-    outline-offset: 3px;
+  .is-first .advent__icon {
+    width: 1.75rem;
+    height: 1.75rem;
   }
-  .advent__door--shut .advent__leaf {
-    background: var(--color-bg);
-  }
-  .advent__door--shut .advent__num {
-    color: var(--color-text-muted);
+  /* A door that can be opened says so. */
+  .advent__tag {
+    padding: 0.1em 0.6em;
+    border-radius: 999px;
+    background: var(--color-advent-inside);
+    color: var(--color-advent-inside-text);
+    font-size: var(--step--1);
+    font-weight: var(--weight-strong);
   }
 
   /* Today's door, worked out in the visitor's browser (London time). */
   .advent__cell.is-today .advent__leaf {
-    border-width: 3px;
-    box-shadow: var(--shadow-card);
+    outline: 3px solid var(--color-advent-inside-text);
+    outline-offset: 3px;
   }
 
-  /* Open: the leaf stands ajar on its hinge. With reduced motion it just fades away. */
+  /* Open: the leaf stands ajar on its hinge. With reduced motion it fades away. */
   .advent__cell.is-open .advent__leaf {
     pointer-events: none;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .advent__cell.is-open .advent__leaf {
-      opacity: 0;
-    }
+  /* The back of the door is plain card: its number and tag fade as it swings. */
+  .advent__leaf > * {
+    transition: opacity 200ms linear 250ms;
+  }
+  .advent__cell.is-open .advent__leaf > *,
+  .advent__cell.is-open .advent__leaf::before {
+    opacity: 0;
+  }
+  .advent__cell.is-instant .advent__leaf > * {
+    transition: none;
+  }
+  /* Keep the title clear of the door standing ajar on the left. */
+  .advent__inside {
+    padding-inline-start: 32%;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .advent__leaf {
       transition:
         rotate 800ms cubic-bezier(0.45, 0, 0.2, 1),
+        translate var(--dur) var(--ease-out),
         box-shadow var(--dur) var(--ease);
+    }
+    .advent__door:hover .advent__leaf,
+    .advent__door:focus-visible .advent__leaf {
+      translate: 0 -3px;
+      box-shadow: var(--shadow-card);
     }
     a.advent__door:hover .advent__leaf,
     a.advent__door:focus-visible .advent__leaf {
-      rotate: y -14deg;
-      box-shadow: var(--shadow-card);
+      rotate: y -16deg;
     }
     .advent__cell.is-open .advent__leaf,
     .advent__cell.is-open a.advent__door:hover .advent__leaf {
       rotate: y -72deg;
-      box-shadow: var(--shadow-card);
+      translate: 0 0;
     }
     .advent__cell.is-instant .advent__leaf {
       transition: none;
     }
     .advent__cell.is-rattling .advent__leaf {
-      animation: advent-rattle 500ms var(--ease) 2;
+      animation: advent-rattle 110ms var(--ease) 4;
+    }
+    /* A door that can be opened breathes a little, to say "pick me". */
+    .advent__cell:not(.is-open) a.advent__door .advent__tag {
+      animation: advent-breathe 1.8s var(--ease) infinite alternate;
+    }
+    /* Opening: a burst of gold sparkles behind the door. */
+    .advent__cell.is-popping .advent__inside::after {
+      content: '';
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 20% 25%, currentColor 0 3px, transparent 4px),
+        radial-gradient(circle at 80% 20%, currentColor 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 75%, currentColor 0 3px, transparent 4px),
+        radial-gradient(circle at 15% 80%, currentColor 0 2px, transparent 3px),
+        radial-gradient(circle at 50% 8%, currentColor 0 2px, transparent 3px),
+        radial-gradient(circle at 50% 95%, currentColor 0 2px, transparent 3px);
+      animation: advent-pop 900ms var(--ease-out) both;
+      pointer-events: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .advent__leaf {
       transition: opacity 150ms linear;
     }
-    .advent__cell.is-rattling .advent__leaf {
-      outline: 3px solid var(--color-focus);
-      outline-offset: 3px;
+    .advent__cell.is-open .advent__leaf {
+      opacity: 0;
     }
   }
   @keyframes advent-rattle {
@@ -421,30 +716,45 @@ const doors = await Promise.all(
     100% {
       rotate: z 0deg;
     }
-    25% {
-      rotate: z -2deg;
+    33% {
+      rotate: z -3deg;
     }
-    75% {
-      rotate: z 2deg;
+    66% {
+      rotate: z 3deg;
+    }
+  }
+  @keyframes advent-breathe {
+    to {
+      scale: 1.08;
+    }
+  }
+  @keyframes advent-pop {
+    from {
+      opacity: 1;
+      scale: 0.4;
+    }
+    to {
+      opacity: 0;
+      scale: 1.15;
     }
   }
 
-  /* The day's outline: a modal dialog with light dismiss. */
+  /* The dialogs: the day's outline, and the telling-off. Modal, with light dismiss. */
   .advent-pop {
-    margin: auto;
     inset: 0;
-  }
-  .advent-pop {
     width: min(34rem, calc(100vw - 2 * var(--gutter)));
     max-height: calc(100dvh - 2 * var(--gutter));
-    padding: var(--space-m) var(--space-m) var(--space-m);
+    margin: auto;
+    padding: var(--space-m);
     border: 0;
-    border-top: 6px solid var(--color-link);
-    border-radius: var(--radius-m);
+    border-radius: calc(var(--radius-m) * 2);
     background: var(--color-surface);
     color: var(--color-text);
     box-shadow: var(--shadow-card);
     text-align: left;
+  }
+  .advent-pop--nope {
+    width: min(26rem, calc(100vw - 2 * var(--gutter)));
   }
   .advent-pop:modal {
     overscroll-behavior: contain;
@@ -454,8 +764,33 @@ const doors = await Promise.all(
     overscroll-behavior: contain;
     background: var(--color-backdrop);
   }
+  .advent-pop__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin: 0 2.75rem var(--space-2xs) 0;
+  }
+  .advent-pop__badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--door);
+    color: var(--door-text);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-hero);
+    box-shadow: var(--shadow-card-rest);
+  }
+  .advent-pop__badge--shut {
+    background: var(--color-advent-inside);
+    color: var(--color-advent-inside-text);
+  }
   .advent-pop__title {
-    margin: 0 2.75rem var(--space-3xs) 0;
+    margin: 0;
     font-size: var(--step-2);
     color: var(--color-text-strong);
   }
@@ -466,6 +801,10 @@ const doors = await Promise.all(
   }
   .advent-pop__desc {
     margin: 0 0 var(--space-s);
+  }
+  .advent-pop--nope .advent-pop__desc {
+    font-size: var(--step-1);
+    line-height: var(--leading-lead);
   }
   .advent-pop__subhead {
     margin: 0 0 var(--space-3xs);
@@ -506,15 +845,15 @@ const doors = await Promise.all(
   }
 
   /* Entry: the dialog rises in as the door finishes opening. Exit is instant where browsers can't animate it. */
-  .advent-pop[open] {
-    opacity: 1;
-  }
   .advent-pop {
     opacity: 0;
     transition-property: opacity, translate, scale, display, overlay;
     transition-duration: var(--dur);
     transition-timing-function: var(--ease-out);
     transition-behavior: allow-discrete;
+  }
+  .advent-pop[open] {
+    opacity: 1;
   }
   .advent-pop::backdrop {
     opacity: 0;
@@ -536,7 +875,7 @@ const doors = await Promise.all(
   @media (prefers-reduced-motion: no-preference) {
     .advent-pop {
       translate: 0 0.75rem;
-      scale: 0.97;
+      scale: 0.96;
     }
     .advent-pop[open] {
       translate: 0 0;
@@ -545,7 +884,7 @@ const doors = await Promise.all(
     @starting-style {
       .advent-pop[open] {
         translate: 0 0.75rem;
-        scale: 0.97;
+        scale: 0.96;
       }
     }
   }

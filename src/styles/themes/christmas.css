@@ -27,6 +27,18 @@
     --color-inverse-rule: #24453a;
     --color-border: #e0d8c4;
     --color-code-bg: #f3efe4;
+    --color-advent-board: #0f3b2a;
+    --color-advent-snow: rgb(255 255 255 / 0.55);
+    --color-advent-door-1: #b3122e;
+    --color-advent-door-1-text: #fffdf8;
+    --color-advent-door-2: #f2c14e;
+    --color-advent-door-2-text: #0b2c1f;
+    --color-advent-door-3: #fffdf8;
+    --color-advent-door-3-text: #a4122b;
+    --color-advent-door-4: #2e7d55;
+    --color-advent-door-4-text: #ffffff;
+    --color-advent-inside: #06140e;
+    --color-advent-inside-text: #f2c14e;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -50,6 +62,18 @@
       --color-inverse-rule: #24453a;
       --color-border: #24453a;
       --color-code-bg: #10291f;
+      --color-advent-board: #06140e;
+      --color-advent-snow: rgb(255 255 255 / 0.4);
+      --color-advent-door-1: #8f0e25;
+      --color-advent-door-1-text: #fff5f5;
+      --color-advent-door-2: #d9a93a;
+      --color-advent-door-2-text: #0b1f17;
+      --color-advent-door-3: #e9e2cf;
+      --color-advent-door-3-text: #7a0d20;
+      --color-advent-door-4: #1d5e3f;
+      --color-advent-door-4-text: #f4efe2;
+      --color-advent-inside: #000000;
+      --color-advent-inside-text: #f2c14e;
     }
   }
   :root[data-page-theme='christmas'][data-theme='dark'] {
@@ -72,5 +96,17 @@
     --color-inverse-rule: #24453a;
     --color-border: #24453a;
     --color-code-bg: #10291f;
+    --color-advent-board: #06140e;
+    --color-advent-snow: rgb(255 255 255 / 0.4);
+    --color-advent-door-1: #8f0e25;
+    --color-advent-door-1-text: #fff5f5;
+    --color-advent-door-2: #d9a93a;
+    --color-advent-door-2-text: #0b1f17;
+    --color-advent-door-3: #e9e2cf;
+    --color-advent-door-3-text: #7a0d20;
+    --color-advent-door-4: #1d5e3f;
+    --color-advent-door-4-text: #f4efe2;
+    --color-advent-inside: #000000;
+    --color-advent-inside-text: #f2c14e;
   }
 }

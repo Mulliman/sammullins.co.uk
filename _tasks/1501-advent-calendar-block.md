@@ -19,17 +19,18 @@ Pages are blocks (`_docs/decisions.md`), so the calendar is a block, and the pag
 
 - `adventCalendar` block: `calendar` id, `start` date, `doors` (default 24), optional `heading`, `surface`.
 - `advent: { calendar, day }` on articles. The block fills each door from the article with that day; a door with no article stays shut and shows its date. Two articles on one day, or a day past the last door, fail the build.
+- The board (Sam, 28 November 2026: "a bit more fun"): a dark board with drifting snow, doors in four colours with an icon each, big doors for days 1 and 24 and a few wide and tall ones, an "Open me" tag on doors that can open, and a sparkle when one does. A shut door rattles and tells you off for being impatient.
 - Releasing a day is merging its article (tier 2, Sam). Nothing is scheduled (decisions record: no scheduled publishing).
 - Opening a door: the leaf swings back on its hinge (a fade with reduced motion), then a native modal `<dialog>` (light dismiss, Esc, close button) shows the title, day and date, reading time, description, the `##` headings and a "Read the article" button that opens a new tab.
-- `?day=N` on arrival scrolls to door N and opens it; opening a door writes `?day=N` into the address so it can be shared, and closing removes it. A shut door asked for by `?day` rattles instead.
+- `?day=N` on arrival scrolls to door N and opens it; opening a door writes `?day=N` into the address so it can be shared, and closing removes it. A shut door asked for by `?day` tells you off instead.
 - Without JS a door is a link to its article. Opened doors stay open for that visitor (localStorage, wrapped in try/catch). Today's door is marked, using London time.
 - Agent view, style guide examples (every surface), content model docs, block catalogue, AGENTS.md block list.
 
 ## Acceptance criteria
 
 - [x] `pnpm check` passes, and the block renders in the style guide under Cards and lists.
-- [x] A door for an article on the site opens a dialog; a door for an article that isn't there yet has no link and no dialog.
-- [x] `?day=N` opens door N on load.
+- [x] A door for an article on the site opens a dialog. A door for an article that isn't there yet has no link or outline; clicking it rattles the door and tells the visitor off (a shared dialog, with words that change each click and an "Open day N instead" button).
+- [x] `?day=N` opens door N on load, or tells the visitor off if day N is still shut.
 - [x] No colour literals; tokens only, so the christmas page theme and dark mode apply.
 - [x] Duplicate days fail the build with a message naming both articles.
 
