@@ -2,6 +2,7 @@
  * Agent view (ticket 901): render any entry as clean Markdown, i.e. what an LLM should read.
  */
 import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
 import { containsBlock, runQuery, urlFor, type AnyEntry, type Block } from './content';
 import { lastChanged } from './git';
 
@@ -133,6 +134,18 @@ async function blockToMd(b: Block, entry: AnyEntry): Promise<string> {
         .join('\n');
     case 'statement':
       return [b.heading && `## ${b.heading}`, ...b.lines].filter(Boolean).join('\n\n');
+    case 'adventCalendar': {
+      const days = (await getCollection('articles'))
+        .filter((e) => e.data.advent?.calendar === b.calendar && !e.data.hidden)
+        .sort((x, y) => x.data.advent!.day - y.data.advent!.day);
+      return [
+        b.heading && `## ${b.heading}`,
+        ...days.map((e) => `${e.data.advent!.day}. [${e.data.title}](${SITE}${urlFor(e)}): ${e.data.description}`),
+        days.length < b.doors && `_${b.doors - days.length} more doors to open._`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+    }
     case 'disclosure': {
       const tags = [b.status === 'done' ? 'Done' : '', ...(b.badges ?? []).map((x) => x.label)].filter(Boolean);
       const inner = (await Promise.all(b.blocks.map((x) => blockToMd(x as Block, entry)))).filter((p) => p && p.trim());

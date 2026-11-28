@@ -1,0 +1,558 @@
+---
+/**
+ * `adventCalendar` block (ticket 1501): a grid of doors, one per day of a campaign.
+ *
+ * Articles join a calendar with `advent: { calendar, day }` in their front matter. A door whose article
+ * is on the site (merged and not hidden) can be opened; the rest stay shut and show the date they open.
+ * Releasing a day is therefore just merging that day's article: nothing is scheduled.
+ *
+ * Opening a door swings it open, then shows a modal <dialog> with the day's outline (title, description,
+ * its `##` headings and reading time) and a link that reads the article in a new tab. `?day=N` in the URL
+ * opens door N on arrival, and opening a door writes it into the URL so the address can be shared.
+ * Without JS each door is a plain link to its article. Doors a visitor has opened stay open for them
+ * (localStorage, a per-viewer nicety only).
+ */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Section from '../components/Section.astro';
+import { urlFor, readingMinutes, type BlockOf } from '../lib/content';
+import { nextId } from '../lib/ids';
+
+interface Props {
+  block: BlockOf<'adventCalendar'>;
+  nested?: boolean;
+}
+const { block, nested = false } = Astro.props;
+const idBase = nextId('advent');
+
+const entries = (await getCollection('articles')).filter(
+  (e) => e.data.advent?.calendar === block.calendar && !e.data.hidden,
+);
+const byDay = new Map<number, CollectionEntry<'articles'>>();
+for (const e of entries) {
+  const day = e.data.advent!.day;
+  const clash = byDay.get(day);
+  if (clash) throw new Error(`advent calendar "${block.calendar}": day ${day} is claimed by ${clash.id} and ${e.id}`);
+  if (day > block.doors)
+    throw new Error(
+      `advent calendar "${block.calendar}": ${e.id} is day ${day}, but the calendar has ${block.doors} doors`,
+    );
+  byDay.set(day, e);
+}
+
+const DAY_MS = 86_400_000;
+const london = { timeZone: 'Europe/London' } as const;
+const fmtLong = new Intl.DateTimeFormat('en-GB', { ...london, weekday: 'long', day: 'numeric', month: 'long' });
+const fmtShort = new Intl.DateTimeFormat('en-GB', { ...london, day: 'numeric', month: 'short' });
+
+const doors = await Promise.all(
+  Array.from({ length: block.doors }, async (_, i) => {
+    const day = i + 1;
+    const opens = new Date(block.start.valueOf() + i * DAY_MS);
+    const entry = byDay.get(day);
+    const base = {
+      day,
+      iso: opens.toISOString().slice(0, 10),
+      long: fmtLong.format(opens),
+      short: fmtShort.format(opens),
+    };
+    if (!entry) return { ...base, entry: undefined };
+    const { headings } = await render(entry);
+    return {
+      ...base,
+      entry,
+      href: urlFor(entry),
+      dialogId: `${idBase}-day-${day}`,
+      outline: headings.filter((h) => h.depth === 2).map((h) => h.text),
+      minutes: readingMinutes(entry.body ?? ''),
+    };
+  }),
+);
+---
+
+<Section nested={nested} surface={block.surface} class="advent-band">
+  {block.heading && <h2 class="advent__heading">{block.heading}</h2>}
+  <ol class="advent" data-advent={block.calendar}>
+    {doors.map((d) => (
+      <li class="advent__cell" data-day={d.day} data-opens={d.iso}>
+        {d.entry ? (
+          <a class="advent__door" href={d.href} data-advent-door={d.dialogId} aria-haspopup="dialog">
+            <span class="advent__inside" aria-hidden="true">
+              <span class="advent__inside-title">{d.entry.data.title}</span>
+            </span>
+            <span class="advent__leaf" aria-hidden="true">
+              <span class="advent__num">{d.day}</span>
+            </span>
+            <span class="visually-hidden">
+              Day {d.day}: {d.entry.data.title}
+            </span>
+          </a>
+        ) : (
+          <div class="advent__door advent__door--shut">
+            <span class="advent__leaf">
+              <span class="advent__num" aria-hidden="true">
+                {d.day}
+              </span>
+              <span class="advent__when" aria-hidden="true">
+                {d.short}
+              </span>
+              <span class="visually-hidden">
+                Day {d.day} opens on {d.long}
+              </span>
+            </span>
+          </div>
+        )}
+      </li>
+    ))}
+  </ol>
+
+  {doors.map(
+    (d) =>
+      d.entry && (
+        <dialog
+          class="advent-pop"
+          id={d.dialogId}
+          data-day={d.day}
+          closedby="any"
+          aria-labelledby={`${d.dialogId}-title`}
+        >
+          <h2 class="advent-pop__title" id={`${d.dialogId}-title`}>
+            {d.entry.data.title}
+          </h2>
+          <p class="advent-pop__meta">
+            Day {d.day} · {d.long} · {d.minutes} min read
+          </p>
+          <p class="advent-pop__desc">{d.entry.data.description}</p>
+          {d.outline.length > 0 && (
+            <>
+              <h3 class="advent-pop__subhead">Inside</h3>
+              <ol class="advent-pop__outline">
+                {d.outline.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ol>
+            </>
+          )}
+          <p class="advent-pop__actions">
+            <a class="button" href={d.href} target="_blank" rel="noopener">
+              Read the article
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </p>
+          <form method="dialog" class="advent-pop__close-form">
+            <button class="advent-pop__close" type="submit">
+              <span class="visually-hidden">Close</span>
+              <span aria-hidden="true">×</span>
+            </button>
+          </form>
+        </dialog>
+      ),
+  )}
+</Section>
+
+<script>
+  const STORE = 'advent-opened';
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  function remembered(cal: string): Set<number> {
+    try {
+      const all = JSON.parse(localStorage.getItem(STORE) ?? '{}') as Record<string, number[]>;
+      return new Set(all[cal] ?? []);
+    } catch {
+      return new Set();
+    }
+  }
+  function remember(cal: string, day: number) {
+    try {
+      const all = JSON.parse(localStorage.getItem(STORE) ?? '{}') as Record<string, number[]>;
+      all[cal] = [...new Set([...(all[cal] ?? []), day])];
+      localStorage.setItem(STORE, JSON.stringify(all));
+    } catch {
+      /* private window or blocked storage: doors just start shut next time */
+    }
+  }
+  function setDayParam(day: number | null) {
+    const url = new URL(location.href);
+    if (day === null) url.searchParams.delete('day');
+    else url.searchParams.set('day', String(day));
+    history.replaceState(history.state, '', url);
+  }
+
+  // Light dismiss where <dialog closedby> is missing (Safari): close on a press and release outside the box.
+  function lightDismissFallback(dialog: HTMLDialogElement) {
+    if ('closedBy' in HTMLDialogElement.prototype) return;
+    const outside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => (pressedOutside = outside(e)));
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && outside(e)) dialog.close();
+    });
+  }
+
+  for (const grid of document.querySelectorAll<HTMLElement>('[data-advent]')) {
+    const cal = grid.dataset.advent!;
+    const band = grid.closest('.advent-band') ?? document;
+    const opened = remembered(cal);
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+
+    for (const cell of grid.querySelectorAll<HTMLElement>('.advent__cell')) {
+      const day = Number(cell.dataset.day);
+      if (cell.dataset.opens === today) cell.classList.add('is-today');
+      if (opened.has(day) && cell.querySelector('[data-advent-door]')) cell.classList.add('is-open', 'is-instant');
+    }
+
+    async function openDoor(link: HTMLAnchorElement, { arriving = false } = {}) {
+      const cell = link.closest<HTMLElement>('.advent__cell')!;
+      const dialog = band.querySelector<HTMLDialogElement>(`#${link.dataset.adventDoor}`);
+      if (!dialog) return;
+      const day = Number(cell.dataset.day);
+      const alreadyOpen = cell.classList.contains('is-open');
+      cell.classList.remove('is-instant');
+      if (arriving) {
+        cell.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+        await wait(reduced() ? 0 : 450);
+      }
+      cell.classList.add('is-open');
+      remember(cal, day);
+      // Let the door swing before the dialog covers it.
+      if (!alreadyOpen && !reduced()) await wait(700);
+      dialog.showModal();
+      setDayParam(day);
+    }
+
+    for (const link of grid.querySelectorAll<HTMLAnchorElement>('[data-advent-door]')) {
+      link.addEventListener('click', (e) => {
+        // Ctrl, Cmd, Shift or middle click still opens the article itself.
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        void openDoor(link);
+      });
+    }
+
+    for (const dialog of band.querySelectorAll<HTMLDialogElement>('dialog.advent-pop')) {
+      lightDismissFallback(dialog);
+      dialog.addEventListener('close', () => setDayParam(null));
+    }
+
+    // Arriving from a shared link: /aidvent-calendar/?day=3 opens door 3.
+    const wanted = Number(new URLSearchParams(location.search).get('day'));
+    if (Number.isInteger(wanted) && wanted > 0) {
+      const cell = grid.querySelector<HTMLElement>(`.advent__cell[data-day="${wanted}"]`);
+      const link = cell?.querySelector<HTMLAnchorElement>('[data-advent-door]');
+      if (link) void openDoor(link, { arriving: true });
+      else if (cell) {
+        // Not open yet: show which door it is, and give it a little rattle.
+        cell.scrollIntoView({ block: 'center' });
+        cell.classList.add('is-rattling');
+        cell.addEventListener('animationend', () => cell.classList.remove('is-rattling'), { once: true });
+      }
+    }
+  }
+</script>
+
+<style>
+  .advent__heading {
+    margin-bottom: var(--space-m);
+    text-align: center;
+  }
+
+  /* Six across on a desktop (four rows of six for 24 doors), four on a tablet, three on a phone. */
+  .advent {
+    --cols: 3;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: var(--space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+  }
+  @media (min-width: 40rem) {
+    .advent {
+      --cols: 4;
+      gap: var(--space-m);
+    }
+  }
+  @media (min-width: 64rem) {
+    .advent {
+      --cols: 6;
+    }
+  }
+
+  .advent__cell {
+    aspect-ratio: 4 / 5;
+    perspective: 900px;
+  }
+
+  .advent__door {
+    position: relative;
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-m);
+    color: inherit;
+    text-decoration: none;
+  }
+  a.advent__door:hover {
+    text-decoration: none;
+  }
+
+  /* What's behind the door: a dark window with the day's title. */
+  .advent__inside {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: var(--space-xs);
+    border-radius: var(--radius-m);
+    background: var(--color-bg-inverse);
+    color: var(--color-link-inverse);
+    box-shadow: var(--shadow-inset);
+    text-align: center;
+  }
+  .advent__inside-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-small);
+  }
+
+  /* The door itself: card stock with a dashed perforation, hinged on its left edge. */
+  .advent__leaf {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3xs);
+    border: 2px dashed var(--color-border-strong);
+    border-radius: var(--radius-m);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card-rest);
+    transform-origin: left center;
+  }
+  .advent__num {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-hero);
+    color: var(--color-link);
+    font-variant-numeric: tabular-nums;
+  }
+  .advent__when {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  /* A door that can be opened: solid edge, and it lifts and cracks open a little on hover. */
+  a.advent__door .advent__leaf {
+    border-style: solid;
+    border-color: var(--color-link);
+  }
+  a.advent__door:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  .advent__door--shut .advent__leaf {
+    background: var(--color-bg);
+  }
+  .advent__door--shut .advent__num {
+    color: var(--color-text-muted);
+  }
+
+  /* Today's door, worked out in the visitor's browser (London time). */
+  .advent__cell.is-today .advent__leaf {
+    border-width: 3px;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Open: the leaf stands ajar on its hinge. With reduced motion it just fades away. */
+  .advent__cell.is-open .advent__leaf {
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .advent__cell.is-open .advent__leaf {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .advent__leaf {
+      transition:
+        rotate 800ms cubic-bezier(0.45, 0, 0.2, 1),
+        box-shadow var(--dur) var(--ease);
+    }
+    a.advent__door:hover .advent__leaf,
+    a.advent__door:focus-visible .advent__leaf {
+      rotate: y -14deg;
+      box-shadow: var(--shadow-card);
+    }
+    .advent__cell.is-open .advent__leaf,
+    .advent__cell.is-open a.advent__door:hover .advent__leaf {
+      rotate: y -72deg;
+      box-shadow: var(--shadow-card);
+    }
+    .advent__cell.is-instant .advent__leaf {
+      transition: none;
+    }
+    .advent__cell.is-rattling .advent__leaf {
+      animation: advent-rattle 500ms var(--ease) 2;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .advent__leaf {
+      transition: opacity 150ms linear;
+    }
+    .advent__cell.is-rattling .advent__leaf {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 3px;
+    }
+  }
+  @keyframes advent-rattle {
+    0%,
+    100% {
+      rotate: z 0deg;
+    }
+    25% {
+      rotate: z -2deg;
+    }
+    75% {
+      rotate: z 2deg;
+    }
+  }
+
+  /* The day's outline: a modal dialog with light dismiss. */
+  .advent-pop {
+    margin: auto;
+    inset: 0;
+  }
+  .advent-pop {
+    width: min(34rem, calc(100vw - 2 * var(--gutter)));
+    max-height: calc(100dvh - 2 * var(--gutter));
+    padding: var(--space-m) var(--space-m) var(--space-m);
+    border: 0;
+    border-top: 6px solid var(--color-link);
+    border-radius: var(--radius-m);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card);
+    text-align: left;
+  }
+  .advent-pop:modal {
+    overscroll-behavior: contain;
+  }
+  .advent-pop::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: var(--color-backdrop);
+  }
+  .advent-pop__title {
+    margin: 0 2.75rem var(--space-3xs) 0;
+    font-size: var(--step-2);
+    color: var(--color-text-strong);
+  }
+  .advent-pop__meta {
+    margin: 0 0 var(--space-s);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+  .advent-pop__desc {
+    margin: 0 0 var(--space-s);
+  }
+  .advent-pop__subhead {
+    margin: 0 0 var(--space-3xs);
+    font-size: var(--step-0);
+    color: var(--color-text-strong);
+  }
+  .advent-pop__outline {
+    margin: 0 0 var(--space-m);
+    padding-left: 1.25em;
+  }
+  .advent-pop__outline li + li {
+    margin-top: 0.25em;
+  }
+  .advent-pop__actions {
+    margin: 0;
+  }
+  .advent-pop__close-form {
+    position: absolute;
+    inset: var(--space-3xs) var(--space-3xs) auto auto;
+    margin: 0;
+  }
+  .advent-pop__close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--color-text-muted);
+    font-size: var(--step-1);
+    line-height: var(--leading-hero);
+    cursor: pointer;
+  }
+  .advent-pop__close:hover {
+    color: var(--color-text-strong);
+  }
+
+  /* Entry: the dialog rises in as the door finishes opening. Exit is instant where browsers can't animate it. */
+  .advent-pop[open] {
+    opacity: 1;
+  }
+  .advent-pop {
+    opacity: 0;
+    transition-property: opacity, translate, scale, display, overlay;
+    transition-duration: var(--dur);
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+  .advent-pop::backdrop {
+    opacity: 0;
+    transition-property: opacity, display, overlay;
+    transition-duration: var(--dur);
+    transition-behavior: allow-discrete;
+  }
+  .advent-pop[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .advent-pop[open] {
+      opacity: 0;
+    }
+    .advent-pop[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .advent-pop {
+      translate: 0 0.75rem;
+      scale: 0.97;
+    }
+    .advent-pop[open] {
+      translate: 0 0;
+      scale: 1;
+    }
+    @starting-style {
+      .advent-pop[open] {
+        translate: 0 0.75rem;
+        scale: 0.97;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .advent-pop,
+    .advent-pop::backdrop {
+      transition-duration: 100ms;
+    }
+  }
+</style>

@@ -57,6 +57,7 @@ Shared fields come from one base schema. Each collection adds its own.
 |---|---|---|---|---|---|
 | `articles` | `date` | date | yes | none | Required, overrides the shared optional rule |
 | `articles` | `kind` | `article` or `note` | no | `article` | Notes appear in the notes feed (`listing` with `variant: notes` or `query.kind: note`) |
+| `articles` | `advent` | `{ calendar, day }` | no | none | Puts the article behind door `day` of the `adventCalendar` block whose `calendar` matches, e.g. `{ calendar: aidvent-2026, day: 1 }`. Two articles on the same day fail the build |
 | `software` | `status` | `active` or `legacy` | no | `active` | `legacy` marks a product no longer maintained. `query.status` filters on it |
 | `software` | `series` | string | no | none | Groups docs into a series, e.g. `xstatic-for-umbraco`. Used for prev and next |
 | `software` | `order` | number | no | none | Position inside `series`. Lower comes first |
@@ -496,6 +497,26 @@ Gotchas: a `split` cannot contain another `split`. Columns hold only leaf blocks
         lead: "A short lead in the narrow column."
     - - type: prose
         markdown: "The wider column holds the detail."
+```
+
+### `adventCalendar`
+
+A grid of doors, one per day of a campaign (ticket 1501). An article joins it with `advent: { calendar, day }`; its door can be opened once the article is on the site, and the rest stay shut and show the date they open, so releasing a day is merging that day's article. Opening a door swings it back and shows a dialog with the article's title, description, `##` headings and reading time, and a button that reads it in a new tab. `?day=N` on the page URL opens door N on arrival (share `/aidvent-calendar/?day=3`). Without JS each door links straight to its article.
+
+| Field | Type | Required | Default | Meaning |
+|---|---|---|---|---|
+| `heading` | string | no | none | Centred heading above the doors |
+| `calendar` | id (`a-z`, `0-9`, `-`) | yes | none | Matches `advent.calendar` on articles |
+| `start` | date | yes | none | The date door 1 opens; door N opens N - 1 days later (London time) |
+| `doors` | integer, 1 to 31 | no | `24` | How many doors |
+| `surface` | `default`, `muted` or `inverse` | no | `muted` | Background of the band |
+
+Gotchas: the article's own `date` is what listings show; keep it the same as its door's date. A shut door has no link and no dialog, so nothing about an unreleased day is in the page.
+
+```yaml
+- type: adventCalendar
+  calendar: aidvent-2026
+  start: 2026-12-01
 ```
 
 ### `disclosure`

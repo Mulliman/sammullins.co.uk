@@ -305,6 +305,20 @@ const leafBlocks = (image: ImageFn) => {
     lines: z.array(z.string().min(1)).min(1),
   });
 
+  /** An advent calendar (ticket 1501): a grid of doors, one per day. Articles whose `advent.calendar` matches
+      fill the doors; a door with no article yet stays shut and shows the date it opens. Opening a door shows
+      the day's outline in a dialog, and `?day=N` in the page URL opens that door on arrival. */
+  const adventCalendar = z.object({
+    type: z.literal('adventCalendar'),
+    heading: z.string().optional(),
+    /** The calendar's id, e.g. `aidvent-2026`. Articles join it with `advent: { calendar, day }`. */
+    calendar: z.string().regex(/^[a-z0-9-]+$/),
+    /** The date door 1 opens (YYYY-MM-DD); door N opens N - 1 days later. */
+    start: z.coerce.date(),
+    doors: z.number().int().min(1).max(31).default(24),
+    surface: surface.default('muted'),
+  });
+
   /** Places the file Markdown body (rendered by Astro, with Prism) at this position. */
   const body = z.object({
     type: z.literal('body'),
@@ -331,6 +345,7 @@ const leafBlocks = (image: ImageFn) => {
     figures,
     indexList,
     statement,
+    adventCalendar,
   ] as const;
 };
 
@@ -414,6 +429,8 @@ const articles = defineCollection({
       /** Numbered series this article belongs to, e.g. `5-cool-things`; `order` is its part number. */
       series: z.string().optional(),
       order: z.number().int().positive().optional(),
+      /** A door in an advent calendar (ticket 1501): the `adventCalendar` block with this `calendar` id. */
+      advent: z.object({ calendar: z.string().regex(/^[a-z0-9-]+$/), day: z.number().int().min(1).max(31) }).optional(),
     }),
 });
 

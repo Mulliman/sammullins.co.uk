@@ -6,7 +6,7 @@
 
 # Block catalogue
 
-Every page body is a list of blocks in front matter under `blocks:`. Each block has a `type` and the fields below. 22 types. Field reference and gotchas: [`_docs/content-model.md`](../../../_docs/content-model.md).
+Every page body is a list of blocks in front matter under `blocks:`. Each block has a `type` and the fields below. 23 types. Field reference and gotchas: [`_docs/content-model.md`](../../../_docs/content-model.md).
 
 Field types are as written in the Zod schema. "optional" means the key may be left out. A "default" is what the site uses when the key is left out.
 
@@ -61,6 +61,7 @@ limit: positive integer (optional)
 | `figures` | `heading`, `variant`, `align`, `surface`, `items` |
 | `indexList` | `heading`, `variant`, `surface`, `items` |
 | `statement` | `heading`, `variant`, `align`, `surface`, `lines` |
+| `adventCalendar` | `heading`, `calendar`, `start`, `doors`, `surface` |
 | `split` | `ratio`, `reverseOnMobile`, `sticky`, `narrow`, `columns` |
 | `disclosure` | `summary`, `badges`, `status`, `open`, `blocks` |
 | `section` | `surface`, `spacing`, `blocks` |
@@ -239,6 +240,16 @@ limit: positive integer (optional)
 | `align` | center \| left | no | `'center'` |
 | `surface` | default \| muted \| inverse | no | `'default'` |
 | `lines` | z.array(string (min 1)) (min 1) | yes |  |
+
+## `adventCalendar`
+
+| field | type | required | default |
+|---|---|---|---|
+| `heading` | string | no |  |
+| `calendar` | string.regex(/^[a-z0-9-]+$/) | yes |  |
+| `start` | date | yes |  |
+| `doors` | number (min 1) (max 31) | no | `24` |
+| `surface` | default \| muted \| inverse | no | `'muted'` |
 
 ## `split`
 
