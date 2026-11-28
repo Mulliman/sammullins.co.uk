@@ -6,7 +6,7 @@ cover:
   src: "../../assets/media/03yabpct/umbracoaward.avif"
   alt: "The Umbraco Package Award 2021 winner badge"
 authorship: "sam"
-archived: true
+archived: false
 blocks:
   - type: "body"
     surface: "muted"

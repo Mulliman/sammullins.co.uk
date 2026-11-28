@@ -6,7 +6,7 @@ cover:
   src: "../../assets/media/nwbp04ek/xstaticwithgitandftp.avif"
   alt: "The xStatic logo above the words Now with Git and FTP!"
 authorship: "sam"
-archived: true
+archived: false
 blocks:
   - type: "hero"
     variant: "plain"

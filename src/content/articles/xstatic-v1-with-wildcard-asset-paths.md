@@ -6,7 +6,7 @@ cover:
   src: "../../assets/media/hddpv0gy/xstatic1.avif"
   alt: "The xStatic logo above the version number 1.0.0"
 authorship: "sam"
-archived: true
+archived: false
 blocks:
   - type: "hero"
     variant: "plain"

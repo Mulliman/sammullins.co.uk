@@ -6,7 +6,7 @@ cover:
   src: "../../assets/media/youtube/xstatic-14-whats-new-in-a-minute.avif"
   alt: "Video thumbnail for xStatic 14 - What's new?"
 authorship: "sam-ai"
-archived: true
+archived: false
 tags: ["video", "umbraco", "xstatic"]
 blocks:
   - type: "hero"

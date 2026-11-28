@@ -6,7 +6,7 @@ cover:
   src: "../../assets/media/youtube/xstatic-multi-language-sites.avif"
   alt: "Video thumbnail for xStatic for Umbraco - Create and host multi-language sites"
 authorship: "sam-ai"
-archived: true
+archived: false
 tags: ["video", "umbraco", "xstatic"]
 blocks:
   - type: "hero"

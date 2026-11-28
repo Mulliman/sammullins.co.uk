@@ -8,7 +8,7 @@ cover:
   src: "../../assets/media/zapplr3l/5-cool-things-purple.avif"
   alt: "Banner on purple: The 5 cool things series"
 authorship: "sam"
-archived: true
+archived: false
 blocks:
   - type: "hero"
     variant: "plain"

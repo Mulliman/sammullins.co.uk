@@ -6,7 +6,7 @@ cover:
   src: "../../assets/media/youtube/xstatic-14-1-speedrun.avif"
   alt: "Video thumbnail for xStatic for Umbraco 14.1 - Speedrun"
 authorship: "sam-ai"
-archived: true
+archived: false
 tags: ["video", "umbraco", "xstatic", "netlify"]
 blocks:
   - type: "hero"
