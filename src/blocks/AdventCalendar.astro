@@ -99,6 +99,7 @@ const nopeId = `${idBase}-nope`;
           {d.entry ? (
             <a class="advent__door" href={d.href} data-advent-door={d.dialogId} aria-haspopup="dialog">
               <span class="advent__inside" aria-hidden="true">
+                <span class="advent__inside-day">Day {d.day}</span>
                 <span class="advent__inside-title">{d.entry.data.title}</span>
               </span>
               <span class="advent__leaf" aria-hidden="true">
@@ -458,11 +459,12 @@ const nopeId = `${idBase}-nope`;
     padding: 0;
     list-style: none;
   }
-  .advent--classic .is-first {
-    grid-column: 1 / span 2;
-    grid-row: 1 / span 2;
-  }
   @media (min-width: 40rem) {
+    /* Phones get a plain 3 by 8 grid; bigger screens get the big doors. */
+    .advent--classic .is-first {
+      grid-column: 1 / span 2;
+      grid-row: 1 / span 2;
+    }
     .advent {
       --cols: 4;
       grid-auto-rows: 7.5rem;
@@ -490,9 +492,6 @@ const nopeId = `${idBase}-nope`;
     }
   }
 
-  .advent__cell {
-    perspective: 1000px;
-  }
   .tint-1 {
     --door: var(--color-advent-door-1);
     --door-text: var(--color-advent-door-1-text);
@@ -512,6 +511,7 @@ const nopeId = `${idBase}-nope`;
 
   .advent__door {
     position: relative;
+    perspective: 1400px;
     display: block;
     width: 100%;
     height: 100%;
@@ -536,8 +536,11 @@ const nopeId = `${idBase}-nope`;
   .advent__inside {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3xs);
     padding: var(--space-xs);
     border-radius: var(--radius-m);
     background: var(--color-advent-inside);
@@ -545,21 +548,37 @@ const nopeId = `${idBase}-nope`;
     box-shadow: var(--shadow-inset);
     text-align: center;
   }
+  @media (max-width: 39.99rem) {
+    .advent__inside-day {
+      display: none;
+    }
+  }
+  .advent__inside-day {
+    font-size: var(--step--1);
+    font-weight: var(--weight-strong);
+    opacity: 0.8;
+  }
   .advent__inside-title {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     font-family: var(--font-display);
     font-size: var(--step--1);
     font-weight: var(--weight-strong);
     line-height: var(--leading-small);
   }
-  .is-first .advent__inside-title,
-  .is-finale .advent__inside-title {
-    font-size: var(--step-1);
-    line-height: var(--leading-heading);
+  @media (min-width: 40rem) {
+    .is-first .advent__inside-title,
+    .is-finale .advent__inside-title {
+      font-size: var(--step-1);
+      line-height: var(--leading-heading);
+    }
+    .is-first .advent__icon {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
   }
 
   /* The door: coloured card with a dashed perforation just inside its edge, hinged on the left. */
@@ -592,8 +611,13 @@ const nopeId = `${idBase}-nope`;
     line-height: var(--leading-hero);
     font-variant-numeric: tabular-nums;
   }
-  .is-first .advent__num {
-    font-size: var(--step-6);
+  .advent--classic .is-first .advent__num {
+    font-size: var(--step-3);
+  }
+  @media (min-width: 40rem) {
+    .advent--classic .is-first .advent__num {
+      font-size: var(--step-6);
+    }
   }
   @media (min-width: 64rem) {
     .advent--classic .is-finale .advent__num {
@@ -615,10 +639,6 @@ const nopeId = `${idBase}-nope`;
     height: 1.1rem;
     fill: currentColor;
     opacity: 0.85;
-  }
-  .is-first .advent__icon {
-    width: 1.75rem;
-    height: 1.75rem;
   }
   /* A door that can be opened says so. */
   .advent__tag {
@@ -648,12 +668,16 @@ const nopeId = `${idBase}-nope`;
   .advent__cell.is-open .advent__leaf::before {
     opacity: 0;
   }
+  /* The back of an open door is in shadow. */
+  .advent__cell.is-open .advent__leaf {
+    background: color-mix(in srgb, var(--door) 70%, var(--color-advent-inside));
+  }
   .advent__cell.is-instant .advent__leaf > * {
     transition: none;
   }
   /* Keep the title clear of the door standing ajar on the left. */
   .advent__inside {
-    padding-inline-start: 32%;
+    padding-inline-start: 24%;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -674,7 +698,7 @@ const nopeId = `${idBase}-nope`;
     }
     .advent__cell.is-open .advent__leaf,
     .advent__cell.is-open a.advent__door:hover .advent__leaf {
-      rotate: y -72deg;
+      rotate: y -80deg;
       translate: 0 0;
     }
     .advent__cell.is-instant .advent__leaf {
