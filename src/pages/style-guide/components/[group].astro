@@ -38,80 +38,83 @@ const subnav = componentGroups.map((g) => ({ href: `/style-guide/components/${g.
     </nav>
   </div>
 
-  {sections.map((s) => (
-    <section class="sg-block" aria-labelledby={s.id}>
-      <div class="container sg-block__head">
-        <h2 id={s.id}>{s.title}</h2>
-        <p class="sg-block__summary">{s.summary}</p>
-        <details class="sg-details">
-          <summary>Fields</summary>
-          <div class="sg-table">
-            <table class="sg-fields">
-              <thead>
-                <tr>
-                  <th scope="col">Field</th>
-                  <th scope="col">Type</th>
-                  <th scope="col">Required</th>
-                  <th scope="col">Default</th>
-                </tr>
-              </thead>
-              <tbody>
-                {s.fields.map((f) => (
+  {sections.map((s, i) => (
+    <>
+      {i > 0 && <hr class="container sg-rule" />}
+      <section class="sg-block" aria-labelledby={s.id}>
+        <div class="container sg-block__head">
+          <h2 id={s.id}>{s.title}</h2>
+          <p class="sg-block__summary">{s.summary}</p>
+          <details class="sg-details">
+            <summary>Fields</summary>
+            <div class="sg-table">
+              <table class="sg-fields">
+                <thead>
                   <tr>
-                    <th scope="row">
-                      <code>{f.key}</code>
-                    </th>
-                    <td>
-                      <code>{f.type}</code>
-                    </td>
-                    <td>{f.optional || f.dflt ? 'No' : 'Yes'}</td>
-                    <td>{f.dflt ? <code>{f.dflt}</code> : ''}</td>
+                    <th scope="col">Field</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Required</th>
+                    <th scope="col">Default</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </div>
+                </thead>
+                <tbody>
+                  {s.fields.map((f) => (
+                    <tr>
+                      <th scope="row">
+                        <code>{f.key}</code>
+                      </th>
+                      <td>
+                        <code>{f.type}</code>
+                      </td>
+                      <td>{f.optional || f.dflt ? 'No' : 'Yes'}</td>
+                      <td>{f.dflt ? <code>{f.dflt}</code> : ''}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
 
-      <div class="sg-tabs" data-tabs>
-        {s.examples.length > 1 && (
-          <div class="container">
-            <div class="sg-tabs__list" role="tablist" aria-label={`${s.title} variations`} hidden data-tablist>
-              {s.examples.map((ex, i) => (
-                <button
-                  type="button"
-                  role="tab"
-                  class="sg-tabs__tab"
-                  id={`tab-${ex.id}`}
-                  aria-controls={`panel-${ex.id}`}
-                  aria-selected={i === 0 ? 'true' : 'false'}
-                  tabindex={i === 0 ? 0 : -1}
-                >
-                  {ex.title}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-        {s.examples.map((ex) => (
-          <div class="sg-example" id={`panel-${ex.id}`} data-panel data-tab={`tab-${ex.id}`}>
+        <div class="sg-tabs" data-tabs>
+          {s.examples.length > 1 && (
             <div class="container">
-              <h3 class="sg-example__title">{ex.title}</h3>
+              <div class="sg-tabs__list" role="tablist" aria-label={`${s.title} variations`} hidden data-tablist>
+                {s.examples.map((ex, i) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class="sg-tabs__tab"
+                    id={`tab-${ex.id}`}
+                    aria-controls={`panel-${ex.id}`}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    tabindex={i === 0 ? 0 : -1}
+                  >
+                    {ex.title}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div class="sg-example__render">
-              <Blocks blocks={[ex.block]} Content={StyleGuideSampleBody} />
+          )}
+          {s.examples.map((ex) => (
+            <div class="sg-example" id={`panel-${ex.id}`} data-panel data-tab={`tab-${ex.id}`}>
+              <div class="container">
+                <h3 class="sg-example__title">{ex.title}</h3>
+              </div>
+              <div class="sg-example__render">
+                <Blocks blocks={[ex.block]} Content={StyleGuideSampleBody} />
+              </div>
+              <div class="container sg-example__code">
+                <details class="sg-details">
+                  <summary>YAML</summary>
+                  <Blocks blocks={[{ type: 'code', lang: 'yaml', filename: `${ex.id}.yaml`, code: ex.yaml }]} nested />
+                </details>
+              </div>
             </div>
-            <div class="container sg-example__code">
-              <details class="sg-details">
-                <summary>YAML</summary>
-                <Blocks blocks={[{ type: 'code', lang: 'yaml', filename: `${ex.id}.yaml`, code: ex.yaml }]} nested />
-              </details>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+          ))}
+        </div>
+      </section>
+    </>
   ))}
 </StyleGuideLayout>
 
@@ -202,6 +205,17 @@ const subnav = componentGroups.map((g) => ({ href: `/style-guide/components/${g.
   .sg-jump a:hover {
     background: var(--color-text-strong);
     color: var(--color-bg);
+  }
+
+  /* A rule between blocks (Sam, 28 November 2026: without one it was hard to see where a block ends). It
+     spans the container, unlike the three dots that break up prose. */
+  .sg-rule {
+    width: min(100% - 2 * var(--gutter), var(--container));
+    height: 0;
+    margin: var(--space-xl) auto 0;
+    border: 0;
+    border-top: 2px solid var(--color-border-strong);
+    background: none;
   }
 
   /* One block: a centred heading, then its examples one after another, full width. */
