@@ -55,13 +55,4 @@ blocks:
         cta:
           label: "Play The Imposter"
           href: "https://imposter.sammullinsai.workers.dev"
-  - type: "section"
-    surface: "muted"
-    blocks:
-      - type: "intro"
-        heading: "Notes"
-      - type: "prose"
-        markdown: "[Sam to confirm: the old Imposter (the-imposter.web.app, 4 to 7 players) is replaced by the new one]"
-      - type: "prose"
-        markdown: "[Sam to confirm: the old page said The Imposter is free to play and doesn't require anything to be installed. The new catalogue entry doesn't say either, so I haven't repeated it.]"
 ---
