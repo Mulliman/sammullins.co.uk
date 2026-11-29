@@ -84,6 +84,7 @@ The whole rebuild of sammullins.co.uk, specified as tickets. Decisions behind th
 | [601](601-redirect-map.md) | Redirect map → Netlify `_redirects` | p0 | S | agent | 003 |
 | [602](602-legacy-url-test.md) | CI test: every legacy URL & media path resolves | p0 | M | agent | 601, 801 |
 | [603](603-not-found-page.md) | Helpful 404 page | p1 | S | agent | 203 |
+| [604](604-external-redirect-targets.md) | Allow redirects to https pages on other sites | p1 | S | agent | 602 |
 | [701](701-netlify-config.md) | Netlify site & config (static only) | p0 | S | pair | 002 |
 | [702](702-security-headers-csp.md) | Security headers & strict CSP | p0 | M | agent | 701 |
 | [703](703-goatcounter.md) | GoatCounter analytics (self-hosted script) | p1 | S | pair | 702 |

@@ -35,11 +35,18 @@ export function servedFile(path) {
   return undefined;
 }
 
-/** Resolve a path like Netlify would: 200, or one 301 hop to a 200. */
+/** Is a redirect target on another site? Only https is allowed (ticket 604). */
+export const isExternal = (to) => /^https:\/\//.test(to);
+
+/**
+ * Resolve a path like Netlify would: 200, or one 301 hop to a 200. An https target on another site
+ * (for example the xStatic docs) counts as resolved: this build can't check it, so it trusts it.
+ */
 export function resolve(path, map = redirects()) {
   const clean = path.split('?')[0];
   if (servedFile(clean)) return { status: 200, path: clean };
   const r = map.get(clean);
+  if (r && isExternal(r.to)) return { status: r.status, path: r.to, external: true };
   if (r) return servedFile(r.to) ? { status: r.status, path: r.to } : { status: 404, path: r.to, broken: true };
   return { status: 404, path: clean };
 }
