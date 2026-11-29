@@ -311,12 +311,15 @@ const leafBlocks = (image: ImageFn) => {
   const adventCalendar = z.object({
     type: z.literal('adventCalendar'),
     heading: z.string().optional(),
+    /** A short line under the heading. */
+    subheading: z.string().optional(),
+    /** The page's hero: the heading is the page's h1, and the scene fills the screen. Use it as the first block. */
+    hero: z.boolean().default(false),
     /** The calendar's id, e.g. `aidvent-2026`. Articles join it with `advent: { calendar, day }`. */
     calendar: z.string().regex(/^[a-z0-9-]+$/),
     /** The date door 1 opens (YYYY-MM-DD); door N opens N - 1 days later. */
     start: z.coerce.date(),
     doors: z.number().int().min(1).max(31).default(24),
-    surface: surface.default('muted'),
   });
 
   /** Places the file Markdown body (rendered by Astro, with Prism) at this position. */

@@ -501,20 +501,23 @@ Gotchas: a `split` cannot contain another `split`. Columns hold only leaf blocks
 
 ### `adventCalendar`
 
-A grid of doors, one per day of a campaign (ticket 1501). An article joins it with `advent: { calendar, day }`; its door can be opened once the article is on the site, and the rest stay shut and show the date they open, so releasing a day is merging that day's article. Opening a door swings it back and shows a dialog with the article's title, description, `##` headings and reading time, and a button that reads it in a new tab. `?day=N` on the page URL opens door N on arrival (share `/aidvent-calendar/?day=3`). A shut door rattles and opens a dialog telling the visitor off for being early (or, if its date has passed, that the day is running late), with a button to open the latest day instead. Without JS each open door links straight to its article. Colours come from the `--color-advent-*` tokens, so a page theme can restyle the board.
+A night scene (black sky, a pine forest of overlapping triangles, falling snow) with a straight grid of numbered doors on top, one per day of a campaign (ticket 1501): four across on a phone, six on a tablet, eight on a desktop. With `hero: true` it is the page's hero: the heading is the h1 and the board is sized so the heading, the line under it and every door fit on one screen. An article joins it with `advent: { calendar, day }`; its door can be opened once the article is on the site, and the rest stay shut, so releasing a day is merging that day's article. Opening a door swings it back to show the article's `cover` (or a gold star without one), closes any other open door, and shows a dialog with the cover, title, description, `##` headings and reading time, and a button that reads it in a new tab. `?day=N` on the page URL opens door N on arrival (share `/aidvent-calendar/?day=3`). A shut door rattles and opens a dialog telling the visitor off for being early (or, if its date has passed, that the day is running late), with a button to open the latest day instead. Without JS each open door links straight to its article. Colours come from the `--color-advent-*` tokens, so a page theme can restyle the scene. Give each day's article a `cover`: it is the picture behind the door and at the top of the dialog.
 
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `heading` | string | no | none | Centred heading above the doors |
+| `subheading` | string | no | none | A short line under the heading |
+| `hero` | boolean | no | `false` | The page's hero: the heading is the h1 and the board fits the screen. Use it as the first block |
 | `calendar` | id (`a-z`, `0-9`, `-`) | yes | none | Matches `advent.calendar` on articles |
 | `start` | date | yes | none | The date door 1 opens; door N opens N - 1 days later (London time) |
 | `doors` | integer, 1 to 31 | no | `24` | How many doors |
-| `surface` | `default`, `muted` or `inverse` | no | `muted` | Background of the band |
 
-Gotchas: the article's own `date` is what listings show; keep it the same as its door's date. A shut door has no link, title or outline, so nothing about an unreleased day is in the page. A 24-door calendar gets big doors for days 1 and 24 and a few wide and tall ones; other door counts are a plain grid.
+Gotchas: the article's own `date` is what listings show; keep it the same as its door's date. A shut door has no link, title or outline, so nothing about an unreleased day is in the page. To list the days in an accessible way as well, follow it with a `listing` whose query has the calendar's tag.
 
 ```yaml
 - type: adventCalendar
+  heading: AIdvent calendar
+  hero: true
   calendar: aidvent-2026
   start: 2026-12-01
 ```

@@ -139,7 +139,8 @@ async function blockToMd(b: Block, entry: AnyEntry): Promise<string> {
         .filter((e) => e.data.advent?.calendar === b.calendar && !e.data.hidden)
         .sort((x, y) => x.data.advent!.day - y.data.advent!.day);
       return [
-        b.heading && `## ${b.heading}`,
+        b.heading && `${b.hero ? '#' : '##'} ${b.heading}`,
+        b.subheading,
         ...days.map((e) => `${e.data.advent!.day}. [${e.data.title}](${SITE}${urlFor(e)}): ${e.data.description}`),
         days.length < b.doors && `_${b.doors - days.length} more doors to open._`,
       ]

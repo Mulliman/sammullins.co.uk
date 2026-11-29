@@ -78,7 +78,7 @@ export const BLOCK_GUIDE: Record<Block['type'], { title: string; summary: string
   adventCalendar: {
     title: 'Advent calendar',
     summary:
-      "A grid of doors, one per day. Articles join it by calendar id; an open door shows that day's outline in a dialog, and ?day=N opens one on arrival.",
+      "A night scene of pines and falling snow with a grid of doors, one per day. Articles join it by calendar id; opening a door shows the article's cover, title and outline in a dialog, and ?day=N opens one on arrival.",
   },
 };
 

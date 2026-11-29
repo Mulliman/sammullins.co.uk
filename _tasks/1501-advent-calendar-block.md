@@ -17,14 +17,15 @@ Pages are blocks (`_docs/decisions.md`), so the calendar is a block, and the pag
 
 ## Scope
 
-- `adventCalendar` block: `calendar` id, `start` date, `doors` (default 24), optional `heading`, `surface`.
+- `adventCalendar` block: `calendar` id, `start` date, `doors` (default 24), optional `heading` and `subheading`, and `hero` (the page's h1, sized to fit the screen).
 - `advent: { calendar, day }` on articles. The block fills each door from the article with that day; a door with no article stays shut and shows its date. Two articles on one day, or a day past the last door, fail the build.
-- The board (Sam, 28 November 2026: "a bit more fun"): a dark board with drifting snow, doors in four colours with an icon each, big doors for days 1 and 24 and a few wide and tall ones, an "Open me" tag on doors that can open, and a sparkle when one does. A shut door rattles and tells you off for being impatient.
+- The board (Sam, 28 November 2026: "a bit more fun"): doors in four colours, an "Open me" tag on doors that can open, and a shut door rattles and tells you off for being impatient.
+- The scene (Sam, 29 November 2026): the whole hero is the calendar, a black sky over a forest of overlapping green triangles with snow falling. A straight grid with just the number on each door (4, 6 or 8 across). One door open at a time. Behind an open door, and at the top of its dialog, is the article's cover.
 - Releasing a day is merging its article (tier 2, Sam). Nothing is scheduled (decisions record: no scheduled publishing).
 - Opening a door: the leaf swings back on its hinge (a fade with reduced motion), then a native modal `<dialog>` (light dismiss, Esc, close button) shows the title, day and date, reading time, description, the `##` headings and a "Read the article" button that opens a new tab.
 - `?day=N` on arrival scrolls to door N and opens it; opening a door writes `?day=N` into the address so it can be shared, and closing removes it. A shut door asked for by `?day` tells you off instead.
-- Without JS a door is a link to its article. Opened doors stay open for that visitor (localStorage, wrapped in try/catch). Today's door is marked, using London time.
-- Agent view, style guide examples (every surface), content model docs, block catalogue, AGENTS.md block list.
+- Without JS a door is a link to its article. Opening a door closes the one that was open. Today's door is marked, using London time.
+- Agent view, style guide examples, content model docs, block catalogue, AGENTS.md block list.
 
 ## Acceptance criteria
 

@@ -1230,30 +1230,20 @@ statement-manifesto-inverse:
     lines:
       - Restraint outlasts spectacle.
 
-advent-calendar-muted:
-  title: Advent calendar, muted surface
+advent-calendar-full:
+  title: Advent calendar, 24 doors with a heading
   block:
     type: adventCalendar
+    heading: AIdvent calendar
+    subheading: One short article a day until Christmas Eve.
     calendar: aidvent-2026
     start: 2026-12-01
     doors: 24
-    surface: muted
 
-advent-calendar-default:
-  title: Advent calendar, default surface, six doors
-  block:
-    type: adventCalendar
-    heading: The first week
-    calendar: aidvent-2026
-    start: 2026-12-01
-    doors: 6
-    surface: default
-
-advent-calendar-inverse:
-  title: Advent calendar, inverse surface, six doors
+advent-calendar-week:
+  title: Advent calendar, six doors and no heading
   block:
     type: adventCalendar
     calendar: aidvent-2026
     start: 2026-12-01
     doors: 6
-    surface: inverse

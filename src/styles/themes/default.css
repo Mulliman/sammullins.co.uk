@@ -77,9 +77,14 @@
     --color-on-play: #111111;
     --color-logo-tile: #ffffff; /* client logos are drawn on white */
 
-    /* The advent calendar block (ticket 1501): a dark board with doors in four colours */
-    --color-advent-board: #1c1c1c;
-    --color-advent-snow: rgb(255 255 255 / 0.35);
+    /* The advent calendar block (ticket 1501): a night sky over a pine forest, doors in four colours */
+    --color-advent-sky: #000000;
+    --color-advent-heading: #ffffff;
+    --color-advent-sub: #d6d6d6;
+    --color-advent-pine-1: #0c2418;
+    --color-advent-pine-2: #133a26;
+    --color-advent-pine-3: #1c5536;
+    --color-advent-snow: rgb(255 255 255 / 0.85);
     --color-advent-door-1: #da7d03;
     --color-advent-door-1-text: #000000;
     --color-advent-door-2: #f2f2f2;
