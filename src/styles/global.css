@@ -116,17 +116,18 @@
       Arial, sans-serif;
     --font-display: 'Figtree', 'Figtree fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
-    /* Fluid modular scale: 16px body at 360px wide (ratio 1.2) to 18px at 1280px (ratio 1.25). utopia.fyi */
+    /* Fluid modular scale (ticket 212): 16px body at 360px wide (ratio 1.2) to 17px at 1280px (ratio 1.2),
+       so display sizes stay in proportion at 100% zoom. Display steps (4 to 7) start smaller on phones. utopia.fyi */
     /* Small text floors at 14px (ticket 208): meta, captions, badges and the footer are still read. */
-    --step--1: clamp(0.875rem, 0.8505rem + 0.1087vw, 0.9375rem);
-    --step-0: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem);
-    --step-1: clamp(1.2rem, 1.1193rem + 0.3587vw, 1.4063rem);
-    --step-2: clamp(1.44rem, 1.3156rem + 0.5527vw, 1.7578rem);
-    --step-3: clamp(1.728rem, 1.5444rem + 0.8161vw, 2.1973rem);
-    --step-4: clamp(2.0736rem, 1.8103rem + 1.1704vw, 2.7466rem);
-    --step-5: clamp(2.4883rem, 2.1186rem + 1.6433vw, 3.4332rem);
-    --step-6: clamp(2.986rem, 2.4751rem + 2.2705vw, 4.2915rem);
-    --step-7: clamp(3rem, 1.9rem + 4.6vw, 5.75rem); /* the home hero name only (ticket 210) */
+    --step--1: clamp(0.875rem, 0.8628rem + 0.0543vw, 0.9063rem);
+    --step-0: clamp(1rem, 0.9755rem + 0.1087vw, 1.0625rem);
+    --step-1: clamp(1.2rem, 1.1707rem + 0.1304vw, 1.275rem);
+    --step-2: clamp(1.44rem, 1.4048rem + 0.1565vw, 1.53rem);
+    --step-3: clamp(1.728rem, 1.6857rem + 0.1878vw, 1.836rem);
+    --step-4: clamp(1.75rem, 1.6033rem + 0.6522vw, 2.125rem);
+    --step-5: clamp(2rem, 1.7921rem + 0.9239vw, 2.5313rem);
+    --step-6: clamp(2.3125rem, 2.0435rem + 1.1957vw, 3rem);
+    --step-7: clamp(2.5rem, 2.0109rem + 2.1739vw, 3.75rem); /* the home hero name only (ticket 210) */
     --weight-body: 400;
     --weight-strong: 600;
     --weight-heading: 600;
@@ -148,20 +149,20 @@
        grow by one step, for space that should open up more on wide screens, such as section padding. */
     --space-3xs: clamp(0.25rem, 0.2378rem + 0.0543vw, 0.2813rem);
     --space-2xs: clamp(0.5rem, 0.4755rem + 0.1087vw, 0.5625rem);
-    --space-xs: clamp(0.75rem, 0.7133rem + 0.163vw, 0.8438rem);
-    --space-s: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem);
-    --space-m: clamp(1.5rem, 1.4266rem + 0.3261vw, 1.6875rem);
-    --space-l: clamp(2.5rem, 2.3777rem + 0.5435vw, 2.8125rem);
-    --space-xl: clamp(4rem, 3.8043rem + 0.8696vw, 4.5rem);
-    --space-2xl: clamp(6rem, 5.7065rem + 1.3043vw, 6.75rem);
-    --space-s-m: clamp(1rem, 0.731rem + 1.1957vw, 1.6875rem);
-    --space-m-l: clamp(1.5rem, 0.9864rem + 2.2826vw, 2.8125rem);
-    --space-l-xl: clamp(2.5rem, 1.7174rem + 3.4783vw, 4.5rem);
+    --space-xs: clamp(0.75rem, 0.7255rem + 0.1087vw, 0.8125rem);
+    --space-s: clamp(1rem, 0.9755rem + 0.1087vw, 1.0625rem);
+    --space-m: clamp(1.5rem, 1.4511rem + 0.2174vw, 1.625rem);
+    --space-l: clamp(2.5rem, 2.4511rem + 0.2174vw, 2.625rem);
+    --space-xl: clamp(4rem, 3.9022rem + 0.4348vw, 4.25rem);
+    --space-2xl: clamp(6rem, 5.9022rem + 0.4348vw, 6.25rem);
+    --space-s-m: clamp(1rem, 0.7554rem + 1.087vw, 1.625rem);
+    --space-m-l: clamp(1.25rem, 0.8587rem + 1.7391vw, 2.25rem);
+    --space-l-xl: clamp(2rem, 1.413rem + 2.6087vw, 3.5rem);
     /* Section padding (ticket 208): 56px on phones to 96px on desktop. Spacing has three tiers and each
        is at most half the next, so content always sits closer to its own heading than to the next band:
        inside a component --space-2xs to --space-s, between components --space-m to --space-m-l, and
        between sections 2 x --space-section. */
-    --space-section: clamp(3.5rem, 2.5217rem + 4.3478vw, 6rem);
+    --space-section: clamp(2.75rem, 2.163rem + 2.6087vw, 4.25rem);
     --gutter: clamp(1rem, 4vw, 2.5rem);
     --measure: 68ch; /* about 75 characters of Atkinson Hyperlegible Next */
     --container: 1200px;
@@ -171,11 +172,11 @@
     --radius-m: 8px; /* cards, callouts, tiles and buttons (ticket 210) */
     --radius-l: 12px;
     --radius-pill: 999px; /* tags and badges */
-    /* The sticky header's height (tickets 206, 211): 56px on desktop, 48px on a phone. Anchors and
+    /* The sticky header's height (tickets 206, 211): 44px everywhere (the touch-target minimum). Anchors and
        sticky columns offset by it. At the top of the page the header is a taller masthead (ticket 209),
-       100px on desktop and 80px on a phone, which scrolls up to --header-h and then sticks. */
-    --header-h: 3.5rem;
-    --masthead-h: 6.25rem;
+       80px on desktop and 64px on a phone, which scrolls up to --header-h and then sticks. */
+    --header-h: 2.75rem;
+    --masthead-h: 5rem;
 
     /* Motion (ticket 210). One curve for things arriving (a long, soft settle), one for things answering
        the pointer. Durations stay short: motion confirms what happened, it never makes you wait. */
@@ -189,8 +190,8 @@
   }
   @media (max-width: 30rem) {
     :root {
-      --header-h: 3rem;
-      --masthead-h: 5rem;
+      --header-h: 2.75rem;
+      --masthead-h: 4rem;
     }
   }
 }

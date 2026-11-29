@@ -74,6 +74,12 @@ const withToc = !nested && toc.length >= 3;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-m);
   }
+  /* Below the two-column layout, the inline contents and the text share one measure (ticket 212). */
+  @media (max-width: 1099.98px) {
+    .with-toc {
+      max-width: var(--measure);
+    }
+  }
   .toc,
   .toc-inline {
     font-size: var(--step--1);

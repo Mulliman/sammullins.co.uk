@@ -80,6 +80,12 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     font-weight: 500;
     font-size: var(--step-0);
   }
+  /* The desktop bar (ticket 212): UI-sized text, so the nav reads as chrome, not copy. */
+  @media (min-width: 60rem) {
+    .nav--desktop a {
+      font-size: var(--step--1);
+    }
+  }
   .nav a:hover {
     color: var(--color-heading);
   }
