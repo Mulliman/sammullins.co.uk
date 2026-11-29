@@ -62,7 +62,7 @@ authorship: sam-ai # sam | sam-ai
 kind: note # articles only: article | note
 archived: false # true = dated; shows the archive banner, listed on /archive/
 hidden: false # true = never listed anywhere (still reachable by URL)
-theme: default # page theme from src/styles/themes/ (default | christmas)
+theme: default # page theme from src/styles/themes/ (default | christmas | xstatic)
 cover: { src: ../../assets/media/x/y.avif, alt: 'Describe the image' }
 blocks:
   - type: hero

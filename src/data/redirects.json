@@ -38,5 +38,90 @@
     "to": "/software/",
     "status": 301,
     "reason": "UmbracoFolio is retired and its page removed (Sam, 28 November 2026)"
+  },
+  "/software/xstatic-for-umbraco/building-your-first-static-site/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Your-First-Static-Site.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/deploying-to-netlify/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Deploying-to-Netlify.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/deploying-using-git/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Deploying-with-Git.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/deploying-to-ftp-server/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Deploying-to-FTP.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/image-crops/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Image-Crops.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/troubleshooting/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Troubleshooting.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/extending-xstatic/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Extending-xStatic.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/extending-xstatic-2/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Extending-xStatic.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/extending-xstatic-2/build-process/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Architecture.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/extending-xstatic-2/deploy-process/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Deployment-Targets.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/extending-xstatic-2/actions/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Writing-a-Post-Generation-Action.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/extending-xstatic-2/deployers/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Writing-a-Deployer.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/extending-xstatic-2/file-name-generation/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/File-Name-Generators.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/extending-xstatic-2/generators/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Writing-a-Generator.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/extending-xstatic-2/site-storers/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Site-Storers.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/software/xstatic-for-umbraco/extending-xstatic-2/transformers/": {
+    "to": "https://mulliman.github.io/xStatic-for-Umbraco/Writing-a-Transformer.html",
+    "status": 301,
+    "reason": "Outdated xStatic docs page replaced by the current xStatic docs (ticket 1412)"
+  },
+  "/xstatic14/": {
+    "to": "/articles/xstatic-14-get-started/",
+    "status": 301,
+    "reason": "The xStatic 14 landing page had the same video as this article; its doc links were outdated (ticket 1412)"
   }
 }

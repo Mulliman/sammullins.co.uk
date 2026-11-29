@@ -45,6 +45,10 @@ const { nested = false, surface = 'default', width = 'normal', tight = false, cl
   .nested-block:has(:global(.intro__lead)) + .nested-block {
     margin-top: var(--space-m-l);
   }
+  /* A subheading (prose that opens with a heading) starts a new group inside the band (ticket 1412). */
+  .nested-block + .nested-block:has(:global(.prose > :is(h2, h3):first-child)) {
+    margin-top: var(--space-l);
+  }
   /* A lone button (an intro with only a call to action) gets breathing room above it. */
   .nested-block + .nested-block:has(:global(.intro__cta)):not(:has(:global(.intro__heading))) {
     margin-top: var(--space-m-l);

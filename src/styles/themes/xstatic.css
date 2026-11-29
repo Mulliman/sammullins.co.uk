@@ -1,0 +1,58 @@
+/*
+ * Page theme: xstatic (ticket 1412), for the xStatic product page. A page opts in with `theme: xstatic`.
+ *
+ * The colours are xStatic's brand, taken from its logo and matching the xStatic docs site: night #140223
+ * for dark bands, plum #6c3673 for links on light backgrounds, peach #faab7b for links on dark ones, and
+ * cream #fff8ef for text on dark. Light backgrounds stay the site's own. Every token set in light is also
+ * set in both dark blocks, so nothing leaks between modes.
+ */
+@layer tokens {
+  :root[data-page-theme='xstatic'] {
+    --brand-orange: #e58578; /* coral */
+    --color-bg-inverse: #140223;
+    --color-inverse-panel: #0c0115;
+    --color-surface-inverse: #241030;
+    --color-text-inverse: #fff8ef;
+    --color-text-inverse-muted: #dccfdd;
+    --color-link: #6c3673;
+    --color-link-hover: #4a1f50;
+    --color-link-inverse: #faab7b;
+    --color-inverse-link-hover: #ffcaa3;
+    --color-inverse-border: #3d2347;
+    --color-inverse-border-strong: #8e8292;
+    --color-inverse-rule: #2e1838;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root[data-page-theme='xstatic']:not([data-theme='light']) {
+      --brand-orange: #e58578;
+      --color-bg-inverse: #0e0119;
+      --color-inverse-panel: #0a0112;
+      --color-surface-inverse: #241030;
+      --color-text-inverse: #fff8ef;
+      --color-text-inverse-muted: #dccfdd;
+      --color-link: #faab7b;
+      --color-link-hover: #ffcaa3;
+      --color-link-inverse: #faab7b;
+      --color-inverse-link-hover: #ffcaa3;
+      --color-inverse-border: #3d2347;
+      --color-inverse-border-strong: #8e8292;
+      --color-inverse-rule: #2e1838;
+    }
+  }
+  :root[data-page-theme='xstatic'][data-theme='dark'] {
+    --brand-orange: #e58578;
+    --color-bg-inverse: #0e0119;
+    --color-inverse-panel: #0a0112;
+    --color-surface-inverse: #241030;
+    --color-text-inverse: #fff8ef;
+    --color-text-inverse-muted: #dccfdd;
+    --color-link: #faab7b;
+    --color-link-hover: #ffcaa3;
+    --color-link-inverse: #faab7b;
+    --color-inverse-link-hover: #ffcaa3;
+    --color-inverse-border: #3d2347;
+    --color-inverse-border-strong: #8e8292;
+    --color-inverse-rule: #2e1838;
+  }
+}

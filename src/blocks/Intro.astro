@@ -12,14 +12,14 @@ interface Props {
   nested?: boolean;
 }
 const { block, nested = false } = Astro.props;
-const { heading, lead, cta, secondaryCta, align, variant, surface } = block;
+const { heading, lead, cta, secondaryCta, moreCtas = [], align, variant, surface } = block;
 ---
 
 <Section nested={nested} surface={surface} width="narrow">
   <div class:list={['intro', `intro--${align}`, `intro--${variant}`]}>
     {heading && <h2 class="intro__heading">{heading}</h2>}
     {lead && <div class="intro__lead" set:html={md(lead)} />}
-    {(cta || secondaryCta) && (
+    {(cta || secondaryCta || moreCtas.length > 0) && (
       <p class="intro__cta">
         {cta && (
           <a class="button" href={cta.href}>
@@ -31,6 +31,11 @@ const { heading, lead, cta, secondaryCta, align, variant, surface } = block;
             {secondaryCta.label}
           </a>
         )}
+        {moreCtas.map((c) => (
+          <a class="button button--ghost" href={c.href}>
+            {c.label}
+          </a>
+        ))}
       </p>
     )}
   </div>

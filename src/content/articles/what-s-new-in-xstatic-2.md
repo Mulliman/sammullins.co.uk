@@ -2,6 +2,7 @@
 title: "What's New in xStatic 2?"
 description: "Upgrading xStatic to work on Umbraco 9 wasn't just a case of updating some NuGet packages... here's what's new."
 date: "2021-10-26"
+tags: ["umbraco", "xstatic"]
 cover:
   src: "../../assets/media/xunjqeqi/xstatic2.avif"
   alt: "The xStatic logo above the words What's new in xStatic 2?"
@@ -64,14 +65,14 @@ blocks:
           decorative: true
       - title: "Building your first static site"
         text: "Setting up xStatic is easy, and following these steps you can configure your first static site within minutes."
-        href: "/software/xstatic-for-umbraco/building-your-first-static-site/"
+        href: "https://mulliman.github.io/xStatic-for-Umbraco/Your-First-Static-Site.html"
         image:
           src: "../../assets/media/egdifrhl/banner.avif"
           alt: ""
           decorative: true
       - title: "Extending xStatic"
         text: "You can extend xStatic to generate and transform the output to fit your specific requirements."
-        href: "/software/xstatic-for-umbraco/extending-xstatic/"
+        href: "https://mulliman.github.io/xStatic-for-Umbraco/Extending-xStatic.html"
         image:
           src: "../../assets/media/egdifrhl/banner.avif"
           alt: ""

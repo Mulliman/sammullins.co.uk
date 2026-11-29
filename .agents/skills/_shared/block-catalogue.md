@@ -42,8 +42,8 @@ limit: positive integer (optional)
 
 | type | fields |
 |---|---|
-| `hero` | `variant`, `heading`, `subheading`, `image`, `align`, `ctas`, `mark` |
-| `intro` | `heading`, `lead`, `cta`, `secondaryCta`, `align`, `variant`, `surface` |
+| `hero` | `variant`, `heading`, `subheading`, `image`, `logo`, `align`, `ctas`, `mark` |
+| `intro` | `heading`, `lead`, `cta`, `secondaryCta`, `moreCtas`, `align`, `variant`, `surface` |
 | `prose` | `markdown`, `lead`, `align`, `surface` |
 | `body` | `surface` |
 | `callout` | `tone`, `title`, `body` |
@@ -73,6 +73,7 @@ limit: positive integer (optional)
 | `heading` | string | yes |  |
 | `subheading` | string | no |  |
 | `image` | imageRef | no |  |
+| `logo` | imageRef | no |  |
 | `align` | center \| left | no | `'center'` |
 | `ctas` | list of cta (max 2) | no |  |
 | `mark` | boolean | no | `false` |
@@ -85,6 +86,7 @@ limit: positive integer (optional)
 | `lead` | string | no |  |
 | `cta` | cta | no |  |
 | `secondaryCta` | cta | no |  |
+| `moreCtas` | list of cta (max 2) | no |  |
 | `align` | center \| left | no | `'center'` |
 | `variant` | default \| editorial | no | `'default'` |
 | `surface` | default \| muted \| inverse | no | `'muted'` |

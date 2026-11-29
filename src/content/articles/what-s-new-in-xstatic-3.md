@@ -2,6 +2,7 @@
 title: "What's New in xStatic 3?"
 description: "Umbraco is moving forward, and xStatic is following along too. Here's what's new in xStatic 3!"
 date: "2022-12-04"
+tags: ["umbraco", "xstatic"]
 cover:
   src: "../../assets/media/nsipcjdg/banner.avif"
   alt: "The xStatic logo above the words xStatic v3"
@@ -35,7 +36,7 @@ blocks:
           decorative: true
       - title: "Extending xStatic 2+"
         text: "You can extend xStatic even more with the version 2 upgrade and this is the place to find out how."
-        href: "/software/xstatic-for-umbraco/extending-xstatic-2/"
+        href: "https://mulliman.github.io/xStatic-for-Umbraco/Extending-xStatic.html"
         image:
           src: "../../assets/media/nsipcjdg/banner.avif"
           alt: ""
@@ -72,4 +73,4 @@ The built in JSON generator wasn't very clever or useful. If you want to statica
 
 ## 7\. New docs
 
-With new features and techniques comes new documentation. If you're using the newer versions of xStatic make sure you're looking in [the correct place](/software/xstatic-for-umbraco/extending-xstatic-2/)!
+With new features and techniques comes new documentation. If you're using the newer versions of xStatic make sure you're looking in [the correct place](https://mulliman.github.io/xStatic-for-Umbraco/Extending-xStatic.html)!

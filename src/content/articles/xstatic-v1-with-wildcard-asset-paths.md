@@ -2,6 +2,7 @@
 title: "xStatic v1 released with wildcard asset paths"
 description: "Now that xStatic has been public for a while I've decided to take it out of beta. This release also includes wildcard support for static asset paths."
 date: "2021-02-18"
+tags: ["umbraco", "xstatic"]
 cover:
   src: "../../assets/media/hddpv0gy/xstatic1.avif"
   alt: "The xStatic logo above the version number 1.0.0"

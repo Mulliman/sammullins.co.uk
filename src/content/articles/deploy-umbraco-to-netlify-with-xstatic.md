@@ -32,9 +32,9 @@ blocks:
       - title: "xStatic for Umbraco"
         text: "The package page, with downloads, docs and guides."
         href: "/software/xstatic-for-umbraco/"
-      - title: "xStatic 14"
-        text: "What changed in the Umbraco 14 rebuild, with links to the guides."
-        href: "/xstatic14/"
+      - title: "xStatic documentation"
+        text: "Install, deploy and extend xStatic, kept up to date with each release."
+        href: "https://mulliman.github.io/xStatic-for-Umbraco/index.html"
 ---
 This video is of an early version of xStatic. For up to date instructions, see [xStatic 14.1: speedrun](/articles/xstatic-14-1-speedrun/) and [multi-language sites](/articles/xstatic-multi-language-sites/).
 

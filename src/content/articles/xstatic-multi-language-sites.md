@@ -29,9 +29,9 @@ blocks:
     surface: "muted"
     columns: 2
     items:
-      - title: "xStatic 14"
-        text: "What changed in the Umbraco 14 rebuild, with links to the guides."
-        href: "/xstatic14/"
+      - title: "xStatic documentation"
+        text: "Install, deploy and extend xStatic, kept up to date with each release."
+        href: "https://mulliman.github.io/xStatic-for-Umbraco/index.html"
       - title: "xStatic for Umbraco"
         text: "The package page, with downloads, docs and guides."
         href: "/software/xstatic-for-umbraco/"
