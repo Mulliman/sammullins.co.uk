@@ -32,9 +32,9 @@ blocks:
       - title: "xStatic for Umbraco"
         text: "The package page, with downloads, docs and guides."
         href: "/software/xstatic-for-umbraco/"
-      - title: "xStatic 14"
-        text: "What changed in the Umbraco 14 rebuild, with links to the guides."
-        href: "/xstatic14/"
+      - title: "xStatic documentation"
+        text: "Install, deploy and extend xStatic, kept up to date with each release."
+        href: "https://mulliman.github.io/xStatic-for-Umbraco/index.html"
 ---
 When an Umbraco site goes down, visitors connected straight to it get an error page and no content at all. Sites built with xStatic run separately from any Umbraco instance, so I wanted to see whether one could stand in as a failover. Put a reverse proxy in front of both: visitors get Umbraco while it's healthy, the static copy when it isn't, and Umbraco again once it's fixed.
 
