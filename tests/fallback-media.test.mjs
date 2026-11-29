@@ -6,29 +6,42 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST, componentGroupsHtml } from './helpers.mjs';
 
-test('home page latest listing fills the coverless article with fallback media', () => {
+// Each card in a section: does it have a cover picture, and does it have the fallback mark?
+const FALLBACK = /<svg\b[^>]*class="[^"]*\bfallback-media\b[^"]*"[^>]*>[\s\S]*?<\/svg>/;
+const cards = (section) =>
+  [...section.matchAll(/<article class="card[\s\S]*?<\/article>/g)].map((m) => ({
+    picture: /<picture\b/.test(m[0]),
+    fallback: m[0].match(FALLBACK)?.[0],
+  }));
+// Which cards lack a cover depends on the content, so check the rule card by card: a coverless card in a
+// listing that has pictures gets the mark, and a card with a picture never does.
+const checkMixed = (list, where) => {
+  assert.ok(list.length > 0, `${where} has cards`);
+  if (!list.some((c) => c.picture)) return;
+  for (const c of list) {
+    if (c.picture) assert.equal(c.fallback, undefined, `${where}: a card with a cover has no fallback`);
+    else {
+      assert.ok(c.fallback, `${where}: a coverless card gets fallback media`);
+      assert.match(c.fallback, /aria-hidden="true"/, 'fallback media is decorative');
+      assert.doesNotMatch(c.fallback, /<text\b/i, 'fallback media has no text');
+      assert.doesNotMatch(c.fallback, /\sid="/, 'fallback media has no ids so it can repeat safely');
+    }
+  }
+};
+
+test('home page latest listing: coverless articles get fallback media, covered ones do not', () => {
   const html = readFileSync(join(DIST, 'index.html'), 'utf8');
-  const start = html.indexOf('What I&#39;ve written lately');
-  const section = html.slice(start !== -1 ? start : html.indexOf("What I've written lately"));
-  const svgs = [...section.matchAll(/<svg\b[^>]*class="[^"]*\bfallback-media\b[^"]*"[^>]*>[\s\S]*?<\/svg>/g)].map(
-    (m) => m[0],
-  );
-  assert.equal(svgs.length, 1, 'exactly one card in the 3-up latest listing has no cover');
-  assert.match(svgs[0], /aria-hidden="true"/, 'fallback media is decorative');
-  assert.doesNotMatch(svgs[0], /<text\b/i, 'fallback media has no text');
-  assert.doesNotMatch(svgs[0], /\sid="/, 'fallback media has no ids so it can repeat safely');
+  let start = html.indexOf('What I&#39;ve written lately');
+  if (start === -1) start = html.indexOf("What I've written lately");
+  assert.ok(start !== -1, 'the latest listing is on the home page');
+  checkMixed(cards(html.slice(start, html.indexOf('</section>', start))), 'home latest listing');
 });
 
-test('mixed grid listing in the style guide fills the coverless article with fallback media', () => {
+test('mixed grid listing in the style guide: coverless articles get fallback media', () => {
   const html = componentGroupsHtml();
   const start = html.indexOf('Grid of articles, including archived');
   assert.ok(start !== -1, 'listing-grid-articles example is rendered in the style guide');
-  const section = html.slice(start, html.indexOf('</section>', start));
-  assert.match(
-    section,
-    /<svg\b[^>]*class="[^"]*\bfallback-media\b[^"]*"/,
-    'coverless article gets fallback media alongside covered ones',
-  );
+  checkMixed(cards(html.slice(start, html.indexOf('</section>', start))), 'style guide article grid');
 });
 
 test('mixed cards block gets fallback media, while text-only cards stay text-only', () => {
