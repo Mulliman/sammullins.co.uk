@@ -8,6 +8,7 @@ named colours such as `white`) appears anywhere else in `src/`.
 | --------------- | -------------------------------------------------------------------------------- |
 | `default.css`   | The site theme: every token, light and dark, plus the inverse-surface remapping. |
 | `christmas.css` | A page theme for the advent calendar.                                            |
+| `xstatic.css`   | A page theme for the xStatic product page, in xStatic's brand colours.           |
 | `terminal.css`  | The hidden "terminal green" theme from the console secret (ticket 903).          |
 | `meta.ts`       | The one colour CSS can't supply: `<meta name="theme-color">`.                    |
 | `index.ts`      | The list of page themes; the content schema reads it.                            |

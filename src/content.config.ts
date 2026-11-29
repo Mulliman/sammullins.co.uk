@@ -70,6 +70,8 @@ const leafBlocks = (image: ImageFn) => {
     heading: z.string(),
     subheading: z.string().optional(),
     image: img.optional(),
+    /** A product logo shown small above the heading (ticket 1412), such as xStatic's icon. */
+    logo: img.optional(),
     align: align.default('center'),
     /** Up to two links under the heading (ticket 210); the first is the solid button. */
     ctas: z.array(cta).max(2).optional(),
@@ -84,6 +86,8 @@ const leafBlocks = (image: ImageFn) => {
     cta: cta.optional(),
     /** A second, quieter button beside `cta` (ticket 509). */
     secondaryCta: cta.optional(),
+    /** More quiet buttons after `secondaryCta` (ticket 1412), such as a third place to get a package. */
+    moreCtas: z.array(cta).max(2).optional(),
     align: align.default('center'),
     /** editorial: magazine-scale heading and display-face pull-quote lead. */
     variant: z.enum(['default', 'editorial']).default('default'),

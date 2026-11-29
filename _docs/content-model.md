@@ -48,7 +48,7 @@ Shared fields come from one base schema. Each collection adds its own.
 | `archived` | boolean | no | `false` | `true` shows the archive banner, lists the page under `/archive/`, and hides it from default queries |
 | `hidden` | boolean | no | `false` | `true` is never listed anywhere. Still reachable by URL |
 | `noindex` | boolean | no | `false` | `true` adds `noindex` to the page |
-| `theme` | `default` or `christmas` | no | `default` | Page theme: colours from `src/styles/themes/<theme>.css`, on top of light and dark mode |
+| `theme` | `default`, `christmas` or `xstatic` | no | `default` | Page theme: colours from `src/styles/themes/<theme>.css`, on top of light and dark mode |
 | `blocks` | list of blocks | no | `[]` | The page body, in order. See "Blocks" |
 
 ### Collection-specific fields
@@ -147,6 +147,7 @@ Big heading at the top of a page.
 | `heading` | string | yes | none | The heading text |
 | `subheading` | string | no | none | Text under the heading |
 | `image` | image reference | no | none | Required in practice for `image` and `blurred` variants |
+| `logo` | image reference | no | none | A product logo shown small above the heading. Use a square image with a transparent background |
 | `align` | `center` or `left` | no | `center` | Text alignment |
 
 ```yaml
@@ -164,6 +165,9 @@ A short introduction block: an optional heading and lead paragraph. There is no 
 |---|---|---|---|---|
 | `heading` | string | no | none | Section heading |
 | `lead` | Markdown string | no | none | Larger lead paragraph |
+| `cta` | `{ label, href }` | no | none | A solid button under the lead |
+| `secondaryCta` | `{ label, href }` | no | none | A quieter button beside `cta` |
+| `moreCtas` | list of `{ label, href }`, at most 2 | no | none | More quiet buttons after `secondaryCta` |
 | `align` | `center` or `left` | no | `center` | Text alignment |
 | `surface` | `default`, `muted` or `inverse` | no | `muted` | Background colour |
 

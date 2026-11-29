@@ -18,7 +18,7 @@ interface Props {
   nested?: boolean;
 }
 const { block } = Astro.props;
-const { heading, subheading, image, align, ctas, mark } = block;
+const { heading, subheading, image, logo, align, ctas, mark } = block;
 const variant = image && block.variant !== 'plain' ? block.variant : 'plain';
 const marked = variant === 'plain' && mark;
 // Ticket 905 prototype B: the blurred backdrop comes into focus as you scroll (flag in site.yaml).
@@ -53,6 +53,11 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
       </div>
     )}
     <div class="hero__text">
+      {logo && (
+        <div class="hero__logo">
+          <Pic src={logo.src} alt={logo.decorative ? '' : logo.alt} preset="thumb" priority />
+        </div>
+      )}
       <h1 class="hero__heading">
         {headingParts.map((part) =>
           part.struck ? (
@@ -107,6 +112,21 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
     background: var(--color-bg-inverse);
     color: var(--color-text-inverse);
     padding-block: var(--space-section);
+  }
+
+  /* Ticket 1412: a product logo, small and square, above the heading. */
+  .hero__logo {
+    display: block;
+    width: clamp(4.5rem, 12vw, 7rem);
+    margin: 0 0 var(--space-s);
+  }
+  .hero__logo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .hero--center .hero__logo {
+    margin-inline: auto;
   }
 
   .hero__heading {
