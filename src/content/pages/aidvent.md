@@ -6,7 +6,8 @@ theme: "christmas"
 blocks:
   - type: "adventCalendar"
     hero: true
-    heading: "AIdvent calendar"
+    heading: "AIdvent"
+    wordmark: "aidvent-2026/aidvent-title"
     subheading: "Twenty-four short articles on building software with AI, one a day until Christmas Eve."
     calendar: "aidvent-2026"
     start: 2026-12-01

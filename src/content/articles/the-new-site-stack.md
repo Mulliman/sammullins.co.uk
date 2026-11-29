@@ -22,7 +22,7 @@ blocks:
     items:
       - title: "The AIdvent calendar"
         text: "Twenty-four short articles on building software with AI, one door a day until Christmas Eve."
-        href: "/aidvent-calendar/"
+        href: "/aidvent/"
         cta: "Open the calendar"
       - title: "xStatic for Umbraco"
         text: "The static site generator for Umbraco that my old site was built with, and that I still maintain."
@@ -58,4 +58,4 @@ Each piece then goes the same way. I dictate the idea, the model asks clarifying
 
 If you're building a site with agents, give them building blocks rather than a blank page. A fixed set of typed blocks, checked when the site builds, lets an agent write a page quickly without it looking like a different site.
 
-The code is [on GitHub](https://github.com/Mulliman/sammullins.co.uk), and [the rest of this calendar](/aidvent-calendar/) is the real test of how quick it is to write for.
+The code is [on GitHub](https://github.com/Mulliman/sammullins.co.uk), and [the rest of this calendar](/aidvent/) is the real test of how quick it is to write for.
