@@ -1,0 +1,23 @@
+---
+title: "AIdvent calendar"
+description: "Twenty-four short articles on building software with AI, one a day from 1 December to Christmas Eve 2026. Open a door to see what's behind it."
+authorship: "sam-ai"
+theme: "christmas"
+blocks:
+  - type: "adventCalendar"
+    hero: true
+    heading: "AIdvent"
+    wordmark: "aidvent-2026/aidvent-title"
+    subheading: "Twenty-four short articles on building software with AI, one a day until Christmas Eve."
+    calendar: "aidvent-2026"
+    start: 2026-12-01
+    doors: 24
+  - type: "listing"
+    heading: "Opened so far"
+    variant: "grid"
+    surface: "default"
+    query:
+      from: "articles"
+      tags: ["aidvent-2026"]
+      sort: "date-asc"
+---

@@ -135,6 +135,7 @@ The whole rebuild of sammullins.co.uk, specified as tickets. Decisions behind th
 | [1411](1411-xstatic-articles-not-archived.md) | xStatic articles and the xStatic 14 page out of the archive | p1 | S | agent | 1404 |
 | [1412](1412-xstatic-section-signposts.md) | Make the xStatic section one page that signposts the xStatic docs | p1 | M | agent | 604, 1411 |
 | [1501](1501-advent-calendar-block.md) | Advent calendar block: doors that open into the day's outline | p0 | M | agent | |
+| [1502](1502-aidvent-calendar-page.md) | AIdvent calendar page and day 1 | p0 | S | agent | 1501 |
 
 ## Suggested order
 
