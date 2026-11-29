@@ -136,6 +136,7 @@ The whole rebuild of sammullins.co.uk, specified as tickets. Decisions behind th
 | [1412](1412-xstatic-section-signposts.md) | Make the xStatic section one page that signposts the xStatic docs | p1 | M | agent | 604, 1411 |
 | [1501](1501-advent-calendar-block.md) | Advent calendar block: doors that open into the day's outline | p0 | M | agent | |
 | [1502](1502-aidvent-calendar-page.md) | AIdvent calendar page and day 1 | p0 | S | agent | 1501 |
+| [1504](1504-advent-door-shapes.md) | Advent doors without a cover show varied Christmas shapes | p1 | S | agent | 1501 |
 
 ## Suggested order
 
