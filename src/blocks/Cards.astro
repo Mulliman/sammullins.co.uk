@@ -36,6 +36,7 @@ const items: CardData[] = [
       }))
     : []),
 ];
+const hasAnyImage = block.variant !== 'text' && items.some((item) => Boolean(item.image));
 ---
 
 {items.length > 0 && (
@@ -49,6 +50,7 @@ const items: CardData[] = [
             title={item.title}
             text={item.text}
             image={item.image}
+            fallbackImage={hasAnyImage}
             href={item.href}
             date={item.date}
             cta={item.cta}

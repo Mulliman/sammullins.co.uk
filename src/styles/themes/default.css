@@ -77,6 +77,11 @@
     --color-on-play: #111111;
     --color-logo-tile: #ffffff; /* client logos are drawn on white */
 
+    /* Fallback media (listings and cards without a cover image) */
+    --color-fallback-bg: #9b9ea3;
+    --color-fallback-mark: #82858b;
+    --color-fallback-mark-soft: #8b8e94;
+
     /* The advent calendar block (ticket 1501): a night sky over a pine forest, doors in four colours */
     --color-advent-sky: #000000;
     --color-advent-heading: #ffffff;
@@ -151,6 +156,9 @@
       --color-focus: #8ab4ff;
       --color-frame: #f0f0f0;
       --color-code-bg: #1a1a1a;
+      --color-fallback-bg: #52555b;
+      --color-fallback-mark: #6a6d74;
+      --color-fallback-mark-soft: #61646b;
       --color-note: #8ab4ff;
       --color-tip: #8fd6a2;
       --color-warning: #ff8a80;
@@ -187,6 +195,9 @@
     --color-focus: #8ab4ff;
     --color-frame: #f0f0f0;
     --color-code-bg: #1a1a1a;
+    --color-fallback-bg: #52555b;
+    --color-fallback-mark: #6a6d74;
+    --color-fallback-mark-soft: #61646b;
     --color-note: #8ab4ff;
     --color-tip: #8fd6a2;
     --color-warning: #ff8a80;
@@ -213,6 +224,9 @@
     --color-surface: var(--color-surface-inverse);
     --color-focus: var(--color-inverse-focus);
     --color-code-bg: var(--color-surface-inverse); /* inline code stays readable on dark sections */
+    --color-fallback-bg: #52555b;
+    --color-fallback-mark: #6a6d74;
+    --color-fallback-mark-soft: #61646b;
     --logo-primary: #ffffff;
     --logo-secondary: #c2c4c8;
   }

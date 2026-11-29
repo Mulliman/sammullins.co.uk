@@ -6,6 +6,7 @@
  */
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
+import FallbackMedia from '../components/FallbackMedia.astro';
 import Pic from '../components/Pic.astro';
 import { runQuery, urlFor, type BlockOf } from '../lib/content';
 
@@ -16,6 +17,7 @@ interface Props {
 const { block, nested = false } = Astro.props;
 
 const entries = await runQuery(block.query);
+const hasAnyCover = entries.some((e) => Boolean(e.data.cover));
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const iso = (d: Date) => d.toISOString().slice(0, 10);
@@ -34,6 +36,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
               title={e.data.title}
               text={e.data.description}
               image={e.data.cover}
+              fallbackImage={hasAnyCover}
               href={urlFor(e)}
               date={e.data.date}
               variant="full"
@@ -47,14 +50,18 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
       <ul class="listing__list">
         {entries.map((e) => (
           <li class="listing__row">
-            {e.data.cover && (
+            {(e.data.cover || hasAnyCover) && (
               <div class="listing__thumb">
-                <Pic
-                  src={e.data.cover.src}
-                  alt={e.data.cover.decorative ? '' : e.data.cover.alt}
-                  preset="thumb"
-                  class="listing__img"
-                />
+                {e.data.cover ? (
+                  <Pic
+                    src={e.data.cover.src}
+                    alt={e.data.cover.decorative ? '' : e.data.cover.alt}
+                    preset="thumb"
+                    class="listing__img"
+                  />
+                ) : (
+                  <FallbackMedia class="listing__img" />
+                )}
               </div>
             )}
             <div class="listing__info">
@@ -164,6 +171,12 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
     padding-block: var(--space-s);
     transition: background-color var(--dur) var(--ease);
   }
+  .listing__row:not(:has(.listing__thumb)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'info'
+      'meta';
+  }
   /* Ticket 210: the row answers the pointer, a faint wash that bleeds just past the text and a nudge of
      the thumbnail. */
   .listing__row::before {
@@ -194,7 +207,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
   .listing__thumb {
     grid-area: thumb;
   }
-  .listing__img {
+  .listing__thumb :global(.listing__img) {
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
@@ -222,6 +235,10 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
       grid-template-areas: 'thumb info meta';
       grid-template-rows: auto;
       align-items: center;
+    }
+    .listing__row:not(:has(.listing__thumb)) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'info meta';
     }
     .listing__meta {
       text-align: right;
