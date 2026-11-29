@@ -6,11 +6,10 @@
  * masthead without the nav (the PM desk) leaves them out, and a microsite can pass its own `items`.
  */
 import { getSite } from '../lib/content';
-import Wordmark from './Wordmark.astro';
 
 interface Props {
   variant: 'desktop' | 'mobile';
-  items?: { label: string; href: string; wordmark?: string }[];
+  items?: { label: string; href: string }[];
 }
 
 const { variant } = Astro.props;
@@ -25,14 +24,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       {items.map((item) => (
         <li>
           <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-            {item.wordmark ? (
-              <>
-                <span class="visually-hidden">{item.label}</span>
-                <Wordmark src={item.wordmark} class="nav__wordmark" />
-              </>
-            ) : (
-              item.label
-            )}
+            {item.label}
           </a>
         </li>
       ))}
@@ -49,14 +41,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
         {items.map((item) => (
           <li>
             <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-              {item.wordmark ? (
-                <>
-                  <span class="visually-hidden">{item.label}</span>
-                  <Wordmark src={item.wordmark} class="nav__wordmark" />
-                </>
-              ) : (
-                item.label
-              )}
+              {item.label}
             </a>
           </li>
         ))}
@@ -81,25 +66,6 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 </script>
 
 <style>
-  /* A link drawn as a wordmark (e.g. AIdvent): the letters in the nav colour, the gold a shade the theme picks. */
-  .nav :global(.nav__wordmark) {
-    display: block;
-    width: auto;
-    height: 2em;
-    margin-block: -0.6em -0.4em;
-  }
-  .nav :global(.wordmark-ink) {
-    fill: currentColor;
-  }
-  .nav :global(.wordmark-gold) {
-    fill: var(--color-nav-wordmark-gold);
-  }
-  .nav :global(.wordmark-ink-stop) {
-    stop-color: currentColor;
-  }
-  .nav :global(.wordmark-gold-stop) {
-    stop-color: var(--color-nav-wordmark-gold);
-  }
   .nav ul {
     list-style: none;
     padding: 0;

@@ -118,13 +118,16 @@ const pines = (rows: Row[], W: number, H: number, rand: () => number) =>
     }
     return d + `M0 ${base - 6}H${W}V${H}H0Z`;
   });
-const W = 1600;
+// Drawn 4000 wide (about 4.5 times as wide as it is tall at its full height), so even an ultrawide screen,
+// which scales the scene to its width, never stretches it tall enough to cut off the tops of the back row.
+// Narrower screens show the middle of it.
+const W = 4000;
 const H = 600;
 const forest = pines(
   [
-    { count: 30, min: 250, max: 360, base: H - 70 },
-    { count: 24, min: 180, max: 270, base: H - 30 },
-    { count: 18, min: 120, max: 200, base: H + 10 },
+    { count: 75, min: 250, max: 360, base: H - 70 },
+    { count: 60, min: 180, max: 270, base: H - 30 },
+    { count: 45, min: 120, max: 200, base: H + 10 },
   ],
   W,
   H,
@@ -485,6 +488,9 @@ const glade = pines(
     z-index: -2;
     width: 100%;
     height: clamp(16rem, 42vw, 62%);
+    /* On a very wide screen the forest is scaled to the width and stands taller than this box: let the tree
+       tops rise into the sky rather than be cut off in a straight line. */
+    overflow: visible;
   }
   .advent-scene__pines--1 {
     fill: var(--color-advent-pine-1);

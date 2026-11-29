@@ -1,5 +1,5 @@
-// Wordmarks: an SVG under src/assets/media/ drawn in place of some text (the advent calendar's heading, a
-// nav link). The text stays for screen readers; the SVG is decorative. Its shapes carry the classes
+// Wordmarks: an SVG under src/assets/media/ drawn in place of some text (the advent calendar's
+// heading). The text stays for screen readers; the SVG is decorative. Its shapes carry the classes
 // wordmark-ink and wordmark-gold (and wordmark-ink-stop / wordmark-gold-stop on gradient stops), which
 // the place that draws it colours from the theme. Build-time assets only, so set:html is safe.
 const wordmarks = import.meta.glob<string>('../assets/media/**/*.svg', {
@@ -13,7 +13,7 @@ const SHAPE_ID = /(<(?:path|g|use|rect|circle|polygon)\b[^>]*?)\sid="[^"]*"/g;
 
 /**
  * The SVG at src/assets/media/<path>.svg, ready to inline, with `className` on its root. A page can draw
- * the same wordmark more than once (the hero, the desktop nav, the mobile nav), so ids are made unique with
+ * the same wordmark more than once (two calendars, say), so ids are made unique with
  * `suffix`: shape ids are dropped, and defs such as a gradient are renamed along with their url(#...) uses.
  */
 export function inlineWordmark(path: string, className: string, suffix: string): string {
