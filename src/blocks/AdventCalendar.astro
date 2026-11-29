@@ -28,6 +28,23 @@ const { block, nested = false } = Astro.props;
 const idBase = nextId('advent');
 const Wrapper = nested ? 'div' : 'section';
 const Heading = block.hero ? 'h1' : 'h2';
+// The wordmark, if the block names one: an SVG from src/assets/media/, drawn in place of the heading text.
+// The text stays in the heading for screen readers; the SVG is decorative. Its shapes carry the classes
+// wordmark-ink, wordmark-gold, wordmark-ink-stop and wordmark-gold-stop, which the CSS below colours from the theme.
+const wordmarks = import.meta.glob<string>('../assets/media/**/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+let wordmarkSvg: string | undefined;
+if (block.wordmark) {
+  const source = wordmarks[`../assets/media/${block.wordmark}.svg`];
+  if (!source)
+    throw new Error(`advent calendar "${block.calendar}": no wordmark at src/assets/media/${block.wordmark}.svg`);
+  wordmarkSvg = source
+    .replace(/<\?xml[^>]*>\s*/, '')
+    .replace(/<svg /, '<svg class="advent-scene__wordmark" aria-hidden="true" focusable="false" ');
+}
 
 const entries = (await getCollection('articles')).filter(
   (e) => e.data.advent?.calendar === block.calendar && !e.data.hidden,
@@ -158,7 +175,18 @@ const glade = pines(
   <div class="container advent-scene__inner">
     {(block.heading || block.subheading) && (
       <header class="advent-scene__head">
-        {block.heading && <Heading class="advent-scene__title">{block.heading}</Heading>}
+        {block.heading && (
+          <Heading class="advent-scene__title">
+            {wordmarkSvg ? (
+              <>
+                <span class="visually-hidden">{block.heading}</span>
+                <Fragment set:html={wordmarkSvg} />
+              </>
+            ) : (
+              block.heading
+            )}
+          </Heading>
+        )}
         {block.subheading && <p class="advent-scene__sub">{block.subheading}</p>}
       </header>
     )}
@@ -185,7 +213,6 @@ const glade = pines(
               </span>
               <span class="advent__leaf" aria-hidden="true">
                 <span class="advent__num">{d.day}</span>
-                <span class="advent__tag">Open me</span>
               </span>
               <span class="visually-hidden">
                 Day {d.day}: {d.entry.data.title}
@@ -216,33 +243,34 @@ const glade = pines(
           closedby="any"
           aria-labelledby={`${d.dialogId}-title`}
         >
-          {d.entry.data.cover ? (
-            <Pic
-              src={d.entry.data.cover.src}
-              alt={d.entry.data.cover.decorative ? '' : d.entry.data.cover.alt}
-              preset="card"
-              class="advent-pop__img"
-              pictureClass="advent-pop__media"
-            />
-          ) : (
-            <div class="advent-pop__media advent-pop__media--plain" aria-hidden="true">
-              <svg
-                class="advent-pop__glade"
-                viewBox="0 0 320 180"
-                preserveAspectRatio="xMidYMax slice"
-                focusable="false"
-              >
-                {glade.map((p, i) => (
-                  <path class={`advent-scene__pines advent-scene__pines--${i + 2}`} d={p} />
-                ))}
-              </svg>
-              <span class="advent-pop__day">Day {d.day}</span>
-            </div>
-          )}
+          <div class="advent-pop__aside">
+            <p class="advent-pop__date">{d.long}</p>
+            {d.entry.data.cover ? (
+              <Pic
+                src={d.entry.data.cover.src}
+                alt={d.entry.data.cover.decorative ? '' : d.entry.data.cover.alt}
+                preset="card"
+                class="advent-pop__img"
+                pictureClass="advent-pop__media"
+              />
+            ) : (
+              <div class="advent-pop__media advent-pop__media--plain" aria-hidden="true">
+                <svg
+                  class="advent-pop__glade"
+                  viewBox="0 0 320 180"
+                  preserveAspectRatio="xMidYMax slice"
+                  focusable="false"
+                >
+                  {glade.map((p, i) => (
+                    <path class={`advent-scene__pines advent-scene__pines--${i + 2}`} d={p} />
+                  ))}
+                </svg>
+                <span class="advent-pop__day">Day {d.day}</span>
+              </div>
+            )}
+            <p class="advent-pop__meta">{d.minutes} min read</p>
+          </div>
           <div class="advent-pop__body">
-            <p class="advent-pop__meta">
-              Day {d.day} · {d.long} · {d.minutes} min read
-            </p>
             <h2 class="advent-pop__title" id={`${d.dialogId}-title`}>
               {d.entry.data.title}
             </h2>
@@ -352,8 +380,15 @@ const glade = pines(
     const today = londonToday();
     let scolds = 0;
 
-    for (const cell of grid.querySelectorAll<HTMLElement>('.advent__cell')) {
-      if (cell.dataset.opens === today) cell.classList.add('is-today');
+    const cells = [...grid.querySelectorAll<HTMLElement>('.advent__cell')];
+    const todays = cells.find((c) => c.dataset.opens === today);
+    todays?.classList.add('is-today');
+    // The door that peeks open: today's, or door 1 before the calendar starts. Only if it can be opened.
+    const first = cells.find((c) => c.dataset.day === '1');
+    const teaser = todays ?? (first && today < first.dataset.opens! ? first : undefined);
+    if (teaser?.querySelector('[data-advent-door]')) teaser.classList.add('is-peeking');
+
+    for (const cell of cells) {
       cell.addEventListener('animationend', (e) => {
         if (e.animationName.includes('advent-rattle')) cell.classList.remove('is-rattling');
       });
@@ -430,7 +465,7 @@ const glade = pines(
       if (link) void openDoor(link, { arriving: true });
     });
 
-    // Arriving from a shared link: /aidvent-calendar/?day=3 opens door 3, or tells you off if it's early.
+    // Arriving from a shared link: /aidvent/?day=3 opens door 3, or tells you off if it's early.
     const wanted = Number(new URLSearchParams(location.search).get('day'));
     if (Number.isInteger(wanted) && wanted > 0) {
       const cell = grid.querySelector<HTMLElement>(`.advent__cell[data-day="${wanted}"]`);
@@ -530,6 +565,26 @@ const glade = pines(
     color: var(--color-advent-heading);
     font-size: var(--step-4);
     line-height: var(--leading-title);
+  }
+  /* The wordmark: white letters with pale gold touches, only a shade off the white. */
+  .advent-scene__title :global(.advent-scene__wordmark) {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 1.7em;
+    margin-inline: auto;
+  }
+  .advent-scene__title :global(.wordmark-ink) {
+    fill: var(--color-advent-heading);
+  }
+  .advent-scene__title :global(.wordmark-gold) {
+    fill: var(--color-advent-accent);
+  }
+  .advent-scene__title :global(.wordmark-ink-stop) {
+    stop-color: var(--color-advent-heading);
+  }
+  .advent-scene__title :global(.wordmark-gold-stop) {
+    stop-color: var(--color-advent-accent);
   }
   .advent-scene--hero .advent-scene__title {
     font-size: var(--step-6);
@@ -684,34 +739,6 @@ const glade = pines(
       font-size: var(--step-3);
     }
   }
-  /* A door that can be opened says so. On a phone that's a gold dot; there's no room for words. */
-  .advent__tag {
-    position: absolute;
-    inset: auto 0 var(--space-2xs);
-    width: fit-content;
-    margin-inline: auto;
-    padding: 0.1em 0.6em;
-    border-radius: 999px;
-    background: var(--color-advent-inside);
-    color: var(--color-advent-inside-text);
-    font-size: var(--step--1);
-    font-weight: var(--weight-strong);
-    line-height: var(--leading-small);
-    white-space: nowrap;
-  }
-  @media (max-width: 39.99rem) {
-    .advent__tag {
-      inset: var(--space-2xs) var(--space-2xs) auto auto;
-      width: 0.6rem;
-      height: 0.6rem;
-      padding: 0;
-      overflow: hidden;
-      background: var(--color-advent-inside);
-      box-shadow: 0 0 0 2px var(--color-advent-inside-text);
-      color: transparent;
-    }
-  }
-
   /* Today's door, worked out in the visitor's browser (London time). */
   .advent__cell.is-today .advent__leaf {
     outline: 3px solid var(--color-advent-inside-text);
@@ -761,9 +788,14 @@ const glade = pines(
     .advent__cell.is-rattling .advent__leaf {
       animation: advent-rattle 110ms var(--ease) 4;
     }
-    /* A door that can be opened breathes a little, to say "pick me". */
-    .advent__cell:not(.is-open) a.advent__door .advent__tag {
-      animation: advent-breathe 1.8s var(--ease) infinite alternate;
+    /* Today's door (or door 1, before the calendar starts) opens a crack now and then, to say "pick me".
+       It stops while the pointer or focus is on it, so the hover tilt takes over. */
+    .advent__cell.is-peeking:not(.is-open) .advent__leaf {
+      animation: advent-peek 4s var(--ease) 1.5s infinite;
+    }
+    .advent__cell.is-peeking a.advent__door:hover .advent__leaf,
+    .advent__cell.is-peeking a.advent__door:focus-visible .advent__leaf {
+      animation: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -786,9 +818,17 @@ const glade = pines(
       rotate: z 3deg;
     }
   }
-  @keyframes advent-breathe {
-    to {
-      scale: 1.08;
+  /* A quick double flap, open-shut-open-shut, then a rest of nearly three seconds. */
+  @keyframes advent-peek {
+    0%,
+    70%,
+    85%,
+    100% {
+      rotate: y 0deg;
+    }
+    77.5%,
+    92.5% {
+      rotate: y -34deg;
     }
   }
 
@@ -800,12 +840,47 @@ const glade = pines(
     margin: auto;
     padding: 0;
     overflow: auto;
-    border: 0;
+    scrollbar-width: none;
+    /* A thick frame, white on light and black on dark, twice as thick on a desktop. The background is clipped
+       inside it, so no sliver of the surface colour shows at the rounded corners. */
+    border: 6px solid var(--color-advent-frame);
+    background-clip: padding-box;
     border-radius: calc(var(--radius-m) * 2);
     background: var(--color-surface);
     color: var(--color-text);
     box-shadow: var(--shadow-card);
     text-align: left;
+  }
+  /* On a desktop the day's dialog turns landscape: the picture down the left, the words on the right. */
+  @media (width >= 64rem) {
+    .advent-pop {
+      border-width: 12px;
+    }
+    .advent-pop:not(.advent-pop--nope)[open] {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      width: min(56rem, calc(100vw - 2 * var(--gutter)));
+    }
+    /* The left column: the picture kept at 16:9 so a cover is never cropped, then the date and the
+       reading time. */
+    .advent-pop__aside {
+      justify-content: start;
+      padding: var(--space-l) 0 var(--space-l) var(--space-l);
+    }
+    .advent-pop .advent-pop__aside .advent-pop__date {
+      padding: 0;
+    }
+    .advent-pop__aside .advent-pop__media {
+      border-radius: var(--radius-m);
+      margin-bottom: var(--space-xs);
+    }
+    .advent-pop .advent-pop__aside .advent-pop__meta {
+      padding: 0;
+    }
+    .advent-pop:not(.advent-pop--nope) .advent-pop__body {
+      align-self: start;
+      padding: var(--space-l);
+    }
   }
   .advent-pop--nope {
     width: min(26rem, calc(100vw - 2 * var(--gutter)));
@@ -887,6 +962,27 @@ const glade = pines(
   }
   .advent-pop__head .advent-pop__title {
     margin: 0;
+  }
+  /* On a phone the picture runs across the top, with the date and then the reading time under it. */
+  .advent-pop__aside {
+    display: flex;
+    flex-direction: column;
+  }
+  .advent-pop__aside .advent-pop__date {
+    order: 1;
+    margin: 0;
+    padding: var(--space-m) var(--space-m) 0;
+    color: var(--color-text-strong);
+    font-size: var(--step-1);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-title);
+  }
+  .advent-pop__aside .advent-pop__meta {
+    order: 2;
+    padding: 0 var(--space-m);
+  }
+  .advent-pop__aside + .advent-pop__body {
+    padding-top: var(--space-3xs);
   }
   .advent-pop__meta {
     margin: 0 0 var(--space-3xs);

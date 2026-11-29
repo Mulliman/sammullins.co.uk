@@ -29,6 +29,8 @@
     --color-code-bg: #f3efe4;
     --color-advent-sky: #000000;
     --color-advent-heading: #ffffff;
+    --color-advent-accent: #f8e5ad;
+    --color-advent-frame: #ffffff;
     --color-advent-sub: #d9e4dc;
     --color-advent-pine-1: #0b2619;
     --color-advent-pine-2: #123d28;
@@ -69,6 +71,8 @@
       --color-code-bg: #10291f;
       --color-advent-sky: #000000;
       --color-advent-heading: #ffffff;
+      --color-advent-accent: #f8e5ad;
+      --color-advent-frame: #000000;
       --color-advent-sub: #d9e4dc;
       --color-advent-pine-1: #0b2619;
       --color-advent-pine-2: #123d28;
@@ -108,6 +112,8 @@
     --color-code-bg: #10291f;
     --color-advent-sky: #000000;
     --color-advent-heading: #ffffff;
+    --color-advent-accent: #f8e5ad;
+    --color-advent-frame: #000000;
     --color-advent-sub: #d9e4dc;
     --color-advent-pine-1: #0b2619;
     --color-advent-pine-2: #123d28;

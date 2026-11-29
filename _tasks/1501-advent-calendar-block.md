@@ -11,13 +11,13 @@ depends_on: []
 
 ## Why
 
-AIdvent 2026 is 24 articles in 24 days from Tuesday 1 December. Each one is a normal article on /articles/, and Sam also wants a /aidvent-calendar/ page that looks like an advent calendar: a door per day that swings open into a popup outlining that day's article, with a link that reads it in a new tab, and links like `/aidvent-calendar/?day=3` that open door 3 on arrival.
+AIdvent 2026 is 24 articles in 24 days from Tuesday 1 December. Each one is a normal article on /articles/, and Sam also wants a /aidvent/ page that looks like an advent calendar: a door per day that swings open into a popup outlining that day's article, with a link that reads it in a new tab, and links like `/aidvent/?day=3` that open door 3 on arrival.
 
 Pages are blocks (`_docs/decisions.md`), so the calendar is a block, and the page that uses it is content (ticket 1502).
 
 ## Scope
 
-- `adventCalendar` block: `calendar` id, `start` date, `doors` (default 24), optional `heading` and `subheading`, and `hero` (the page's h1, sized to fit the screen).
+- `adventCalendar` block: `calendar` id, `start` date, `doors` (default 24), optional `heading`, `subheading` and `wordmark` (an SVG drawn in place of the heading text, which stays for screen readers), and `hero` (the page's h1, sized to fit the screen).
 - `advent: { calendar, day }` on articles. The block fills each door from the article with that day; a door with no article stays shut and shows its date. Two articles on one day, or a day past the last door, fail the build.
 - The board (Sam, 28 November 2026: "a bit more fun"): doors in four colours, an "Open me" tag on doors that can open, and a shut door rattles and tells you off for being impatient.
 - The scene (Sam, 29 November 2026): the whole hero is the calendar, a black sky over a forest of overlapping green triangles with snow falling. A straight grid with just the number on each door (4, 6 or 8 across), the doors in a fixed mixed-up order like a real calendar (seeded from the calendar id, so a door never moves between visits). One door open at a time. Behind an open door, and at the top of its dialog, is the article's cover; without one, a gold star behind the door and a small night forest with "Day N" in the dialog.
@@ -37,7 +37,7 @@ Pages are blocks (`_docs/decisions.md`), so the calendar is a block, and the pag
 
 ## Out of scope
 
-- The /aidvent-calendar/ page and the day 1 article (ticket 1502, content).
+- The /aidvent/ page and the day 1 article (ticket 1502, content).
 - A link to the calendar in the site nav (Sam's call, `src/data/site.yaml`).
 
 ## Notes

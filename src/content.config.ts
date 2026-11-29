@@ -313,6 +313,9 @@ const leafBlocks = (image: ImageFn) => {
     heading: z.string().optional(),
     /** A short line under the heading. */
     subheading: z.string().optional(),
+    /** An SVG drawn in place of the heading, as a path under src/assets/media/ without `.svg`, e.g.
+        `aidvent-2026/aidvent-title`. The heading text stays for screen readers, so it should say what the SVG says. */
+    wordmark: z.string().optional(),
     /** The page's hero: the heading is the page's h1, and the scene fills the screen. Use it as the first block. */
     hero: z.boolean().default(false),
     /** The calendar's id, e.g. `aidvent-2026`. Articles join it with `advent: { calendar, day }`. */

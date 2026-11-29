@@ -61,7 +61,7 @@ limit: positive integer (optional)
 | `figures` | `heading`, `variant`, `align`, `surface`, `items` |
 | `indexList` | `heading`, `variant`, `surface`, `items` |
 | `statement` | `heading`, `variant`, `align`, `surface`, `lines` |
-| `adventCalendar` | `heading`, `subheading`, `hero`, `calendar`, `start`, `doors` |
+| `adventCalendar` | `heading`, `subheading`, `wordmark`, `hero`, `calendar`, `start`, `doors` |
 | `split` | `ratio`, `reverseOnMobile`, `sticky`, `narrow`, `columns` |
 | `disclosure` | `summary`, `badges`, `status`, `open`, `blocks` |
 | `section` | `surface`, `spacing`, `blocks` |
@@ -247,6 +247,7 @@ limit: positive integer (optional)
 |---|---|---|---|
 | `heading` | string | no |  |
 | `subheading` | string | no |  |
+| `wordmark` | string | no |  |
 | `hero` | boolean | no | `false` |
 | `calendar` | string.regex(/^[a-z0-9-]+$/) | yes |  |
 | `start` | date | yes |  |
