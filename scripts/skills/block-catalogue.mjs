@@ -64,6 +64,7 @@ const ORDER = [
   'figures',
   'indexList',
   'statement',
+  'adventCalendar',
   'split',
   'disclosure',
   'section',

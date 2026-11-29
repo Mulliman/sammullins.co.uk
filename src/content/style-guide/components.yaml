@@ -388,6 +388,25 @@ cards-full-manual:
           alt: ""
           decorative: true
 
+cards-full-fallback:
+  title: Full cards, mixed with and without an image
+  block:
+    type: cards
+    heading: Mixed image and fallback cards
+    variant: full
+    columns: 2
+    surface: default
+    items:
+      - title: Card with an image
+        text: When any card in a grid has an image, cards without one get the default mid-grey mark panel so the row lines up.
+        image:
+          src: ../../assets/demo/demo.jpg
+          alt: A portrait on a beach at dusk
+        href: /
+      - title: Card without an image
+        text: No cover set, so the subtle SM mark fills the 16:9 slot instead.
+        href: /
+
 cards-image-manual:
   title: Image cards, muted surface
   block:
@@ -1229,3 +1248,21 @@ statement-manifesto-inverse:
     surface: inverse
     lines:
       - Restraint outlasts spectacle.
+
+advent-calendar-full:
+  title: Advent calendar, 24 doors with a heading
+  block:
+    type: adventCalendar
+    heading: AIdvent calendar
+    subheading: One short article a day until Christmas Eve.
+    calendar: aidvent-2026
+    start: 2026-12-01
+    doors: 24
+
+advent-calendar-week:
+  title: Advent calendar, six doors and no heading
+  block:
+    type: adventCalendar
+    calendar: aidvent-2026
+    start: 2026-12-01
+    doors: 6

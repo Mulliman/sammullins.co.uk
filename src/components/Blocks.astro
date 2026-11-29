@@ -27,6 +27,7 @@ import Disclosure from '../blocks/Disclosure.astro';
 import Figures from '../blocks/Figures.astro';
 import IndexList from '../blocks/IndexList.astro';
 import Statement from '../blocks/Statement.astro';
+import AdventCalendar from '../blocks/AdventCalendar.astro';
 
 interface Props {
   blocks: Block[];
@@ -87,6 +88,8 @@ function assertNever(x: never): never {
       return <IndexList block={block} nested={nested} />;
     case 'statement':
       return <Statement block={block} nested={nested} />;
+    case 'adventCalendar':
+      return <AdventCalendar block={block} nested={nested} />;
     case 'disclosure':
       return <Disclosure block={block} nested={nested} />;
     case 'section':

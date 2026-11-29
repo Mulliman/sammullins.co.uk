@@ -75,6 +75,11 @@ export const BLOCK_GUIDE: Record<Block['type'], { title: string; summary: string
     summary:
       'Display-scale editorial sentences, either framed between rules or paired with vertical acrostic initials.',
   },
+  adventCalendar: {
+    title: 'Advent calendar',
+    summary:
+      "A night scene of pines and falling snow with a grid of doors, one per day. Articles join it by calendar id; opening a door shows the article's cover, title and outline in a dialog, and ?day=N opens one on arrival.",
+  },
 };
 
 /** The guide entry for a block type. Throws for a type with no description. */

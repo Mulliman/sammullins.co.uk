@@ -1,0 +1,69 @@
+---
+/**
+ * Default listing image: a mid-grey 16:9 panel with a subtle version of the SM brand mark
+ * (no text). Shown when an item in a listing or cards block has no cover image, while another
+ * item in the same block does.
+ *
+ * Pure SVG with no ids (safe to repeat on a page), no inline styles, and no colour literals:
+ * every colour comes from --color-fallback-* tokens in src/styles/themes/.
+ */
+import markSvg from '../assets/brand/mark.svg?raw';
+
+interface Props {
+  class?: string;
+}
+
+const { class: cls } = Astro.props;
+
+// Extract the seven bars from the brand mark so the placeholder never drifts from the logo
+// and never pulls in the header logo's intro/hover animations.
+const bars = [...markSvg.matchAll(/<path\b([^>]*)>/g)].map(([, attrs]) => {
+  const d = /\bd="([^"]+)"/.exec(attrs ?? '')?.[1];
+  if (!d) throw new Error('FallbackMedia: could not read path data from src/assets/brand/mark.svg');
+  const primary = /\blogo-primary\b/.test(attrs ?? '');
+  return { d, primary };
+});
+if (bars.length === 0) {
+  throw new Error('FallbackMedia: no bars found in src/assets/brand/mark.svg');
+}
+---
+
+<svg
+  class:list={['fallback-media', cls]}
+  viewBox="0 0 320 180"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect class="fallback-media__bg" width="320" height="180"></rect>
+  <g class="fallback-media__mark" transform="translate(160 90) scale(0.24) translate(-510.3 -184.8)">
+    {bars.map((bar) => (
+      <path
+        class={
+          bar.primary
+            ? 'fallback-media__bar fallback-media__bar--primary'
+            : 'fallback-media__bar fallback-media__bar--secondary'
+        }
+        d={bar.d}
+      />
+    ))}
+  </g>
+</svg>
+
+<style>
+  .fallback-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  .fallback-media__bg {
+    fill: var(--color-fallback-bg);
+  }
+  .fallback-media__bar--primary {
+    fill: var(--color-fallback-mark);
+  }
+  .fallback-media__bar--secondary {
+    fill: var(--color-fallback-mark-soft);
+  }
+</style>
