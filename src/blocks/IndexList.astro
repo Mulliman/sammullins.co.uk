@@ -82,6 +82,11 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
     display: grid;
     gap: var(--space-xs);
   }
+  /* Ticket 213: a ruled list is reading text, so it shares the centred intro's narrow column. */
+  .index-list--ruled {
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+  }
 
   .index-list__item {
     display: grid;
