@@ -40,7 +40,7 @@ It also makes the fun pages cheap. The calendar you came from is one new block a
 
 ## Agents did the building, checks do the reviewing
 
-I built it with Claude Opus 5.5. Before it wrote any code, I spent a session being questioned about what the site was for, and the answers became a decisions record and a set of tickets. It worked from those, and it got the majority of the site across in pretty much one shot.
+I built it with Claude Opus 5.5. Day to day I work in Antigravity and Claude Code, with OpenCode as a third option. Before it wrote any code, I spent a session being questioned about what the site was for, and the answers became a decisions record and a set of tickets. It worked from those, and it got the majority of the site across in pretty much one shot.
 
 The repo is public, so it has to hold up. Every pull request runs axe against WCAG 2.2 AA on every page, plus Lighthouse budgets and HTML validation, and pnpm won't install a package version less than a week old. Agents merge their own code once every check is green, but anything touching content, hosting or the rules they follow waits for my approval.
 
@@ -50,7 +50,7 @@ Every page has a Markdown twin, which is what a language model would rather read
 
 ## Writing with AI without losing my voice
 
-Most of the AI in this calendar sits in the writing. I didn't want a model writing for me; I wanted the words to still sound like me. So I took what I'd already published, my old articles and my YouTube videos, and had it distil them into a voice guide: how I open a piece, the words I never use, British spellings, one dry joke at most. Every writing skill in my content workflow loads it before it touches a draft.
+Most of the AI in this calendar sits in the writing. I didn't want a model writing for me; I wanted the words to still sound like me. So I took my old articles and had it distil them into a skill: how I open a piece, the words I never use, British spellings, one dry joke at most. Every writing skill in my content workflow loads it before it touches a draft.
 
 Each piece then goes the same way. I dictate the idea, the model asks clarifying questions until it knows what the piece is about, it drafts, and we adjust. A fact-check lists every claim and what backs it, which is how I found out my old site ran Umbraco 8, not the 7 I remembered. Then the site's article skill lays it out in blocks, and it's published when I merge it. The model isn't allowed to invent anything: if it doesn't know a version or a date, it leaves a gap and asks me.
 
