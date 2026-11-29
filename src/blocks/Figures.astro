@@ -327,4 +327,80 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
       transform: scaleX(1);
     }
   }
+  /* Shared baselines (ticket 213): on the three-column grid each item is a subgrid, so the title,
+     prefix, number, suffix, bar and text sit on the same rows across the whole row of items, even
+     when only some items have a prefix or suffix. The metric's parts join the item grid directly. */
+  @media (min-width: 48rem) {
+    /* The parent's row gap would land between every subgrid row, so it is zero here and each new
+       row of items is spaced by a margin instead. */
+    .figures {
+      row-gap: 0;
+    }
+    .figures__item:nth-child(n + 4) {
+      margin-top: var(--space-l);
+    }
+    .figures__item {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      justify-items: start;
+      align-content: start;
+    }
+    /* Centred columns centre across, never down, or shorter text would float mid-row. */
+    .figures--center .figures__item {
+      justify-items: center;
+      align-items: start;
+    }
+    .figures__metric {
+      display: contents;
+    }
+    .figures__title {
+      grid-row: 1;
+    }
+    .figures__prefix {
+      grid-row: 2;
+      align-self: end;
+      margin-bottom: var(--space-2xs);
+    }
+    .figures__value {
+      grid-row: 3;
+    }
+    .figures__suffix {
+      grid-row: 4;
+      margin-top: var(--space-2xs);
+    }
+    .figures__track {
+      grid-row: 5;
+      margin: var(--space-s) 0 0;
+    }
+    .figures__text {
+      grid-row: 6;
+      margin-top: var(--space-s);
+    }
+    .figures--ladder .figures__text {
+      margin-top: var(--space-m);
+    }
+    /* Logo items: number and bar first, then the company and its text. */
+    .figures__item:has(.figures__title--logo) .figures__prefix {
+      grid-row: 1;
+    }
+    .figures__item:has(.figures__title--logo) .figures__value {
+      grid-row: 2;
+    }
+    .figures__item:has(.figures__title--logo) .figures__suffix {
+      grid-row: 3;
+    }
+    .figures__item:has(.figures__title--logo) .figures__track {
+      grid-row: 4;
+    }
+    .figures__item:has(.figures__title--logo) .figures__title {
+      grid-row: 5;
+      margin-top: var(--space-m);
+    }
+    .figures__item:has(.figures__title--logo) .figures__text {
+      grid-row: 6;
+      margin-top: 0;
+    }
+  }
 </style>
