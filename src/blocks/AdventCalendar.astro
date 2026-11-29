@@ -19,6 +19,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Pic from '../components/Pic.astro';
 import { urlFor, readingMinutes, type BlockOf } from '../lib/content';
 import { nextId } from '../lib/ids';
+import Wordmark from '../components/Wordmark.astro';
 
 interface Props {
   block: BlockOf<'adventCalendar'>;
@@ -28,24 +29,6 @@ const { block, nested = false } = Astro.props;
 const idBase = nextId('advent');
 const Wrapper = nested ? 'div' : 'section';
 const Heading = block.hero ? 'h1' : 'h2';
-// The wordmark, if the block names one: an SVG from src/assets/media/, drawn in place of the heading text.
-// The text stays in the heading for screen readers; the SVG is decorative. Its shapes carry the classes
-// wordmark-ink, wordmark-gold, wordmark-ink-stop and wordmark-gold-stop, which the CSS below colours from the theme.
-const wordmarks = import.meta.glob<string>('../assets/media/**/*.svg', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-let wordmarkSvg: string | undefined;
-if (block.wordmark) {
-  const source = wordmarks[`../assets/media/${block.wordmark}.svg`];
-  if (!source)
-    throw new Error(`advent calendar "${block.calendar}": no wordmark at src/assets/media/${block.wordmark}.svg`);
-  wordmarkSvg = source
-    .replace(/<\?xml[^>]*>\s*/, '')
-    .replace(/<svg /, '<svg class="advent-scene__wordmark" aria-hidden="true" focusable="false" ');
-}
-
 const entries = (await getCollection('articles')).filter(
   (e) => e.data.advent?.calendar === block.calendar && !e.data.hidden,
 );
@@ -177,10 +160,10 @@ const glade = pines(
       <header class="advent-scene__head">
         {block.heading && (
           <Heading class="advent-scene__title">
-            {wordmarkSvg ? (
+            {block.wordmark ? (
               <>
                 <span class="visually-hidden">{block.heading}</span>
-                <Fragment set:html={wordmarkSvg} />
+                <Wordmark src={block.wordmark} class="advent-scene__wordmark" />
               </>
             ) : (
               block.heading

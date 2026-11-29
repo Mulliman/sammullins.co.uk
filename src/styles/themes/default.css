@@ -87,6 +87,7 @@
     --color-advent-heading: #ffffff;
     --color-advent-accent: #f9e6b4;
     --color-advent-frame: #ffffff; /* the thick border round the door dialogs */
+    --color-nav-wordmark-gold: #a8770f; /* the gold in a nav wordmark (AIdvent) */
     --color-advent-sub: #d6d6d6;
     --color-advent-pine-1: #0c2418;
     --color-advent-pine-2: #133a26;
@@ -137,6 +138,7 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) {
       --color-advent-frame: #000000;
+      --color-nav-wordmark-gold: #f2c14e; /* the gold in a nav wordmark (AIdvent) */
       --color-bg: #121212;
       --color-bg-muted: #1b1b1b;
       --color-bg-inverse: #000000;
@@ -178,6 +180,7 @@
   :root[data-theme='dark'] {
     --color-bg: #121212;
     --color-advent-frame: #000000;
+    --color-nav-wordmark-gold: #f2c14e; /* the gold in a nav wordmark (AIdvent) */
     --color-bg-muted: #1b1b1b;
     --color-bg-inverse: #000000;
     --color-inverse-panel: #161616;

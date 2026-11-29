@@ -1,0 +1,19 @@
+---
+/**
+ * A wordmark: an SVG under src/assets/media/ drawn in place of some text, e.g. the AIdvent heading or its
+ * nav link. Decorative, so put the text beside it for screen readers (visually hidden). See lib/wordmark.ts
+ * for the classes its shapes carry; the place that draws it colours them.
+ */
+import { inlineWordmark } from '../lib/wordmark';
+import { nextId } from '../lib/ids';
+
+interface Props {
+  /** Path under src/assets/media/, without `.svg`. */
+  src: string;
+  class: string;
+}
+
+const wordmarkSvg = inlineWordmark(Astro.props.src, Astro.props.class, nextId('wordmark'));
+---
+
+<Fragment set:html={wordmarkSvg} />

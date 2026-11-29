@@ -474,7 +474,12 @@ const styleGuideExamples = defineCollection({
   schema: ({ image }) => z.object({ title: z.string().min(1), block: blockSchema(image) }),
 });
 
-const link = z.object({ label: z.string(), href: z.string() });
+const link = z.object({
+  label: z.string(),
+  href: z.string(),
+  /** Nav only: an SVG under src/assets/media/ (no `.svg`) drawn in place of the label, which stays for screen readers. */
+  wordmark: z.string().optional(),
+});
 
 const settings = defineCollection({
   loader: file('./src/data/site.yaml'),
