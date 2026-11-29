@@ -4,18 +4,19 @@ description: "Twenty-four short articles on building software with AI, one a day
 authorship: "sam-ai"
 theme: "christmas"
 blocks:
-  - type: "hero"
-    variant: "plain"
+  - type: "adventCalendar"
+    hero: true
     heading: "AIdvent calendar"
     subheading: "Twenty-four short articles on building software with AI, one a day until Christmas Eve."
-  - type: "adventCalendar"
     calendar: "aidvent-2026"
     start: 2026-12-01
     doors: 24
-    surface: "muted"
-  - type: "prose"
-    align: "center"
+  - type: "listing"
+    heading: "Opened so far"
+    variant: "grid"
     surface: "default"
-    markdown: |
-      A new door opens each day from Tuesday 1 December. Open one to see what the day's article covers, then read it in a new tab. Every day is a normal article too, so they're all on the [articles page](/articles/) as well.
+    query:
+      from: "articles"
+      tags: ["aidvent-2026"]
+      sort: "date-asc"
 ---

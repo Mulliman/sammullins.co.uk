@@ -15,7 +15,7 @@ AIdvent 2026 starts on Tuesday 1 December. It needs the /aidvent-calendar/ page,
 
 ## Scope
 
-- `src/content/pages/aidvent-calendar.md`: christmas theme, a plain hero, the `adventCalendar` block (`aidvent-2026`, from 2026-12-01), and a line pointing at /articles/.
+- `src/content/pages/aidvent-calendar.md`: christmas theme, the `adventCalendar` block as the hero (`aidvent-2026`, from 2026-12-01), then a plain `listing` of the days so far (tag `aidvent-2026`, oldest first). Day 1 has no cover yet, so its door shows a gold star and its dialog a small night forest.
 - `src/content/articles/the-new-site-stack.md`: day 1, from the content workspace draft, `advent: { calendar: aidvent-2026, day: 1 }`, dated 2026-12-01.
 
 ## Acceptance criteria
