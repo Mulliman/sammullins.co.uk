@@ -423,8 +423,8 @@ Previous and next links, for docs and series.
 ```yaml
 - type: nextPrev
   next:
-    title: "Deploying using Git"
-    href: /software/xstatic-for-umbraco/deploying-using-git/
+    title: "Autogenerate tests with XPEDITE"
+    href: /software/xpedite-for-umbraco/autogenerate-tests/
 ```
 
 ### `timeline`
