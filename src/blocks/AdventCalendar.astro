@@ -714,7 +714,8 @@ const forest = rows.map(({ count, min, max, base }) => {
       rotate: y -18deg;
     }
     .advent__cell.is-open .advent__leaf,
-    .advent__cell.is-open a.advent__door:hover .advent__leaf {
+    .advent__cell.is-open a.advent__door:hover .advent__leaf,
+    .advent__cell.is-open a.advent__door:focus-visible .advent__leaf {
       rotate: y -110deg;
       translate: 0 0;
     }
