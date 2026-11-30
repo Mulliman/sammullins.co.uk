@@ -67,7 +67,7 @@ The notes below are from earlier on 7 November and are kept for the record.
 
 ## 2b. Style guide (unlisted, agents can do it alone)
 
-A living style guide at `/style-guide/`, never linked from the site, modelled on the Surrounded by Stories guide (`code/apps/guide`). It renders from the real tokens, schema and blocks, so it can't drift, and becomes the regression target for every theme.
+A living style guide at `/style-guide/`, never linked from the site. It renders from the real tokens, schema and blocks, so it can't drift, and becomes the regression target for every theme.
 
 | # | Ticket | Who | Notes |
 |---|---|---|---|

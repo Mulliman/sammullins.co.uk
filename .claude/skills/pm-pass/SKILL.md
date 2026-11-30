@@ -6,7 +6,7 @@ description: Run a project-manager pass over the sammullins.co.uk tickets (_task
 
 # pm-pass
 
-Sam's attention is the bottleneck, not compute. This pass turns ~80 tickets, a dozen branches and several agent sessions into a short page he can work top to bottom. It is adapted from the Surrounded by Stories PM (`C:\Business\SurroundedByStories\sbs-tasks\PM.md`), cut down for a one-person site: there is no reconciler, launcher or phone hub here, so the pass does the cross-checking itself with `scripts/tasks/status.mjs`.
+Sam's attention is the bottleneck, not compute. This pass turns ~80 tickets, a dozen branches and several agent sessions into a short page he can work top to bottom. It is sized for a one-person site, so the pass does the cross-checking itself with `scripts/tasks/status.mjs`.
 
 ## The one rule
 
@@ -45,7 +45,7 @@ You do not do the work in the tickets. If an item is agent work, say which ticke
 
 ## The desk page
 
-The format Sam confirmed on Surrounded by Stories (2026-08-13: "this HTML page worked exactly as I wanted"). Treat it as settled.
+Sam has confirmed this format. Treat it as settled.
 
 1. **One closed `disclosure` per item.** Sam does one thing at a time.
 2. **Every item assumes total memory loss.** Say what the thing _is_ (the ticket, what it touches, why it exists) before saying what to do.
