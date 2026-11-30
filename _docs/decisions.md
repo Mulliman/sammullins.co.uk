@@ -12,7 +12,7 @@ Rebuild sammullins.co.uk as a **fresh, public, top-quality Astro 7 repo** (decid
 
 - **Framework basis**: start a fresh repo, with SamMullins2026 kept as reference only. *The 2026 project is a UIkit 1:1 port, ~10% done, and its build is broken.*
 
-- **Audience & purpose**: primarily for other developers and AI enthusiasts. It's a demonstration of thinking and skills, not a job-begging hosted CV. Hiring managers and clients should still come away seeing competence, but implicitly. *The site is a showcase/publication first, with the CV a secondary page.*
+- **Audience & purpose**: primarily for other developers and AI enthusiasts. It's a demonstration of thinking and skills, not a hosted CV. *The site is a showcase/publication first, with the CV a secondary page.*
 
 - **Site structure**: keep it similar to today. The home page signposts things I've built and people I've worked with (client logos). Notes live in Articles, or in an optional smaller micro-feed. *It's familiar and it already works as a showcase.*
 - **Legacy content**: keep all old articles and the Umbraco/xStatic/XPEDITE docs, presented in an **Archive** section. Pages keep their current URLs and get `archived: true` in front matter, which shows a "dated" banner and lists them on an `/archive/` index rather than the main listings. The duplicate git/ftp article is merged with a 301. *Nothing breaks, search ranking is kept, and the main sections stay current.* **Changed for xStatic (Sam, 28 and 29 November 2026, tickets 1404, 1411 and 1412):** xStatic is maintained, so none of it is archived. Its docs now live in the xStatic wiki (https://mulliman.github.io/xStatic-for-Umbraco/); the old docs pages 301 to their wiki pages, and `/software/xstatic-for-umbraco/` is one page that signposts them.
@@ -60,7 +60,7 @@ None blocking. Items for build time:
 
 ### Q: Who is the site for from 2027, and what should they do?
 Recommended: clients/hiring managers needing applied AI engineering; CTA "talk to me".
-Answer: Overridden. Audience is developers/AI enthusiasts; the site demonstrates thoughts and skills, not a CV. Competence is visible to employers but not pitched.
+Answer: Overridden. Audience is developers/AI enthusiasts; the site demonstrates thoughts and skills, not a CV.
 
 ### Q: What is the primary content and cadence?
 Recommended: lab notebook (notes + builds) with /now and /setup pages; CV moved to the footer.

@@ -11,7 +11,7 @@ depends_on: ["207"]
 
 ## Why
 
-Sam keeps a style guide, component library and example page structures on every project. Surrounded by Stories has one (`code/apps/guide`, a living guide rendered from the real token and UI exports). This site has only three hidden `blocks-demo` pages. The guide should be part of the real site, so it shows exactly what ships, but never signposted.
+Sam keeps a style guide, component library and example page structures on every project. This site has only three hidden `blocks-demo` pages. The guide should be part of the real site, so it shows exactly what ships, but never signposted.
 
 ## Scope
 
