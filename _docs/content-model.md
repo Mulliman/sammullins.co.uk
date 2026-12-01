@@ -332,20 +332,26 @@ A full list or grid of items from a query. Use it for feeds and archives.
 
 ### `logoWall`
 
-Client or partner logos in a row, grey until hover.
+Client or partner logos in a row, grey until hover, full-colour badges, or line icons with names underneath.
 
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `heading` | string | no | none | Section heading |
+| `variant` | `logos \| badges \| grid \| icons` | no | `logos` | Layout and visual style |
+| `hint` | string | no | none | Quiet line under the wall, e.g. telling readers the tiles open |
+| `note` | string | no | none | Quiet footnote under the block, e.g. a non-endorsement notice |
 | `logos` | list, at least 1 | yes | none | Each item below |
 
-Logo item:
+Logo item (needs either `logo` or `icon`):
 
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
-| `name` | string, min 1 char | yes | none | Client name. Used as the alt text |
-| `logo` | image path | yes | none | An image path. Not an image reference: there is no `alt` or `decorative` field |
+| `name` | string, min 1 char | yes | none | Client or organisation name. Used as the alt text for `logo` and the label for `icon` |
+| `sub` | string, min 1 char | no | none | Optional secondary label shown quietly under `name` in `variant: icons` |
+| `logo` | image path | no | none | An image path. Not an image reference: there is no `alt` or `decorative` field |
+| `icon` | icon name | no | none | A line icon from `src/lib/icons.ts`, shown in place of a third-party logo |
 | `href` | URL | no | none | Link to the client's site (must be a full `https://` URL) |
+| `details` | Markdown | no | none | Opens a popover on click with this text; `href` becomes a "Visit" link inside it |
 
 ```yaml
 - type: logoWall

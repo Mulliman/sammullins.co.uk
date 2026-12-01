@@ -111,7 +111,7 @@ const ogUrl = og ? new URL(og.src, Astro.site).href : undefined;
     <meta name="twitter:site" content="@_SamMullins_" />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
     {/*
       Ticket 703: GoatCounter, self-hosted, only when a site code is configured and only in a build.
       count.js never counts by itself (no_onload); analytics.js counts on the live host only and

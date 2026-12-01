@@ -713,6 +713,29 @@ logo-wall-badges:
         logo: ../../assets/media/badges/umbraco.avif
         details: Details without a link. Press Esc or click outside to close.
 
+logo-wall-icons:
+  title: Icons (line icons with names instead of logos)
+  block:
+    type: logoWall
+    variant: icons
+    heading: Working with clients
+    hint: Select a client to see what I did there.
+    note: Organisations are named solely to describe past agency project work, and listing them does not imply endorsement.
+    logos:
+      - name: Action on Hearing Loss
+        sub: now RNID
+        icon: hearing
+        details: Part of the development team for two rebuilds on Sitecore.
+      - name: RNLI
+        icon: lifeboat
+        details: Main developer on a team maintaining and improving the platform.
+      - name: Channel 4
+        icon: broadcast
+        details: Part of a team that created an internal Umbraco website.
+      - name: Farrow & Ball
+        icon: decorating
+        details: Part of a team that built a custom web application.
+
 section-with-split:
   title: Section holding a split (text beside badges)
   block:

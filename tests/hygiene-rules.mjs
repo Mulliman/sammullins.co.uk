@@ -11,15 +11,29 @@ export const GOOGLE_TRACKING_OR_FONTS = /googletagmanager|google-analytics|gtag\
 export const UIKIT_CLASS = /class="[^"]*\buk-[a-z]/;
 
 /** An inline style attribute on an HTML element (SVG presentation markup is exempt). */
-export const INLINE_STYLE = /<(?!svg|path|g|stop|linearGradient)[a-z][\w-]*\s[^>]*\sstyle="/i;
+export const INLINE_STYLE =
+  /<(?!svg\b|path\b|g\b|stop\b|linearGradient\b)[a-z][\w-]*(?:\s+[^>]*?)?\s+style\s*=\s*["']/i;
 
-/** `set:html` is allowed only with sanitising helpers or trusted build-time assets. */
+/** `set:html` is allowed only with sanitising helpers, escaped JSON-LD, or trusted build-time assets. */
 export const SET_HTML_ALLOWED =
-  /set:html=\{(md\(|mdInline\(|codeFigure\(|logo\}|logoSvg\}|wordmarkSvg\}|footerLogo\}|JSON\.stringify\(|html\}|bodyHtml|leadHtml|textHtml|quoteHtml|captionHtml)/;
+  /set:html=\{(?:(?:md|mdInline|codeFigure)\([^}]*\)|JSON\.stringify\([^}]*\)\.replace\(\/<\/g,\s*['"]\\\\u003c['"]\)|(?:logoSvg|wordmarkSvg|bodyHtml|textHtml|html))\}/;
 
 /** Lines in an .astro file that use set:html without an allowed helper. */
 export const unsafeSetHtml = (source) =>
   source.split('\n').filter((line) => line.includes('set:html') && !SET_HTML_ALLOWED.test(line));
+
+/** Raw HTML tags in Markdown content bodies (Astro renders raw HTML in .md bodies by default). */
+const RAW_HTML_TAG =
+  /(?<![\\\w])<(?:script|iframe|object|embed|style|svg|img|a|div|span|form|input|button|textarea|select|video|audio|source|meta|link|base|details|dialog|table|p|br|hr)\b(?:\s[^>]*)?\/?>/gi;
+
+/** Raw HTML tags found in a Markdown file's body (front matter, fenced code and inline code are excluded). */
+export const rawHtmlInMarkdown = (source) => {
+  const body = source
+    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '')
+    .replace(/^(`{3,}|~{3,})[^\n]*\r?\n[\s\S]*?^\1[ \t]*$/gm, '')
+    .replace(/`[^`\n]+`/g, '');
+  return [...body.matchAll(RAW_HTML_TAG)].map((m) => m[0]);
+};
 
 /** `<img>` tags with no alt attribute (a bare `alt` counts as alt=""). */
 export const imgsWithoutAlt = (html) =>
