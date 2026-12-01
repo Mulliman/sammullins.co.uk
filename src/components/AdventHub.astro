@@ -7,8 +7,8 @@
  * With `until` (YYYY-MM-DD, London) the band hides itself in the browser once that day has passed, so a
  * promotion ends on time even if the site isn't rebuilt. The build leaves it out after that day as well.
  */
-import Wordmark from './Wordmark.astro';
-import { hubForest, FOREST_W, HUB_FOREST_H } from '../lib/advent-scene';
+import { hubForest, FOREST_W, HUB_FOREST_H, HUB_TILE_W } from '../lib/advent-scene';
+import { wordmarkAsset } from '../lib/wordmark';
 import { nextId } from '../lib/ids';
 import type { AdventHubData } from '../lib/content';
 
@@ -21,7 +21,10 @@ interface Props {
 }
 const { hub, until, nested = false } = Astro.props;
 const titleId = nextId('advent-hub');
+const forestId = nextId('hub-forest');
 const trees = hubForest();
+const tiles = Array.from({ length: FOREST_W / HUB_TILE_W }, (_, i) => i * HUB_TILE_W);
+const wordmark = hub.wordmark ? wordmarkAsset(hub.wordmark) : undefined;
 ---
 
 <aside
@@ -36,18 +39,36 @@ const trees = hubForest();
     aria-hidden="true"
     focusable="false"
   >
-    {trees.map((d, i) => (
-      <path class={`advent-hub__pines advent-hub__pines--${i + 1}`} d={d} />
+    <defs>
+      {trees.map((d, i) => (
+        <path id={`${forestId}-${i + 1}`} d={d} />
+      ))}
+    </defs>
+    {trees.map((_, i) => (
+      <g class={`advent-hub__pines advent-hub__pines--${i + 1}`}>
+        {tiles.map((x) => (
+          <use href={`#${forestId}-${i + 1}`} x={x} />
+        ))}
+      </g>
     ))}
   </svg>
   <div class="advent-hub__snow" aria-hidden="true"></div>
 
   <div class="container advent-hub__inner">
     <p class="advent-hub__title" id={titleId}>
-      {hub.wordmark ? (
+      {wordmark ? (
         <>
           <span class="visually-hidden">{hub.title}</span>
-          <Wordmark src={hub.wordmark} class="advent-hub__wordmark" />
+          <img
+            src={wordmark.src}
+            width={wordmark.width}
+            height={wordmark.height}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            class="advent-hub__wordmark"
+          />
         </>
       ) : (
         hub.title
@@ -159,24 +180,12 @@ const trees = hubForest();
     line-height: var(--leading-title);
   }
   /* The wordmark: white letters with pale gold touches, as in the calendar's hero. */
-  .advent-hub__title :global(.advent-hub__wordmark) {
+  .advent-hub__wordmark {
     display: block;
     width: auto;
     max-width: 100%;
     height: 1.4em;
     margin-inline: auto;
-  }
-  .advent-hub__title :global(.wordmark-ink) {
-    fill: var(--color-advent-heading);
-  }
-  .advent-hub__title :global(.wordmark-gold) {
-    fill: var(--color-advent-accent);
-  }
-  .advent-hub__title :global(.wordmark-ink-stop) {
-    stop-color: var(--color-advent-heading);
-  }
-  .advent-hub__title :global(.wordmark-gold-stop) {
-    stop-color: var(--color-advent-accent);
   }
   .advent-hub__text {
     max-width: 32em;

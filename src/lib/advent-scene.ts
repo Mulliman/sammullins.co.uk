@@ -27,9 +27,9 @@ export const pines = (rows: PineRow[], W: number, H: number, rand: () => number)
         [0.56, 1, 0.48],
       ];
       for (const [from, to, scale] of tiers) {
-        const y = base - h * from;
+        const y = Math.round(base - h * from);
         const half = (w * scale) / 2;
-        d += `M${(x - half).toFixed(1)} ${y.toFixed(1)}L${x.toFixed(1)} ${(base - h * to).toFixed(1)}L${(x + half).toFixed(1)} ${y.toFixed(1)}Z`;
+        d += `M${Math.round(x - half)} ${y}L${Math.round(x)} ${Math.round(base - h * to)}L${Math.round(x + half)} ${y}Z`;
       }
     }
     return d + `M0 ${base - 6}H${W}V${H}H0Z`;
@@ -52,17 +52,18 @@ export const forest = () =>
     seeded(1225),
   );
 
-// A shorter forest for the AIdvent hub band: the same trees at half the size, twice as many across, drawn
-// 4000 by 300 so on a wide screen it stays a strip along the bottom rather than filling the band.
+// A shorter forest for the AIdvent hub band: generated as one 1000px tile and repeated four times across
+// FOREST_W with <use> so below-the-fold hubs don't bloat every page's HTML.
 export const HUB_FOREST_H = 300;
+export const HUB_TILE_W = 1000;
 export const hubForest = () =>
   pines(
     [
-      { count: 150, min: 125, max: 180, base: HUB_FOREST_H - 35 },
-      { count: 120, min: 90, max: 135, base: HUB_FOREST_H - 15 },
-      { count: 90, min: 60, max: 100, base: HUB_FOREST_H + 5 },
+      { count: 38, min: 125, max: 180, base: HUB_FOREST_H - 35 },
+      { count: 30, min: 90, max: 135, base: HUB_FOREST_H - 15 },
+      { count: 22, min: 60, max: 100, base: HUB_FOREST_H + 5 },
     ],
-    FOREST_W,
+    HUB_TILE_W,
     HUB_FOREST_H,
     seeded(1225),
   );
