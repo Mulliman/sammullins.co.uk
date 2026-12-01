@@ -19,3 +19,6 @@ Thumbs.db
 
 # PM desk pages (ticket 1004): local only
 .desk/
+
+# Thumbnail renders (ticket 1006): local only; the cover goes in through add-images
+.thumbnails/

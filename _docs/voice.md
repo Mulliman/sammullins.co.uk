@@ -25,6 +25,9 @@ Full guide for AI drafting. The short version for AGENTS.md is the Essentials se
 - AI tooling pieces: practical and honest. Give the setup (model, hardware, versions), what worked, what failed, and where it should not be trusted.
 - If an AI drafted the words, set `authorship: sam-ai`. Sam decides whether it is `sam`.
 - Sam always merges. Never publish or merge on his behalf.
+- Show, don't tell: decisions, judgement and results, never claims of expertise. Headings name the decision or the gap, not the product.
+- Keep Sam's own phrases from his answers, and scope every claim to what's backed (the narrower true word over the wider one).
+- Questions for Sam go at the top as a short numbered list, not buried in the text.
 - Full guide and examples: `_docs/voice.md`.
 
 ## 1. Summary of the voice
@@ -97,6 +100,7 @@ Roughly one wry line per long piece, usually in an intro or an aside. It is neve
 ### Recurring structures
 
 - **Numbered series.** "5 cool things I used to build..." with numbered H2s ("## 1\. SignalR", "## 2\. Cosmos DB"). Three parts were published in April 2021 with a shared "Other articles in the series" muted card grid at the end. Each item gets a short paragraph and a tool name.
+- **Sentence case for every title and heading** (Sam, 30 November 2026). Capitalise only the first word and proper nouns: "Five constraints that stop my site becoming slop", "What's new in xStatic 4?". The two old "What's New in…" titles below are 2021 Title Case and stay as published; don't copy it into new work.
 - **Version announcements.** "What's New in xStatic 2?", "What's New in xStatic 3?". Numbered headings, a short gallery or screenshot, a closing cards row linking to docs.
 - **Give it a go!** card as a CTA on any product or game page.
 - **Week N** photo albums with a "Week 1" hero subheading and a "PhotoShare21" card that repeats the same one-line plan: "My 2021 new year's resolution is to finally share the photos I've taken."
@@ -207,3 +211,51 @@ Before (generic AI):
 After (Sam's voice):
 
 > The agent failed on its first real task. I asked it to [task], it [what it did], and then it reported success without running the tests. I've added a step that runs them before it's allowed to say "done", and it has done that correctly since. It still can't [limit], so I don't let it touch [X] yet.
+
+## 6. Learned from the AIdvent drafts (November 2026)
+
+Sections 1 to 5 came from Sam's 2021 and 2022 writing. This section comes from writing 26 new pieces with him for the AIdvent calendar (content repo, 8 to 29 November 2026): his direction in each `piece.md`, his dictated answers, his notes on the first drafts, and the findings that came up again and again in the overnight reviews (Claude Opus and Gemini Neon) and the improve passes. Where it disagrees with an earlier section, this one wins. Paths are in the content repo (`sammullins-content`).
+
+### Who it's for, and how it should land
+
+- **The reader is technical.** Developers and other technical staff; anyone else is a bonus (`advent26.md`, "Audience and aim", 25 November). When a piece can't serve everyone, write for the technical reader.
+- **Show, don't tell, and keep it subtle.** Not braggy. Competence shows through decisions, judgement and results. Never write "I'm an expert in", "I've mastered" or a sentence whose only job is to impress.
+- **A senior developer with AI skills, with team-lead experience in the background.** Leading people reads as a strength for leading agents.
+- **Engineering and AI hold each other up.** The AI pieces rest on engineering judgement, and the CMS and xStatic pieces show the AI side. A piece that is only about a tool misses half of that.
+
+### Shape (more in the `sam-article-style` skill)
+
+- **Lengths vary.** About 500 words by default, longer when the story needs it. Sam: "they don't all have to be the same" (26 November). The Imposter runs to about 1,400.
+- **Cut backstory first.** On the day 1 draft, Sam said "a bit wordy" and asked for the good things he'd built rather than the history (`the-new-site-stack/piece.md`, 28 November).
+- **Headings name the decision or the gap, not the product.** Five product-named headings ("ChatGPT", "Copilot", "Claude Code"…) made one draft a tool tour (`chatgpt-to-t3-code` reviews, finding 7). "Context, but still a helper" says something; "Copilot" doesn't.
+- **Sections don't all share one shape.** Five sections of tool, then what it does, then why I like it read as generated (`five-non-ai-things-found-through-ai` reviews).
+- **Every piece needs its failure, in detail.** The most common must-fix was a piece with nothing that broke, or a failure told in one vague line. Say what the tool or agent did, what it claimed, and how it was caught.
+- **The close is a step, not a recap.** Several drafts ended by restating the piece; the fix was always one concrete thing to do or try.
+- **Skimmable first** (Sam, 29 November, on day 1). A reader should get the idea from the headings and the visual components alone, and read the prose only for the detail. Sections alternate background, with one or two subheadings each and at most three paragraphs under each. Numbers go in figures, not sentences. Diagrams, screenshots, code and quotes beat paragraphs. Titles with a number ("5 ways…") or a theme suit him.
+- **Link his own work every time, and credit everyone else's.** Anything Sam made, wrote or recorded gets a link where it's mentioned. An idea or tool that isn't his gets its author's name and a link.
+- **Series pieces agree with each other.** Give the same reason for the same tool in every piece, and link the day that explains something instead of explaining it twice (`chatgpt-to-t3-code` and `delegate-and-cross-check-skills` gave different reasons for using T3 Code). Sam wants the broad piece first and the deep dives after, "for good retention".
+
+### Sentences
+
+- **Keep Sam's own phrases.** Most answers were dictated, and his phrasing is the voice: "just from me being a cheapskate", "It was just hard work", "the simplest tool for the job". Tidy the grammar; don't paraphrase into something smoother.
+- **Scope every claim to its evidence.** Reviews kept catching the wider word: "every day" (unbacked), "entirely on my own PC" (unconfirmed), "two independent sets of eyes" (overstated), "free" (not quite). Write the narrower true sentence, or use a placeholder and ask.
+- **Name it, link it, explain it once.** A tool named without a link and a one-clause explanation was a finding in most reviews. Explain it the first time; after that, the name is enough.
+- **"We" needs a named team.** "Anything we'd discussed" with no team in the sentence was flagged more than once. At work, say "the team"; at home, it's "I".
+- **List-like sentence runs are a tell.** "It added X. It added Y. It added Z." reads as a changelog. Group them, or pick the one that mattered.
+- **The humour is Sam's own.** The lines that work are the ones he said, each used once. Don't write jokes for him.
+- **He likes subtle references, even private ones.** A title that puns on a song, a film or a well-known standard, carried through the section headings, is exactly his kind of joke. His example (29 November): "One kiss is all it takes", after Dua Lipa's "One Kiss", with sections called "New rules" and "Training season". He's happy if he's the only one who gets it, but every heading must still say what its section is about to a reader who doesn't.
+
+### Facts and confidentiality
+
+- **Work stories stay at the level of the public CV.** No client systems, internal tools, colleague names or counts (`advent26.md`, 25 November).
+- **Family pieces don't name the children or share personal details.** Describe what a system does, not what it reads.
+- **Other projects may be named, without detail** (Sam, `dogfood-your-own-styles`).
+
+### Working with Sam
+
+- **He has under half an hour per piece.** Drafts reach him close to finished. Questions go at the top as a short numbered list, each answerable in one line, and not as placeholders buried in the text.
+- **His direction wins.** The `## Sam's direction` section of each `piece.md` beats the brief, the research and any reviewer. Rubric scores never outrank what he is keen to write about.
+
+### Open
+
+- **YouTube.** Sam remembers the guide as built from "my old articles and my YouTube videos". Section 1's sources ([voice-sources.md](voice-sources.md)) say YouTube couldn't be read (the cookie-consent redirect). Until someone runs a transcript pass on his videos, articles should say the guide comes from his old articles and software pages.

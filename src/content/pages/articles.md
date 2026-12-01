@@ -26,6 +26,9 @@ blocks:
       from: "articles"
       kind: "note"
       limit: 20
+  # Sam (30 November 2026): the AIdvent calendar, before the archive, until its promoteUntil day.
+  - type: "adventHub"
+    calendar: "aidvent-2026"
   - type: "listing"
     heading: "From the archive"
     variant: "list"

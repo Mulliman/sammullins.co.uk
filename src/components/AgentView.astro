@@ -1,79 +1,90 @@
 ---
 /**
- * Agent view (ticket 901): flips the page into what an LLM sees (the Markdown twin).
- * Shown rendered by default, with a switch to the raw Markdown. The Markdown renderer is
- * loaded only when the view is opened. Without JS it is a plain link to index.md.
+ * Agent view (ticket 901): shows what an LLM gets for this page (the Markdown twin), rendered by default,
+ * with a switch to the raw Markdown. Since 30 November 2026 (Sam) it opens in a large modal over the page
+ * rather than replacing it, so an article can offer it too: any link to `#agent-view` (an intro's `cta`,
+ * or a Markdown link in prose) opens the same dialog. The Markdown renderer is loaded only when it opens.
+ * Without JS the footer shows a plain link to index.md, and `#agent-view` links jump to it.
  */
+import Icon from './Icon.astro';
+
 interface Props {
   href: string;
 }
 const { href } = Astro.props;
 ---
 
-<div class="agent-view">
+<div class="agent-view" id="agent-view">
   <a class="no-js-only" href={href} aria-label="View this page as Markdown (what an agent sees)">
     Markdown
   </a>
-  <button type="button" class="agent-view__toggle js-only" data-agent-toggle data-href={href} aria-pressed="false">
+  <button type="button" class="agent-view__toggle js-only" data-agent-toggle data-href={href} aria-haspopup="dialog">
     <span aria-hidden="true">⌘</span> <span class="agent-view__label">Agent view</span>
   </button>
 </div>
 
-<template id="agent-view-panel">
-  <section class="agent-panel" aria-label="Agent view: this page as Markdown">
-    <div class="container">
-      <div class="agent-panel__bar">
-        <p>
-          <strong>Agent view.</strong> This is the Markdown an AI agent gets for this page (<code>index.md</code>).
-        </p>
-        <div class="agent-panel__actions">
-          <div class="agent-panel__modes" role="group" aria-label="Display">
-            <button type="button" data-agent-mode="rendered" aria-pressed="true">
-              Rendered
-            </button>
-            <button type="button" data-agent-mode="raw" aria-pressed="false">
-              Markdown
-            </button>
-          </div>
-          <button type="button" data-agent-copy>
-            Copy
-          </button>
-          <a data-agent-raw href={href}>
-            Open raw
-          </a>
-          <button type="button" data-agent-close>
-            Back to human view
-          </button>
-        </div>
-      </div>
-      <div class="agent-panel__doc" tabindex="-1">
-        <dl class="agent-panel__meta" hidden></dl>
-        <div class="agent-panel__rendered"></div>
-        <pre class="agent-panel__md" hidden><code></code></pre>
-      </div>
-      <p class="agent-panel__status visually-hidden" aria-live="polite"></p>
+<dialog class="agent-panel" closedby="any" aria-labelledby="agent-panel-title">
+  <div class="agent-panel__bar">
+    <div class="agent-panel__intro">
+      <h2 class="agent-panel__title" id="agent-panel-title">
+        Agent view
+      </h2>
+      <p class="agent-panel__lead">
+        The Markdown an AI agent gets for this page, from <code>index.md</code>.
+      </p>
     </div>
-  </section>
-</template>
+    <form method="dialog" class="agent-panel__close-form">
+      <button class="agent-panel__close" type="submit">
+        <span class="visually-hidden">Close</span>
+        <span aria-hidden="true">×</span>
+      </button>
+    </form>
+    <div class="agent-panel__actions">
+      <div class="agent-panel__modes" role="group" aria-label="Display">
+        <button type="button" data-agent-mode="rendered" aria-pressed="true">
+          Rendered
+        </button>
+        <button type="button" data-agent-mode="raw" aria-pressed="false">
+          Markdown
+        </button>
+      </div>
+      <button type="button" class="agent-panel__action" data-agent-copy title="Copy the Markdown">
+        <span class="agent-panel__action-label">Copy</span>
+        <Icon name="copy" />
+      </button>
+      <a class="agent-panel__action" data-agent-raw href={href} title="Open the raw Markdown">
+        <span class="agent-panel__action-label">Open raw</span>
+        <Icon name="external" />
+      </a>
+    </div>
+  </div>
+  <div class="agent-panel__doc" tabindex="-1">
+    <dl class="agent-panel__meta" hidden></dl>
+    <div class="agent-panel__rendered"></div>
+    <pre class="agent-panel__md" hidden><code></code></pre>
+  </div>
+  <p class="agent-panel__status visually-hidden" aria-live="polite"></p>
+</dialog>
 
 <script>
   const btn = document.querySelector<HTMLButtonElement>('[data-agent-toggle]');
-  const main = document.getElementById('content');
-  let panel: HTMLElement | null = null;
+  const panel = document.querySelector<HTMLDialogElement>('dialog.agent-panel');
+  let loaded: Promise<void> | null = null;
+  let text = '';
 
   const escapeHtml = (s: string) =>
     s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   /** Splits simple `key: value` YAML front matter from the body. */
-  function splitFrontMatter(text: string): { meta: [string, string][]; body: string } {
-    const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-    if (!m) return { meta: [], body: text };
+  function splitFrontMatter(md: string): { meta: [string, string][]; body: string } {
+    const m = md.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+    if (!m) return { meta: [], body: md };
     const meta = m[1]!
       .split(/\r?\n/)
       .map((line) => line.match(/^([\w-]+):\s*(.*)$/))
       .filter((x): x is RegExpMatchArray => x !== null)
       .map((x) => [x[1]!, x[2]!.replace(/^"(.*)"$/, '$1')] as [string, string]);
-    return { meta, body: text.slice(m[0].length) };
+    return { meta, body: md.slice(m[0].length) };
   }
 
   /** Renders the twin's Markdown. Raw HTML is escaped (as on the server); images become labelled
@@ -83,11 +94,11 @@ const { href } = Astro.props;
     const marked = new Marked({
       gfm: true,
       renderer: {
-        html({ text }) {
-          return escapeHtml(text);
+        html({ text: html }) {
+          return escapeHtml(html);
         },
-        image({ href, text }) {
-          return `<a class="agent-img" href="${escapeHtml(href)}">Image: ${escapeHtml(text || 'no alt text')}</a>`;
+        image({ href, text: alt }) {
+          return `<a class="agent-img" href="${escapeHtml(href)}">Image: ${escapeHtml(alt || 'no alt text')}</a>`;
         },
       },
     });
@@ -96,23 +107,20 @@ const { href } = Astro.props;
 
   function setMode(mode: 'rendered' | 'raw') {
     if (!panel) return;
+    const dl = panel.querySelector<HTMLElement>('.agent-panel__meta')!;
     panel.querySelector<HTMLElement>('.agent-panel__rendered')!.hidden = mode !== 'rendered';
-    panel.querySelector<HTMLElement>('.agent-panel__meta')!.hidden =
-      mode !== 'rendered' || !panel.querySelector('.agent-panel__meta')!.childElementCount;
+    dl.hidden = mode !== 'rendered' || !dl.childElementCount;
     panel.querySelector<HTMLElement>('.agent-panel__md')!.hidden = mode !== 'raw';
     panel.querySelectorAll<HTMLButtonElement>('[data-agent-mode]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.agentMode === mode));
     });
   }
 
-  async function open() {
-    if (!btn || !main) return;
-    const href = btn.dataset.href!;
-    const res = await fetch(href);
-    const text = res.ok ? await res.text() : 'Could not load the Markdown version.';
-    const tpl = document.getElementById('agent-view-panel') as HTMLTemplateElement;
-    panel = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
-
+  /** Fetches and renders the twin once; later opens reuse it. */
+  async function load() {
+    if (!panel || !btn) return;
+    const res = await fetch(btn.dataset.href!).catch(() => null);
+    text = res?.ok ? await res.text() : 'Could not load the Markdown version.';
     panel.querySelector('.agent-panel__md code')!.textContent = text;
     const { meta, body } = splitFrontMatter(text);
     const dl = panel.querySelector('.agent-panel__meta')!;
@@ -123,47 +131,61 @@ const { href } = Astro.props;
       dd.textContent = v;
       dl.append(dt, dd);
     }
+    const rendered = panel.querySelector('.agent-panel__rendered')!;
     try {
-      panel.querySelector('.agent-panel__rendered')!.innerHTML = await render(body);
+      rendered.innerHTML = await render(body);
     } catch {
       // Renderer failed to load (offline?): fall back to the raw Markdown.
-      panel.querySelector('.agent-panel__rendered')!.textContent = '';
+      rendered.textContent = '';
     }
+    setMode(rendered.childElementCount ? 'rendered' : 'raw');
+  }
 
-    panel.querySelector<HTMLAnchorElement>('[data-agent-raw]')!.href = href;
-    panel.querySelector('[data-agent-close]')!.addEventListener('click', close);
+  async function open() {
+    if (!panel) return;
+    loaded ??= load();
+    await loaded;
+    if (panel.open) return;
+    panel.showModal();
+    panel.querySelector<HTMLElement>('.agent-panel__doc')!.focus();
+  }
+
+  if (panel) {
+    // Out of the footer, so the dialog takes the page's colours rather than the footer's inverse ones.
+    document.body.append(panel);
     panel
       .querySelectorAll<HTMLButtonElement>('[data-agent-mode]')
       .forEach((b) => b.addEventListener('click', () => setMode(b.dataset.agentMode === 'raw' ? 'raw' : 'rendered')));
     panel.querySelector('[data-agent-copy]')!.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(text);
-        panel!.querySelector('.agent-panel__status')!.textContent = 'Markdown copied to clipboard';
+        panel.querySelector('.agent-panel__status')!.textContent = 'Markdown copied to clipboard';
       } catch {
         // Clipboard blocked: the Markdown view is still there to copy by hand.
       }
     });
-
-    main.querySelectorAll<HTMLElement>(':scope > *').forEach((el) => (el.hidden = true));
-    main.prepend(panel);
-    setMode(panel.querySelector('.agent-panel__rendered')!.childElementCount ? 'rendered' : 'raw');
-    document.documentElement.classList.add('agent-mode');
-    btn.setAttribute('aria-pressed', 'true');
-    panel.querySelector<HTMLElement>('.agent-panel__doc')!.focus();
-    window.scrollTo({ top: 0 });
+    // Light dismiss where <dialog closedby> is missing (Safari): close on a press and release outside the box.
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const outside = (e: PointerEvent) => {
+        const r = panel.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      panel.addEventListener('pointerdown', (e) => (pressedOutside = outside(e)));
+      panel.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e)) panel.close();
+      });
+    }
   }
 
-  function close() {
-    if (!main || !btn) return;
-    panel?.remove();
-    panel = null;
-    main.querySelectorAll<HTMLElement>(':scope > *').forEach((el) => (el.hidden = false));
-    document.documentElement.classList.remove('agent-mode');
-    btn.setAttribute('aria-pressed', 'false');
-    btn.focus();
-  }
-
-  btn?.addEventListener('click', () => (panel ? close() : open()));
+  btn?.addEventListener('click', () => void open());
+  // Anything on the page that links to #agent-view (a button in an article, say) opens it too.
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element | null)?.closest?.('a[href="#agent-view"]');
+    if (!link || !panel) return;
+    e.preventDefault();
+    void open();
+  });
 </script>
 
 <style>
@@ -187,69 +209,178 @@ const { href } = Astro.props;
     cursor: pointer;
     transition: border-color var(--dur) var(--ease);
   }
-  /* Ticket 210: a hairline like the other footer controls; the orange is kept for the pressed state. */
+  /* Ticket 210: a hairline like the other footer controls. */
   .agent-view__toggle:hover {
     border-color: var(--color-border-strong);
   }
-  .agent-view__toggle[aria-pressed='true'] {
-    background: var(--brand-orange);
-    color: var(--color-on-brand);
-  }
-  :global(.agent-panel) {
-    padding-block: var(--space-l);
+
+  /* The dialog: large, over the page, with the page dimmed behind it. */
+  .agent-panel {
+    inset: 0;
+    width: min(60rem, calc(100vw - 2 * var(--gutter)));
+    height: min(52rem, calc(100dvh - 2 * var(--gutter)));
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--radius-m) * 2);
+    overflow: hidden;
     background: var(--color-bg-muted);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card);
+    text-align: left;
   }
-  :global(.agent-panel__bar) {
+  .agent-panel[open] {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+  }
+  .agent-panel::backdrop {
+    background: var(--color-backdrop);
+  }
+  :global(html:has(.agent-panel[open])) {
+    overflow: hidden;
+  }
+  /* The header: a title and a line under it on the left, the close button top right (as the calendar's
+     dialogs have), then the display switch and the actions as quiet pills. */
+  .agent-panel__bar {
+    flex: none;
+    position: relative;
+    display: grid;
     gap: var(--space-s);
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--space-s);
+    padding: var(--space-m) var(--space-m) var(--space-s);
   }
-  :global(.agent-panel__actions) {
+  .agent-panel__intro {
+    padding-right: var(--space-xl);
+  }
+  .agent-panel__title {
+    margin: 0;
+    font-size: var(--step-2);
+    color: var(--color-text-strong);
+  }
+  .agent-panel__lead {
+    margin: var(--space-3xs) 0 0;
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+  .agent-panel__close-form {
+    position: absolute;
+    inset: var(--space-s) var(--space-s) auto auto;
+    margin: 0;
+  }
+  .agent-panel__close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text-strong);
+    font-size: var(--step-1);
+    line-height: var(--leading-hero);
+    box-shadow: var(--shadow-card-rest);
+    cursor: pointer;
+  }
+  .agent-panel__close:hover {
+    background: var(--color-bg);
+  }
+  .agent-panel__actions {
     display: flex;
-    gap: var(--space-2xs);
     flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
   }
-  :global(.agent-panel__modes) {
+  .agent-panel__modes {
     display: inline-flex;
-    margin-right: var(--space-xs);
+    padding: var(--space-3xs);
+    margin-right: auto;
+    border-radius: 999px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card-rest);
   }
-  :global(.agent-panel__actions button),
-  :global(.agent-panel__actions a) {
+  .agent-panel__actions button,
+  .agent-panel__actions a {
     font: inherit;
     font-size: var(--step--1);
-    padding: var(--space-3xs) var(--space-xs);
-    border: 1px solid var(--color-border);
-    background: var(--color-bg);
+    min-height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--space-s);
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
     color: var(--color-text);
-    border-radius: var(--radius);
     cursor: pointer;
     text-decoration: none;
+    transition: background-color var(--dur) var(--ease);
   }
-  :global(.agent-panel__modes button) {
-    border-radius: 0;
+  .agent-panel__actions > button:hover,
+  .agent-panel__actions > a:hover,
+  .agent-panel__modes button[aria-pressed='false']:hover {
+    background: var(--color-surface);
   }
-  :global(.agent-panel__modes button + button) {
-    border-left: 0;
+  /* Copy and Open raw: a word with an icon after it, and on a phone just the icon (the word stays for screen
+     readers), so the display switch and both actions fit on one line. */
+  .agent-panel__action {
+    gap: var(--space-3xs);
   }
-  :global(.agent-panel__modes button[aria-pressed='true']) {
-    background: var(--color-heading);
-    border-color: var(--color-heading);
+  .agent-panel__action :global(.icon) {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  @media (max-width: 39.99rem) {
+    .agent-panel__actions {
+      flex-wrap: nowrap;
+      gap: var(--space-3xs);
+    }
+    .agent-panel__modes button {
+      padding: 0 var(--space-xs);
+    }
+    .agent-panel__actions .agent-panel__action {
+      justify-content: center;
+      width: 2.25rem;
+      padding: 0;
+    }
+    .agent-panel__action-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  .agent-panel__modes button[aria-pressed='true'] {
+    background: var(--color-text-strong);
     color: var(--color-bg);
   }
 
-  /* The document: a plain, left-aligned reading view, deliberately unlike the designed page. */
-  :global(.agent-panel__doc) {
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
+  /* The document: a plain, left-aligned reading view, deliberately unlike the designed page. A card that
+     scrolls inside the dialog, under the header. */
+  .agent-panel__doc {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    margin: 0 var(--space-s) var(--space-s);
+    border-radius: var(--radius-m);
+    background: var(--color-surface);
     padding: var(--space-m) var(--space-l);
-    max-width: 52rem;
-    margin-inline: auto;
   }
-  :global(.agent-panel__meta) {
+  .agent-panel__doc:focus {
+    outline: none;
+  }
+  @media (max-width: 39.99rem) {
+    .agent-panel__bar {
+      padding: var(--space-s);
+    }
+    .agent-panel__doc {
+      margin: 0 var(--space-2xs) var(--space-2xs);
+      padding: var(--space-s);
+    }
+  }
+  .agent-panel__meta {
     display: grid;
     grid-template-columns: max-content 1fr;
     gap: var(--space-3xs) var(--space-s);
@@ -260,20 +391,20 @@ const { href } = Astro.props;
     font-size: var(--step--1);
     color: var(--color-text-muted);
   }
-  :global(.agent-panel__meta dt) {
+  .agent-panel__meta :global(dt) {
     font-weight: 700;
   }
-  :global(.agent-panel__meta dd) {
+  .agent-panel__meta :global(dd) {
     margin: 0;
     overflow-wrap: anywhere;
   }
-  :global(.agent-panel__rendered) {
+  .agent-panel__rendered {
     overflow-wrap: anywhere;
   }
-  :global(.agent-panel__rendered > * + *) {
+  .agent-panel__rendered :global(> * + *) {
     margin-top: 0.9em;
   }
-  :global(.agent-panel__rendered :is(h1, h2, h3, h4)) {
+  .agent-panel__rendered :global(:is(h1, h2, h3, h4)) {
     font-family: var(--font-display);
     font-weight: 700;
     text-transform: none;
@@ -282,33 +413,33 @@ const { href } = Astro.props;
     line-height: var(--leading-heading);
     margin-top: 1.4em;
   }
-  :global(.agent-panel__rendered h1) {
+  .agent-panel__rendered :global(h1) {
     font-size: var(--step-3);
     margin-top: 0;
   }
-  :global(.agent-panel__rendered h2) {
+  .agent-panel__rendered :global(h2) {
     font-size: var(--step-2);
     padding-bottom: 0.2em;
     border-bottom: 1px solid var(--color-border);
   }
-  :global(.agent-panel__rendered h3) {
+  .agent-panel__rendered :global(h3) {
     font-size: var(--step-1);
   }
-  :global(.agent-panel__rendered :is(ul, ol)) {
+  .agent-panel__rendered :global(:is(ul, ol)) {
     padding-left: 1.4em;
   }
-  :global(.agent-panel__rendered li + li) {
+  .agent-panel__rendered :global(li + li) {
     margin-top: 0.3em;
   }
-  :global(.agent-panel__rendered pre) {
+  .agent-panel__rendered :global(pre) {
     white-space: pre-wrap;
   }
-  :global(.agent-panel__rendered blockquote) {
+  .agent-panel__rendered :global(blockquote) {
     border-left: 4px solid var(--color-border);
     padding-left: var(--space-s);
     color: var(--color-text-muted);
   }
-  :global(.agent-img) {
+  .agent-panel__rendered :global(.agent-img) {
     display: inline-block;
     font-family: var(--font-mono);
     font-size: var(--step--1);
@@ -317,7 +448,7 @@ const { href } = Astro.props;
     border-radius: var(--radius);
     text-decoration: none;
   }
-  :global(.agent-panel__md) {
+  .agent-panel__md {
     font-family: var(--font-mono);
     font-size: var(--step--1);
     white-space: pre-wrap;

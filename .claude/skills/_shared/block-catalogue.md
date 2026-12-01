@@ -7,7 +7,7 @@
 
 # Block catalogue
 
-Every page body is a list of blocks in front matter under `blocks:`. Each block has a `type` and the fields below. 23 types. Field reference and gotchas: [`_docs/content-model.md`](../../../_docs/content-model.md).
+Every page body is a list of blocks in front matter under `blocks:`. Each block has a `type` and the fields below. 24 types. Field reference and gotchas: [`_docs/content-model.md`](../../../_docs/content-model.md).
 
 Field types are as written in the Zod schema. "optional" means the key may be left out. A "default" is what the site uses when the key is left out.
 
@@ -44,7 +44,7 @@ limit: positive integer (optional)
 | type | fields |
 |---|---|
 | `hero` | `variant`, `heading`, `subheading`, `image`, `logo`, `align`, `ctas`, `mark` |
-| `intro` | `heading`, `lead`, `cta`, `secondaryCta`, `moreCtas`, `align`, `variant`, `surface` |
+| `intro` | `heading`, `lead`, `cta`, `secondaryCta`, `moreCtas`, `align`, `variant`, `number`, `surface` |
 | `prose` | `markdown`, `lead`, `align`, `surface` |
 | `body` | `surface` |
 | `callout` | `tone`, `title`, `body` |
@@ -54,15 +54,16 @@ limit: positive integer (optional)
 | `listing` | `heading`, `variant`, `surface` |
 | `logoWall` | `heading`, `variant`, `hint`, `surface`, `logos` |
 | `quote` | `variant`, `text`, `attribution`, `source` |
-| `code` | `lang`, `code`, `filename` |
-| `nextPrev` | `prev`, `next` |
+| `code` | `lang`, `code`, `filename`, `excerpt`, `source` |
+| `nextPrev` | `prev`, `next`, `hub` |
 | `timeline` | `heading`, `surface`, `items` |
 | `embed` | `provider`, `id`, `title`, `poster` |
 | `steps` | `heading`, `items` |
 | `figures` | `heading`, `variant`, `align`, `surface`, `items` |
-| `indexList` | `heading`, `variant`, `surface`, `items` |
+| `indexList` | `heading`, `variant`, `width`, `size`, `surface`, `items` |
 | `statement` | `heading`, `variant`, `align`, `surface`, `lines` |
-| `adventCalendar` | `heading`, `subheading`, `wordmark`, `hero`, `calendar`, `start`, `doors` |
+| `adventCalendar` | `heading`, `subheading`, `wordmark`, `hero`, `calendar`, `start`, `doors`, `promoteUntil` |
+| `adventHub` | `calendar` |
 | `split` | `ratio`, `reverseOnMobile`, `sticky`, `narrow`, `columns` |
 | `disclosure` | `summary`, `badges`, `status`, `open`, `blocks` |
 | `section` | `surface`, `spacing`, `blocks` |
@@ -91,6 +92,7 @@ limit: positive integer (optional)
 | `moreCtas` | list of cta (max 2) | no |  |
 | `align` | center \| left | no | `'center'` |
 | `variant` | default \| editorial | no | `'default'` |
+| `number` | number (min 1) (max 99) | no |  |
 | `surface` | default \| muted \| inverse | no | `'muted'` |
 
 ## `prose`
@@ -181,13 +183,16 @@ limit: positive integer (optional)
 | `lang` | string | no | `'text'` |
 | `code` | string | yes |  |
 | `filename` | string | no |  |
+| `excerpt` | boolean | no |  |
+| `source` | url | no |  |
 
 ## `nextPrev`
 
 | field | type | required | default |
 |---|---|---|---|
-| `prev` | z.object({ title: string, href: string }) | no |  |
-| `next` | z.object({ title: string, href: string }) | no |  |
+| `prev` | seriesLink | no |  |
+| `next` | seriesLink | no |  |
+| `hub` | z.object({ title: string, text: string, href: string, cta: string }) | no |  |
 
 ## `timeline`
 
@@ -229,6 +234,8 @@ limit: positive integer (optional)
 |---|---|---|---|
 | `heading` | string | no |  |
 | `variant` | ruled \| numbered \| columns | no | `'columns'` |
+| `width` | normal \| narrow | no | `'normal'` |
+| `size` | default \| small | no | `'default'` |
 | `surface` | default \| muted \| inverse | no | `'default'` |
 | `items` | z .array(z.object({ title: string, icon: z.enum(iconNames), meta: z.array(string (min 1)), text: string (min 1), }),)  (min 1) | no |  |
 
@@ -253,6 +260,13 @@ limit: positive integer (optional)
 | `calendar` | string.regex(/^[a-z0-9-]+$/) | yes |  |
 | `start` | date | yes |  |
 | `doors` | number (min 1) (max 31) | no | `24` |
+| `promoteUntil` | date | no |  |
+
+## `adventHub`
+
+| field | type | required | default |
+|---|---|---|---|
+| `calendar` | string.regex(/^[a-z0-9-]+$/) | yes |  |
 
 ## `split`
 

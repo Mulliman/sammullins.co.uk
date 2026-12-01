@@ -11,7 +11,8 @@ A note is an article with `kind: note`. It lives in the same collection and URL 
 
 - Schema and every field: `_docs/content-model.md`.
 - Block fields and examples, generated from the schema: `../_shared/block-catalogue.md`.
-- Voice: `_docs/voice.md` (if missing, say so in the PR body and use the Voice section of `AGENTS.md`).
+- Voice: the `sam-voice` skill, which reads `_docs/voice.md` (if the guide is missing, say so in the PR body and use the Voice section of `AGENTS.md`).
+- Shape and figures: the `sam-article-style` skill (its note length). The cover, if the note has one: `sam-thumbnail`.
 - Example structure: `/style-guide/page-structures/#note` (block order and front matter), with the example file `src/content/articles/page-structure-example-note.md`.
 
 ## Preconditions
@@ -24,7 +25,7 @@ A note is an article with `kind: note`. It lives in the same collection and URL 
 
 - Front matter has `kind: note`. Everything else in the front matter is the same, including `date` (required for articles and notes).
 - Length is 300 to 800 words in the Markdown body. If the material supports more, say so in the PR and suggest `new-article`; do not pad.
-- No `hero` block is required. Start the blocks with `body`, or use a simple `intro` if Sam wants a heading and lead. `body` is still needed so the Markdown renders.
+- No `hero` block is required; a note gets the muted article header by itself. Either keep it to one `body` block of Markdown, or use one or two `section` blocks as in `sam-article-style` when the note has a figure or screenshot to show.
 - Keep the `cards` block optional. Add it only for related items.
 
 ## Procedure

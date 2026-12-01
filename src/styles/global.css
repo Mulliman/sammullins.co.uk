@@ -805,6 +805,36 @@
     white-space: pre;
     line-height: var(--leading-code);
   }
+  /* Ticket 1505: an excerpt, or a link to the whole file, sits in a foot that mirrors the top bar. */
+  .code--foot pre {
+    border-radius: 0;
+  }
+  .code__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3xs) var(--space-s);
+    padding: var(--space-3xs) var(--space-s);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    background: var(--color-code-bg);
+    border: 1px solid var(--color-border);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-m) var(--radius-m);
+  }
+  .code__excerpt {
+    font-style: italic;
+  }
+  .code__more {
+    display: block;
+    text-align: center;
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
+  }
+  .code__source {
+    margin-inline-start: auto;
+  }
   .code pre code {
     font-family: var(--font-mono);
     font-size: inherit;

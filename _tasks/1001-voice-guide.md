@@ -27,3 +27,7 @@ AI-drafted content should still sound like Sam (decisions: *Voice*).
 
 - [ ] Sam reads it and confirms it sounds like him.
 - [ ] A blind test: an AI-drafted paragraph using the guide, which Sam judges "close enough to edit, not rewrite".
+
+## Update (29 November 2026)
+
+Section 6 of `voice.md`, "Learned from the AIdvent drafts", adds what writing 26 pieces with Sam showed: his direction, his dictated answers, his notes on the first drafts, and the findings that kept coming up in the reviews. Three of those lines went into the Essentials and the AGENTS.md Voice section. YouTube is still unread (see section 6, "Open"). The acceptance criteria above are unchanged; both still need Sam.

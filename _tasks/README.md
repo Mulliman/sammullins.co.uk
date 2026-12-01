@@ -110,6 +110,7 @@ The whole rebuild of sammullins.co.uk, specified as tickets. Decisions behind th
 | [1101](1101-docs.md) | README, ARCHITECTURE, SECURITY, CONTRIBUTING, licences | p0 | M | agent | 001 |
 | [1004](1004-skill-pm-pass.md) | Skill: pm-pass (what needs Sam, as a desk page) | p1 | M | agent | 004 |
 | [1005](1005-desk-page-gaps.md) | Blocks the PM desk page needed and the site lacks | p2 | M | agent | 1004 |
+| [1006](1006-content-skills.md) | Skills: sam-voice, sam-article-style, sam-thumbnail | p1 | M | agent | 1001, 1002 |
 | [1201](1201-launch-content-gate.md) | Launch content gate (new content series) | p0 | – | sam | 1002 |
 | [1202](1202-bluesky-domain-handle.md) | Bluesky domain handle | p2 | S | pair | 701 |
 | [1203](1203-prelaunch-review.md) | Pre-launch review on preview | p0 | S | sam | all p0 |
@@ -137,6 +138,8 @@ The whole rebuild of sammullins.co.uk, specified as tickets. Decisions behind th
 | [1501](1501-advent-calendar-block.md) | Advent calendar block: doors that open into the day's outline | p0 | M | agent | |
 | [1502](1502-aidvent-calendar-page.md) | AIdvent calendar page and day 1 | p0 | S | agent | 1501 |
 | [1504](1504-advent-door-shapes.md) | Advent doors without a cover show varied Christmas shapes | p1 | S | agent | 1501 |
+| [1503](1503-article-chrome.md) | Article chrome: a dark header, AIdvent day links with the calendar between them, honest reading time | p0 | S | agent | 1501 |
+| [1505](1505-code-excerpts.md) | Code excerpts: say when a snippet is part of a bigger file, and link to the whole file | p1 | XS | agent | |
 
 ## Suggested order
 

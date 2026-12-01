@@ -3,7 +3,7 @@
  */
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
-import { containsBlock, runQuery, urlFor, type AnyEntry, type Block } from './content';
+import { adventHubFor, containsBlock, hubIsLive, runQuery, urlFor, type AnyEntry, type Block } from './content';
 import { lastChanged } from './git';
 
 const SITE = 'https://www.sammullins.co.uk';
@@ -33,7 +33,7 @@ async function blockToMd(b: Block, entry: AnyEntry): Promise<string> {
     case 'hero':
       return [`# ${b.heading}`, b.subheading].filter(Boolean).join('\n\n');
     case 'intro':
-      return [b.heading && `## ${b.heading}`, b.lead].filter(Boolean).join('\n\n');
+      return [b.heading && `## ${b.number ? `${b.number}. ` : ''}${b.heading}`, b.lead].filter(Boolean).join('\n\n');
     case 'prose':
       return b.markdown;
     case 'body':
@@ -73,11 +73,18 @@ async function blockToMd(b: Block, entry: AnyEntry): Promise<string> {
     case 'quote':
       return `> ${b.text.replace(/\n/g, '\n> ')}${b.attribution ? `\n>\n> — ${b.attribution}` : ''}`;
     case 'code':
-      return `\`\`\`${b.lang}\n${b.code}\n\`\`\``;
+      return [
+        `\`\`\`${b.lang}\n${b.code}\n\`\`\``,
+        (b.excerpt || b.source) &&
+          `${b.excerpt ? `An excerpt${b.filename ? ` of ${b.filename}` : ''}.` : ''}${b.source ? `${b.excerpt ? ' ' : ''}Full file: ${b.source}` : ''}`,
+      ]
+        .filter(Boolean)
+        .join('\n\n');
     case 'nextPrev':
       return [
-        b.prev && `Previous: [${b.prev.title}](${abs(b.prev.href)})`,
-        b.next && `Next: [${b.next.title}](${abs(b.next.href)})`,
+        b.prev && `${b.prev.label ?? 'Previous'}: [${b.prev.title}](${abs(b.prev.href)})`,
+        b.hub && `Series: [${b.hub.title}](${abs(b.hub.href)})`,
+        b.next && `${b.next.label ?? 'Next'}: [${b.next.title}](${abs(b.next.href)})`,
       ]
         .filter(Boolean)
         .join('\n');
@@ -146,6 +153,12 @@ async function blockToMd(b: Block, entry: AnyEntry): Promise<string> {
       ]
         .filter(Boolean)
         .join('\n');
+    }
+    case 'adventHub': {
+      const found = await adventHubFor(b.calendar);
+      if (!found || !hubIsLive(found.hub)) return '';
+      const { hub } = found;
+      return [`**${hub.title}**`, hub.text, `[${hub.cta}](${abs(hub.href)})`].filter(Boolean).join('\n\n');
     }
     case 'disclosure': {
       const tags = [b.status === 'done' ? 'Done' : '', ...(b.badges ?? []).map((x) => x.label)].filter(Boolean);

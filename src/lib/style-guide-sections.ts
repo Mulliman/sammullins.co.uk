@@ -36,8 +36,8 @@ export const componentGroups: ComponentGroup[] = [
     slug: 'cards-and-lists',
     title: 'Cards and lists',
     summary:
-      'Cards, article listings, icon columns and rows, timelines, previous and next links, and the advent calendar.',
-    types: ['cards', 'listing', 'indexList', 'timeline', 'nextPrev', 'adventCalendar'],
+      'Cards, article listings, icon columns and rows, timelines, previous and next links, and the advent calendar and its hub.',
+    types: ['cards', 'listing', 'indexList', 'timeline', 'nextPrev', 'adventCalendar', 'adventHub'],
   },
   {
     slug: 'figures-and-logos',

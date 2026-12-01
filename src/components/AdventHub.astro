@@ -1,0 +1,206 @@
+---
+/**
+ * An advent calendar's hub band: a strip of the calendar's night scene (black sky, pine forest, falling snow
+ * and the wordmark), with the calendar's line and a button to open it. It ends each day's article (after the
+ * days either side), ends every other article while the calendar is promoted, and is the `adventHub` block.
+ *
+ * With `until` (YYYY-MM-DD, London) the band hides itself in the browser once that day has passed, so a
+ * promotion ends on time even if the site isn't rebuilt. The build leaves it out after that day as well.
+ */
+import Wordmark from './Wordmark.astro';
+import { hubForest, FOREST_W, HUB_FOREST_H } from '../lib/advent-scene';
+import { nextId } from '../lib/ids';
+import type { AdventHubData } from '../lib/content';
+
+interface Props {
+  hub: AdventHubData;
+  /** Hide the band after this day (YYYY-MM-DD, London time). */
+  until?: string | undefined;
+  /** Inside a section or split column: a rounded panel rather than a full-width band. */
+  nested?: boolean;
+}
+const { hub, until, nested = false } = Astro.props;
+const titleId = nextId('advent-hub');
+const trees = hubForest();
+---
+
+<aside
+  class:list={['advent-hub', { 'advent-hub--nested': nested }]}
+  aria-labelledby={titleId}
+  data-advent-until={until}
+>
+  <svg
+    class="advent-hub__forest"
+    viewBox={`0 0 ${FOREST_W} ${HUB_FOREST_H}`}
+    preserveAspectRatio="xMidYMax slice"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {trees.map((d, i) => (
+      <path class={`advent-hub__pines advent-hub__pines--${i + 1}`} d={d} />
+    ))}
+  </svg>
+  <div class="advent-hub__snow" aria-hidden="true"></div>
+
+  <div class="container advent-hub__inner">
+    <p class="advent-hub__title" id={titleId}>
+      {hub.wordmark ? (
+        <>
+          <span class="visually-hidden">{hub.title}</span>
+          <Wordmark src={hub.wordmark} class="advent-hub__wordmark" />
+        </>
+      ) : (
+        hub.title
+      )}
+    </p>
+    {hub.text && <p class="advent-hub__text">{hub.text}</p>}
+    <a class="button advent-hub__button" href={hub.href}>
+      {hub.cta}
+    </a>
+  </div>
+</aside>
+
+<script>
+  // A promotion's last day has passed: take the band away (the next build leaves it out too).
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+  for (const band of document.querySelectorAll<HTMLElement>('[data-advent-until]')) {
+    if (today > band.dataset.adventUntil!) band.hidden = true;
+  }
+</script>
+
+<style>
+  /* The calendar's scene, cut down to a band: a shorter forest along the bottom, and even space above and
+     below the words. */
+  .advent-hub {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding-block: var(--space-l);
+    background: var(--color-advent-sky);
+    color: var(--color-advent-heading);
+    text-align: center;
+  }
+  .advent-hub--nested {
+    border-radius: calc(var(--radius-m) * 2);
+  }
+  .advent-hub__forest {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -2;
+    width: 100%;
+    height: clamp(6rem, 7.5vw, 50%);
+    overflow: visible;
+  }
+  .advent-hub__pines--1 {
+    fill: var(--color-advent-pine-1);
+  }
+  .advent-hub__pines--2 {
+    fill: var(--color-advent-pine-2);
+  }
+  .advent-hub__pines--3 {
+    fill: var(--color-advent-pine-3);
+  }
+
+  /* Snow, as on the calendar: two tiled layers slid down by one tile so the loop is seamless. */
+  .advent-hub__snow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .advent-hub__snow::before,
+  .advent-hub__snow::after {
+    content: '';
+    position: absolute;
+    inset: -18rem 0 0;
+    background-image:
+      radial-gradient(circle at 12% 20%, var(--color-advent-snow) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 58% 45%, var(--color-advent-snow) 0 1px, transparent 2px),
+      radial-gradient(circle at 83% 80%, var(--color-advent-snow) 0 2px, transparent 3px),
+      radial-gradient(circle at 35% 70%, var(--color-advent-snow) 0 1px, transparent 2px);
+    background-size: 9rem 9rem;
+  }
+  .advent-hub__snow::after {
+    background-image:
+      radial-gradient(circle at 30% 30%, var(--color-advent-snow) 0 2.5px, transparent 3.5px),
+      radial-gradient(circle at 75% 65%, var(--color-advent-snow) 0 2px, transparent 3px);
+    background-size: 18rem 18rem;
+    opacity: 0.8;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .advent-hub__snow::before {
+      animation: advent-hub-snow 26s linear infinite;
+    }
+    .advent-hub__snow::after {
+      animation: advent-hub-snow 14s linear infinite;
+    }
+  }
+  @keyframes advent-hub-snow {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 18rem;
+    }
+  }
+
+  .advent-hub__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .advent-hub__title {
+    margin: 0;
+    color: var(--color-advent-heading);
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-title);
+  }
+  /* The wordmark: white letters with pale gold touches, as in the calendar's hero. */
+  .advent-hub__title :global(.advent-hub__wordmark) {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 1.4em;
+    margin-inline: auto;
+  }
+  .advent-hub__title :global(.wordmark-ink) {
+    fill: var(--color-advent-heading);
+  }
+  .advent-hub__title :global(.wordmark-gold) {
+    fill: var(--color-advent-accent);
+  }
+  .advent-hub__title :global(.wordmark-ink-stop) {
+    stop-color: var(--color-advent-heading);
+  }
+  .advent-hub__title :global(.wordmark-gold-stop) {
+    stop-color: var(--color-advent-accent);
+  }
+  .advent-hub__text {
+    max-width: 32em;
+    margin: 0;
+    /* Half way from the wordmark gold to white: warm, but quieter than the gold. */
+    color: color-mix(in srgb, var(--color-advent-accent) 50%, var(--color-advent-heading));
+    font-size: var(--step-1);
+    line-height: var(--leading-lead);
+    text-wrap: balance;
+  }
+  /* White on the black sky, turning pale gold on hover. */
+  .advent-hub__button {
+    margin-top: var(--space-2xs);
+    border-color: var(--color-advent-heading);
+    background: var(--color-advent-heading);
+    color: var(--color-advent-sky);
+  }
+  .advent-hub__button:hover {
+    border-color: var(--color-advent-accent);
+    background: var(--color-advent-accent);
+    color: var(--color-advent-sky);
+  }
+  .advent-hub__button:focus-visible {
+    outline: 3px solid var(--color-advent-accent);
+    outline-offset: 3px;
+  }
+</style>

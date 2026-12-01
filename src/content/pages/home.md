@@ -328,6 +328,9 @@ blocks:
         secondaryCta:
           label: "Read my CV"
           href: "/cv/"
+  # Sam (30 November 2026): the AIdvent calendar, until its promoteUntil day.
+  - type: "adventHub"
+    calendar: "aidvent-2026"
   # Sam (26 November 2026): end on what he has been up to recently, before the footer.
   - type: "section"
     surface: "default"

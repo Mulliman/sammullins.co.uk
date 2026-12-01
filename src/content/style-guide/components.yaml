@@ -121,6 +121,15 @@ intro-muted-center:
     align: center
     surface: muted
 
+intro-numbered:
+  title: Numbered section heading, in a disc above it
+  block:
+    type: intro
+    number: 2
+    heading: "Draft: a voice guide before any prose"
+    lead: The number sits in a disc like an icon's, so headings in a numbered article don't start "2.".
+    surface: default
+
 intro-inverse-left:
   title: Inverse surface, left aligned
   block:
@@ -756,6 +765,18 @@ code-with-filename:
       const greet = (name) => `Hello, ${name}!`;
       console.log(greet('world'));
 
+code-excerpt:
+  title: Code that is part of a bigger file, linked to the whole file
+  block:
+    type: code
+    lang: markdown
+    filename: _docs/voice.md
+    excerpt: true
+    source: https://github.com/Mulliman/sammullins.co.uk/blob/main/_docs/voice.md?plain=1
+    code: |
+      - Plain and specific. Name the tool, library, version or platform, and say what it was used for.
+      - Say what broke or was harder than expected. Be honest about limits.
+
 code-plain:
   title: Code with no filename
   block:
@@ -1195,6 +1216,8 @@ index-list-columns-default:
   block:
     type: indexList
     variant: columns
+    width: normal
+    size: default
     items:
       - title: Front end
         icon: code
@@ -1205,6 +1228,38 @@ index-list-columns-default:
       - title: Infrastructure
         icon: server
         text: Like the original site's skill bands.
+
+index-list-columns-small:
+  title: Small columns in the text column, for an article
+  block:
+    type: indexList
+    variant: columns
+    width: narrow
+    size: small
+    items:
+      - title: Accessibility
+        icon: users
+        text: Smaller discs, titles and text, so the row sits among prose.
+      - title: Speed
+        icon: fast
+        text: As wide as the intro and prose around it.
+      - title: Supply chain
+        icon: secure
+        text: Stacked beside the icon on a phone, as the full size is.
+
+index-list-ruled-narrow:
+  title: Ruled rows in the text column
+  block:
+    type: indexList
+    variant: ruled
+    width: narrow
+    items:
+      - title: Attempt one
+        meta: [The first try]
+        text: Level with the intro and prose either side, rather than the full container.
+      - title: Attempt two
+        meta: [The second try]
+        text: Use it inside a section in an article.
 
 index-list-ruled-inverse:
   title: Ruled rows, inverse surface
@@ -1266,3 +1321,9 @@ advent-calendar-week:
     calendar: aidvent-2026
     start: 2026-12-01
     doors: 6
+
+advent-hub:
+  title: Advent hub, linking to the AIdvent calendar
+  block:
+    type: adventHub
+    calendar: aidvent-2026
