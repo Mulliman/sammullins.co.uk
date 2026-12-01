@@ -54,7 +54,9 @@ const source = `https://github.com/Mulliman/sammullins.co.uk/blob/main/${sourceP
       Last changed <time datetime={changed.toISOString()}>{fmt(changed)}</time>
     </span>
   )}
-  <a href={source}>View source</a>
+  <a href={source} target="_blank" rel="noopener">
+    View source
+  </a>
 </div>
 
 <style>

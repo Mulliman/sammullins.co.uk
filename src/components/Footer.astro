@@ -10,7 +10,7 @@
  */
 import Logo from './Logo.astro';
 import { getSite } from '../lib/content';
-import { md } from '../lib/markdown';
+import { externalLinkAttrs, md } from '../lib/markdown';
 
 const site = await getSite();
 const year = new Date().getFullYear();
@@ -24,7 +24,9 @@ const cards = site.footerCards.slice(0, 2).map((c) => ({ title: c.title, textHtm
       <ul>
         {[...site.nav, ...site.footerLinks].map((item) => (
           <li>
-            <a href={item.href}>{item.label}</a>
+            <a href={item.href} {...externalLinkAttrs(item.href)}>
+              {item.label}
+            </a>
           </li>
         ))}
       </ul>
@@ -52,7 +54,7 @@ const cards = site.footerCards.slice(0, 2).map((c) => ({ title: c.title, textHtm
         <ul class="socials">
           {site.socials.map((s) => (
             <li>
-              <a href={s.href} rel="me noopener">
+              <a href={s.href} {...externalLinkAttrs(s.href, 'me')}>
                 <span class="socials__label">{s.label}</span>
                 <span class="socials__handle">{s.handle}</span>
               </a>
@@ -68,7 +70,10 @@ const cards = site.footerCards.slice(0, 2).map((c) => ({ title: c.title, textHtm
     </div>
     <p class="copyright">
       &copy; {site.name} {year}. Words and pictures all rights reserved.{' '}
-      <a href="https://github.com/Mulliman/sammullins.co.uk">Site source</a> (MIT).
+      <a href="https://github.com/Mulliman/sammullins.co.uk" target="_blank" rel="noopener">
+        Site source
+      </a>{' '}
+      (MIT).
     </p>
   </div>
 </footer>

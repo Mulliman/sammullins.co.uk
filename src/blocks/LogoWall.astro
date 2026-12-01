@@ -11,7 +11,7 @@
 import Section from '../components/Section.astro';
 import Pic from '../components/Pic.astro';
 import Icon from '../components/Icon.astro';
-import { md } from '../lib/markdown';
+import { externalLinkAttrs, md } from '../lib/markdown';
 import { nextId } from '../lib/ids';
 import type { BlockOf } from '../lib/content';
 
@@ -68,7 +68,7 @@ const idBase = nextId('logo');
               </div>
             </>
           ) : item.href ? (
-            <a class="logos__link" href={item.href} rel="noopener">
+            <a class="logos__link" href={item.href} {...externalLinkAttrs(item.href)}>
               {content}
             </a>
           ) : item.icon ? (

@@ -1,7 +1,7 @@
 ---
 /** Quote (ticket 307): a pull quote in <figure><blockquote cite>, attribution in <figcaption>. */
 import Section from '../components/Section.astro';
-import { md } from '../lib/markdown';
+import { externalLinkAttrs, md } from '../lib/markdown';
 import type { BlockOf } from '../lib/content';
 
 interface Props {
@@ -18,7 +18,17 @@ const caption = attribution ?? source;
     <blockquote cite={source}>
       <div class="quote__text" set:html={md(text)} />
     </blockquote>
-    {caption && <figcaption class="quote__caption">{source ? <a href={source}>{caption}</a> : caption}</figcaption>}
+    {caption && (
+      <figcaption class="quote__caption">
+        {source ? (
+          <a href={source} {...externalLinkAttrs(source)}>
+            {caption}
+          </a>
+        ) : (
+          caption
+        )}
+      </figcaption>
+    )}
   </figure>
 </Section>
 

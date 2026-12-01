@@ -45,6 +45,19 @@ export const unsafeBlankTargets = (html) =>
     .map((m) => m[0])
     .filter((tag) => !/rel="[^"]*noopener/.test(tag));
 
+/** External http(s) links (outside sammullins.co.uk) that do not open in a new tab. */
+export const externalLinksWithoutBlank = (html) =>
+  [...html.matchAll(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"[^>]*>/gi)]
+    .filter((m) => {
+      try {
+        return new URL(m[1]).hostname.toLowerCase().replace(/^www\./, '') !== 'sammullins.co.uk';
+      } catch {
+        return false;
+      }
+    })
+    .map((m) => m[0])
+    .filter((tag) => !/\btarget="_blank"/i.test(tag));
+
 /** A page without a CSP meta tag. */
 export const hasCspMeta = (html) => /http-equiv="content-security-policy"/i.test(html);
 

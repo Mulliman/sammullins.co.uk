@@ -5,6 +5,7 @@
  * pipeline, the same one that renders article bodies, so it matches them exactly.
  */
 import StyleGuideLayout from '../../../components/StyleGuideLayout.astro';
+import BodyHtml from '../../../components/BodyHtml.astro';
 import Prose from '../../../blocks/Prose.astro';
 import { Content as TextContent } from '../../../style-guide/elements.md';
 import { Content as CodeContent } from '../../../style-guide/elements-code.md';
@@ -40,13 +41,17 @@ const anchorSample = {
 
   <h2 id="text">Text</h2>
   <div class="prose">
-    <TextContent />
+    <BodyHtml>
+      <TextContent />
+    </BodyHtml>
   </div>
   <Prose block={anchorSample} nested={true} />
 
   <h2 id="code">Code</h2>
   <div class="prose">
-    <CodeContent />
+    <BodyHtml>
+      <CodeContent />
+    </BodyHtml>
   </div>
 
   <h2 id="interaction">Interaction states</h2>

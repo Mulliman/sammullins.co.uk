@@ -16,6 +16,7 @@ import {
   rawHtmlInMarkdown,
   imgsWithoutAlt,
   unsafeBlankTargets,
+  externalLinksWithoutBlank,
   hasCspMeta,
   hasExif,
 } from './hygiene-rules.mjs';
@@ -89,6 +90,13 @@ test('external links that open new tabs are safe', () => {
       .map(rel),
     [],
   );
+});
+
+test('all external links open in a new window', () => {
+  const offenders = html().flatMap((f) =>
+    externalLinksWithoutBlank(read(f)).map((tag) => `${rel(f)}: ${tag.slice(0, 120)}`),
+  );
+  assert.deepEqual(offenders, []);
 });
 
 test('no committed image carries EXIF (GPS or otherwise)', async () => {

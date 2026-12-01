@@ -12,6 +12,7 @@
 import Pic from '../components/Pic.astro';
 import Logo from '../components/Logo.astro';
 import { getSite, type BlockOf } from '../lib/content';
+import { externalLinkAttrs } from '../lib/markdown';
 
 interface Props {
   block: BlockOf<'hero'>;
@@ -74,7 +75,7 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
       {ctas && ctas.length > 0 && (
         <p class="hero__ctas">
           {ctas.map((c, i) => (
-            <a class:list={['button', { 'button--ghost': i > 0 }]} href={c.href}>
+            <a class:list={['button', { 'button--ghost': i > 0 }]} href={c.href} {...externalLinkAttrs(c.href)}>
               {c.label}
             </a>
           ))}
@@ -117,7 +118,7 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
   /* Ticket 1412: a product logo, small and square, above the heading. */
   .hero__logo {
     display: block;
-    width: clamp(4.5rem, 12vw, 7rem);
+    width: clamp(3.5rem, 9vw, 5rem);
     margin: 0 0 var(--space-s);
   }
   .hero__logo :global(img) {
@@ -205,6 +206,9 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
   .hero--plain .hero__sub {
     color: var(--color-text-inverse-muted);
   }
+  .hero--plain .hero__sub:last-child {
+    text-box: trim-both cap alphabetic;
+  }
 
   .hero__ctas {
     display: flex;
@@ -251,12 +255,13 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
   }
   .hero--image .hero__text {
     margin-top: var(--space-m);
+    padding-bottom: 0;
   }
 
   /* The marked plain hero (the home page): a big display name, the lead, the actions, and the logo's
      bars on the right. */
   .hero--marked {
-    padding-block: calc(var(--space-section) * 1.15) var(--space-section);
+    padding-block: var(--space-section);
   }
   .hero--marked .hero__inner {
     display: grid;
