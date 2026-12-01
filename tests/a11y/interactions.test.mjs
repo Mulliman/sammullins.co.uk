@@ -6,6 +6,7 @@ import { gzipSync } from 'node:zlib';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { serve } from './server.mjs';
+import { WCAG_TAGS, settlePage, readPageDiagnostics, formatViolations } from './axe-helpers.mjs';
 
 // The embed and the gallery are on the style guide's media group page.
 const DEMO = '/style-guide/components/media/';
@@ -79,14 +80,12 @@ test('gallery: the lightbox works by keyboard and passes axe', async () => {
   await page.keyboard.press('ArrowRight');
   assert.notEqual(await count.textContent(), before, 'ArrowRight moves to the next image');
 
-  const res = await new AxeBuilder({ page })
-    .include('dialog[data-lightbox][open]')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  assert.deepEqual(
-    res.violations.map((v) => `${v.id}: ${v.help}`),
-    [],
-  );
+  await settlePage(page);
+  const res = await new AxeBuilder({ page }).include('dialog[data-lightbox][open]').withTags(WCAG_TAGS).analyze();
+  const failures = res.violations.length
+    ? formatViolations(`${DEMO} (lightbox)`, res.violations, await readPageDiagnostics(page))
+    : [];
+  assert.deepEqual(failures, [], `\n${failures.join('\n')}`);
 
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'detached' }).catch(() => {});
@@ -157,4 +156,19 @@ test('theme: defaults to light even under system dark mode, and switches via the
   await page.goto(srv.origin + '/', { waitUntil: 'load' });
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light', 'persists light');
   await ctx.close();
+});
+
+test('style guide switcher: URL query params apply dark mode and page theme without localStorage', async () => {
+  const ctx = await browser.newContext({ colorScheme: 'light', reducedMotion: 'reduce' });
+  try {
+    const page = await ctx.newPage();
+    await page.goto(`${srv.origin}/style-guide/elements/?mode=dark&theme=xstatic`, { waitUntil: 'load' });
+    await settlePage(page, { mode: 'dark', pageTheme: 'xstatic', expectSwitcher: true });
+
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.pageTheme), 'xstatic');
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(18, 18, 18)');
+  } finally {
+    await ctx.close();
+  }
 });
