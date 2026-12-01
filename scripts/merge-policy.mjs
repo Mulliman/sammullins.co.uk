@@ -204,7 +204,7 @@ export function formatLondonTime(iso) {
 export function parseScheduleDate(raw) {
   if (typeof raw !== 'string') return null;
   const cleaned = raw
-    .replace(/<!--[\s\S]*?-->/g, '')
+    .split('<!--')[0]
     .trim()
     .replace(/^`(.+)`$/, '$1')
     .replace(/^(['"])(.+)\1$/, '$2')
@@ -257,7 +257,7 @@ export function parseMergeAfter(body = '') {
     if (inFence) continue;
     const match = line.match(/^\s*(?:[-*]\s+)?(?:\*\*)?Merge[- ]after(?:\*\*)?\s*:(?:\*\*)?\s*(.+)$/i);
     if (!match) continue;
-    const raw = match[1].replace(/<!--[\s\S]*?-->/g, '').trim();
+    const raw = match[1].split('<!--')[0].trim();
     if (!raw) continue;
     const at = parseScheduleDate(raw);
     if (at) {
