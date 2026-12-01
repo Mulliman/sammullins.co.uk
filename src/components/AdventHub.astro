@@ -10,6 +10,7 @@
 import { hubForest, FOREST_W, HUB_FOREST_H, HUB_TILE_W } from '../lib/advent-scene';
 import { wordmarkAsset } from '../lib/wordmark';
 import { nextId } from '../lib/ids';
+import { externalLinkAttrs } from '../lib/markdown';
 import type { AdventHubData } from '../lib/content';
 
 interface Props {
@@ -75,7 +76,7 @@ const wordmark = hub.wordmark ? wordmarkAsset(hub.wordmark) : undefined;
       )}
     </p>
     {hub.text && <p class="advent-hub__text">{hub.text}</p>}
-    <a class="button advent-hub__button" href={hub.href}>
+    <a class="button advent-hub__button" href={hub.href} {...externalLinkAttrs(hub.href)}>
       {hub.cta}
     </a>
   </div>

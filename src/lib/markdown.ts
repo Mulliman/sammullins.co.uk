@@ -10,6 +10,30 @@ import { Marked, type Tokens } from 'marked';
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** True for http(s) URLs pointing outside sammullins.co.uk. */
+export function isExternalHref(href: string | null | undefined): boolean {
+  if (!href) return false;
+  const trimmed = href.trim();
+  if (!/^https?:\/\//i.test(trimmed)) return false;
+  try {
+    const host = new URL(trimmed).hostname.toLowerCase().replace(/^www\./, '');
+    return host !== 'sammullins.co.uk';
+  } catch {
+    return false;
+  }
+}
+
+/** Attributes for Astro components rendering a link that may be external. */
+export function externalLinkAttrs(
+  href: string | null | undefined,
+  extraRel?: string,
+): { target?: '_blank'; rel?: string } {
+  if (!isExternalHref(href)) return extraRel ? { rel: extraRel } : {};
+  const relParts = new Set((extraRel ?? '').split(/\s+/).filter(Boolean));
+  relParts.add('noopener');
+  return { target: '_blank', rel: [...relParts].join(' ') };
+}
+
 /** Allow only safe URL schemes (relative paths, anchors, http, https, mailto). Rejects javascript:, data:, vbscript:, etc. */
 export function safeHref(href: string | null | undefined): string | null {
   if (!href) return null;
@@ -68,8 +92,9 @@ function codeFooter(excerpt: boolean, source: string | undefined, filename: stri
   if (!excerpt && !source) return '';
   const what = filename ? `the full ${escapeHtml(filename.split('/').pop()!)}` : 'the full file';
   const host = source ? hostLabel(source) : '';
+  const ext = source && isExternalHref(source) ? ' target="_blank" rel="noopener"' : '';
   const link = source
-    ? `<a class="code__source" href="${escapeHtml(source)}">${excerpt ? `Read ${what}` : 'View the file'}${host ? ` on ${host}` : ''}</a>`
+    ? `<a class="code__source" href="${escapeHtml(source)}"${ext}>${excerpt ? `Read ${what}` : 'View the file'}${host ? ` on ${host}` : ''}</a>`
     : '';
   return (
     `<div class="code__foot">` +
@@ -154,6 +179,27 @@ function stackTables(html: string): string {
   });
 }
 
+/** Adds target="_blank" rel="noopener" to external <a> tags in rendered HTML. */
+function externalLinks(html: string): string {
+  return html.replace(/<a\b([^>]*)>/gi, (whole, attrs: string) => {
+    const hrefMatch = attrs.match(/\bhref=(?:"([^"]*)"|'([^']*)')/i);
+    const href = hrefMatch?.[1] ?? hrefMatch?.[2];
+    if (!isExternalHref(href)) return whole;
+    let next = attrs;
+    if (!/\btarget=/i.test(next)) next += ' target="_blank"';
+    if (/\brel=(?:"([^"]*)"|'([^']*)')/i.test(next)) {
+      next = next.replace(/\brel=(?:"([^"]*)"|'([^']*)')/i, (_m, d: string, s: string) => {
+        const parts = new Set((d ?? s ?? '').split(/\s+/).filter(Boolean));
+        parts.add('noopener');
+        return `rel="${[...parts].join(' ')}"`;
+      });
+    } else {
+      next += ' rel="noopener"';
+    }
+    return `<a${next}>`;
+  });
+}
+
 /**
  * The page's Markdown body, rendered by Astro (tickets 313, 1005): each Prism-highlighted <pre>
  * becomes the shared code figure (bar, Copy button, named scroll region) with its tokens kept, and
@@ -164,7 +210,7 @@ export function enhanceBodyHtml(html: string): string {
     /<pre class="language-([\w-]+)"[^>]*>([\s\S]*?)<\/pre>/g,
     (_m, lang: string, inner: string) => figureShell(lang, textOf(inner), undefined, inner, `class="language-${lang}"`),
   );
-  return stackTables(withFigures);
+  return externalLinks(stackTables(withFigures));
 }
 
 /** Plain text of a header cell, for the `data-label` a stacked row shows beside each value. */
@@ -182,7 +228,8 @@ const marked = new Marked({
       const safe = safeHref(href);
       if (!safe) return body;
       const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
-      return `<a href="${escapeHtml(safe)}"${titleAttr}>${body}</a>`;
+      const extAttr = isExternalHref(safe) ? ' target="_blank" rel="noopener"' : '';
+      return `<a href="${escapeHtml(safe)}"${titleAttr}${extAttr}>${body}</a>`;
     },
     image({ href, title, text }: Tokens.Image) {
       const safe = safeHref(href);

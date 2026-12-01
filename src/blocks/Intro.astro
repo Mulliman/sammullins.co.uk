@@ -6,7 +6,7 @@
  * "1." prefix (Sam, 30 November 2026). The heading text keeps the number for screen readers and the twin.
  */
 import Section from '../components/Section.astro';
-import { md } from '../lib/markdown';
+import { externalLinkAttrs, md } from '../lib/markdown';
 import type { BlockOf } from '../lib/content';
 
 interface Props {
@@ -34,17 +34,17 @@ const { heading, lead, cta, secondaryCta, moreCtas = [], align, variant, surface
     {(cta || secondaryCta || moreCtas.length > 0) && (
       <p class="intro__cta">
         {cta && (
-          <a class="button" href={cta.href}>
+          <a class="button" href={cta.href} {...externalLinkAttrs(cta.href)}>
             {cta.label}
           </a>
         )}
         {secondaryCta && (
-          <a class="button button--ghost" href={secondaryCta.href}>
+          <a class="button button--ghost" href={secondaryCta.href} {...externalLinkAttrs(secondaryCta.href)}>
             {secondaryCta.label}
           </a>
         )}
         {moreCtas.map((c) => (
-          <a class="button button--ghost" href={c.href}>
+          <a class="button button--ghost" href={c.href} {...externalLinkAttrs(c.href)}>
             {c.label}
           </a>
         ))}

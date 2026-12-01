@@ -18,7 +18,7 @@ const watchUrl = `https://www.youtube.com/watch?v=${block.id}`;
 
 <Section nested={nested}>
   <div class="embed" data-embed data-embed-id={block.id} data-embed-title={block.title}>
-    <a class="embed__link" href={watchUrl} aria-label={`Play video: ${block.title}`}>
+    <a class="embed__link" href={watchUrl} target="_blank" rel="noopener" aria-label={`Play video: ${block.title}`}>
       {block.poster ? (
         <Pic
           src={block.poster.src}

@@ -6,6 +6,7 @@
  * masthead without the nav (the PM desk) leaves them out, and a microsite can pass its own `items`.
  */
 import { getSite } from '../lib/content';
+import { externalLinkAttrs } from '../lib/markdown';
 
 interface Props {
   variant: 'desktop' | 'mobile';
@@ -23,7 +24,11 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     <ul>
       {items.map((item) => (
         <li>
-          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          <a
+            href={item.href}
+            aria-current={isCurrent(item.href) ? 'page' : undefined}
+            {...externalLinkAttrs(item.href)}
+          >
             {item.label}
           </a>
         </li>
@@ -40,7 +45,11 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       <ul>
         {items.map((item) => (
           <li>
-            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              {...externalLinkAttrs(item.href)}
+            >
               {item.label}
             </a>
           </li>

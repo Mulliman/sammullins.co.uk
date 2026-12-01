@@ -16,6 +16,7 @@ import {
   rawHtmlInMarkdown,
   imgsWithoutAlt,
   unsafeBlankTargets,
+  externalLinksWithoutBlank,
   hasCspMeta,
   hasExif,
 } from './hygiene-rules.mjs';
@@ -91,6 +92,31 @@ test('markdown renderer rejects unsafe link and image URL schemes', async () => 
   const imgOut = mdInline('![pic](data:text/html,<svg>)');
   assert.ok(!imgOut.includes('<img'), imgOut);
   assert.ok(imgOut.includes('pic'), imgOut);
+});
+
+test('external links open in a new tab with rel="noopener"', async () => {
+  const { md, mdInline, enhanceBodyHtml, isExternalHref, externalLinkAttrs } = await import('../src/lib/markdown.ts');
+  assert.equal(isExternalHref('https://example.com'), true);
+  assert.equal(isExternalHref('https://www.sammullins.co.uk/articles/'), false);
+  assert.equal(isExternalHref('/articles/'), false);
+  assert.equal(isExternalHref('mailto:hi@example.com'), false);
+  assert.deepEqual(externalLinkAttrs('https://example.com'), { target: '_blank', rel: 'noopener' });
+  assert.deepEqual(externalLinkAttrs('https://example.com', 'me'), { target: '_blank', rel: 'me noopener' });
+  assert.deepEqual(externalLinkAttrs('/articles/'), {});
+
+  assert.ok(md('[ext](https://example.com)').includes('target="_blank" rel="noopener"'));
+  assert.ok(!md('[int](/articles/)').includes('target="_blank"'));
+  assert.ok(mdInline('[ext](https://example.com)').includes('target="_blank" rel="noopener"'));
+  assert.ok(
+    enhanceBodyHtml('<p><a href="https://example.com">ext</a> <a href="/a/">int</a></p>').includes(
+      '<a href="https://example.com" target="_blank" rel="noopener">ext</a> <a href="/a/">int</a>',
+    ),
+  );
+
+  assert.equal(externalLinksWithoutBlank('<a href="https://example.com">x</a>').length, 1);
+  assert.deepEqual(externalLinksWithoutBlank('<a href="https://example.com" target="_blank" rel="noopener">x</a>'), []);
+  assert.deepEqual(externalLinksWithoutBlank('<a href="https://www.sammullins.co.uk/a/">x</a>'), []);
+  assert.deepEqual(externalLinksWithoutBlank('<a href="/articles/">x</a>'), []);
 });
 
 test('img alt rule', () => {

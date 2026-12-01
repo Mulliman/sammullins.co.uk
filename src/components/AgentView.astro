@@ -104,6 +104,15 @@ const { href } = Astro.props;
     return { meta, body: md.slice(m[0].length) };
   }
 
+  function isExternalHref(href: string): boolean {
+    if (!/^https?:\/\//i.test(href)) return false;
+    try {
+      return new URL(href).hostname.toLowerCase().replace(/^www\./, '') !== 'sammullins.co.uk';
+    } catch {
+      return false;
+    }
+  }
+
   /** Renders the twin's Markdown. Raw HTML is escaped (as on the server); images become labelled
    *  links, because the alt text is what an agent actually reads (and it avoids loading full-size images). */
   async function render(body: string): Promise<string> {
@@ -119,13 +128,15 @@ const { href } = Astro.props;
           const safe = safeHref(href);
           if (!safe) return body;
           const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
-          return `<a href="${escapeHtml(safe)}"${titleAttr}>${body}</a>`;
+          const extAttr = isExternalHref(safe) ? ' target="_blank" rel="noopener"' : '';
+          return `<a href="${escapeHtml(safe)}"${titleAttr}${extAttr}>${body}</a>`;
         },
         image({ href, text }) {
           const safe = safeHref(href);
           const label = `Image: ${escapeHtml(text || 'no alt text')}`;
+          const extAttr = safe && isExternalHref(safe) ? ' target="_blank" rel="noopener"' : '';
           return safe
-            ? `<a class="agent-img" href="${escapeHtml(safe)}">${label}</a>`
+            ? `<a class="agent-img" href="${escapeHtml(safe)}"${extAttr}>${label}</a>`
             : `<span class="agent-img">${label}</span>`;
         },
       },
