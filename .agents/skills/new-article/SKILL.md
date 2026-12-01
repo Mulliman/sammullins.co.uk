@@ -11,7 +11,8 @@ Turns source material into one article file, on its own branch, with a PR for Sa
 
 - Schema and every field: `_docs/content-model.md` (source of truth: `src/content.config.ts`).
 - Block fields and examples, generated from the schema: `../_shared/block-catalogue.md`.
-- Voice: `_docs/voice.md`. If the file is missing, say so in the PR body and draft from the Voice section of `AGENTS.md`.
+- Voice: the `sam-voice` skill, which reads `_docs/voice.md`. If the guide is missing, say so in the PR body and draft from the Voice section of `AGENTS.md`.
+- Shape, components, figures and length: the `sam-article-style` skill. The cover image: the `sam-thumbnail` skill.
 - Example structure: `/style-guide/page-structures/#article` (block order and front matter), with the example file `src/content/articles/page-structure-example-article.md`.
 - Repo rules: `AGENTS.md`.
 
@@ -26,18 +27,19 @@ Turns source material into one article file, on its own branch, with a PR for Sa
 
 1. **Decide the slug.** Lowercase, hyphenated, from the title. It becomes the URL: `/articles/<slug>/`. Check that `src/content/articles/<slug>.md` does not already exist. If it does, stop.
 2. **Create the branch.** `git switch -c content/<slug>`.
-3. **Read the sources.** Read the voice guide and two or three existing articles in `src/content/articles/` for tone and structure.
+3. **Read the sources.** Follow `sam-voice` ("Before writing") and `sam-article-style`, then read two or three existing articles in `src/content/articles/` for tone and structure.
 4. **Write the front matter.** Required: `title`, `description` (1 to 200 characters), `date` (quoted, `"YYYY-MM-DD"`, today unless Sam gives one), `authorship`. Optional: `tags`, `cover`, `kind` (leave as `article`).
    - `authorship: sam-ai` if you drafted the words. `authorship: sam` only if Sam wrote the words verbatim, which is rare for this skill. When unsure, use `sam-ai`.
    - Set `archived: false` for new work.
-5. **Blocks.** Use exactly this shape unless Sam asks otherwise:
-   - `hero` with `variant: plain`, `heading` (the title) and `subheading` (the description).
-   - `body`, which places the Markdown below the front matter.
-   - Optional `cards` block with `items` linking related pages (`href` values are site paths with trailing slashes, for example `/software/the-imposter/`). Only link pages that exist: check the path under `src/content/`.
-   - Pick any other block from the catalogue only if the article needs it. Do not invent block types or fields.
-6. **Write the Markdown body.** Plain, specific, first person, British English. Show what was built and what went wrong. Use `##` headings. No raw HTML (it is escaped). No inline `style`. Link external sites with full URLs.
-7. **Images.** If the article needs images, use the `add-images` skill first, then reference them relative to the .md file (`../../assets/media/<folder>/<name>.avif` from `src/content/articles/`).
-8. **Validate locally.** `pnpm check`. Fix any schema error by changing the file, not the schema.
+5. **Blocks.** Follow "The default article" and "Sections" in `sam-article-style` unless Sam asks otherwise:
+   - `hero` with `variant: plain`, `heading` (the title) and `subheading` (the description). It becomes the dark article header.
+   - The text in `section` blocks that alternate `default` and `muted`. Each one opens with an `intro` heading, then `prose` and visual components. There's no `body` block and no Markdown body.
+   - A `cards` block of related reading. Link only pages that exist (check the path under `src/content/`); `href` values are site paths with trailing slashes, for example `/software/the-imposter/`.
+   - The closing `intro`, "Give it a go!".
+   - Use only blocks and fields from the catalogue. If the piece wants a component that doesn't exist, suggest it in the PR.
+6. **Write the text** in the `prose` blocks. Plain, specific, first person, British English. Show what was built and what went wrong. Use `###` for subheadings (the section's `intro` heading is the h2), one or two per section, and at most three paragraphs under each. No raw HTML (it is escaped). No inline `style`. Link external sites with full URLs.
+7. **Images.** Choose figures with `sam-article-style` and make the cover with `sam-thumbnail`. If the article needs images, use the `add-images` skill first, then reference them relative to the .md file (`../../assets/media/<folder>/<name>.avif` from `src/content/articles/`).
+8. **Validate locally.** Run the `sam-voice` self-check on the text, then `pnpm check`. Fix any schema error by changing the file, not the schema.
 9. **Run the gates.** `pnpm check && pnpm build && pnpm test`. The build takes several minutes. If a gate fails, fix the content and rerun. Do not disable a check.
 10. **Commit.** Stage only the files you changed (`git add src/content/articles/<slug>.md` and any new media). Message: `content: add article <slug>`. End the body with a `Co-Authored-By:` trailer naming the agent and model that did the work.
 11. **Push and open the PR.** `git push -u origin content/<slug>`, then `gh pr create --title "content: add article <slug>"` with a body containing:

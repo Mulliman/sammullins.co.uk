@@ -5,6 +5,8 @@
  * `variant: ruled` lays out titled rows across a hairline two-column editorial grid.
  * An item's `icon` (ticket 509) sits in the rail instead of a number.
  * `variant: columns` (ticket 509) sets the items side by side, centred, with the icon on top.
+ * `width: narrow` keeps the list to the text column, level with the intro and prose around it, and
+ * `size: small` shrinks the columns for use among an article's prose (Sam, 30 November 2026).
  */
 import Icon from '../components/Icon.astro';
 import Section from '../components/Section.astro';
@@ -20,9 +22,9 @@ const ListTag = block.variant === 'numbered' ? 'ol' : 'ul';
 const Heading = block.heading || nested ? 'h3' : 'h2';
 ---
 
-<Section nested={nested} surface={block.surface}>
+<Section nested={nested} surface={block.surface} width={block.width}>
   {block.heading && <h2 class="index-list__heading">{block.heading}</h2>}
-  <ListTag class:list={['index-list', `index-list--${block.variant}`]}>
+  <ListTag class:list={['index-list', `index-list--${block.variant}`, `index-list--${block.size}`]}>
     {block.items.map((item, i) => (
       <li
         class:list={[
@@ -249,6 +251,33 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
   }
   .index-list--columns .index-list__text {
     max-width: 22rem;
+  }
+
+  /* Small columns: an article's aside, not a home-page band. Quieter discs, titles a step down, smaller text. */
+  @media (min-width: 48rem) {
+    .index-list--columns.index-list--small {
+      gap: var(--space-m) var(--space-l);
+    }
+    .index-list--columns.index-list--small > .index-list__item {
+      flex-basis: calc((100% - 2 * var(--space-l)) / 3);
+    }
+    .index-list--columns.index-list--small .index-list__item {
+      gap: var(--space-xs);
+    }
+    .index-list--columns.index-list--small .index-list__icon {
+      width: 2.75rem;
+    }
+    .index-list--columns.index-list--small .index-list__icon :global(.icon) {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+  .index-list--small .index-list__title {
+    font-size: var(--step-1);
+  }
+  .index-list--small .index-list__text {
+    font-size: var(--step--1);
+    line-height: var(--leading-small);
   }
 
   /* Lines under a title (509-symmetry), e.g. a job's company and dates. The text beside them starts level

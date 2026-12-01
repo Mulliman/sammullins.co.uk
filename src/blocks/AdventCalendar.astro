@@ -20,6 +20,7 @@ import Pic from '../components/Pic.astro';
 import { urlFor, readingMinutes, type BlockOf } from '../lib/content';
 import { nextId } from '../lib/ids';
 import Wordmark from '../components/Wordmark.astro';
+import { seeded, pines, forest as sceneForest, FOREST_W as W, FOREST_H as H } from '../lib/advent-scene';
 
 interface Props {
   block: BlockOf<'adventCalendar'>;
@@ -51,15 +52,6 @@ const fmtLong = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'long',
 });
-
-// Seeded random numbers, so every build gives the same doors and the same forest.
-const seeded = (start: number) => {
-  let seed = start;
-  return () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  };
-};
 
 const doors = await Promise.all(
   Array.from({ length: block.doors }, async (_, i) => {
@@ -143,45 +135,9 @@ const SHAPES: ShapePart[][] = [
 ];
 const shapeAt = (i: number) => SHAPES[i % SHAPES.length]!;
 
-// The forest: rows of pines, each tree three overlapping triangles. A big one for the scene and a small
-// one for the picture in a dialog when the article has no cover.
-type Row = { count: number; min: number; max: number; base: number };
-const pines = (rows: Row[], W: number, H: number, rand: () => number) =>
-  rows.map(({ count, min, max, base }) => {
-    const step = W / count;
-    let d = '';
-    for (let t = -1; t <= count; t++) {
-      const x = (t + 0.2 + rand() * 0.6) * step;
-      const h = min + rand() * (max - min);
-      const w = h * (0.5 + rand() * 0.12);
-      const tiers: [number, number, number][] = [
-        [0, 0.62, 1],
-        [0.3, 0.84, 0.74],
-        [0.56, 1, 0.48],
-      ];
-      for (const [from, to, scale] of tiers) {
-        const y = base - h * from;
-        const half = (w * scale) / 2;
-        d += `M${(x - half).toFixed(1)} ${y.toFixed(1)}L${x.toFixed(1)} ${(base - h * to).toFixed(1)}L${(x + half).toFixed(1)} ${y.toFixed(1)}Z`;
-      }
-    }
-    return d + `M0 ${base - 6}H${W}V${H}H0Z`;
-  });
-// Drawn 4000 wide (about 4.5 times as wide as it is tall at its full height), so even an ultrawide screen,
-// which scales the scene to its width, never stretches it tall enough to cut off the tops of the back row.
-// Narrower screens show the middle of it.
-const W = 4000;
-const H = 600;
-const forest = pines(
-  [
-    { count: 75, min: 250, max: 360, base: H - 70 },
-    { count: 60, min: 180, max: 270, base: H - 30 },
-    { count: 45, min: 120, max: 200, base: H + 10 },
-  ],
-  W,
-  H,
-  seeded(1225),
-);
+// The forest along the bottom of the scene, and a small one for the picture in a dialog when the article has
+// no cover. Both come from lib/advent-scene, which the AIdvent hub under each day's article shares.
+const forest = sceneForest();
 const glade = pines(
   [
     { count: 9, min: 90, max: 130, base: 160 },

@@ -75,7 +75,7 @@ blocks:
 Markdown body (long-form text, code blocks get Prism highlighting).
 ```
 
-Block types: `hero`, `intro`, `prose`, `body`, `callout`, `image`, `gallery`, `cards`, `listing`, `logoWall`, `quote`, `code`, `nextPrev`, `timeline`, `embed`, `steps`, `figures`, `indexList`, `statement`, `adventCalendar`, `split`, `disclosure`, `section`. Use `steps` for numbered instructions with commands (each gets a Copy button) and `disclosure` for rows that open on click. Use a `section` to put a heading and its content in one band (background and spacing), as the original site did. Full field reference with an example of each: [`_docs/content-model.md`](_docs/content-model.md). Live examples: the unlisted [components page](/style-guide/components/), with examples in `src/content/style-guide/components.yaml`.
+Block types: `hero`, `intro`, `prose`, `body`, `callout`, `image`, `gallery`, `cards`, `listing`, `logoWall`, `quote`, `code`, `nextPrev`, `timeline`, `embed`, `steps`, `figures`, `indexList`, `statement`, `adventCalendar`, `adventHub`, `split`, `disclosure`, `section`. Use `steps` for numbered instructions with commands (each gets a Copy button) and `disclosure` for rows that open on click. Use a `section` to put a heading and its content in one band (background and spacing), as the original site did. Full field reference with an example of each: [`_docs/content-model.md`](_docs/content-model.md). Live examples: the unlisted [components page](/style-guide/components/), with examples in `src/content/style-guide/components.yaml`.
 
 Where things go:
 
@@ -104,6 +104,7 @@ Every page follows the symmetry design rules in [`_docs/decisions.md`](_docs/dec
 - Open with what the thing is or the problem that started it. No throat-clearing.
 - Close with one practical next step: a link, a command or "Give it a go!". Once per piece.
 - Use the house structures: numbered series ("5 cool things I used to build..."), "What's New in...", "Other articles in the series", "Give it a go!" cards, "Week N:" albums.
+- Sentence case for every title, heading and button: capitalise only the first word and proper nouns ("Five constraints that stop my site becoming slop"). Never Title Case, even where an old article used it.
 - Exclamation marks: fine in titles and CTAs, at most one in running body text.
 - No emojis. No bullet lists of hyped benefits.
 - Never invent numbers, versions, dates, benchmarks or links. Put a placeholder in square brackets and ask Sam.
@@ -111,11 +112,14 @@ Every page follows the symmetry design rules in [`_docs/decisions.md`](_docs/dec
 - AI tooling pieces: practical and honest. Give the setup (model, hardware, versions), what worked, what failed, and where it should not be trusted.
 - If an AI drafted the words, set `authorship: sam-ai`. Sam decides whether it is `sam`.
 - Content is tier 2: Sam reviews and merges every content PR. Never publish or merge one on his behalf.
+- Show, don't tell: decisions, judgement and results, never claims of expertise. Headings name the decision or the gap, not the product.
+- Keep Sam's own phrases from his answers, and scope every claim to what's backed (the narrower true word over the wider one).
+- Questions for Sam go at the top as a short numbered list, not buried in the text.
 - Full guide and examples: `_docs/voice.md`.
 
 ## Skills
 
-Agent Skills (`SKILL.md` format) live in `.agents/skills/` (see `_docs/agent-tooling.md` for how each tool discovers them): `new-article`, `new-note`, `new-page`, `add-images`, `redirect`, and `pm-pass` (what needs Sam, as a desk page; backed by `pnpm tasks:status`).
+Agent Skills (`SKILL.md` format) live in `.agents/skills/` (see `_docs/agent-tooling.md` for how each tool discovers them): `new-article`, `new-note`, `new-page`, `add-images`, `redirect`, and `pm-pass` (what needs Sam, as a desk page; backed by `pnpm tasks:status`). For anything written for the site, `sam-voice` (how it sounds), `sam-article-style` (how it is shaped and illustrated) and `sam-thumbnail` (the cover) apply as well (ticket 1006).
 
 ## Tickets
 

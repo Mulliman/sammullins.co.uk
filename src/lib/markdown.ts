@@ -37,32 +37,81 @@ export function codeFigure({
   lang = 'text',
   code,
   filename,
+  excerpt = false,
+  source,
 }: {
   lang?: string | undefined;
   code: string;
   filename?: string | undefined;
+  excerpt?: boolean | undefined;
+  source?: string | undefined;
 }) {
   const safeLang = lang.replace(/[^a-z0-9-]/gi, '') || 'text';
   const cls = `language-${safeLang}`;
-  return figureShell(safeLang, code, filename, `<code class="${cls}">${escapeHtml(code)}</code>`, `class="${cls}"`);
+  return figureShell(
+    safeLang,
+    code,
+    filename,
+    // An excerpt ends with an ellipsis line, outside <code> so Copy leaves it out (ticket 1505).
+    `<code class="${cls}">${escapeHtml(code.replace(/\n+$/, ''))}</code>` +
+      (excerpt ? `<span class="code__more" aria-hidden="true">…</span>` : ''),
+    `class="${cls}"`,
+    codeFooter(excerpt, source, filename),
+  );
 }
+
+/**
+ * Ticket 1505: a foot under the code when it is only part of a file, or when the whole file is online.
+ * "An excerpt" on the left, a link to the full file on the right.
+ */
+function codeFooter(excerpt: boolean, source: string | undefined, filename: string | undefined) {
+  if (!excerpt && !source) return '';
+  const what = filename ? `the full ${escapeHtml(filename.split('/').pop()!)}` : 'the full file';
+  const host = source ? hostLabel(source) : '';
+  const link = source
+    ? `<a class="code__source" href="${escapeHtml(source)}">${excerpt ? `Read ${what}` : 'View the file'}${host ? ` on ${host}` : ''}</a>`
+    : '';
+  return (
+    `<div class="code__foot">` +
+    (excerpt ? `<span class="code__excerpt">An excerpt</span>` : '<span></span>') +
+    link +
+    `</div>`
+  );
+}
+
+const hostLabel = (url: string) => {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    return host === 'github.com' ? 'GitHub' : host;
+  } catch {
+    return '';
+  }
+};
 
 /**
  * The figure around a <pre>. `codeHtml` is the pre's inner HTML (escaped text, or Prism's token spans
  * for the page body); `code` is the plain text, used for the region's name.
  */
-function figureShell(lang: string, code: string, filename: string | undefined, codeHtml: string, preAttrs: string) {
+function figureShell(
+  lang: string,
+  code: string,
+  filename: string | undefined,
+  codeHtml: string,
+  preAttrs: string,
+  foot = '',
+) {
   // Each scrollable region needs a unique name (html-validate unique-landmark), so name it after its
   // first line as well as its language or filename.
   const first = code.trim().split('\n')[0]!.trim();
   const gist = first.length > 48 ? `${first.slice(0, 47)}…` : first;
   const label = `${filename ? `Code: ${filename}` : `Code (${lang})`}${gist ? `, ${gist}` : ''}`;
   return (
-    `<figure class="code" data-code>` +
+    `<figure class="${foot ? 'code code--foot' : 'code'}" data-code>` +
     (filename ? `<figcaption class="code__filename">${escapeHtml(filename)}</figcaption>` : '') +
     `<div class="code__bar"><span class="code__lang">${lang}</span>` +
     `<button type="button" class="code__copy js-only" data-copy>Copy</button></div>` +
     `<pre ${preAttrs} tabindex="0" role="region" aria-label="${escapeHtml(label)}">${codeHtml}</pre>` +
+    foot +
     `<p class="visually-hidden" aria-live="polite" data-copy-status></p>` +
     `</figure>`
   );

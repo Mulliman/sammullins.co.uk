@@ -1,0 +1,20 @@
+---
+/**
+ * `adventHub` block: the hub band of the advent calendar with this `calendar` id (see components/AdventHub),
+ * e.g. on the home page and the articles page during the campaign. It shows only until the calendar's
+ * `promoteUntil` day, if it has one, and fails the build if no page has that calendar.
+ */
+import AdventHubBand from '../components/AdventHub.astro';
+import { adventHubFor, hubIsLive, type BlockOf } from '../lib/content';
+
+interface Props {
+  block: BlockOf<'adventHub'>;
+  nested?: boolean;
+}
+const { block, nested = false } = Astro.props;
+const found = await adventHubFor(block.calendar);
+if (!found) throw new Error(`adventHub: no page has an adventCalendar block with calendar "${block.calendar}"`);
+const { hub } = found;
+---
+
+{hubIsLive(hub) && <AdventHubBand hub={hub} until={hub.until} nested={nested} />}

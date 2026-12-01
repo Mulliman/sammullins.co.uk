@@ -1,9 +1,14 @@
 ---
 /**
  * `nextPrev` block (ticket 305): Previous and Next as two large tiles inside a Series nav.
- * Works with only one of the two links. Renders nothing when there are neither.
+ * Works with only one of the two links. Renders nothing when there are none.
+ *
+ * Ticket 1503: as the old site's PhotoShare21 weeks did, an optional `hub` card names the series between the
+ * two tiles and links to it, and a tile with an `image` shows it behind a dark panel with the title on it.
+ * A `label` replaces "Previous" or "Next" (an advent day says "Day 2").
  */
 import Section from '../components/Section.astro';
+import Pic from '../components/Pic.astro';
 import type { BlockOf } from '../lib/content';
 
 interface Props {
@@ -11,24 +16,43 @@ interface Props {
   nested?: boolean;
 }
 const { block, nested = false } = Astro.props;
-const { prev, next } = block;
+const { prev, next, hub } = block;
 ---
 
-{(prev || next) && (
+{(prev || next || hub) && (
   <Section nested={nested}>
-    <nav aria-label="Series" class="nextprev">
+    <nav aria-label="Series" class:list={['nextprev', { 'nextprev--hub': hub }]}>
       {prev && (
-        <a class="nextprev__tile nextprev__tile--prev" href={prev.href} rel="prev">
+        <a
+          class:list={['nextprev__tile nextprev__tile--prev', { 'nextprev__tile--image': prev.image }]}
+          href={prev.href}
+          rel="prev"
+        >
+          {prev.image && <Pic src={prev.image.src} alt="" preset="card" pictureClass="nextprev__pic" />}
           <span class="nextprev__label">
-            <span aria-hidden="true">←</span> Previous
+            <span aria-hidden="true">←</span> {prev.label ?? 'Previous'}
           </span>
           <span class="nextprev__title">{prev.title}</span>
         </a>
       )}
+      {hub && (
+        <div class="nextprev__hub">
+          <p class="nextprev__hub-title">{hub.title}</p>
+          {hub.text && <p class="nextprev__hub-text">{hub.text}</p>}
+          <a class="button" href={hub.href}>
+            {hub.cta}
+          </a>
+        </div>
+      )}
       {next && (
-        <a class="nextprev__tile nextprev__tile--next" href={next.href} rel="next">
+        <a
+          class:list={['nextprev__tile nextprev__tile--next', { 'nextprev__tile--image': next.image }]}
+          href={next.href}
+          rel="next"
+        >
+          {next.image && <Pic src={next.image.src} alt="" preset="card" pictureClass="nextprev__pic" />}
           <span class="nextprev__label">
-            Next <span aria-hidden="true">→</span>
+            {next.label ?? 'Next'} <span aria-hidden="true">→</span>
           </span>
           <span class="nextprev__title">{next.title}</span>
         </a>
@@ -52,8 +76,35 @@ const { prev, next } = block;
       grid-column: 2;
     }
   }
+  /* With a hub: the series card in the middle, each day in its own column, so the hub stays centred even
+     on the first or last day (ticket 1503). On phones the hub comes first, then the days. */
+  .nextprev--hub .nextprev__hub {
+    order: -1;
+  }
+  @media (min-width: 56rem) {
+    .nextprev--hub {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .nextprev--hub .nextprev__hub {
+      order: 0;
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .nextprev--hub .nextprev__tile--prev {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .nextprev--hub .nextprev__tile--next,
+    .nextprev--hub .nextprev__tile--next:first-child {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
 
   .nextprev__tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
@@ -102,5 +153,62 @@ const { prev, next } = block;
     letter-spacing: var(--tracking-heading);
     color: var(--color-heading);
     text-wrap: balance;
+  }
+
+  /* A tile with a picture (ticket 1503): the cover fills it, under a dark scrim, and the words sit on top in
+     the inverse colours, like the old site's week tiles. */
+  .nextprev__tile--image {
+    justify-content: center;
+    min-height: 12rem;
+    background: var(--color-bg-inverse);
+  }
+  .nextprev__tile--image :global(.nextprev__pic),
+  .nextprev__tile--image :global(.nextprev__pic img) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .nextprev__tile--image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-media-scrim-soft);
+  }
+  .nextprev__tile--image .nextprev__label,
+  .nextprev__tile--image .nextprev__title {
+    color: var(--color-text-inverse);
+  }
+
+  /* The hub: the series itself, centred, on the band. */
+  .nextprev__hub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: var(--space-m);
+    text-align: center;
+  }
+  .nextprev__hub-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-heading);
+    color: var(--color-heading);
+  }
+  .nextprev__hub-text {
+    margin: 0;
+    max-width: 30ch;
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    text-wrap: balance;
+  }
+  .nextprev__hub .button {
+    margin-top: var(--space-2xs);
   }
 </style>

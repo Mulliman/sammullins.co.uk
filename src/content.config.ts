@@ -91,6 +91,8 @@ const leafBlocks = (image: ImageFn) => {
     align: align.default('center'),
     /** editorial: magazine-scale heading and display-face pull-quote lead. */
     variant: z.enum(['default', 'editorial']).default('default'),
+    /** A section number, drawn in a disc above the heading (like an indexList icon) instead of a "1." prefix. */
+    number: z.number().int().min(1).max(99).optional(),
     surface: surface.default('muted'),
   });
 
@@ -214,12 +216,25 @@ const leafBlocks = (image: ImageFn) => {
     lang: z.string().default('text'),
     code: z.string(),
     filename: z.string().optional(),
+    /** Ticket 1505: the snippet is part of a bigger file. Says so under the code. */
+    excerpt: z.boolean().optional(),
+    /** Ticket 1505: the whole file (for example on GitHub), linked under the code. */
+    source: z.url().optional(),
   });
 
+  /** A series link (ticket 1503): `label` replaces "Previous" or "Next" (e.g. "Day 2"), and `image` fills the tile. */
+  const seriesLink = z.object({
+    title: z.string(),
+    href: z.string(),
+    label: z.string().optional(),
+    image: img.optional(),
+  });
   const nextPrev = z.object({
     type: z.literal('nextPrev'),
-    prev: z.object({ title: z.string(), href: z.string() }).optional(),
-    next: z.object({ title: z.string(), href: z.string() }).optional(),
+    prev: seriesLink.optional(),
+    next: seriesLink.optional(),
+    /** The series itself (ticket 1503), shown between the two tiles, as the old site's PhotoShare21 card was. */
+    hub: z.object({ title: z.string(), text: z.string().optional(), href: z.string(), cta: z.string() }).optional(),
   });
 
   const timeline = z.object({
@@ -291,6 +306,10 @@ const leafBlocks = (image: ImageFn) => {
     heading: z.string().optional(),
     /** columns (ticket 509): centred columns, icon on top, like the original site's skill bands. */
     variant: z.enum(['ruled', 'numbered', 'columns']).default('columns'),
+    /** narrow: the text column's width, to line up with the intros and prose around it in a section. */
+    width: z.enum(['normal', 'narrow']).default('normal'),
+    /** small (columns only): smaller icons, titles and text, for use among prose in an article. */
+    size: z.enum(['default', 'small']).default('default'),
     surface: surface.default('default'),
     items: z
       .array(
@@ -335,6 +354,17 @@ const leafBlocks = (image: ImageFn) => {
     /** The date door 1 opens (YYYY-MM-DD); door N opens N - 1 days later. */
     start: z.coerce.date(),
     doors: z.number().int().min(1).max(31).default(24),
+    /** The last day (YYYY-MM-DD, London time) the calendar is promoted: until then every article ends with
+        its hub band, and `adventHub` blocks for it show. After it they disappear without a rebuild. */
+    promoteUntil: z.coerce.date().optional(),
+  });
+
+  /** The advent calendar's hub band: a strip of its night scene with the wordmark, its line and a button to
+      open it. Shows only until the calendar's `promoteUntil` date, if it has one. */
+  const adventHub = z.object({
+    type: z.literal('adventHub'),
+    /** The `calendar` id of the `adventCalendar` block to link to, e.g. `aidvent-2026`. */
+    calendar: z.string().regex(/^[a-z0-9-]+$/),
   });
 
   /** Places the file Markdown body (rendered by Astro, with Prism) at this position. */
@@ -364,6 +394,7 @@ const leafBlocks = (image: ImageFn) => {
     indexList,
     statement,
     adventCalendar,
+    adventHub,
   ] as const;
 };
 

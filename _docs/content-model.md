@@ -169,8 +169,11 @@ A short introduction block: an optional heading and lead paragraph. There is no 
 | `cta` | `{ label, href }` | no | none | A solid button under the lead |
 | `secondaryCta` | `{ label, href }` | no | none | A quieter button beside `cta` |
 | `moreCtas` | list of `{ label, href }`, at most 2 | no | none | More quiet buttons after `secondaryCta` |
+| `number` | whole number, 1 to 99 | no | none | A section number in a disc above the heading, instead of an "N." prefix |
 | `align` | `center` or `left` | no | `center` | Text alignment |
 | `surface` | `default`, `muted` or `inverse` | no | `muted` | Background colour |
+
+A `cta` (or any link) to `#agent-view` opens the page's Agent view, its Markdown twin, in a dialog.
 
 ```yaml
 - type: intro
@@ -385,6 +388,8 @@ A code sample with a language label and a Copy button (shown once JS has loaded)
 | `lang` | string | no | `text` | Language for highlighting, e.g. `js`, `powershell`, `bash` |
 | `code` | string | yes | none | The code, as a literal block |
 | `filename` | string | no | none | Shown above the code |
+| `excerpt` | boolean | no | none | The code is only part of a bigger file. It ends with an ellipsis line (left out of Copy), and "An excerpt" shows under it (ticket 1505) |
+| `source` | URL | no | none | The whole file, for example on GitHub (`…/blob/main/path?plain=1` shows the raw source). Linked under the code: "Read the full voice.md on GitHub" |
 
 ```yaml
 - type: code
@@ -518,6 +523,7 @@ A night scene (black sky, a pine forest of overlapping triangles, falling snow) 
 | `calendar` | id (`a-z`, `0-9`, `-`) | yes | none | Matches `advent.calendar` on articles |
 | `start` | date | yes | none | The date door 1 opens; door N opens N - 1 days later (London time) |
 | `doors` | integer, 1 to 31 | no | `24` | How many doors |
+| `promoteUntil` | date | no | none | The last day (London time) the calendar is promoted: until then every article that isn't one of its days ends with its hub band (see `adventHub`), and `adventHub` blocks for it show. Afterwards the band hides itself in the browser, and the next build leaves it out |
 
 Gotchas: the article's own `date` is what listings show; keep it the same as its door's date. A shut door has no link, title or outline, so nothing about an unreleased day is in the page. To list the days in an accessible way as well, follow it with a `listing` whose query has the calendar's tag.
 
@@ -527,6 +533,19 @@ Gotchas: the article's own `date` is what listings show; keep it the same as its
   hero: true
   calendar: aidvent-2026
   start: 2026-12-01
+```
+
+### `adventHub`
+
+A band of an advent calendar's night scene (black sky, a short pine forest, falling snow) with its `wordmark`, its `subheading` (or the page's description) and an "Open the calendar" button linking to the page that holds it. Each of the calendar's days ends with it automatically, after the days either side. While the calendar has a `promoteUntil` day still to come, every other article ends with it too, and so does any `adventHub` block. Once that day has passed the band hides itself in the browser, and the next build leaves it out. Use it to point at the calendar from the home page or a listing page during the campaign. The build fails if no page has a calendar with that id.
+
+| Field | Type | Required | Default | Meaning |
+|---|---|---|---|---|
+| `calendar` | id (`a-z`, `0-9`, `-`) | yes | none | The `calendar` of the `adventCalendar` block to link to |
+
+```yaml
+- type: adventHub
+  calendar: aidvent-2026
 ```
 
 ### `disclosure`

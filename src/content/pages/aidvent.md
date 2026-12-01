@@ -12,6 +12,8 @@ blocks:
     calendar: "aidvent-2026"
     start: 2026-12-01
     doors: 24
+    # Sam (30 November 2026): every article ends with the AIdvent band until 7 January.
+    promoteUntil: 2027-01-07
   - type: "listing"
     heading: "Opened so far"
     variant: "grid"

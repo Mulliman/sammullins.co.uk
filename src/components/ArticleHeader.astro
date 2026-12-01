@@ -2,21 +2,25 @@
 /**
  * Article header (ticket 313): title, description, then a meta row below the title
  * (date, reading time and series part). Nothing sits above the title.
+ * Ticket 1503: the header sits on a band. Articles open on the dark (inverse) band a plain hero uses, notes on
+ * the muted one, and an article with a picture hero keeps the plain page background above its picture.
  */
 interface Props {
   title: string;
   description: string;
   date: Date;
   minutes: number;
-  part?: { part: number; total: number } | undefined;
+  /** "Part 2 of 3" in a numbered series, "Day 2 of 24" in an advent calendar. */
+  part?: { part: number; total: number; label: string } | undefined;
   /** Archived articles get the archive note here, aligned with the article. */
   archived?: boolean;
+  surface?: 'default' | 'muted' | 'inverse';
 }
-const { title, description, date, minutes, part, archived = false } = Astro.props;
+const { title, description, date, minutes, part, archived = false, surface = 'default' } = Astro.props;
 const fmt = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<header class="article-head">
+<header class:list={['article-head', `surface-${surface}`, { 'article-head--band': surface !== 'default' }]}>
   <div class="container">
     <h1 class="article-head__title">{title}</h1>
     <p class="article-head__lead">{description}</p>
@@ -27,7 +31,7 @@ const fmt = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ye
       <li>{minutes} min read</li>
       {part && (
         <li>
-          Part {part.part} of {part.total}
+          {part.label} {part.part} of {part.total}
         </li>
       )}
     </ul>
@@ -47,14 +51,18 @@ const fmt = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ye
     padding-block: var(--space-section) var(--space-l);
     text-align: center;
   }
+  /* On a band, the space below the header is the band's own, and the next section starts its own spacing. */
+  .article-head--band {
+    padding-block: var(--space-section);
+  }
   .article-head__title {
     max-width: 22ch;
     margin-inline: auto;
     font-size: var(--step-6);
     text-wrap: balance;
   }
-  /* A centred subtitle of two lines at most on a desktop. Longer descriptions are clamped visually only;
-     the full text stays in the page. */
+  /* A centred subtitle, shown in full (Sam, 30 November 2026: it used to be clamped to two lines on a
+     desktop, which cut off a description mid-word). Keep descriptions short instead. */
   .article-head__lead {
     max-width: 40em;
     margin: var(--space-s) auto 0;
@@ -62,16 +70,6 @@ const fmt = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ye
     line-height: var(--leading-lead);
     color: var(--color-text-muted);
     text-wrap: balance;
-  }
-  @supports (-webkit-line-clamp: 2) {
-    @media (min-width: 40rem) {
-      .article-head__lead {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-    }
   }
   /* Phones: the centred title and subtitle sit in a narrower measure than the body, as the intro does. */
   @media (max-width: 39.99rem) {
@@ -102,6 +100,9 @@ const fmt = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ye
     background: var(--color-bg-muted);
     font-size: var(--step--1);
     text-align: left;
+  }
+  .surface-inverse .article-head__archived {
+    background: var(--color-surface-inverse);
   }
   .article-head__archived strong {
     color: var(--color-heading);

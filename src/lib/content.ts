@@ -95,7 +95,7 @@ export async function articleSeriesPart(entry: CollectionEntry<'articles'>) {
   const { series, order } = entry.data;
   if (!series || !order) return undefined;
   const total = (await getCollection('articles')).filter((e) => e.data.series === series).length;
-  return { part: order, total };
+  return { part: order, total, label: 'Part' };
 }
 
 /** Whole minutes to read Markdown at about 220 words a minute; code blocks and link URLs don't count. */
@@ -106,4 +106,158 @@ export function readingMinutes(markdown: string): number {
     .replace(/<[^>]+>/g, ' ');
   const words = prose.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
   return Math.max(1, Math.round(words / 220));
+}
+
+/**
+ * The words an article's blocks add to its body (ticket 1503), so an article written in sections still gets
+ * an honest reading time. Counts what a reader reads in the flow of the piece: prose, intros, quotes,
+ * callouts, steps, figures, lists, statements and timelines, inside sections, splits and disclosures.
+ * Cards, listings and series links at the end are navigation, not reading, so they don't count.
+ */
+export function blockWords(blocks: readonly Block[]): string {
+  const out: string[] = [];
+  const walk = (list: readonly Block[]) => {
+    for (const b of list) {
+      switch (b.type) {
+        case 'section':
+        case 'disclosure':
+          walk(b.blocks as Block[]);
+          break;
+        case 'split':
+          b.columns.forEach((col) => walk(col as Block[]));
+          break;
+        case 'prose':
+          out.push(b.markdown);
+          break;
+        case 'intro':
+          out.push(b.heading ?? '', b.lead ?? '');
+          break;
+        case 'quote':
+          out.push(b.text);
+          break;
+        case 'callout':
+          out.push(b.title ?? '', b.body);
+          break;
+        case 'steps':
+          out.push(...b.items.map((i) => i.text));
+          break;
+        case 'figures':
+          out.push(...b.items.map((i) => `${i.title} ${i.value} ${i.text ?? ''}`));
+          break;
+        case 'indexList':
+          out.push(...b.items.map((i) => `${i.title ?? ''} ${i.text}`));
+          break;
+        case 'statement':
+          out.push(...b.lines);
+          break;
+        case 'timeline':
+          out.push(...b.items.map((i) => `${i.title} ${i.body ?? ''}`));
+          break;
+        default:
+          break;
+      }
+    }
+  };
+  walk(blocks);
+  return out.join('\n\n');
+}
+
+/**
+ * An article's place in its advent calendar (ticket 1503): the days either side that are published, and the
+ * calendar page as the series' hub. Days are published by merging them, so a day only links to days that exist.
+ */
+export async function adventNav(entry: CollectionEntry<'articles'>) {
+  const advent = entry.data.advent;
+  if (!advent) return undefined;
+  const days = (await getCollection('articles'))
+    .filter((e) => e.data.advent?.calendar === advent.calendar && !e.data.hidden)
+    .sort((a, b) => a.data.advent!.day - b.data.advent!.day);
+  const i = days.findIndex((e) => e.id === entry.id);
+  const toLink = (e?: CollectionEntry<'articles'>) =>
+    e
+      ? {
+          title: e.data.title,
+          href: urlFor(e),
+          label: `Day ${e.data.advent!.day}`,
+          ...(e.data.cover ? { image: { ...e.data.cover, alt: '', decorative: true } } : {}),
+        }
+      : undefined;
+
+  const found = await adventHubFor(advent.calendar);
+  return {
+    prev: toLink(days[i - 1]),
+    next: toLink(days[i + 1]),
+    hub: found?.hub,
+    part: { part: advent.day, total: found?.doors ?? days.length, label: 'Day' },
+  };
+}
+
+export type AdventHubData = {
+  title: string;
+  text?: string;
+  href: string;
+  cta: string;
+  wordmark?: string;
+  /** The last day it is promoted (YYYY-MM-DD, London), from the calendar's `promoteUntil`. */
+  until?: string;
+};
+
+/** Today's date in London as YYYY-MM-DD, the timezone the advent calendar works in. */
+export const londonToday = (now = new Date()) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(now);
+
+/** The hub for an advent calendar: the page holding its `adventCalendar` block, its line and wordmark. */
+export async function adventHubFor(calendar: string): Promise<{ hub: AdventHubData; doors: number } | undefined> {
+  for (const page of await getCollection('pages')) {
+    const cal = findBlock(page.data.blocks, 'adventCalendar', (b) => b.calendar === calendar);
+    if (!cal) continue;
+    return {
+      doors: cal.doors,
+      hub: {
+        title: page.data.title,
+        text: cal.subheading ?? page.data.description,
+        href: urlFor(page),
+        cta: 'Open the calendar',
+        ...(cal.wordmark ? { wordmark: cal.wordmark } : {}),
+        ...(cal.promoteUntil ? { until: cal.promoteUntil.toISOString().slice(0, 10) } : {}),
+      },
+    };
+  }
+  return undefined;
+}
+
+/** True while a hub should show: it has no end date, or today (London) is on or before it. */
+export const hubIsLive = (hub: AdventHubData, today = londonToday()) => !hub.until || today <= hub.until;
+
+/** The calendar being promoted on every article right now (one with a `promoteUntil` not yet passed), if any. */
+export async function promotedAdventHub(): Promise<AdventHubData | undefined> {
+  const today = londonToday();
+  for (const page of await getCollection('pages')) {
+    const cal = findBlock(page.data.blocks, 'adventCalendar', (b) => !!b.promoteUntil);
+    if (!cal) continue;
+    const found = await adventHubFor(cal.calendar);
+    if (found && hubIsLive(found.hub, today)) return found.hub;
+  }
+  return undefined;
+}
+/** The first block of `type` (searching sections, splits and disclosures) that passes `test`. */
+export function findBlock<T extends Block['type']>(
+  blocks: readonly Block[],
+  type: T,
+  test: (b: BlockOf<T>) => boolean = () => true,
+): BlockOf<T> | undefined {
+  for (const b of blocks) {
+    if (b.type === type && test(b as BlockOf<T>)) return b as BlockOf<T>;
+    const children =
+      b.type === 'section' || b.type === 'disclosure'
+        ? [b.blocks as Block[]]
+        : b.type === 'split'
+          ? (b.columns as Block[][])
+          : [];
+    for (const list of children) {
+      const found = findBlock(list, type, test);
+      if (found) return found;
+    }
+  }
+  return undefined;
 }

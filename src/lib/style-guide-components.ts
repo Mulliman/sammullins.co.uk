@@ -80,6 +80,11 @@ export const BLOCK_GUIDE: Record<Block['type'], { title: string; summary: string
     summary:
       "A night scene of pines and falling snow with a grid of doors, one per day. Articles join it by calendar id; opening a door shows the article's cover, title and outline in a dialog, and ?day=N opens one on arrival.",
   },
+  adventHub: {
+    title: 'Advent hub',
+    summary:
+      "A band of the advent calendar's night scene with its wordmark, line and a button to open it. Shows until the calendar's promoteUntil day.",
+  },
 };
 
 /** The guide entry for a block type. Throws for a type with no description. */

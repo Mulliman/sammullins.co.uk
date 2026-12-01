@@ -10,15 +10,20 @@ import Colophon from './Colophon.astro';
 import AgentView from './AgentView.astro';
 import Callout from '../blocks/Callout.astro';
 import NextPrev from '../blocks/NextPrev.astro';
+import AdventHub from './AdventHub.astro';
 import ArticleHeader from './ArticleHeader.astro';
 import {
   containsBlock,
   urlFor,
   seriesNav,
   articleSeriesPart,
+  adventNav,
+  promotedAdventHub,
+  blockWords,
   readingMinutes,
   type AnyEntry,
   type Block,
+  type BlockOf,
 } from '../lib/content';
 
 interface Props {
@@ -33,8 +38,22 @@ let blocks: Block[] = [...data.blocks];
 const hasBody = (entry.body ?? '').trim().length > 0;
 if (hasBody && !containsBlock(blocks, 'body')) blocks.push({ type: 'body', surface: 'default' });
 
-const series = entry.collection === 'software' ? await seriesNav(entry) : {};
-const hasSeriesNav = Boolean(series.prev || series.next) && !containsBlock(blocks, 'nextPrev');
+const advent = entry.collection === 'articles' ? await adventNav(entry as CollectionEntry<'articles'>) : undefined;
+// Software docs link through their series; an advent day links to the days either side (ticket 1503), then
+// to its calendar on a strip of the calendar's own night scene (AdventHub).
+const series: Omit<BlockOf<'nextPrev'>, 'type'> = entry.collection === 'software'
+  ? await seriesNav(entry)
+  : { prev: advent?.prev, next: advent?.next };
+const ownNav = containsBlock(blocks, 'nextPrev');
+const hasSeriesNav = Boolean(series.prev || series.next || series.hub) && !ownNav;
+// A day's own calendar always ends the day. Any other article ends with the calendar being promoted, until
+// its `promoteUntil` day (the band then hides itself, rebuild or not).
+const ownHub = ownNav ? undefined : advent?.hub;
+const promoted =
+  ownHub || entry.collection !== 'articles' || containsBlock(blocks, 'adventHub')
+    ? undefined
+    : await promotedAdventHub();
+const adventHub = ownHub ?? promoted;
 
 const published = 'date' in data ? data.date : undefined;
 const isArticle = entry.collection === 'articles';
@@ -43,13 +62,23 @@ const isArticle = entry.collection === 'articles';
 const article =
   isArticle && published
     ? {
-        minutes: readingMinutes(entry.body ?? ''),
-        part: await articleSeriesPart(entry as CollectionEntry<'articles'>),
+        // Ticket 1503: an article written in sections has little or no body, so its blocks count too.
+        minutes: readingMinutes(`${entry.body ?? ''}
+
+${blockWords(data.blocks)}`),
+        part: advent?.part ?? (await articleSeriesPart(entry as CollectionEntry<'articles'>)),
         toc: headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })),
       }
     : undefined;
-if (article && blocks[0]?.type === 'hero' && (blocks[0].variant === 'plain' || !blocks[0].image))
-  blocks = blocks.slice(1);
+// Ticket 1503 (Sam, 29 November 2026): an article opens on a dark band, as a plain hero does, and a note
+// (no hero) on a muted one. An article with a picture hero keeps the light header above its picture.
+let headerSurface: 'default' | 'muted' | 'inverse' = 'muted';
+if (article && blocks[0]?.type === 'hero') {
+  if (blocks[0].variant === 'plain' || !blocks[0].image) {
+    blocks = blocks.slice(1);
+    headerSurface = 'inverse';
+  } else headerSurface = 'default';
+}
 const jsonLd = isArticle
   ? {
       '@context': 'https://schema.org',
@@ -104,6 +133,7 @@ const archiveBlock = {
       minutes={article.minutes}
       part={article.part}
       archived={data.archived}
+      surface={headerSurface}
     />
   )}
   {data.archived && blocks[0]?.type === 'hero' && <Blocks blocks={[blocks[0]]} Content={Content} />}
@@ -116,6 +146,7 @@ const archiveBlock = {
     />
   </div>
   {hasSeriesNav && <NextPrev block={{ type: 'nextPrev', ...series }} />}
+  {adventHub && <AdventHub hub={adventHub} until={promoted?.until} />}
   <AgentView href={`${url}index.md`} slot="footer-actions" />
   <Colophon entry={entry} slot="colophon" />
 </BaseLayout>
