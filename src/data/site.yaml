@@ -19,7 +19,7 @@ site:
     - title: What do I do?
       body: "I'm a web developer and Sitecore team lead. I build websites and applications in C# and TypeScript, and lately a lot of that is with AI coding agents."
     - title: Free stuff!
-      body: 'Most of what I build outside work is free, and much of it is open source: Umbraco packages, Capture One plugins and games. [See my software](/software/), or browse the code on [GitHub](https://github.com/Mulliman).'
+      body: 'Most of what I build outside work is free, and much of it is open source: Umbraco packages, Capture One plugins, and games. [See my software](/software/), or browse the code on [GitHub](https://github.com/Mulliman).'
   # Ticket 703: GoatCounter site code. public/js/count.js must exist (the build checks); see _docs/analytics.md.
   analytics:
     goatcounter: sammullins
