@@ -1,4 +1,9 @@
 {
+  "/aidvent-calendar/": {
+    "to": "/aidvent/",
+    "status": 301,
+    "reason": "The AIdvent calendar lives at /aidvent/; redirect the earlier /aidvent-calendar/ path"
+  },
   "/articles/xstatic-introduces-git-and-ftp-support/": {
     "to": "/articles/xstatic-adds-git-and-ftp-support/",
     "status": 301,

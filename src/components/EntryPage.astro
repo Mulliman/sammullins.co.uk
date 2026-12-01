@@ -19,8 +19,7 @@ import {
   articleSeriesPart,
   adventNav,
   promotedAdventHub,
-  blockWords,
-  readingMinutes,
+  entryReadingMinutes,
   type AnyEntry,
   type Block,
   type BlockOf,
@@ -63,9 +62,7 @@ const article =
   isArticle && published
     ? {
         // Ticket 1503: an article written in sections has little or no body, so its blocks count too.
-        minutes: readingMinutes(`${entry.body ?? ''}
-
-${blockWords(data.blocks)}`),
+        minutes: entryReadingMinutes(entry as CollectionEntry<'articles'>),
         part: advent?.part ?? (await articleSeriesPart(entry as CollectionEntry<'articles'>)),
         toc: headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })),
       }

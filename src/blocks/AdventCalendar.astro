@@ -17,7 +17,7 @@
  */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Pic from '../components/Pic.astro';
-import { urlFor, readingMinutes, type BlockOf } from '../lib/content';
+import { urlFor, entryReadingMinutes, blockOutline, type BlockOf } from '../lib/content';
 import { nextId } from '../lib/ids';
 import Wordmark from '../components/Wordmark.astro';
 import { seeded, pines, forest as sceneForest, FOREST_W as W, FOREST_H as H } from '../lib/advent-scene';
@@ -61,13 +61,14 @@ const doors = await Promise.all(
     const base = { day, iso: opens.toISOString().slice(0, 10), long: fmtLong.format(opens) };
     if (!entry) return { ...base, entry: undefined };
     const { headings } = await render(entry);
+    const bodyOutline = headings.filter((h) => h.depth === 2).map((h) => h.text);
     return {
       ...base,
       entry,
       href: urlFor(entry),
       dialogId: `${idBase}-day-${day}`,
-      outline: headings.filter((h) => h.depth === 2).map((h) => h.text),
-      minutes: readingMinutes(entry.body ?? ''),
+      outline: bodyOutline.length ? bodyOutline : blockOutline(entry.data.blocks),
+      minutes: entryReadingMinutes(entry),
     };
   }),
 );

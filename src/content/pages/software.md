@@ -1,6 +1,6 @@
 ---
 title: "Software"
-description: "As well as spending my career building production websites for others I also like to build software for myself. If I build something that could be used by anyone else, I try to make the code open…"
+description: "Free, open source software by Sam Mullins: Umbraco packages, Capture One plugins, party games and tools built outside work."
 authorship: "sam-ai"
 blocks:
   # 509-symmetry (ticket 1406): plain hero, then one centred intro per band, one balanced component
@@ -83,14 +83,14 @@ blocks:
         columns: 2
         items:
           - title: "PanoCapture"
-            text: "PanoCapture is a free and open source plugin for CaptureOne that allows users to create panoramas from multiple photos."
+            text: "PanoCapture is a free and open source plugin for Capture One that allows users to create panoramas from multiple photos."
             href: "/software/panocapture/"
             image:
               src: "../../assets/media/tolji2b5/panocapture.avif"
               alt: ""
               decorative: true
           - title: "PostCapture"
-            text: "PostCapture is a CaptureOne plugin (and standalone program) that applies different watermarks and borders to images depending on EXIF data."
+            text: "PostCapture is a Capture One plugin (and standalone program) that applies different watermarks and borders to images depending on EXIF data."
             href: "/software/postcapture/"
             image:
               src: "../../assets/media/irbdcjra/postcapture.avif"
@@ -98,9 +98,9 @@ blocks:
               decorative: true
       - type: "prose"
         markdown: |-
-          Both these CaptureOne plugins are Windows only.
+          Both these Capture One plugins are Windows only.
 
-          You can purchase CaptureOne directly from [their website](https://www.captureone.com/).
+          You can purchase Capture One directly from [their website](https://www.captureone.com/).
   - type: "section"
     surface: "default"
     blocks:

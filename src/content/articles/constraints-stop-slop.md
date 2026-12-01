@@ -2,6 +2,9 @@
 title: "Five constraints that stop my site becoming slop"
 description: "In order to make this website easy to maintain and write for, I need to use the power of AI, but with great power comes great responsibility."
 date: "2026-12-01"
+cover:
+  src: "../../assets/media/constraints-stop-slop/cover.avif"
+  alt: "AIdvent 2026, Day 1: Five constraints that stop my site becoming slop. Sam Mullins logo on a dark evergreen background."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
@@ -97,9 +100,9 @@ blocks:
           If you just let the agents build the HTML however they want, each page could look very different. So every page here is a list of blocks, and each of the 24 block types has a schema ([Zod](https://zod.dev/)) very similar to how I'd create sites in Umbraco and Sitecore. The build fails if anyone, human or agent, writes a page the site can't render. This band starts like this in the article's file:
       - type: "code"
         lang: "yaml"
-        filename: "the-new-site-stack.md"
+        filename: "constraints-stop-slop.md"
         excerpt: true
-        source: "https://github.com/Mulliman/sammullins.co.uk/blob/main/src/content/articles/the-new-site-stack.md?plain=1"
+        source: "https://github.com/Mulliman/sammullins.co.uk/blob/main/src/content/articles/constraints-stop-slop.md?plain=1"
         code: |-
           - type: "section"
             surface: "muted"
@@ -131,7 +134,7 @@ blocks:
             text: "[axe](https://github.com/dequelabs/axe-core) checks every page against WCAG 2.2 AA."
           - title: "Speed"
             icon: "fast"
-            text: "[Lighthouse](https://developer.chrome.com/docs/lighthouse/overview) scores four representative pages: at least 95 for performance, 100 for accessibility, and the main content painted within 2 seconds."
+            text: "[Lighthouse](https://developer.chrome.com/docs/lighthouse/overview) scores five representative pages: at least 95 for performance, 100 for accessibility, and the main content painted within 2 seconds."
           - title: "Valid pages"
             icon: "network"
             text: "Every page is checked for valid HTML, and every internal link has to resolve."

@@ -1,0 +1,112 @@
+<style>
+  body {
+    background: var(--color-advent-sky);
+    color: var(--color-advent-heading);
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .snow {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 8% 18%, var(--color-advent-snow) 0 4px, transparent 6px),
+      radial-gradient(circle at 22% 42%, var(--color-advent-snow) 0 3px, transparent 5px),
+      radial-gradient(circle at 36% 14%, var(--color-advent-snow) 0 5px, transparent 7px),
+      radial-gradient(circle at 52% 24%, var(--color-advent-snow) 0 3px, transparent 5px),
+      radial-gradient(circle at 68% 16%, var(--color-advent-snow) 0 4px, transparent 6px),
+      radial-gradient(circle at 84% 32%, var(--color-advent-snow) 0 5px, transparent 7px),
+      radial-gradient(circle at 92% 14%, var(--color-advent-snow) 0 3px, transparent 5px),
+      radial-gradient(circle at 14% 66%, var(--color-advent-snow) 0 4px, transparent 6px),
+      radial-gradient(circle at 88% 62%, var(--color-advent-snow) 0 4px, transparent 6px),
+      radial-gradient(circle at 28% 76%, var(--color-advent-snow) 0 3px, transparent 5px),
+      radial-gradient(circle at 74% 72%, var(--color-advent-snow) 0 3px, transparent 5px);
+    opacity: 0.7;
+  }
+  .forest {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 460px;
+    display: block;
+  }
+  .pines-1 {
+    fill: var(--color-advent-pine-1);
+  }
+  .pines-2 {
+    fill: var(--color-advent-pine-2);
+  }
+  .pines-3 {
+    fill: var(--color-advent-pine-3);
+  }
+  .stack {
+    position: absolute;
+    left: var(--safe-x);
+    top: var(--safe-y);
+    width: var(--safe-w);
+    height: var(--safe-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    text-align: center;
+  }
+  .wordmark {
+    width: 960px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  .sub {
+    font-family: 'Figtree';
+    font-weight: 600;
+    font-size: 62px;
+    line-height: 1.15;
+    color: var(--color-advent-accent);
+    text-wrap: balance;
+    max-width: 100%;
+  }
+  .dates {
+    font-family: 'Atkinson Hyperlegible Next';
+    font-weight: 700;
+    font-size: 38px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-advent-sub);
+  }
+  .brand {
+    margin-top: 8px;
+    height: 54px;
+    width: auto;
+    display: block;
+    filter: brightness(0) invert(1);
+    opacity: 0.92;
+  }
+</style>
+
+<div class="scene">
+  <div class="snow"></div>
+  <svg class="forest" viewBox="0 0 2400 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path
+      class="pines-1"
+      d="M-40 400L90 130L220 400ZM140 400L280 90L420 400ZM330 400L470 140L610 400ZM520 400L660 80L800 400ZM720 400L860 150L1000 400ZM910 400L1060 95L1210 400ZM1130 400L1280 135L1430 400ZM1340 400L1480 85L1620 400ZM1540 400L1680 145L1820 400ZM1740 400L1890 100L2040 400ZM1950 400L2090 140L2230 400ZM2140 400L2290 90L2440 400ZM0 390H2400V460H0Z"
+    />
+    <path
+      class="pines-2"
+      d="M20 430L140 200L260 430ZM220 430L350 175L480 430ZM430 430L560 215L690 430ZM640 430L770 180L900 430ZM860 430L990 210L1120 430ZM1070 430L1200 170L1330 430ZM1280 430L1410 205L1540 430ZM1490 430L1620 185L1750 430ZM1700 430L1830 215L1960 430ZM1910 430L2040 175L2170 430ZM2120 430L2250 205L2380 430ZM0 420H2400V460H0Z"
+    />
+    <path
+      class="pines-3"
+      d="M-20 460L90 275L200 460ZM190 460L310 250L430 460ZM420 460L530 285L640 460ZM650 460L770 255L890 460ZM890 460L1000 280L1110 460ZM1130 460L1250 250L1370 460ZM1380 460L1490 285L1600 460ZM1620 460L1740 255L1860 460ZM1860 460L1980 280L2100 460ZM2100 460L2220 250L2340 460ZM2290 460L2400 275L2510 460ZM0 448H2400V460H0Z"
+    />
+  </svg>
+  <div class="stack">
+    <img class="wordmark" src="../../../../src/assets/media/aidvent-2026/aidvent-title.svg" alt="AIdvent" data-safe />
+    <p class="sub">24 days of building software with AI</p>
+    <p class="dates">1 to 24 December 2026</p>
+    <img class="brand" src="../../../../src/assets/brand/logo-horizontal.svg" alt="" data-safe />
+  </div>
+</div>

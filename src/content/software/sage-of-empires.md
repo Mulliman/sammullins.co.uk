@@ -5,6 +5,8 @@ cover:
   src: "../../assets/media/41obxruj/sage-of-empires-1.avif"
   alt: "The Sage of Empires title screen, styled like an old stone plaque"
 authorship: "sam"
+status: "legacy"
+archived: true
 blocks:
   - type: "hero"
     variant: "plain"

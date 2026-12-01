@@ -39,6 +39,8 @@ const CONFIG = {
   // App icons: background and how much of the square the mark fills (width).
   iconBackground: '#ffffff',
   iconBackgroundDark: '#0b0b0c',
+  // Matches src/styles/themes/meta.ts (--color-bg-inverse, the browser UI chrome colour).
+  themeColor: '#1c1c1c',
   fill: { favicon: 1, any: 0.88, apple: 0.72, maskable: 0.6 },
   logoPngWidths: [512, 1024, 2048],
   og: { width: 1200, height: 630, logoHeight: 0.62 },
@@ -405,7 +407,7 @@ write(
         { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
         { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       ],
-      theme_color: CONFIG.iconBackground,
+      theme_color: CONFIG.themeColor,
       background_color: CONFIG.iconBackground,
       display: 'browser',
     },
@@ -467,6 +469,7 @@ if (args.site) {
     'site.webmanifest',
   ])
     copyFileSync(join(OUT, 'favicon', f), join(pub, f));
+  copyFileSync(join(OUT, 'png', 'og-default.png'), join(pub, 'og-default.png'));
   // The header and footer inline these (src/components/Logo.astro), so CSS can colour and animate each shape.
   const assets = resolve('src/assets/brand');
   for (const f of ['logo.svg', 'logo-horizontal.svg', 'mark.svg'])

@@ -162,6 +162,36 @@ export function blockWords(blocks: readonly Block[]): string {
   return out.join('\n\n');
 }
 
+/** Whole minutes to read an entry, counting both its Markdown body and its content blocks. */
+export function entryReadingMinutes(entry: Pick<CollectionEntry<'articles'>, 'body' | 'data'>): number {
+  return readingMinutes(`${entry.body ?? ''}\n\n${blockWords(entry.data.blocks)}`);
+}
+
+/**
+ * Top-level section headings from an entry's blocks (for articles written in sections rather than a single
+ * Markdown body, e.g. the AIdvent door outline). Collects `intro` headings and `## ` headings inside `prose`.
+ */
+export function blockOutline(blocks: readonly Block[]): string[] {
+  const out: string[] = [];
+  const walk = (list: readonly Block[]) => {
+    for (const b of list) {
+      if (b.type === 'section' || b.type === 'disclosure') {
+        walk(b.blocks as Block[]);
+      } else if (b.type === 'split') {
+        b.columns.forEach((col) => walk(col as Block[]));
+      } else if (b.type === 'intro' && b.heading) {
+        out.push(b.heading);
+      } else if (b.type === 'prose') {
+        for (const m of b.markdown.matchAll(/^##\s+(.+)$/gm)) {
+          if (m[1]) out.push(m[1].trim());
+        }
+      }
+    }
+  };
+  walk(blocks);
+  return out;
+}
+
 /**
  * An article's place in its advent calendar (ticket 1503): the days either side that are published, and the
  * calendar page as the series' hub. Days are published by merging them, so a day only links to days that exist.
