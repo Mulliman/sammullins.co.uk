@@ -10,6 +10,24 @@ import { Marked, type Tokens } from 'marked';
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** Allow only safe URL schemes (relative paths, anchors, http, https, mailto). Rejects javascript:, data:, vbscript:, etc. */
+export function safeHref(href: string | null | undefined): string | null {
+  if (!href) return null;
+  const trimmed = href.trim();
+  if (!trimmed) return null;
+  // Strip ASCII control characters and spaces when inspecting the scheme (browsers ignore tabs/newlines inside schemes).
+  const compact = [...trimmed].filter((c) => c.charCodeAt(0) > 0x20).join('');
+  if (compact.startsWith('#') || (compact.startsWith('/') && !compact.startsWith('//'))) return trimmed;
+  if (compact.startsWith('//')) return null;
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(compact)) return trimmed;
+  try {
+    const { protocol } = new URL(compact);
+    return protocol === 'http:' || protocol === 'https:' || protocol === 'mailto:' ? trimmed : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * The code figure (tickets 307, 1005): optional filename, a bar with the language and a Copy button,
  * and the code. The `code` block, `steps` and fenced code in block Markdown all render this one
@@ -109,6 +127,19 @@ const marked = new Marked({
   renderer: {
     html({ text }) {
       return escapeHtml(text);
+    },
+    link({ href, title, tokens }: Tokens.Link) {
+      const body = this.parser.parseInline(tokens);
+      const safe = safeHref(href);
+      if (!safe) return body;
+      const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
+      return `<a href="${escapeHtml(safe)}"${titleAttr}>${body}</a>`;
+    },
+    image({ href, title, text }: Tokens.Image) {
+      const safe = safeHref(href);
+      if (!safe) return escapeHtml(text);
+      const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
+      return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(text)}"${titleAttr}>`;
     },
     code({ text, lang }) {
       return codeFigure({ lang: lang?.split(/\s/)[0] || 'text', code: text });

@@ -30,8 +30,10 @@ export const SAM_PATHS = [
   [/^src\/content\/(?!style-guide\/)/, 'site content (Sam’s words and name)'],
   [/^src\/data\//, 'nav, socials or redirects (URLs must never break)'],
   [/^(netlify\.toml$|netlify\/)/, 'hosting, headers or CSP'],
+  [/^astro\.config\.mjs$/, 'Astro config, CSP directives or integrations'],
   [/^integrations\//, 'build hooks (redirects, noindex until live)'],
   [/^public\/(_headers|_redirects|robots\.txt|\.well-known\/)/, 'headers, redirects or robots'],
+  [/^public\/js\//, 'first-party browser scripts (loaded under script-src self)'],
   [/^\.github\/(workflows|actions)\//, 'CI or its gates'],
   [/^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.npmrc|\.nvmrc)$/, 'dependencies or toolchain'],
   [/^renovate\.json$/, 'dependency automation'],
@@ -39,7 +41,14 @@ export const SAM_PATHS = [
   [/^\.claude\/settings(\.local)?\.json$/, 'agent permissions'],
   [/^_docs\/(decisions|voice)\.md$/, 'the decisions record or voice guide'],
   [/^(scripts\/merge-policy\.mjs|tests\/merge-policy\.test\.mjs)$/, 'the merge policy itself'],
+  [/^tests\/hygiene(-rules)?(\.test)?\.mjs$/, 'security and hygiene regression guards'],
   [/^(LICENSE[^/]*|SECURITY\.md)$/, 'licence or security policy'],
+];
+
+/** Files Renovate is allowed to touch on a Tier 0 non-major auto-merge PR. */
+const RENOVATE_PATHS = [
+  /^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml)$/,
+  /^\.github\/(workflows|actions)\/.+\.ya?ml$/,
 ];
 
 /** Bookkeeping that can't change the site. Mirrors the docs-only fast path in ci.yml. */
@@ -47,14 +56,29 @@ const DOCS =
   /^([^/]+\.md|LICENSE[^/]*|_tasks\/.+|_docs\/.+|\.github\/ISSUE_TEMPLATE\/.+|\.github\/PULL_REQUEST_TEMPLATE\.md)$/;
 
 /**
- * @param {{ files: string[], author?: string, labels?: string[] }} change
+ * @param {{ files: string[], author?: string, labels?: string[], commitAuthors?: string[] }} change
  * @returns {{ tier: 0 | 1 | 2, reasons: string[] }}
  */
-export function classify({ files, author = '', labels = [] }) {
+export function classify({ files, author = '', labels = [], commitAuthors }) {
   if (BOTS.has(author)) {
-    return labels.includes(MAJOR_LABEL)
-      ? { tier: 2, reasons: ['Renovate major update'] }
-      : { tier: 0, reasons: ['Renovate non-major update (7-day release cooldown, full CI)'] };
+    if (labels.includes(MAJOR_LABEL)) {
+      return { tier: 2, reasons: ['Renovate major update'] };
+    }
+    const nonBotCommits = commitAuthors ? commitAuthors.filter((a) => !BOTS.has(a)) : [];
+    const unexpectedFiles = files.filter((f) => !RENOVATE_PATHS.some((re) => re.test(f)));
+    if (commitAuthors && commitAuthors.length === 0) {
+      return { tier: 2, reasons: ['Renovate PR has no identifiable commits'] };
+    }
+    if (nonBotCommits.length || unexpectedFiles.length || files.length === 0) {
+      const reasons = [];
+      if (nonBotCommits.length) {
+        reasons.push(`Renovate PR contains commits by non-bot author(s): ${[...new Set(nonBotCommits)].join(', ')}`);
+      }
+      for (const f of unexpectedFiles) reasons.push(`${f}: outside Renovate Tier 0 file allowlist`);
+      if (files.length === 0) reasons.push('Renovate PR has no changed files');
+      return { tier: 2, reasons };
+    }
+    return { tier: 0, reasons: ['Renovate non-major update (7-day release cooldown, full CI)'] };
   }
   const reasons = [];
   for (const f of files) {
@@ -68,13 +92,33 @@ export function classify({ files, author = '', labels = [] }) {
 }
 
 /**
+ * Best server-side upper bound for when the PR's head commit arrived on GitHub.
+ * Git commit committer dates are client-controlled (and can predate a push after rebases), so we also
+ * include GitHub's earliest check-suite creation time for the head SHA, any force-push events, and
+ * `now` when the current workflow run was triggered by a `synchronize` push event.
+ * @param {{ committerDate?: string, forcePushes?: string[], checkSuiteDates?: string[], eventAction?: string, now?: string }} t
+ */
+export function latestPushTime({ committerDate, forcePushes = [], checkSuiteDates = [], eventAction = '', now }) {
+  const validMs = (list) => list.map((d) => Date.parse(d)).filter((ms) => Number.isFinite(ms));
+  const candidates = [...validMs([committerDate]), ...validMs(forcePushes)];
+  const suiteTimes = validMs(checkSuiteDates);
+  if (suiteTimes.length) candidates.push(Math.min(...suiteTimes));
+  if (eventAction === 'synchronize') candidates.push(Date.parse(now ?? new Date().toISOString()));
+  if (!candidates.length) return undefined;
+  return new Date(Math.max(...candidates)).toISOString();
+}
+
+/**
  * Sam's approval counts only if it came after the latest push, so a later commit needs a fresh look.
  * @param {{ labeledBy?: string, labeledAt?: string, headPushedAt?: string, approvers: string[] }} a
  */
 export function approved({ labeledBy, labeledAt, headPushedAt, approvers }) {
   if (!labeledBy || !approvers.includes(labeledBy)) return false;
   if (!labeledAt || !headPushedAt) return false;
-  return new Date(labeledAt) >= new Date(headPushedAt);
+  const labeledMs = Date.parse(labeledAt);
+  const pushedMs = Date.parse(headPushedAt);
+  if (!Number.isFinite(labeledMs) || !Number.isFinite(pushedMs)) return false;
+  return labeledMs >= pushedMs;
 }
 
 // --- CLI -----------------------------------------------------------------------------------------
@@ -89,18 +133,31 @@ function fromPr(pr) {
     process.env.GITHUB_REPOSITORY ?? run('gh', ['repo', 'view', '--json', 'nameWithOwner', '-q', '.nameWithOwner']);
   const meta = JSON.parse(run('gh', ['api', `repos/${repo}/pulls/${pr}`]));
   const files = ghJson(`repos/${repo}/pulls/${pr}/files?per_page=100`).map((f) => f.filename);
+  const commits = ghJson(`repos/${repo}/pulls/${pr}/commits?per_page=100`);
+  const commitAuthors = commits.map((c) => c.author?.login ?? c.commit?.author?.name ?? '');
   const labels = meta.labels.map((l) => l.name);
   const events = ghJson(`repos/${repo}/issues/${pr}/events?per_page=100`);
   const lastLabel = events.filter((e) => e.event === 'labeled' && e.label?.name === APPROVAL_LABEL).at(-1);
-  // The head commit's committer date can predate the push (rebases keep it), so take the later of the
-  // committer date and the PR's last "head_ref_force_pushed" / "committed" timeline entry.
   const head = JSON.parse(run('gh', ['api', `repos/${repo}/commits/${meta.head.sha}`]));
-  const pushes = events.filter((e) => e.event === 'head_ref_force_pushed').map((e) => e.created_at);
-  const headPushedAt = [head.commit.committer.date, ...pushes].sort().at(-1);
+  const forcePushes = events.filter((e) => e.event === 'head_ref_force_pushed').map((e) => e.created_at);
+  let checkSuiteDates = [];
+  try {
+    const suites = JSON.parse(run('gh', ['api', `repos/${repo}/commits/${meta.head.sha}/check-suites?per_page=100`]));
+    checkSuiteDates = (suites.check_suites ?? []).map((s) => s.created_at).filter(Boolean);
+  } catch {
+    // Missing checks:read scope or transient API error: fall back to committer date, force pushes and event action.
+  }
+  const headPushedAt = latestPushTime({
+    committerDate: head.commit.committer.date,
+    forcePushes,
+    checkSuiteDates,
+    eventAction: process.env.GITHUB_EVENT_ACTION ?? '',
+  });
   return {
     files,
     author: meta.user.login,
     labels,
+    commitAuthors,
     approval: {
       present: labels.includes(APPROVAL_LABEL),
       labeledBy: lastLabel?.actor?.login,
