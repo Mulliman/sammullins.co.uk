@@ -2,7 +2,7 @@
 id: "1204"
 title: Domain cutover & post-launch monitoring
 epic: Launch
-status: todo
+status: in-progress
 priority: p0
 size: S
 owner: pair
@@ -27,7 +27,7 @@ Zero-downtime switch with instant rollback (decisions: *Launch & cutover*).
 
 ## Acceptance criteria
 
-- [ ] Production legacy test passes.
-- [ ] Production sends no `X-Robots-Tag` header.
+- [x] Production legacy test passes.
+- [x] Production sends no `X-Robots-Tag` header.
 - [ ] No unexplained 404s after 2 weeks.
-- [ ] Post-launch notes recorded in `_docs/launch.md`.
+- [x] Post-launch notes recorded in `_docs/launch.md`.
