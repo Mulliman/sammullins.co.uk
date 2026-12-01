@@ -12,11 +12,17 @@ exclude = [
   '^https?://(www\.)?linkedin\.com/',  # 999 to every bot
   '^https?://(www\.)?(x|twitter)\.com/', # 403
   '^https?://(www\.)?npmjs\.com/',     # 403 (Cloudflare bot check)
+  '^https?://(www\.)?freepik\.com/',   # 403 (bot check; redirects browsers to magnific.com)
   # GitHub answers anonymous requests for profile and file pages with 504 (November 2026),
   # even from a browser user agent, so a moved file and a working page look the same.
   # scripts/links/github-links.mjs checks them through the GitHub API instead, in the same workflow.
   '^https?://github\.com/',
 ]
+
+# Pace requests to the same host (defaults are 10 concurrent / 50ms). A burst of 30+ docs links
+# to one host (e.g. GitHub Pages) can trigger transient 503s, which lychee 0.24 does not retry.
+host_concurrency = 3
+host_request_interval = "250ms"
 
 # GitHub and others time out now and then (504). Retry before calling a link broken.
 max_retries = 3
