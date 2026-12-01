@@ -1,5 +1,6 @@
 <!-- Content PRs aren't accepted, and code PRs are by discussion first: link the issue or ticket. -->
 <!-- The title becomes the changelog line: write it for a reader, e.g. "feat(blocks): add a gallery lightbox". -->
+<!-- To hold this PR until a date/time (Europe/London; date-only defaults to 00:01): Merge after: YYYY-MM-DD [HH:MM] -->
 
 **Ticket or issue:** <!-- e.g. _tasks/205-colour-surfaces.md, or #12 -->
 
