@@ -1,6 +1,6 @@
 ---
 title: "Five constraints that stop my site becoming slop"
-description: "In order to make this website easy to maintain and write for, I need to use the power of AI, but with great power comes great responsibility."
+description: "AI defaults to generic copy and generic websites. Thoughtful guardrails turn it into a way to build and write something good."
 date: "2026-12-01"
 cover:
   src: "../../assets/media/constraints-stop-slop/cover.avif"
@@ -18,34 +18,34 @@ blocks:
   - type: "hero"
     variant: "plain"
     heading: "Five constraints that stop my site becoming slop"
-    subheading: "In order to make this website easy to maintain and write for, I need to use the power of AI, but with great power comes great responsibility."
+    subheading: "AI defaults to generic copy and generic websites. Thoughtful guardrails turn it into a way to build and write something good."
   - type: "section"
     surface: "default"
     blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          Despite putting a large amount of engineering time into the platform my old site ran on ([xStatic](/software/xstatic-for-umbraco/)), I never found the time to get round to writing the articles. It was just too arduous to use my PC only, write the content by hand, and build each Umbraco page component by component. I didn't even consider upgrading through 10 Umbraco versions!
+          Despite putting a large amount of engineering time into the platform my old site was built on ([xStatic](/software/xstatic-for-umbraco/)), I never found the time to get round to writing the articles. It was just too arduous to use my PC only, write the content by hand, and build each Umbraco page component by component. I didn't even consider upgrading through 10 Umbraco versions!
 
-          So when I rebuilt this site, I took an agent-first approach, where everything is streamlined for quick copywriting from many devices. I moved to Markdown files on [Astro](https://astro.build/), which I can split across my computer and my laptop, and reach from my phone through my agent development environments. But leaving all of the decisions to the agent would only give me an inconsistent, poor project that reads like it was written by a robot, not by me. What keeps that out is a constraint at each stage, from the first build to the moment a page goes live.
+          So when I rebuilt this site, I took an agent-first approach, where everything is streamlined for quick copywriting from many devices. I moved to Markdown files on [Astro](https://astro.build/), which I can split across my computer and my laptop, and reach from my phone through my agent development environments. But leaving all of the decisions to the agent would only give me an inconsistent yet generic project that reads like it was written by a robot, not by me. What keeps that out is a constraint at each stage, from the first build to the moment a page goes live.
   - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
         number: 1
-        heading: "Build: a spec and tests before any page"
+        heading: "Build: a spec and tests before any code"
         lead: "Without them, an agent copies what's in front of it, mistakes and all."
       - type: "prose"
         markdown: |-
-          My first attempt had no spec. I asked early Gemini 3 models for a 1:1 port of the old UIkit styles, component by component, so the agent kept the old site's structure when really it needed building from the ground up. It was just hard work: about a tenth of the content made it across, and the build produced five pages. A port has no spec beyond "make it like this", and that's exactly the brief that turns into slop, especially on older models. The second attempt, with [Claude Opus 5.5](https://www.anthropic.com/claude) and a spec-first process, brought the majority of the site across in pretty much one shot.
+          Earlier this year I asked an earlier Gemini 3 model for a 1:1 port of the old UIkit styles, component by component, so the agent kept the old site's structure when really it needed building from the ground up. It was not successful: about a tenth of the content made it across, and the build produced five pages. A port has no spec beyond "make it like this", and that's exactly the brief that turns into slop, especially on older models. The second attempt, with [Claude Opus 5.5](https://www.anthropic.com/claude) and a spec-first process, brought the majority of the site across in pretty much one shot.
 
           ### What the spec looked like
 
-          Before any code was written, I directed the model to grill me about what the site was for, one question at a time. The answers became [a decisions record](https://github.com/Mulliman/sammullins.co.uk/blob/main/_docs/decisions.md), and from that it built a task graph as files in the repo: [one ticket per file](https://github.com/Mulliman/sammullins.co.uk/tree/main/_tasks), each listing the tickets it depends on, so everything was done in the order it needed to be. All of it went in the repo's first commit, before the scaffold. The agents worked ticket by ticket from there, picking up only those whose dependencies were done.
+          Before any code was written, I directed the model to grill me about my goals for the site, one question at a time. The answers became [a decisions record](https://github.com/Mulliman/sammullins.co.uk/blob/main/_docs/decisions.md), and from that it built a task graph as files in the repo: [one ticket per file](https://github.com/Mulliman/sammullins.co.uk/tree/main/_tasks), each listing the tickets it depends on, so everything was done in the order it needed to be. All of it went in the repo's first commit, before the scaffold. The agents worked ticket by ticket from there, picking up only those whose dependencies were done.
 
-          ### The spec, turned into checks
+          ### Spec then check
 
-          A spec only helps while the agents follow it, so the rules that mattered became checks they can't argue with. `pnpm verify` runs them all on my machine, in the same order as CI, and I don't push until it passes.
+          A spec only helps while the agents follow it, so the rules that mattered became deterministic checks that models can't argue with. `pnpm verify` runs the local checks on my machine, in the same order as CI, and I don't push until it passes.
       - type: "indexList"
         variant: "columns"
         width: "narrow"
@@ -56,38 +56,52 @@ blocks:
             text: "TypeScript on its strictest settings, and a [Zod](https://zod.dev/) schema for every page."
           - title: "Tests"
             icon: "test"
-            text: "Unit tests fail on a hard-coded colour, a fixed pixel gap, or docs that no longer match the code."
-          - title: "Supply chain"
+            text: "Unit tests fail on a hard-coded colour, a fixed pixel gap, or docs and agent skills that no longer match the code."
+          - title: "Lint"
+            icon: "review"
+            text: "[ESLint](https://eslint.org/), with the Astro and jsx-a11y plugins, catches bugs and obvious accessibility mistakes, and [Prettier](https://prettier.io/) formats every file the same way."
+          - title: "Security"
             icon: "secure"
-            text: "pnpm won't install a package version [less than a week old](https://pnpm.io/settings#minimumreleaseage), and `pnpm audit` blocks known high-severity holes."
+            text: "pnpm won't install a package version [less than a week old](https://pnpm.io/settings#minimumreleaseage), `pnpm audit` blocks known high-severity holes, and [CodeQL](https://codeql.github.com/) scans every pull request for insecure code."
   - type: "section"
     surface: "default"
     blocks:
       - type: "intro"
         number: 2
         heading: "Draft: a voice guide before any prose"
-        lead: "Without one, a model writes like every other model."
+        lead: "Without one, it just won't sound like me."
       - type: "prose"
         markdown: |-
           ### Rules from what I'd actually written
 
-          I didn't want a model writing for me; I wanted the words to still sound like me. So I took my old articles and had it distil them into a skill. Its guide is a list of rules that every writing skill loads before it touches a draft, and some of them read like this:
-      # Quoted from _docs/voice.md, Essentials (the guide's own words).
+          If I'm putting my name to an article I want the words to still sound like me. So I took my old articles and distilled them into a voice guide. A writing skill points every drafting agent at that guide before it touches a piece, and some of the rules read like this:
+      # Quoted from _docs/voice.md (the guide's own words).
       - type: "code"
         lang: "markdown"
         filename: "_docs/voice.md"
         excerpt: true
         source: "https://github.com/Mulliman/sammullins.co.uk/blob/main/_docs/voice.md?plain=1"
         code: |-
-          - Plain and specific. Name the tool, library, version or platform, and say what it was used for.
-          - Say what broke or was harder than expected. Be honest about limits.
-          - Light, dry humour: at most one wry aside per piece. No jokes in code, steps or warnings.
-          - Never invent numbers, versions, dates, benchmarks or links. Put a placeholder in square brackets and ask Sam.
+          - British English: favourite, honour, customisation, licence (noun). Prefer -ise spellings. Keep "program" for software, as Sam does.
+          - No hype. Never use "revolutionary", "game-changing", "seamless", "delve", "leverage", "unlock", "supercharge", "cutting-edge", "robust" or "empower".
+          - No em dashes (—) or en dashes as punctuation. Use full stops, commas, semicolons or brackets.
+          - Keep Sam's own phrases from his answers, and scope every claim to what's backed (the narrower true word over the wider one).
+
+          ### How he introduces topics
+
+          - Definition first, then the context. "Hugin is a cross platform, open source photo stitcher" (`articles/5-cool-things-i-used-to-build-panocapture-and-postcapture.md`).
+          - Personal origin story, often a problem he hit. "Before I built xStatic I'd never even heard of Netlify" (`articles/5-cool-things-i-used-to-build-xstatic.md`, 11 words). "...this gave Soraya the idea... and then I decided to turn it in to a website" (`software/is-baby-in-a-book.md`).
+
+          ### Recurring structures
+
+          - **Numbered series.** "5 cool things I used to build..." with numbered H2s ("## 1\. SignalR", "## 2\. Cosmos DB"). Three parts were published in April 2021 with a shared "Other articles in the series" muted card grid at the end. Each item gets a short paragraph and a tool name.
       - type: "prose"
         markdown: |-
-          ### Ideas come from me, and get questioned
+          ### Ideas come from me, and the guide improves over time
 
-          I dictate the idea, and the model asks questions until it knows what the piece is about. It drafts with [the guide](https://github.com/Mulliman/sammullins.co.uk/blob/main/_docs/voice.md) loaded, Claude Opus and Gemini review the drafts overnight, and a fact-check lists every claim and what backs it. If it doesn't know a version or a date, it leaves a gap and asks me.
+          I dictate the idea, structure, and narrative of the article, and the model asks questions until it knows what the piece is about. It drafts with [the guide](https://github.com/Mulliman/sammullins.co.uk/blob/main/_docs/voice.md) loaded, Claude Opus and Gemini review the drafts overnight, and a fact-check lists every claim and what backs it. If it doesn't know a version or a date, it leaves a gap and asks me.
+
+          It still doesn't come out sounding completely like me on the first pass. This is the first article written this way, and I went through it line by line changing phrases that didn't feel right. Those edits get fed back into the writing skill and the guide, so each draft starts closer to my voice than the last.
   - type: "section"
     surface: "muted"
     blocks:
@@ -97,7 +111,7 @@ blocks:
         lead: "Without them, every page an agent writes comes out looking a bit different."
       - type: "prose"
         markdown: |-
-          If you just let the agents build the HTML however they want, each page could look very different. So every page here is a list of blocks, and each of the 24 block types has a schema ([Zod](https://zod.dev/)) very similar to how I'd create sites in Umbraco and Sitecore. The build fails if anyone, human or agent, writes a page the site can't render. This band starts like this in the article's file:
+          If you just let the agents build the HTML however they want, each page could look very different. So every page here is a list of blocks, and each of the 24 block types has a Zod schema very similar to how I'd create sites in Umbraco and Sitecore. The build fails if anyone, human or agent, writes a page the site can't render. This section starts like this in the article's file:
       - type: "code"
         lang: "yaml"
         filename: "constraints-stop-slop.md"
@@ -116,7 +130,7 @@ blocks:
         markdown: |-
           ### The trade-off
 
-          Articles are quick to lay out and still look like one site, and every colour lives in one folder, so [the calendar](/aidvent/) is one new block and a Christmas theme. The cost is that an agent can only use the blocks that exist. Anything new is a code change first, and laying articles out in bands like this one broke the reading time until the code caught up.
+          Articles are quick to lay out and still look like one site, even when adding something different like [the calendar](/aidvent/). The cost is giving up one-off layouts: an agent can only use the blocks that exist, so anything new is a code and schema change first. That friction is useful, though. It makes me consider whether a new pattern should be reusable, and encourages building it well from the start instead of hacking HTML into a single page. It also means site helpers have to keep up: when I started laying articles out in `section` blocks like this one, the reading-time calculator broke until the code caught up.
   - type: "section"
     surface: "default"
     blocks:
@@ -137,7 +151,10 @@ blocks:
             text: "[Lighthouse](https://developer.chrome.com/docs/lighthouse/overview) scores five representative pages: at least 95 for performance, 100 for accessibility, and the main content painted within 2 seconds."
           - title: "Valid pages"
             icon: "network"
-            text: "Every page is checked for valid HTML, and every internal link has to resolve."
+            text: "Every page is checked for valid HTML with [html-validate](https://html-validate.org/), and every internal link has to resolve."
+          - title: "URLs"
+            icon: "share"
+            text: "The build fails on a broken or chained redirect, and a test checks that every URL from the old site still resolves."
       - type: "prose"
         markdown: |-
           ### Cheap to add, so add them all
@@ -152,28 +169,34 @@ blocks:
     blocks:
       - type: "intro"
         number: 5
-        heading: "Publish: a person merges, and the label says who wrote it"
-        lead: "Without it, agent output goes live unread, and AI words pass as mine."
+        heading: "Publish: I approve what matters"
+        lead: "Without it, AI prose goes live unreviewed, or an agent loosens its own rules."
       - type: "prose"
         markdown: |-
-          ### Nothing goes live without me
+          ### Not everything needs me
 
-          Certain code changes can merge automatically once every check is green, but anything touching content, hosting or the rules the agents follow waits for my approval. Until I give it, the merge check stays red, and the agents aren't allowed to give it for me. This article waited like every other.
-
-          ### Every page says who wrote it
-
-          If an agent helped with the words, the page says "Sam + AI", in the footer and in the **Agent view**, which every page has a button for at the bottom. This piece is one of them, and you can check:
-      - type: "intro"
-        cta:
-          label: "Open this page's Agent view"
-          href: "#agent-view"
+          I originally planned to approve every change myself. Then I watched [a talk by poteto](https://www.youtube.com/watch?v=O_zcc6Xl12g), and its point stuck: if your verification is good enough, you don't need a human in the loop. The checks in the first four sections are that verification. So [a script](https://github.com/Mulliman/sammullins.co.uk/blob/main/scripts/merge-policy.mjs) sorts every pull request into one of three tiers:
+      - type: "indexList"
+        variant: "columns"
+        width: "narrow"
+        size: "small"
+        items:
+          - title: "Bookkeeping"
+            icon: "bot"
+            text: "Non-major updates from [Renovate](https://docs.renovatebot.com/), plus tickets and docs, auto-merge unattended once their checks pass."
+          - title: "Code"
+            icon: "code"
+            text: "Components, styles, scripts, and tests can be merged by the agent that opened the PR once every required check is green."
+          - title: "Me"
+            icon: "review"
+            text: "Content, redirects, hosting and headers, CI, major or manual dependency changes, and the rules the agents follow wait for my `sam-approved` label."
       - type: "prose"
         markdown: |-
-          The Agent view shows the Markdown twin every page has, which a language model would rather read than HTML, and an [llms.txt](/llms.txt) file lists them all for any AI tool that asks.
+          A change that mixes tiers goes to the highest one, and the script runs from the main branch, so a pull request can't loosen the rules that judge it. Until I add the label after the latest push, the merge check stays red, and the agents aren't allowed to add it for me. This article waited like every other.
   # Sam (30 November 2026): the close is a line of text and two buttons, like the end of the home page.
   - type: "intro"
     surface: "default"
-    lead: "The whole site is public: the code, the decisions record, the tickets and the skills the agents use."
+    lead: "The whole site is public: the code, the decisions record, the tickets, and the skills the agents use."
     cta:
       label: "See the code on GitHub"
       href: "https://github.com/Mulliman/sammullins.co.uk"

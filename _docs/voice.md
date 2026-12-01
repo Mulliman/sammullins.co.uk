@@ -11,6 +11,7 @@ Full guide for AI drafting. The short version for AGENTS.md is the Essentials se
 - Light, dry humour: at most one wry aside per piece. No jokes in code, steps or warnings.
 - No hype. Never use "revolutionary", "game-changing", "seamless", "delve", "leverage", "unlock", "supercharge", "cutting-edge", "robust" or "empower".
 - No em dashes (—) or en dashes as punctuation. Use full stops, commas, semicolons or brackets.
+- Prefers oxford comma.
 - Mix sentence lengths: mostly medium, comma-led sentences, with the odd short closer.
 - Hedge once where unsure: "as far as I know", "I think", "seems to be".
 - Explain tech in one clause ("X is a Y that does Z"), then say why it was chosen.
@@ -92,7 +93,6 @@ Roughly one wry line per long piece, usually in an intro or an aside. It is neve
 
 ### How he closes articles and pages
 
-- A call to action as a card title: "Give it a go!" (`articles/5-cool-things-i-used-to-build-the-imposter.md`, `software/the-imposter.md`).
 - A plain instruction heading: "Download today" (`articles/xstatic-adds-git-and-ftp-support.md`), "Install now" (`articles/xstatic-v1-with-wildcard-asset-paths.md`).
 - A link to the next step: "[Learn how to configure xStatic with Git](/software/xstatic-for-umbraco/deploying-using-git/)" (`articles/xstatic-adds-git-and-ftp-support.md`).
 - A personal sign-off on pages: "Don't just take my word for it, you can see all these skills demonstrated" (`pages/cv.md`).
@@ -102,7 +102,6 @@ Roughly one wry line per long piece, usually in an intro or an aside. It is neve
 - **Numbered series.** "5 cool things I used to build..." with numbered H2s ("## 1\. SignalR", "## 2\. Cosmos DB"). Three parts were published in April 2021 with a shared "Other articles in the series" muted card grid at the end. Each item gets a short paragraph and a tool name.
 - **Sentence case for every title and heading** (Sam, 30 November 2026). Capitalise only the first word and proper nouns: "Five constraints that stop my site becoming slop", "What's new in xStatic 4?". The two old "What's New in…" titles below are 2021 Title Case and stay as published; don't copy it into new work.
 - **Version announcements.** "What's New in xStatic 2?", "What's New in xStatic 3?". Numbered headings, a short gallery or screenshot, a closing cards row linking to docs.
-- **Give it a go!** card as a CTA on any product or game page.
 - **Week N** photo albums with a "Week 1" hero subheading and a "PhotoShare21" card that repeats the same one-line plan: "My 2021 new year's resolution is to finally share the photos I've taken."
 - **Software pages**: opening hero with a one-line subheading, a body block, then links to docs or the live product. Docs pages carry `series` and `order` for prev/next.
 - **Changelog-style posts**: a "Download" or "Install" section, and a note on what changed for existing users.
