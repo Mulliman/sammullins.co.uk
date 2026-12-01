@@ -13,6 +13,7 @@ import {
   UIKIT_CLASS,
   INLINE_STYLE,
   unsafeSetHtml,
+  rawHtmlInMarkdown,
   imgsWithoutAlt,
   unsafeBlankTargets,
   hasCspMeta,
@@ -51,11 +52,18 @@ test('set:html is only used with sanitised helpers or trusted assets', () => {
   assert.deepEqual(offenders, []);
 });
 
+test('no raw HTML tags in content Markdown bodies', () => {
+  const offenders = walk(join(ROOT, 'src', 'content'), (p) => p.endsWith('.md')).flatMap((f) =>
+    rawHtmlInMarkdown(read(f)).map((tag) => `${rel(f)}: ${tag.slice(0, 100)}`),
+  );
+  assert.deepEqual(offenders, []);
+});
+
 test('every page has a CSP meta tag and a Markdown twin', () => {
   const missing = [];
   for (const f of html()) {
-    if (f.endsWith('404.html')) continue;
     if (!hasCspMeta(read(f))) missing.push(`${rel(f)}: no CSP`);
+    if (f.endsWith('404.html')) continue;
     // Guide pages (src/pages/style-guide/) are .astro routes, not content, so they have no Markdown twin.
     // They are unlisted (ticket 1301); the CSP check above still applies to them.
     if (f.endsWith('index.html') && !rel(f).startsWith('dist/style-guide/')) {
@@ -84,7 +92,10 @@ test('external links that open new tabs are safe', () => {
 });
 
 test('no committed image carries EXIF (GPS or otherwise)', async () => {
-  const images = walk(join(ROOT, 'src', 'assets'), (p) => /\.(avif|jpe?g|png|webp|tiff?)$/i.test(p));
+  const images = [
+    ...walk(join(ROOT, 'src', 'assets'), (p) => /\.(avif|jpe?g|png|webp|tiff?)$/i.test(p)),
+    ...walk(join(ROOT, 'public'), (p) => /\.(avif|jpe?g|png|webp|tiff?)$/i.test(p)),
+  ];
   const offenders = [];
   for (const f of images) if (hasExif(await sharp(f).metadata())) offenders.push(rel(f));
   assert.deepEqual(offenders, []);

@@ -13,6 +13,7 @@ import {
   UIKIT_CLASS,
   INLINE_STYLE,
   unsafeSetHtml,
+  rawHtmlInMarkdown,
   imgsWithoutAlt,
   unsafeBlankTargets,
   hasCspMeta,
@@ -43,13 +44,53 @@ test('UIkit class rule', () => {
 
 test('inline style rule', () => {
   assert.ok(INLINE_STYLE.test('<div class="x" style="color:red">'));
+  assert.ok(INLINE_STYLE.test('<div style="color:red">'));
+  assert.ok(INLINE_STYLE.test("<div style='color:red'>"));
+  assert.ok(INLINE_STYLE.test('<gallery style="color:red">'));
   assert.ok(!INLINE_STYLE.test('<stop offset="0" style="stop-color:#000">'));
+  assert.ok(!INLINE_STYLE.test('<div data-style="color:red">'));
   assert.ok(!INLINE_STYLE.test('<div class="x">'));
 });
 
 test('set:html rule', () => {
   assert.deepEqual(unsafeSetHtml('<div set:html={md(text)} />'), []);
+  assert.deepEqual(unsafeSetHtml("<script set:html={JSON.stringify(data).replace(/</g, '\\\\u003c')} />"), []);
   assert.equal(unsafeSetHtml('<div set:html={userInput} />').length, 1);
+  assert.equal(unsafeSetHtml('<div set:html={untrusted_html} />').length, 1);
+  assert.equal(unsafeSetHtml('<script set:html={JSON.stringify(data)} />').length, 1);
+});
+
+test('raw HTML in Markdown body rule', () => {
+  assert.equal(rawHtmlInMarkdown('---\ntitle: t\n---\n\nHello <script>alert(1)</script>').length, 1);
+  assert.equal(rawHtmlInMarkdown('Hello <img src="x" onerror="alert(1)">').length, 1);
+  assert.equal(rawHtmlInMarkdown('Hello <div class="x">hi</div>').length, 1);
+  assert.deepEqual(rawHtmlInMarkdown('---\ntitle: t\n---\n\n```html\n<script>alert(1)</script>\n```'), []);
+  assert.deepEqual(rawHtmlInMarkdown('Use `<div>` or `List<string>` and <https://example.com>.'), []);
+  assert.deepEqual(rawHtmlInMarkdown('Call AddTransient<Netlify404Action>() in startup.'), []);
+});
+
+test('markdown renderer rejects unsafe link and image URL schemes', async () => {
+  const { md, mdInline, safeHref } = await import('../src/lib/markdown.ts');
+  assert.equal(safeHref('https://example.com'), 'https://example.com');
+  assert.equal(safeHref('/software/'), '/software/');
+  assert.equal(safeHref('#section'), '#section');
+  assert.equal(safeHref('mailto:hi@example.com'), 'mailto:hi@example.com');
+  assert.equal(safeHref('javascript:alert(1)'), null);
+  assert.equal(safeHref('  JaVa\tScRiPt:alert(1)'), null);
+  assert.equal(safeHref('data:text/html,<script>alert(1)</script>'), null);
+  assert.equal(safeHref('//evil.example/phish'), null);
+
+  const blockLinkOut = md('[click](javascript:alert(1))');
+  assert.ok(!blockLinkOut.includes('href='), blockLinkOut);
+  assert.ok(blockLinkOut.includes('click'), blockLinkOut);
+
+  const linkOut = mdInline('[click](javascript:alert(1))');
+  assert.ok(!linkOut.includes('href='), linkOut);
+  assert.ok(linkOut.includes('click'), linkOut);
+
+  const imgOut = mdInline('![pic](data:text/html,<svg>)');
+  assert.ok(!imgOut.includes('<img'), imgOut);
+  assert.ok(imgOut.includes('pic'), imgOut);
 });
 
 test('img alt rule', () => {
