@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { styleGuideReadyPaths, pageThemeNames } from '../helpers.mjs';
 import { serve } from './server.mjs';
+import { WCAG_TAGS, applyModeInitScript, settlePage, readPageDiagnostics, formatViolations } from './axe-helpers.mjs';
 
 const pages = styleGuideReadyPaths();
 const themes = pageThemeNames();
@@ -25,17 +26,25 @@ for (const mode of ['light', 'dark']) {
     test(`axe WCAG 2.2 AA on guide pages: page theme ${theme}, ${mode}`, async () => {
       const ctx = await browser.newContext({ colorScheme: mode, reducedMotion: 'reduce' });
       const failures = [];
-      for (const path of pages) {
-        const page = await ctx.newPage();
-        await page.goto(`${srv.origin}${path}?${new URLSearchParams({ mode, theme })}`, { waitUntil: 'load' });
-        const res = await new AxeBuilder({ page })
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-          .analyze();
-        for (const v of res.violations)
-          failures.push(`${path} [${v.id}] ${v.help} (${v.nodes.length}) e.g. ${v.nodes[0]?.target.join(' ')}`);
-        await page.close();
+      try {
+        await applyModeInitScript(ctx, mode);
+        for (const path of pages) {
+          const page = await ctx.newPage();
+          try {
+            await page.goto(`${srv.origin}${path}?${new URLSearchParams({ mode, theme })}`, { waitUntil: 'load' });
+            await settlePage(page, { mode, pageTheme: theme, expectSwitcher: true });
+            const res = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+            if (res.violations.length) {
+              const diagnostics = await readPageDiagnostics(page);
+              failures.push(...formatViolations(path, res.violations, diagnostics));
+            }
+          } finally {
+            await page.close();
+          }
+        }
+      } finally {
+        await ctx.close();
       }
-      await ctx.close();
       assert.deepEqual(failures, [], `\n${failures.join('\n')}`);
     });
   }
