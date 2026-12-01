@@ -1,7 +1,17 @@
 // Merge policy tiers (ticket 807). See scripts/merge-policy.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, approved, latestPushTime } from '../scripts/merge-policy.mjs';
+import {
+  classify,
+  approved,
+  latestPushTime,
+  parseScheduleDate,
+  parseMergeAfter,
+  parseFrontMatterDate,
+  evaluateSchedule,
+  isDatedContentFile,
+} from '../scripts/merge-policy.mjs';
+import { selectFailedPolicyRun } from '../scripts/merge-schedule-sweep.mjs';
 
 const tier = (files, extra = {}) => classify({ files, ...extra }).tier;
 
@@ -43,6 +53,7 @@ test('content, URLs, hosting, CI, dependencies and agent rules are tier 2', () =
     'CLAUDE.md',
     '.claude/settings.json',
     'scripts/merge-policy.mjs',
+    'scripts/merge-schedule-sweep.mjs',
     'tests/merge-policy.test.mjs',
     'tests/hygiene.test.mjs',
     'tests/hygiene-rules.mjs',
@@ -151,5 +162,98 @@ test('latestPushTime rejects backdated commits via server check-suite time and s
       headPushedAt: synced,
     }),
     false,
+  );
+});
+
+test('parseScheduleDate: date-only defaults to 00:01 Europe/London (GMT and BST)', () => {
+  // Winter (GMT = UTC+0)
+  assert.equal(parseScheduleDate('2026-12-03'), '2026-12-03T00:01:00.000Z');
+  assert.equal(parseScheduleDate('2026-12-03 08:30'), '2026-12-03T08:30:00.000Z');
+  // Summer (BST = UTC+1): 00:01 London is 23:01 UTC the previous day
+  assert.equal(parseScheduleDate('2026-07-03'), '2026-07-02T23:01:00.000Z');
+  assert.equal(parseScheduleDate('2026-07-03 08:30'), '2026-07-03T07:30:00.000Z');
+  // Explicit offset / Z
+  assert.equal(parseScheduleDate('2026-12-03T09:00:00Z'), '2026-12-03T09:00:00.000Z');
+  assert.equal(parseScheduleDate('2026-12-03T09:00+02:00'), '2026-12-03T07:00:00.000Z');
+  // Quotes and backticks
+  assert.equal(parseScheduleDate('"2026-12-03"'), '2026-12-03T00:01:00.000Z');
+  assert.equal(parseScheduleDate('`2026-12-03 07:00`'), '2026-12-03T07:00:00.000Z');
+  // Invalid dates fail closed
+  assert.equal(parseScheduleDate('2026-02-30'), null);
+  assert.equal(parseScheduleDate('2026-12-03 25:00'), null);
+  assert.equal(parseScheduleDate('tomorrow'), null);
+  assert.equal(parseScheduleDate(''), null);
+});
+
+test('parseMergeAfter: reads PR body directives, ignores code fences, fails closed on bad values', () => {
+  const body = ['Some context', '```markdown', 'Merge after: 2099-01-01', '```', '- **Merge after:** 2026-12-05'].join(
+    '\n',
+  );
+  const holds = parseMergeAfter(body);
+  assert.equal(holds.length, 1);
+  assert.equal(holds[0].at, '2026-12-05T00:01:00.000Z');
+
+  const bad = parseMergeAfter('Merge after: next Tuesday');
+  assert.equal(bad.length, 1);
+  assert.ok(bad[0].error);
+
+  // Template HTML comment does not trigger a hold
+  assert.deepEqual(parseMergeAfter('<!-- Merge after: YYYY-MM-DD [HH:MM] -->'), []);
+});
+
+test('parseFrontMatterDate: extracts YAML date from content files and ignores body text', () => {
+  const md = ['---', 'title: "Day 3"', 'date: "2026-12-03" # aidvent day 3', '---', '', 'date: 2099-01-01'].join('\n');
+  const hold = parseFrontMatterDate(md, 'src/content/articles/day-3.md');
+  assert.equal(hold?.at, '2026-12-03T00:01:00.000Z');
+
+  const noDate = parseFrontMatterDate('---\ntitle: "About"\n---\nHello', 'src/content/pages/about.md');
+  assert.equal(noDate, null);
+
+  assert.equal(isDatedContentFile('src/content/articles/day-3.md'), true);
+  assert.equal(isDatedContentFile('src/content/pages/about.md'), true);
+  assert.equal(isDatedContentFile('src/content/style-guide/components.yaml'), false);
+  assert.equal(isDatedContentFile('src/blocks/Hero.astro'), false);
+});
+
+test('evaluateSchedule: enforces PR body and content dates, holds until the latest timestamp', () => {
+  const article = {
+    path: 'src/content/articles/day-3.md',
+    content: '---\ntitle: "Day 3"\ndate: 2026-12-03\n---\n',
+  };
+
+  // Before 00:01 on Dec 3 -> held
+  const before = evaluateSchedule({ contentFiles: [article], now: '2026-12-03T00:00:59Z' });
+  assert.equal(before.held, true);
+  assert.equal(before.releaseAt, '2026-12-03T00:01:00.000Z');
+
+  // At 00:01 on Dec 3 -> released
+  const atRelease = evaluateSchedule({ contentFiles: [article], now: '2026-12-03T00:01:00Z' });
+  assert.equal(atRelease.held, false);
+  assert.equal(atRelease.hasSchedule, true);
+
+  // Both PR body (08:00) and article date (00:01) -> held until 08:00
+  const combined = evaluateSchedule({
+    body: 'Merge after: 2026-12-03 08:00',
+    contentFiles: [article],
+    now: '2026-12-03T07:00:00Z',
+  });
+  assert.equal(combined.held, true);
+  assert.equal(combined.releaseAt, '2026-12-03T08:00:00.000Z');
+
+  // Malformed Merge after always holds
+  const malformed = evaluateSchedule({ body: 'Merge after: soon', now: '2026-12-03T12:00:00Z' });
+  assert.equal(malformed.held, true);
+});
+
+test('selectFailedPolicyRun: selects only a completed failed latest run', () => {
+  assert.equal(selectFailedPolicyRun([]), null);
+  assert.equal(selectFailedPolicyRun([{ id: 1, status: 'completed', conclusion: 'success' }]), null);
+  assert.equal(selectFailedPolicyRun([{ id: 2, status: 'in_progress', conclusion: null }]), null);
+  assert.deepEqual(
+    selectFailedPolicyRun([
+      { id: 3, status: 'completed', conclusion: 'failure' },
+      { id: 2, status: 'completed', conclusion: 'success' },
+    ]),
+    { id: 3, status: 'completed', conclusion: 'failure' },
   );
 });

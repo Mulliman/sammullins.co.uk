@@ -40,7 +40,10 @@ export const SAM_PATHS = [
   [/^(AGENTS|CLAUDE)\.md$/, 'the rules agents follow'],
   [/^\.claude\/settings(\.local)?\.json$/, 'agent permissions'],
   [/^_docs\/(decisions|voice)\.md$/, 'the decisions record or voice guide'],
-  [/^(scripts\/merge-policy\.mjs|tests\/merge-policy\.test\.mjs)$/, 'the merge policy itself'],
+  [
+    /^(scripts\/merge-policy\.mjs|scripts\/merge-schedule-sweep\.mjs|tests\/merge-policy\.test\.mjs)$/,
+    'the merge policy itself',
+  ],
   [/^tests\/hygiene(-rules)?(\.test)?\.mjs$/, 'security and hygiene regression guards'],
   [/^(LICENSE[^/]*|SECURITY\.md)$/, 'licence or security policy'],
 ];
@@ -121,6 +124,201 @@ export function approved({ labeledBy, labeledAt, headPushedAt, approvers }) {
   return labeledMs >= pushedMs;
 }
 
+// --- Schedule gate (PR `Merge after:` + future content front matter `date:`) ---------------------
+
+export const SCHEDULE_TIMEZONE = 'Europe/London';
+const DATED_CONTENT_FILE = /^src\/content\/(?!style-guide\/).+\.md$/;
+
+export const isDatedContentFile = (filePath) => DATED_CONTENT_FILE.test(filePath);
+
+const londonPartsFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: SCHEDULE_TIMEZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hourCycle: 'h23',
+});
+
+function londonWallAsUtcMs(ms) {
+  const parts = Object.fromEntries(londonPartsFormatter.formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
+  return Date.UTC(
+    Number(parts.year),
+    Number(parts.month) - 1,
+    Number(parts.day),
+    Number(parts.hour),
+    Number(parts.minute),
+    Number(parts.second),
+  );
+}
+
+/**
+ * Convert a Europe/London wall-clock date/time to a UTC ISO string.
+ * Returns null if the calendar date or clock components are invalid (e.g. 2026-02-30).
+ */
+export function londonWallTimeToUtc(year, month, day, hour = 0, minute = 0, second = 0) {
+  if (
+    month < 1 ||
+    month > 12 ||
+    day < 1 ||
+    day > 31 ||
+    hour < 0 ||
+    hour > 23 ||
+    minute < 0 ||
+    minute > 59 ||
+    second < 0 ||
+    second > 59
+  ) {
+    return null;
+  }
+  const target = Date.UTC(year, month - 1, day, hour, minute, second);
+  const check = new Date(target);
+  if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
+    return null;
+  }
+  let utcMs = target;
+  for (let i = 0; i < 2; i += 1) {
+    const offset = londonWallAsUtcMs(utcMs) - utcMs;
+    utcMs = target - offset;
+  }
+  return new Date(utcMs).toISOString();
+}
+
+/** Format an ISO timestamp as `YYYY-MM-DD HH:MM Europe/London`. */
+export function formatLondonTime(iso) {
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return String(iso);
+  const parts = Object.fromEntries(londonPartsFormatter.formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute} ${SCHEDULE_TIMEZONE}`;
+}
+
+/**
+ * Parse a schedule date/time string into a UTC ISO timestamp.
+ * - `YYYY-MM-DD` → `00:01` Europe/London.
+ * - `YYYY-MM-DD HH:MM[:SS]` or `YYYY-MM-DDTHH:MM[:SS]` → Europe/London wall time.
+ * - Full ISO-8601 with `Z` or `±HH:MM` → exact instant.
+ * Returns null if invalid.
+ */
+export function parseScheduleDate(raw) {
+  if (typeof raw !== 'string') return null;
+  const cleaned = raw
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .trim()
+    .replace(/^`(.+)`$/, '$1')
+    .replace(/^(['"])(.+)\1$/, '$2')
+    .trim();
+  if (!cleaned) return null;
+
+  const dateOnly = cleaned.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (dateOnly) {
+    return londonWallTimeToUtc(Number(dateOnly[1]), Number(dateOnly[2]), Number(dateOnly[3]), 0, 1, 0);
+  }
+
+  const localDateTime = cleaned.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if (localDateTime) {
+    return londonWallTimeToUtc(
+      Number(localDateTime[1]),
+      Number(localDateTime[2]),
+      Number(localDateTime[3]),
+      Number(localDateTime[4]),
+      Number(localDateTime[5]),
+      Number(localDateTime[6] ?? 0),
+    );
+  }
+
+  const withOffset = cleaned.match(
+    /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/i,
+  );
+  if (withOffset) {
+    const [, y, m, d, H, M, S = '00'] = withOffset;
+    if (!londonWallTimeToUtc(Number(y), Number(m), Number(d), Number(H), Number(M), Number(S))) return null;
+    const ms = Date.parse(cleaned.replace(' ', 'T'));
+    return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
+  }
+
+  return null;
+}
+
+/**
+ * Extract `Merge after: <date/time>` directives from a PR body (ignoring fenced code blocks).
+ * @param {string} body
+ * @returns {Array<{ at?: string, raw: string, source: string, error?: string }>}
+ */
+export function parseMergeAfter(body = '') {
+  const holds = [];
+  let inFence = false;
+  for (const line of String(body ?? '').split(/\r?\n/)) {
+    if (/^\s*(?:```|~~~)/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    const match = line.match(/^\s*(?:[-*]\s+)?(?:\*\*)?Merge[- ]after(?:\*\*)?\s*:(?:\*\*)?\s*(.+)$/i);
+    if (!match) continue;
+    const raw = match[1].replace(/<!--[\s\S]*?-->/g, '').trim();
+    if (!raw) continue;
+    const at = parseScheduleDate(raw);
+    if (at) {
+      holds.push({ at, raw, source: 'PR body (Merge after)' });
+    } else {
+      holds.push({
+        raw,
+        source: 'PR body (Merge after)',
+        error: `Invalid Merge after date "${raw}" (use YYYY-MM-DD or YYYY-MM-DD HH:MM)`,
+      });
+    }
+  }
+  return holds;
+}
+
+/**
+ * Extract a top-level `date:` field from YAML front matter in a Markdown file.
+ * @param {string} markdown
+ * @param {string} filePath
+ * @returns {{ at?: string, raw: string, source: string, error?: string } | null}
+ */
+export function parseFrontMatterDate(markdown, filePath) {
+  const fm = String(markdown ?? '').match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!fm) return null;
+  const line = fm[1].match(/^date\s*:\s*(.+)$/m);
+  if (!line) return null;
+  const value = line[1].trim();
+  const quoted = value.match(/^(['"])(.*?)\1(?:\s+#.*)?$/);
+  const raw = quoted ? quoted[2].trim() : value.replace(/\s+#.*$/, '').trim();
+  if (!raw) return null;
+  const at = parseScheduleDate(raw);
+  const source = `${filePath} front matter date`;
+  if (at) return { at, raw, source };
+  return { raw, source, error: `Invalid front matter date "${raw}" in ${filePath}` };
+}
+
+/**
+ * Evaluate all schedule holds from the PR body and any added/modified content Markdown files.
+ * @param {{ body?: string, contentFiles?: Array<{ path: string, content: string }>, now?: string }} input
+ */
+export function evaluateSchedule({ body = '', contentFiles = [], now = new Date().toISOString() }) {
+  const holds = [...parseMergeAfter(body)];
+  for (const file of contentFiles) {
+    const hold = parseFrontMatterDate(file.content, file.path);
+    if (hold) holds.push(hold);
+  }
+  const nowMs = Date.parse(now);
+  const blocking = holds.filter((h) => Boolean(h.error) || (h.at ? Date.parse(h.at) > nowMs : false));
+  const validPool = blocking.filter((h) => h.at).length ? blocking.filter((h) => h.at) : holds.filter((h) => h.at);
+  const releaseAt = validPool.length
+    ? new Date(Math.max(...validPool.map((h) => Date.parse(h.at)))).toISOString()
+    : undefined;
+  return {
+    held: blocking.length > 0,
+    hasSchedule: holds.length > 0,
+    releaseAt,
+    holds,
+    blocking,
+  };
+}
+
 // --- CLI -----------------------------------------------------------------------------------------
 
 function run(cmd, args) {
@@ -128,11 +326,27 @@ function run(cmd, args) {
 }
 const ghJson = (path) => JSON.parse(run('gh', ['api', '--paginate', '--slurp', path])).flat();
 
+/** Fetch added/modified content Markdown files at a PR's head SHA via the GitHub Contents API. */
+export function fetchPrContentFiles(repo, prFiles, headSha) {
+  const out = [];
+  for (const f of prFiles) {
+    if (f.status === 'removed' || !isDatedContentFile(f.filename)) continue;
+    const encoded = f.filename.split('/').map(encodeURIComponent).join('/');
+    const res = JSON.parse(run('gh', ['api', `repos/${repo}/contents/${encoded}?ref=${headSha}`]));
+    if (res?.content) {
+      out.push({ path: f.filename, content: Buffer.from(res.content, 'base64').toString('utf8') });
+    }
+  }
+  return out;
+}
+
 function fromPr(pr) {
   const repo =
     process.env.GITHUB_REPOSITORY ?? run('gh', ['repo', 'view', '--json', 'nameWithOwner', '-q', '.nameWithOwner']);
   const meta = JSON.parse(run('gh', ['api', `repos/${repo}/pulls/${pr}`]));
-  const files = ghJson(`repos/${repo}/pulls/${pr}/files?per_page=100`).map((f) => f.filename);
+  const prFiles = ghJson(`repos/${repo}/pulls/${pr}/files?per_page=100`);
+  const files = prFiles.map((f) => f.filename);
+  const contentFiles = fetchPrContentFiles(repo, prFiles, meta.head.sha);
   const commits = ghJson(`repos/${repo}/pulls/${pr}/commits?per_page=100`);
   const commitAuthors = commits.map((c) => c.author?.login ?? c.commit?.author?.name ?? '');
   const labels = meta.labels.map((l) => l.name);
@@ -155,6 +369,8 @@ function fromPr(pr) {
   });
   return {
     files,
+    body: meta.body ?? '',
+    contentFiles,
     author: meta.user.login,
     labels,
     commitAuthors,
@@ -168,10 +384,26 @@ function fromPr(pr) {
 }
 
 function fromGit(base) {
-  const files = run('git', ['diff', '--name-only', `${base}...HEAD`])
+  const entries = run('git', ['diff', '--name-status', `${base}...HEAD`])
     .split('\n')
-    .filter(Boolean);
-  return { files, author: '', labels: [], approval: null };
+    .filter(Boolean)
+    .map((line) => {
+      const parts = line.split('\t');
+      const status = parts[0];
+      const filename = parts[parts.length - 1];
+      return { status, filename };
+    });
+  const files = entries.map((e) => e.filename);
+  const contentFiles = [];
+  for (const e of entries) {
+    if (e.status.startsWith('D') || !isDatedContentFile(e.filename)) continue;
+    try {
+      contentFiles.push({ path: e.filename, content: run('git', ['show', `HEAD:${e.filename}`]) });
+    } catch {
+      // File may only exist untracked/modified in working tree; skip.
+    }
+  }
+  return { files, body: '', contentFiles, author: '', labels: [], approval: null };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
@@ -183,20 +415,45 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
 
   const change = pr ? fromPr(pr) : fromGit(opt('--base') ?? 'origin/main');
   const { tier, reasons } = classify(change);
-  const ok = tier < 2 || Boolean(change.approval?.present && approved({ ...change.approval, approvers }));
+  const tierOk = tier < 2 || Boolean(change.approval?.present && approved({ ...change.approval, approvers }));
+  const schedule = evaluateSchedule({ body: change.body, contentFiles: change.contentFiles });
+  const ok = tierOk && !schedule.held;
 
   const what = ['Tier 0: auto-merge on green', 'Tier 1: the agent may merge on green', 'Tier 2: Sam merges'][tier];
+  const scheduleLines = [];
+  if (schedule.held) {
+    scheduleLines.push('');
+    scheduleLines.push('### Schedule hold');
+    for (const h of schedule.blocking) {
+      if (h.error) {
+        scheduleLines.push(`- ${h.error}`);
+      } else {
+        scheduleLines.push(`- Held until **${formatLondonTime(h.at)}** (${h.source}: \`${h.raw}\`).`);
+      }
+    }
+  } else if (schedule.hasSchedule && schedule.releaseAt) {
+    scheduleLines.push('');
+    scheduleLines.push(`Schedule: passed (was held until **${formatLondonTime(schedule.releaseAt)}**).`);
+  }
+
+  const verdict = !tierOk
+    ? `Waiting for Sam: he adds the \`${APPROVAL_LABEL}\` label (after the latest push) and merges.`
+    : schedule.held
+      ? schedule.releaseAt
+        ? `Held until **${formatLondonTime(schedule.releaseAt)}** (swept each morning at 07:00 ${SCHEDULE_TIMEZONE}).`
+        : 'Held: fix the invalid schedule date above.'
+      : tier < 2
+        ? 'Passes. Merge with `gh pr merge --auto --squash` once the required checks are green.'
+        : `Passes: \`${APPROVAL_LABEL}\` was added by ${change.approval.labeledBy} after the latest push.`;
+
   const lines = [
     `## Merge policy: ${what}`,
     '',
     ...reasons.slice(0, 30).map((r) => `- ${r}`),
     ...(reasons.length > 30 ? [`- …and ${reasons.length - 30} more`] : []),
+    ...scheduleLines,
     '',
-    tier < 2
-      ? 'Passes. Merge with `gh pr merge --auto --squash` once the required checks are green.'
-      : ok
-        ? `Passes: \`${APPROVAL_LABEL}\` was added by ${change.approval.labeledBy} after the latest push.`
-        : `Waiting for Sam: he adds the \`${APPROVAL_LABEL}\` label (after the latest push) and merges.`,
+    verdict,
   ];
   console.log(lines.join('\n'));
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
