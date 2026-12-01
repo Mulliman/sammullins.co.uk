@@ -9,7 +9,7 @@ blocks:
     variant: "plain"
     align: "center"
     heading: "CV"
-    subheading: "A C# and TypeScript Sitecore & Umbraco web developer moving into AI development as a Claude Code certified Architect."
+    subheading: "A C# and TypeScript Sitecore & Umbraco web developer moving into AI development as a Claude Certified Architect, Foundations."
   - type: "section"
     surface: "default"
     blocks:
@@ -58,7 +58,7 @@ blocks:
           - title: "Senior analyst developer"
             meta: ["LV=", "2021 to 2023"]
             text: |-
-                Main developer creating the new ElectriX website with Sitecore and React.Js. Part of the team upgrading the entire platform to Sitecore 10.2 and moving to Docker and Managed Cloud.
+                Main developer creating the new ElectriX website with Sitecore and React. Part of the team upgrading the entire platform to Sitecore 10.2 and moving to Docker and Managed Cloud.
           - title: "Mid-level web developer"
             meta: ["Redweb", "2016 to 2021"]
             text: |-
@@ -66,7 +66,7 @@ blocks:
           - title: "Web developer"
             meta: ["Redweb", "2013 to 2016"]
             text: |-
-                Created large ecommerce integrated Sitecore projects with integration to an array of 3rd party and internal system. Worked off site in a contracting role to create an API for a client's internal system. Mentored student developers. Clients included The Royal College of Surgeons, City & Guilds, Farrow & Ball, and Action on Hearing Loss.
+                Created large ecommerce integrated Sitecore projects with integration to an array of 3rd party and internal systems. Worked off site in a contracting role to create an API for a client's internal system. Mentored student developers. Clients included The Royal College of Surgeons, City & Guilds, Farrow & Ball, and Action on Hearing Loss.
           - title: "Graduate developer"
             meta: ["Redweb", "2012 to 2013"]
             text: |-

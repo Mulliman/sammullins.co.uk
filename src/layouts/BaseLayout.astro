@@ -68,7 +68,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const notFound = /^\/404(\.html|\/)?$/.test(Astro.url.pathname);
 const fullTitle = Astro.url.pathname === '/' ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
 const og = image ? await getImage({ src: image, width: 1200, format: 'jpg', quality: 80 }) : undefined;
-const ogUrl = og ? new URL(og.src, Astro.site).href : undefined;
+const ogUrl = new URL(og ? og.src : '/og-default.png', Astro.site).href;
+const ogAlt = og ? imageAlt : site.name;
 ---
 
 <!doctype html>
@@ -105,9 +106,9 @@ const ogUrl = og ? new URL(og.src, Astro.site).href : undefined;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_GB" />
-    {ogUrl && <meta property="og:image" content={ogUrl} />}
-    {ogUrl && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
-    <meta name="twitter:card" content={ogUrl ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={ogUrl} />
+    {ogAlt && <meta property="og:image:alt" content={ogAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@_SamMullins_" />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {modified && <meta property="article:modified_time" content={modified.toISOString()} />}

@@ -1,6 +1,9 @@
 ---
 title: "AIdvent calendar"
 description: "Twenty-four short articles on building software with AI, one a day from 1 December to Christmas Eve 2026. Open a door to see what's behind it."
+cover:
+  src: "../../assets/media/aidvent-2026/cover.avif"
+  alt: "AIdvent: 24 days of building software with AI, 1 to 24 December 2026. Sam Mullins logo above a pine forest under falling snow."
 authorship: "sam-ai"
 theme: "christmas"
 blocks:

@@ -6,8 +6,8 @@ Location: United Kingdom
 Contact: https://www.sammullins.co.uk/cv/
 
 /* THANKS */
-Lato by Lukasz Dziedzic (SIL Open Font License)
-Pacifico by Vernon Adams (SIL Open Font License)
+Atkinson Hyperlegible Next by The Atkinson Hyperlegible Next Project Authors (SIL Open Font License)
+Figtree by Erik Kennedy / The Figtree Project Authors (SIL Open Font License)
 Everyone who read the old site and sent a kind email about it
 
 /* SITE */

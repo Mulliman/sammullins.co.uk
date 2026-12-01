@@ -1,9 +1,6 @@
 ---
 title: "Sam Mullins"
 description: "Sam Mullins is a web developer and Sitecore team lead in Bournemouth: a C# specialist who kept adding skills, from front end and DevOps to leading a team and AI engineering."
-cover:
-  src: "../../assets/media/mrnjubw5/combination-mark-small.avif"
-  alt: "Sam Mullins logo"
 authorship: "sam-ai"
 blocks:
   # 509-symmetry (Sam, 27 November 2026): every band has a centred heading and at most a two-line
@@ -91,13 +88,13 @@ blocks:
             details: "Part of a team that maintained and upgraded a Sitecore website."
           - name: "City & Guilds"
             icon: "education"
-            details: "Part of a team that developed and maintained a large bespoke web application built in C# and Javascript."
+            details: "Part of a team that developed and maintained a large bespoke web application built in C# and JavaScript."
           - name: "haart"
             icon: "property"
             details: "Part of a team that maintained an Umbraco website."
           - name: "Farrow & Ball"
             icon: "decorating"
-            details: "Part of a team that built a custom web application using C# and Javascript."
+            details: "Part of a team that built a custom web application using C# and JavaScript."
           - name: "Healthspan"
             icon: "wellness"
             details: "Provided onsite consulting connecting an internal Redweb team with another 3rd party supplier."
