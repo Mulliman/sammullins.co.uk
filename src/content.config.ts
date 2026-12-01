@@ -169,21 +169,33 @@ const leafBlocks = (image: ImageFn) => {
     type: z.literal('logoWall'),
     heading: z.string().optional(),
     /** logos: open logo grid in grey until hovered. grid: architectural hairline-ruled specimen grid.
-        badges: certificates and awards, in full colour with no tile, at a fixed size (ticket 509). */
-    variant: z.enum(['logos', 'badges', 'grid']).default('logos'),
+        badges: certificates and awards, in full colour with no tile, at a fixed size (ticket 509).
+        icons: line icons in soft discs with the organisation name underneath, in place of third-party logos. */
+    variant: z.enum(['logos', 'badges', 'grid', 'icons']).default('logos'),
     /** A quiet line under the logos, e.g. telling people the logos open (509-symmetry). */
     hint: z.string().optional(),
+    /** A quiet footnote under the block, e.g. a non-endorsement notice. */
+    note: z.string().optional(),
     surface: surface.default('default'),
     /** `details` (Markdown, ticket 509): clicking the logo opens a small popover with this text, and
         `href` becomes a "Visit" link in it (opening a new tab). Without details, `href` links the logo. */
     logos: z
       .array(
-        z.object({
-          name: z.string().min(1),
-          logo: image(),
-          href: z.url().optional(),
-          details: z.string().min(1).optional(),
-        }),
+        z
+          .object({
+            name: z.string().min(1),
+            /** Optional secondary label shown quietly under the name in the `icons` variant (e.g. "now RNID"). */
+            sub: z.string().min(1).optional(),
+            logo: image().optional(),
+            /** A line icon from src/lib/icons.ts, shown in place of a third-party logo. */
+            icon: z.enum(iconNames).optional(),
+            href: z.url().optional(),
+            details: z.string().min(1).optional(),
+          })
+          .refine((item) => Boolean(item.logo || item.icon), {
+            message: 'Each logoWall item needs a logo or an icon',
+            path: ['logo'],
+          }),
       )
       .min(1),
   });

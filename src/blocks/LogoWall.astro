@@ -10,6 +10,7 @@
  */
 import Section from '../components/Section.astro';
 import Pic from '../components/Pic.astro';
+import Icon from '../components/Icon.astro';
 import { md } from '../lib/markdown';
 import { nextId } from '../lib/ids';
 import type { BlockOf } from '../lib/content';
@@ -27,17 +28,30 @@ const idBase = nextId('logo');
   {block.heading && <h2 class="logos__heading">{block.heading}</h2>}
   <ul class:list={['logos', `logos--${block.variant}`]}>
     {block.logos.map((item, i) => {
-      const pic = <Pic src={item.logo} alt={item.name} preset="logo" />;
+      const fullName = item.sub ? `${item.name} (${item.sub})` : item.name;
+      const content = item.icon ? (
+        <>
+          <span class="logos__icon-wrap" aria-hidden="true">
+            <Icon name={item.icon} />
+          </span>
+          <span class="logos__name">
+            {item.name}
+            {item.sub && <span class="logos__sub"> {item.sub}</span>}
+          </span>
+        </>
+      ) : (
+        item.logo && <Pic src={item.logo} alt={fullName} preset="logo" />
+      );
       const popId = `${idBase}-${i}`;
       return (
         <li class="logos__item">
           {item.details ? (
             <>
               <button class="logos__link logos__button" type="button" popovertarget={popId} aria-haspopup="dialog">
-                {pic}
+                {content}
               </button>
-              <div class="logos__pop" id={popId} popover role="dialog" aria-label={item.name}>
-                <p class="logos__pop-title">{item.name}</p>
+              <div class="logos__pop" id={popId} popover role="dialog" aria-label={fullName}>
+                <p class="logos__pop-title">{fullName}</p>
                 <div class="logos__pop-text" set:html={md(item.details)} />
                 {item.href && (
                   <p class="logos__pop-visit">
@@ -55,16 +69,19 @@ const idBase = nextId('logo');
             </>
           ) : item.href ? (
             <a class="logos__link" href={item.href} rel="noopener">
-              {pic}
+              {content}
             </a>
+          ) : item.icon ? (
+            <span class="logos__tile">{content}</span>
           ) : (
-            pic
+            content
           )}
         </li>
       );
     })}
   </ul>
   {block.hint && <p class="logos__hint">{block.hint}</p>}
+  {block.note && <p class="logos__note">{block.note}</p>}
 </Section>
 
 <script>
@@ -87,6 +104,17 @@ const idBase = nextId('logo');
     text-align: center;
     font-size: var(--step--1);
     color: var(--color-text-muted);
+  }
+  .logos__note {
+    max-width: 36rem;
+    margin: var(--space-s) auto 0;
+    text-align: center;
+    font-size: var(--step--1);
+    line-height: var(--leading-small);
+    color: var(--color-text-muted);
+  }
+  .logos__hint + .logos__note {
+    margin-top: var(--space-3xs);
   }
 
   /* Ticket 210: an open grid of logos with no borders (Sam, 26 November 2026). 3 across on a phone, 4
@@ -424,5 +452,112 @@ const idBase = nextId('logo');
       filter: none;
       mix-blend-mode: normal;
     }
+  }
+
+  /* Icons: Lucide line icons in soft discs (matching IndexList) with the organisation name underneath.
+     2 across on phones, 4 from 640px, 6 from 960px (zero orphans for 12 items). */
+  .logos.logos--icons {
+    --cols: 2;
+    gap: var(--space-s) var(--space-xs);
+  }
+  @media (min-width: 640px) {
+    .logos.logos--icons {
+      --cols: 4;
+      gap: var(--space-m) var(--space-s);
+    }
+  }
+  @media (min-width: 960px) {
+    .logos.logos--icons {
+      --cols: 6;
+    }
+  }
+  .logos--icons .logos__item,
+  :global(:root[data-theme]) .logos--icons .logos__item {
+    aspect-ratio: auto;
+    align-items: stretch;
+    padding: 0;
+    background: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .logos--icons .logos__item {
+      background: none;
+    }
+  }
+  .logos--icons .logos__link,
+  .logos--icons .logos__tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-2xs);
+    width: 100%;
+    height: 100%;
+    padding: var(--space-xs) var(--space-3xs);
+    border-radius: var(--radius-m);
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-text-strong);
+    transition: background-color var(--dur) var(--ease);
+  }
+  .logos__icon-wrap {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-bg-muted);
+    color: var(--color-text-strong);
+    transition:
+      background-color var(--dur) var(--ease),
+      color var(--dur) var(--ease),
+      translate var(--dur) var(--ease-out);
+  }
+  :global(.surface-muted) .logos__icon-wrap {
+    background: var(--color-surface);
+  }
+  :global(.surface-inverse) .logos__icon-wrap {
+    background: var(--color-surface-inverse);
+  }
+  .logos__icon-wrap :global(.icon) {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .logos--icons .logos__link:hover .logos__icon-wrap,
+  .logos--icons .logos__link:focus-visible .logos__icon-wrap,
+  .logos--icons .logos__button:has(+ .logos__pop:popover-open) .logos__icon-wrap {
+    background: var(--color-text-strong);
+    color: var(--color-bg);
+    translate: 0 -2px;
+  }
+  :global(.surface-inverse) .logos--icons .logos__link:hover .logos__icon-wrap,
+  :global(.surface-inverse) .logos--icons .logos__link:focus-visible .logos__icon-wrap,
+  :global(.surface-inverse) .logos--icons .logos__button:has(+ .logos__pop:popover-open) .logos__icon-wrap {
+    background: var(--color-inverse-heading);
+    color: var(--color-bg-inverse);
+  }
+  .logos--icons .logos__button:has(+ .logos__pop:popover-open) {
+    background: var(--color-bg-muted);
+  }
+  :global(.surface-muted) .logos--icons .logos__button:has(+ .logos__pop:popover-open) {
+    background: var(--color-surface);
+  }
+  :global(.surface-inverse) .logos--icons .logos__button:has(+ .logos__pop:popover-open) {
+    background: var(--color-surface-inverse);
+  }
+  .logos__name {
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-heading);
+    color: var(--color-text-strong);
+  }
+  .logos__sub {
+    display: block;
+    margin-top: 0.15em;
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: var(--weight-body);
+    line-height: var(--leading-small);
+    color: var(--color-text-muted);
   }
 </style>

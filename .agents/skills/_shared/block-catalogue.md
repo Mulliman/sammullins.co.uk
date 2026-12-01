@@ -51,7 +51,7 @@ limit: positive integer (optional)
 | `gallery` | `heading`, `columns`, `surface`, `images` |
 | `cards` | `heading`, `variant`, `columns`, `surface`, `items`, `query` |
 | `listing` | `heading`, `variant`, `surface` |
-| `logoWall` | `heading`, `variant`, `hint`, `surface`, `logos` |
+| `logoWall` | `heading`, `variant`, `hint`, `note`, `surface`, `logos` |
 | `quote` | `variant`, `text`, `attribution`, `source` |
 | `code` | `lang`, `code`, `filename` |
 | `nextPrev` | `prev`, `next` |
@@ -159,10 +159,11 @@ limit: positive integer (optional)
 | field | type | required | default |
 |---|---|---|---|
 | `heading` | string | no |  |
-| `variant` | logos \| badges \| grid | no | `'logos'` |
+| `variant` | logos \| badges \| grid \| icons | no | `'logos'` |
 | `hint` | string | no |  |
+| `note` | string | no |  |
 | `surface` | default \| muted \| inverse | no | `'default'` |
-| `logos` | z .array(z.object({ name: string (min 1), logo: image(), href: url, details: string (min 1), }),)  (min 1) | no |  |
+| `logos` | z .array(z .object({ name: string (min 1), sub: string (min 1), logo: image(), icon: z.enum(iconNames), href: url, details: string (min 1), })  (refined: see notes) | no |  |
 
 ## `quote`
 
