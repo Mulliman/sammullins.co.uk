@@ -50,6 +50,9 @@ for (const scheme of ['light', 'dark']) {
     colorScheme: scheme,
     reducedMotion: 'reduce',
   });
+  if (scheme === 'dark') {
+    await ctx.addInitScript(() => localStorage.setItem('theme', 'dark'));
+  }
   const page = await ctx.newPage();
   for (const path of pages) {
     await page.goto(srv.origin + path, { waitUntil: 'networkidle' });

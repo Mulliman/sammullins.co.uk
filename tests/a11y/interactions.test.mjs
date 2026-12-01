@@ -131,3 +131,30 @@ test('console secret: greets once, logs no errors, and unlock persists for the s
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('theme: defaults to light even under system dark mode, and switches via the toggle', async () => {
+  const ctx = await browser.newContext({ colorScheme: 'dark' });
+  const page = await ctx.newPage();
+  await page.goto(srv.origin + '/', { waitUntil: 'load' });
+
+  const toggle = page.locator('[data-theme-toggle]');
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), undefined);
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)');
+
+  await toggle.click();
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(18, 18, 18)');
+
+  await page.goto(srv.origin + '/cv/', { waitUntil: 'load' });
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark', 'persists dark');
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+
+  await toggle.click();
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light');
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+  await page.goto(srv.origin + '/', { waitUntil: 'load' });
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light', 'persists light');
+  await ctx.close();
+});

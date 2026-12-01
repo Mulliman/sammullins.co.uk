@@ -46,14 +46,13 @@ const themes = pageThemes.map((name) => ({
   <section id="modes" class="guide-section">
     <h2>Light and dark</h2>
     <p>
-      The switcher in the bar at the top sets light, dark or system mode, and the page theme, on every guide page. The
-      choice is kept in the URL, for example <code>?theme=christmas&amp;mode=dark</code>, so a view can be shared.
-      Without JS the switcher is hidden and the pages show the default system mode. The tables below do not depend on
-      JS.
+      The switcher in the bar at the top sets light or dark mode, and the page theme, on every guide page. The choice is
+      kept in the URL, for example <code>?theme=christmas&amp;mode=dark</code>, so a view can be shared. Without JS the
+      switcher is hidden and the pages show the default light mode. The tables below do not depend on JS.
     </p>
     <p>
-      Light and dark values come from the same theme file. The dark values apply under <code>data-theme='dark'</code>,
-      or to the system preference when no mode is chosen.
+      Light and dark values come from the same theme file. Light is the default; dark values apply under{' '}
+      <code>data-theme='dark'</code> when switched on.
     </p>
   </section>
 

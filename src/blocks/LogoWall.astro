@@ -305,16 +305,6 @@ const idBase = nextId('logo');
     mix-blend-mode: screen;
     opacity: 0.8;
   }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .logos__item {
-      background: var(--color-bg);
-    }
-    :global(:root:not([data-theme='light'])) .logos__item :global(img) {
-      filter: invert(1) grayscale(1);
-      mix-blend-mode: screen;
-      opacity: 0.8;
-    }
-  }
 
   /* Hairline-ruled specimen grid (editorial): 2x6 on phones, 3x4 on small tablets, 4x3 on wider layouts
      (zero orphans for 12 clients), monochrome at rest and responsive on hover. */
@@ -365,19 +355,6 @@ const idBase = nextId('logo');
     opacity: 1;
     filter: invert(1) grayscale(1);
     mix-blend-mode: screen;
-  }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .logos--grid .logos__item :global(img) {
-      opacity: 0.85;
-    }
-    :global(:root:not([data-theme='light'])) .logos--grid .logos__item:hover {
-      background: var(--color-bg-muted);
-    }
-    :global(:root:not([data-theme='light'])) .logos--grid .logos__item:hover :global(img) {
-      opacity: 1;
-      filter: invert(1) grayscale(1);
-      mix-blend-mode: screen;
-    }
   }
 
   /* Badges (ticket 509): certificates and awards in their own colours, side by side at a fixed size,
@@ -444,15 +421,6 @@ const idBase = nextId('logo');
     filter: none;
     mix-blend-mode: normal;
   }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .logos--badges .logos__item {
-      background: none;
-    }
-    :global(:root:not([data-theme='light'])) .logos--badges .logos__item :global(img) {
-      filter: none;
-      mix-blend-mode: normal;
-    }
-  }
 
   /* Icons: Lucide line icons in soft discs (matching IndexList) with the organisation name underneath.
      2 across on phones, 4 from 640px, 6 from 960px (zero orphans for 12 items). */
@@ -477,11 +445,6 @@ const idBase = nextId('logo');
     align-items: stretch;
     padding: 0;
     background: none;
-  }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .logos--icons .logos__item {
-      background: none;
-    }
   }
   .logos--icons .logos__link,
   .logos--icons .logos__tile {

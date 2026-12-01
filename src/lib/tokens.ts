@@ -136,7 +136,6 @@ function readColours(): ColourGroup[] {
   if (colourCache) return colourCache;
   const css = read(THEME_FILE);
   const root = firstBlock(css, /:root\s*\{/);
-  // The dark block that sets --color-bg (the other dark block only sets color-scheme).
   const dark = blocks(css, /:root\[data-theme='dark'\]\s*\{/).find((b) => /--color-bg\s*:/.test(b)) ?? '';
   const darkValues = new Map(declarations(dark).map((d) => [d.name, d.value]));
 

@@ -1,5 +1,5 @@
 ---
-/** Theme toggle (ticket 201). Only shown once JS has run; system preference applies without JS. */
+/** Theme toggle (ticket 201). Only shown once JS has run; light applies by default. */
 ---
 
 <button type="button" class="theme-toggle js-only" data-theme-toggle aria-pressed="false">
@@ -21,8 +21,7 @@
 <script>
   const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   const root = document.documentElement;
-  const isDark = () =>
-    root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = () => root.dataset.theme === 'dark';
   const sync = () => {
     if (!btn) return;
     btn.setAttribute('aria-pressed', String(isDark()));

@@ -29,6 +29,9 @@ after(async () => {
 for (const scheme of ['light', 'dark']) {
   test(`axe WCAG 2.2 AA (${scheme})`, async () => {
     const ctx = await browser.newContext({ colorScheme: scheme, reducedMotion: 'reduce' });
+    if (scheme === 'dark') {
+      await ctx.addInitScript(() => localStorage.setItem('theme', 'dark'));
+    }
     const failures = [];
     for (const path of pages) {
       const page = await ctx.newPage();

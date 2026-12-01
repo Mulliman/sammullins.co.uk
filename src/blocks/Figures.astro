@@ -187,11 +187,6 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
   :global(:root[data-theme='dark']) .figures__title--logo :global(img) {
     filter: invert(1);
   }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .figures__title--logo :global(img) {
-      filter: invert(1);
-    }
-  }
 
   .figures__metric {
     margin: 0 0 var(--space-s);
