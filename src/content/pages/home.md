@@ -25,15 +25,15 @@ blocks:
         attribution: "My website, in 2011"
       - type: "prose"
         markdown: |-
-          I liked design, front-end and back-end development, and naively thought that made me one, just as web development was splitting into specialisms.
+          Back then I liked design, front-end, and back-end development, and naively thought that made me a jack of all trades. In reality I was just starting out, right as web development was splitting into specialisms.
 
-          Fifteen years on, with AI changing how software gets made, the question deserves a better answer.
+          Fifteen years on, with AI changing how software gets made, that question looks very different.
   - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
         heading: "First, a C# CMS specialist"
-        lead: "My first eleven years were at Redweb, going deep on C# and web content management."
+        lead: "My first decade was at Redweb, going deep on C# and web content management."
       - type: "split"
         ratio: "2:1"
         narrow: true
@@ -66,20 +66,20 @@ blocks:
           - name: "Action on Hearing Loss"
             sub: "now RNID"
             icon: "hearing"
-            details: "Part of the development team for two rebuilds of this site on Sitecore, including ecommerce shop."
+            details: "Part of the development team for two rebuilds of this site on Sitecore, including an ecommerce shop."
           - name: "Royal College of Surgeons"
             icon: "medical"
-            details: "Built and maintained a new Sitecore site as well as an onsite consulting role for creating an API to provide custom access to internal business systems."
+            details: "Built and maintained a new Sitecore site, and worked on site as a consultant building an API for custom access to internal business systems."
           - name: "RNLI"
             icon: "lifeboat"
-            details: "Main developer on a team that maintained and improved the RNLI Sitecore site for years directly working in sprints with RNLI staff to add incremental improvements to the platform."
+            details: "Main developer on the team maintaining and improving the RNLI Sitecore site for years, working in sprints directly with RNLI staff."
           - name: "Walk Your Socks Off"
             sub: "for Guide Dogs"
             icon: "paw"
             details: "Main developer on a campaign website built on Sitecore to a tight deadline."
           - name: "Mace"
             icon: "construction"
-            details: "Main developer on a Sitecore brochureware website with a custom vacancy portal."
+            details: "Main developer on a Sitecore corporate website with a custom vacancy portal."
           - name: "Channel 4"
             icon: "broadcast"
             details: "Part of a team that created an internal Umbraco website for Channel 4."
@@ -97,18 +97,18 @@ blocks:
             details: "Part of a team that built a custom web application using C# and JavaScript."
           - name: "Healthspan"
             icon: "wellness"
-            details: "Provided onsite consulting connecting an internal Redweb team with another 3rd party supplier."
+            details: "Provided on-site consulting connecting an internal Redweb team with another third-party supplier."
           - name: "Insight Vacations"
             icon: "travel"
             details: "Part of a team that developed and maintained a Sitecore website."
       - type: "prose"
-        markdown: "I trained their teams, advised on their platforms and built sites that connect to CRMs, payment providers, vacancy portals and their own internal systems."
+        markdown: "I trained their teams, advised on their platforms, and built sites that connected to CRMs, payment providers, vacancy portals, and their own internal systems."
   - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
         heading: "Into enterprise"
-        lead: "In 2021 I joined LV= in-house. Two TUPE transfers later, each organisation has been bigger than the last."
+        lead: "In 2021 I moved in-house to LV=. Two TUPE transfers later, each employer has been bigger than the last."
       # Sam: just the marks (the LV= heart, the Allianz and Tata symbols), with the names as text.
       - type: "figures"
         variant: "ladder"
@@ -143,13 +143,13 @@ blocks:
         items:
           - title: "Front end"
             icon: "code"
-            text: "React, TypeScript and JavaScript, at work on ElectriX and outside work on my own projects."
+            text: "React, TypeScript, and JavaScript: at work on ElectriX and lv.com, and outside work on my own projects."
           - title: "DevOps"
             icon: "loop"
             text: "Azure DevOps pipelines for dependable builds and automated releases."
           - title: "Infrastructure"
             icon: "server"
-            text: "Sitecore Managed Cloud on Azure Kubernetes Service, run with PowerShell, Ansible and Terraform."
+            text: "Sitecore Managed Cloud on Azure Kubernetes Service, run with PowerShell, Ansible, and Terraform."
   - type: "section"
     surface: "muted"
     blocks:
@@ -165,21 +165,21 @@ blocks:
           - title: "Several streams"
             icon: "layers"
             text: "Keeping several pieces of work moving at once, without dropping any."
-          - title: "Translating"
+          - title: "Requirements"
             icon: "translate"
-            text: "Turning what the business asks for into work the developers can ship."
+            text: "Turning what the business asks for into clear requirements developers can ship."
           - title: "Coordinating"
             icon: "network"
-            text: "Lining up changes that crossed teams, environments and workstreams."
+            text: "Lining up changes that cross teams, environments, and workstreams."
           - title: "Agile delivery"
             icon: "iteration"
-            text: "Acted as Scrum Master for almost a year."
+            text: "Running sprints and delivery, including almost a year as Scrum Master."
   - type: "section"
     surface: "default"
     blocks:
       - type: "intro"
         heading: "But it was never just a job"
-        lead: "I love making software, so I keep doing it outside work: an award-winning Umbraco package, games, websites and tools for editing photos."
+        lead: "I love making software, so I keep doing it outside work: an award-winning Umbraco package, games, websites, and tools for editing photos."
       - type: "cards"
         variant: "full"
         columns: 1
@@ -275,9 +275,9 @@ blocks:
                   href: "https://www.credly.com/badges/fd2ce096-8dd2-40df-90cd-421011cfa5b2/public_url"
           - - type: "prose"
               markdown: |-
-                At home I ran local models such as Qwen, generated images with ComfyUI and tried local agents with Hermes. Then I moved on to writing real application code with Claude Code, GitHub Copilot, Antigravity and OpenCode. This site is one of those experiments, and every page says whether I wrote it alone or with AI.
+                At home I ran local models such as Qwen, generated images with ComfyUI, and tried local agents with Hermes. Then I moved on to writing real application code with Claude Code, GitHub Copilot, Antigravity, and OpenCode. This site is one of those experiments, and every page says whether I wrote it alone or with AI.
 
-                At work, our tech lead and I took what I'd learned and moved the team to an AI-first workflow, with people reviewing the work and a shared marketplace of Claude skills.
+                At work, our tech lead and I took what I'd learned and moved the team to an AI-first workflow, with developers reviewing the output and a shared marketplace of Claude skills.
 
                 Along the way I became a [Claude Certified Architect, Foundations](https://www.credly.com/badges/fd2ce096-8dd2-40df-90cd-421011cfa5b2/public_url) (CCA-F).
   - type: "section"
@@ -292,13 +292,13 @@ blocks:
         items:
           - title: "Choosing the problem"
             icon: "target"
-            text: "Pointing them at the right problem, from years of working with clients and the business."
+            text: "Pointing agents at what matters, shaped by years of working with clients and the business."
           - title: "Spotting the mistakes"
             icon: "review"
-            text: "Knowing enough of many disciplines to see when they've got it wrong."
+            text: "Knowing enough across disciplines to see when they've got it wrong."
           - title: "Seeing the whole"
             icon: "puzzle"
-            text: "Making sure the front end, back end, pipelines and infrastructure still fit together."
+            text: "Making sure the front end, back end, pipelines, and infrastructure still fit together."
           - title: "Leading the people"
             icon: "users"
             text: "Helping a team of developers work with agents, and keep growing themselves."
@@ -319,9 +319,9 @@ blocks:
         variant: "acrostic"
         align: "center"
         lines:
-          - "Skilled specialist shaping, scaling, and securing sites and software."
+          - "Skilled software specialist shaping, scaling, and securing sites."
           - "Anthropic-accredited AI ace automating actions with agents."
-          - "Modest man, mildly mortified marketing my mediocre merits."
+          - "Mentor, manager, and mediocre marketer of myself."
       - type: "intro"
         cta:
           label: "Find me on LinkedIn"
