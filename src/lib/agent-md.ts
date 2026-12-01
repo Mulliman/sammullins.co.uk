@@ -67,7 +67,11 @@ async function blockToMd(b: Block, entry: AnyEntry): Promise<string> {
         .join('\n');
     }
     case 'logoWall':
-      return [b.heading && `## ${b.heading}`, `Clients: ${b.logos.map((l) => l.name).join(', ')}.`]
+      return [
+        b.heading && `## ${b.heading}`,
+        `Clients: ${b.logos.map((l) => (l.sub ? `${l.name} (${l.sub})` : l.name)).join(', ')}.`,
+        b.note,
+      ]
         .filter(Boolean)
         .join('\n\n');
     case 'quote':
