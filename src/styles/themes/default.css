@@ -3,14 +3,14 @@
  * Components use the semantic tokens below (var(--color-…)); a test fails if a colour literal
  * appears anywhere in src/ outside src/styles/themes/. See README.md in this folder.
  *
- * Values are the original site's, unchanged. Light is the default; dark comes from the system
- * preference or the toggle (data-theme on <html>). Docs: _docs/design-tokens.md
+ * Values are the original site's, unchanged. Light is the default; dark comes from the toggle
+ * (data-theme='dark' on <html>). Docs: _docs/design-tokens.md
  */
 @layer reset, tokens, base, layout, blocks, utilities;
 
 @layer tokens {
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
 
     /* Brand */
     --brand-orange: #da7d03; /* original accent, decorative use only */
@@ -126,56 +126,9 @@
     --tok-punct: #444444;
   }
 
+  /* Dark values, applied only when switched on via the toggle (data-theme='dark'). */
   :root[data-theme='dark'] {
     color-scheme: dark;
-  }
-  :root[data-theme='light'] {
-    color-scheme: light;
-  }
-
-  /* Dark values, for the system preference and for the toggle. Keep the two blocks identical. */
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-      --color-advent-frame: #000000;
-      --color-bg: #121212;
-      --color-bg-muted: #1b1b1b;
-      --color-bg-inverse: #000000;
-      --color-inverse-panel: #161616;
-      --color-surface: #1f1f1f;
-      --color-surface-inverse: #262626;
-      --color-text: #cfcfcf;
-      --color-text-muted: #b5b5b5;
-      --color-heading: #ededed;
-      --color-text-strong: #ffffff;
-      --color-nav: #b5b5b5;
-      --color-link: #f2a43c;
-      --color-link-hover: #ffc477;
-      --color-border: #333333;
-      --color-button-ghost-border: #7a7a7a;
-      --color-border-strong: #5c5c5c;
-      --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.8);
-      --shadow-card-rest: 0 1px 2px rgb(0 0 0 / 0.3);
-      --shadow-header: 0 1px 12px rgb(0 0 0 / 0.5);
-      --color-focus: #8ab4ff;
-      --color-frame: #f0f0f0;
-      --color-code-bg: #1a1a1a;
-      --color-fallback-bg: #52555b;
-      --color-fallback-mark: #6a6d74;
-      --color-fallback-mark-soft: #61646b;
-      --color-note: #8ab4ff;
-      --color-tip: #8fd6a2;
-      --color-warning: #ff8a80;
-      --logo-primary: #ffffff;
-      --logo-secondary: #c2c4c8;
-      --tok-comment: #9aa4ad;
-      --tok-keyword: #ff8ac0;
-      --tok-string: #8fd6a2;
-      --tok-number: #ffbe6b;
-      --tok-fn: #9db8ff;
-      --tok-punct: #c8c8c8;
-    }
-  }
-  :root[data-theme='dark'] {
     --color-bg: #121212;
     --color-advent-frame: #000000;
     --color-bg-muted: #1b1b1b;

@@ -81,7 +81,7 @@ const ogAlt = og ? imageAlt : site.name;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <meta name="theme-color" content={themeColor} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -146,7 +146,7 @@ const ogAlt = og ? imageAlt : site.name;
           const t = localStorage.getItem('theme');
           if (t === 'dark' || t === 'light') d.dataset.theme = t;
         } catch {
-          // Storage blocked: fall back to the system theme.
+          // Storage blocked: fall back to light.
         }
         // Logo intro (904) on the first page of a session, decided before paint so it can't flash.
         try {
