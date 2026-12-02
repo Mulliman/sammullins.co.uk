@@ -1120,6 +1120,7 @@ figures-columns-default:
     type: figures
     heading: Key numbers
     variant: columns
+    width: normal
     surface: default
     items:
       - title: Years building web software
@@ -1174,6 +1175,24 @@ figures-columns-inverse:
       - title: Dependencies
         value: "4"
         text: Kept deliberately small for supply-chain safety.
+
+figures-columns-narrow:
+  title: Columns in the text column, for an article
+  block:
+    type: figures
+    variant: columns
+    width: narrow
+    surface: default
+    items:
+      - title: Before
+        value: "13"
+        text: Playwright tests only.
+      - title: Six days later
+        value: "388"
+        text: Unit, front-end, and Playwright tests.
+      - title: Latest release
+        value: "546"
+        text: Level with the prose column above it.
 
 index-list-ruled-default:
   title: Ruled two-column rows, default surface

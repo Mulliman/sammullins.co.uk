@@ -27,7 +27,7 @@ blocks:
         markdown: |-
           [xStatic](/software/xstatic-for-umbraco/) is my free, open-source static site generator for [Umbraco](https://umbraco.com/). After 5 years, you start to wonder if upgrading, testing, and releasing new versions is worth the effort. Dua Lipa once sang "One kiss is all it takes"; well, for me, I just needed an issue.
 
-          In mid-November, Heather raised a GitHub issue and a PR porting one of her earlier pull requests to xStatic's version 17 branch, adding a setting to exclude chosen document types from generation. The fact that someone was still using the product enough to contribute their improvements to the rest of the community was all the motivation I needed to push on and release the latest versions, so thank you, Heather.
+          In mid-November, Heather raised a GitHub issue and a PR porting one of her earlier pull requests to xStatic's version 17 branch, adding a setting to exclude chosen document types from generation. The fact that someone was still using the product enough to contribute their improvements to the rest of the community was all the motivation I needed to push on and release the latest versions.
 
           More importantly, if someone is putting their time into improving xStatic, I need to be sure it is tested. Manually doing thorough QA across three different versions is very time-consuming though, so it was time to make some improvements.
   - type: "section"
@@ -42,6 +42,7 @@ blocks:
 
           When Heather's PR landed, it would have been easy to dive headfirst into merging it and pushing out the overdue builds. Instead, I stepped back to think about the process itself. If you build a testing and release process solid enough to take contributions from other people safely, it does double duty: it is the exact same foundation that makes agent-first development much more effective too. When the tests and CI are the safety net instead of my memory, coding agents can do the heavy lifting across all three versions without me worrying about what they might break.
       - type: "figures"
+        width: "narrow"
         items:
           - title: "v17.2.0 (17 Nov)"
             value: "13"
@@ -104,6 +105,8 @@ blocks:
 
           Unit tests on the core package found two more quiet ones: `DoNotDeletePaths` was not actually being read from `appsettings`, and pages that failed to download were being stored as empty files instead of reported as errors.
 
+          It also works the other way round when a bug is reported, as with [issue #146](https://github.com/Mulliman/xStatic-for-Umbraco/issues/146). I can now add full unit and end-to-end tests to reproduce the error before touching the implementation, checking that what was reported actually gets fixed and will not regress.
+
           ### Turning agent snags into repo rules
 
           It was not just xStatic that got better; the instructions for the agents did too. Running `npm run generate` in the backoffice client deletes and rewrites the API client folder in a layout the existing code cannot import, breaking the build. Rather than hoping the next session remembers, that rule now sits in `AGENTS.md` under "Do not edit" alongside the exact test commands and branch rules.
@@ -120,23 +123,12 @@ blocks:
           There is no formal ticket process as such. I normally start with a grilling session with a model to scope the change, where it asks me questions until we agree on what is being built. Then I set it off, with other agents checking the work as it goes, and finish with a lighter-touch code review and a quick manual check before releasing. I use [Claude](https://www.anthropic.com/claude) Opus 5.5 and Gemini 4 Neon for this, and for this kind of work they are pretty much interchangeable.
 
           That flow is how xStatic 17.3.0, 18.0.0, and 19.0.0-beta all shipped on 23 November, and how 17.5.0, 18.1.0, 18.2.0, and later 19 betas followed without drama. Before, I was fearful that I was going to be breaking things and only finding out from somebody else. Now I can keep pushing out changes with confidence, and anyone opening a pull request gets the same CI feedback without needing to know where the bodies are buried.
-  - type: "cards"
-    heading: "More from the site"
-    variant: "text"
-    columns: 2
-    surface: "muted"
-    items:
-      - title: "xStatic for Umbraco"
-        text: "What xStatic does, supported deployers, and links to the full documentation."
-        href: "/software/xstatic-for-umbraco/"
-        cta: "Read about xStatic"
-      - title: "Five constraints that stop my site becoming slop"
-        text: "Day 1 of AIdvent: the build, voice, design, and verification rules behind this site."
-        href: "/articles/constraints-stop-slop/"
-        cta: "Read day 1"
   - type: "intro"
-    surface: "default"
-    lead: "xStatic 18 is on NuGet now, with 17 on long-term support and 19 in pre-release. The repo, workflows, and AGENTS.md are all public if you want to borrow the setup."
+    surface: "muted"
+    lead: |-
+      All it takes is a small amount of interest to make a big change, so thank you, Heather.
+
+      If you use an open-source product, take inspiration from people like Heather and raise that issue or pull request, no matter how small. You aren't just fixing one problem; you're giving the maintainer the motivation to keep the project going, and you could be the catalyst for a much bigger change.
     cta:
       label: "Install xStatic on NuGet"
       href: "https://www.nuget.org/packages/xstatic/"

@@ -283,6 +283,8 @@ const leafBlocks = (image: ImageFn) => {
     type: z.literal('figures'),
     heading: z.string().optional(),
     variant: z.enum(['columns', 'ladder']).default('columns'),
+    /** narrow: the text column's width, to line up with the intros and prose around it in a section. */
+    width: z.enum(['normal', 'narrow']).default('normal'),
     align: align.default('center'),
     surface: surface.default('default'),
     items: z

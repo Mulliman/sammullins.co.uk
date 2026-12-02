@@ -38,11 +38,9 @@ const hasBody = (entry.body ?? '').trim().length > 0;
 if (hasBody && !containsBlock(blocks, 'body')) blocks.push({ type: 'body', surface: 'default' });
 
 const advent = entry.collection === 'articles' ? await adventNav(entry as CollectionEntry<'articles'>) : undefined;
-// Software docs link through their series; an advent day links to the days either side (ticket 1503), then
-// to its calendar on a strip of the calendar's own night scene (AdventHub).
-const series: Omit<BlockOf<'nextPrev'>, 'type'> = entry.collection === 'software'
-  ? await seriesNav(entry)
-  : { prev: advent?.prev, next: advent?.next };
+// Software docs link through their series; an advent day ends with its calendar on a strip of the
+// calendar's own night scene (AdventHub).
+const series: Omit<BlockOf<'nextPrev'>, 'type'> = entry.collection === 'software' ? await seriesNav(entry) : {};
 const ownNav = containsBlock(blocks, 'nextPrev');
 const hasSeriesNav = Boolean(series.prev || series.next || series.hub) && !ownNav;
 // A day's own calendar always ends the day. Any other article ends with the calendar being promoted, until
@@ -142,8 +140,8 @@ const archiveBlock = {
       toc={article?.toc}
     />
   </div>
-  {hasSeriesNav && <NextPrev block={{ type: 'nextPrev', ...series }} />}
   {adventHub && <AdventHub hub={adventHub} until={promoted?.until} />}
+  {hasSeriesNav && <NextPrev block={{ type: 'nextPrev', ...series }} />}
   <AgentView href={`${url}index.md`} slot="footer-actions" />
   <Colophon entry={entry} slot="colophon" />
 </BaseLayout>
