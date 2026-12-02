@@ -25,6 +25,7 @@ const [a, b] = block.columns;
         'split--sticky': block.sticky !== false,
         'split--sticky-end': block.sticky === 'end',
         'split--narrow': block.narrow,
+        'split--compare': block.compare,
       },
     ]}
   >
@@ -45,6 +46,51 @@ const [a, b] = block.columns;
   /* In a section, text beside a badge sits level with it unless sticky top-alignment is requested. */
   :global(.nested-block) > .split:not(.split--sticky) {
     align-items: center;
+  }
+  /* compare: both columns start level, whatever the length of their text. */
+  .split.split--compare,
+  :global(.nested-block) > .split.split--compare {
+    align-items: start;
+  }
+  /* The badge sets the gap above the headline, so both columns match even when one holds a script tag. */
+  .split--compare > .split__col > :global(.nested-block) {
+    margin-top: 0;
+  }
+  .split--compare {
+    padding-top: var(--space-s);
+  }
+  /* A compare split's text is a one-line headline under each badge, a size up from a lead. */
+  .split--compare :global(p) {
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+    text-wrap: balance;
+  }
+  /* Value, then a small caption saying what it is: odd paragraphs are values, even ones captions. */
+  .split--compare :global(p:nth-child(even)) {
+    margin-top: var(--space-3xs, 0.25rem);
+    font-size: var(--step--1);
+    line-height: var(--leading-small);
+    color: var(--color-text-muted);
+  }
+  /* A list under the value (e.g. an exam's domains): plain lines, centred, no bullets. */
+  .split--compare :global(ul) {
+    list-style: none;
+    text-align: center;
+    margin: var(--space-xs) 0 0;
+    padding: 0;
+    font-size: var(--step-0);
+    line-height: var(--leading-small);
+  }
+  .split--compare :global(li) {
+    margin: 0;
+    padding: 0;
+  }
+  .split--compare :global(li::before),
+  .split--compare :global(li::marker) {
+    content: none;
+  }
+  .split--compare :global(p:nth-child(odd):not(:first-child)) {
+    margin-top: var(--space-s);
   }
   .split__col {
     min-width: 0;
