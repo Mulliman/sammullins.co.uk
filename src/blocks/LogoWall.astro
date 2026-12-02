@@ -76,6 +76,11 @@ const idBase = nextId('logo');
           ) : (
             content
           )}
+          {item.label && (
+            <span class="logos__label" aria-hidden="true">
+              {item.label}
+            </span>
+          )}
         </li>
       );
     })}
@@ -407,6 +412,36 @@ const idBase = nextId('logo');
     :global(:root[data-theme]) .logos--badges .logos__item:only-child {
       width: 5rem;
     }
+  }
+  /* In a compare split: a small badge, centred in its column, the same size on every screen. */
+  :global(.split--compare .split__col) .logos.logos--badges {
+    justify-content: center;
+    margin-bottom: var(--space-s);
+  }
+  :global(.split--compare) .logos--badges .logos__item,
+  :global(.split--compare) .logos--badges .logos__item:only-child,
+  :global(:root[data-theme]) :global(.split--compare) .logos--badges .logos__item,
+  :global(:root[data-theme]) :global(.split--compare) .logos--badges .logos__item:only-child {
+    width: 4rem;
+  }
+  /* A badge label (2 December 2026): small and quiet, centred under the badge. The badge keeps its square
+     box, so the label hangs below it; the alt text already names the badge, so the label is hidden from
+     screen readers. */
+  .logos__item:has(.logos__label) {
+    position: relative;
+  }
+  .logos:has(.logos__label),
+  :global(.split--compare .split__col) .logos.logos--badges:has(.logos__label) {
+    margin-bottom: calc(var(--space-m) + 1.5em);
+  }
+  .logos__label {
+    position: absolute;
+    top: calc(100% + var(--space-2xs));
+    left: 50%;
+    translate: -50% 0;
+    white-space: nowrap;
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
   }
   .logos--badges .logos__link {
     border-radius: var(--radius-m);

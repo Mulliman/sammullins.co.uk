@@ -352,6 +352,7 @@ Logo item (needs either `logo` or `icon`):
 | `icon` | icon name | no | none | A line icon from `src/lib/icons.ts`, shown in place of a third-party logo |
 | `href` | URL | no | none | Link to the client's site (must be a full `https://` URL) |
 | `details` | Markdown | no | none | Opens a popover on click with this text; `href` becomes a "Visit" link inside it |
+| `label` | string, min 1 char | no | none | A short visible label under a badge (e.g. "Professional"), for when the badge is too small to read. Hidden from screen readers, because `name` is already the alt text |
 
 ```yaml
 - type: logoWall
@@ -495,6 +496,8 @@ Two columns of blocks side by side. Stacks on narrow screens.
 |---|---|---|---|---|
 | `ratio` | `1:1`, `1:2` or `2:1` | no | `1:1` | Column widths |
 | `reverseOnMobile` | boolean | no | `false` | Show the second column first on narrow screens |
+| `narrow` | boolean | no | `false` | Keep both columns within the narrow text measure |
+| `compare` | boolean | no | `false` | Two things side by side: columns line up at the top, a lone badge in each is small (4rem) and centred, and the text reads as a centred headline. Odd paragraphs are values (a size up from a lead), even ones are small muted captions, and a list becomes centred plain lines |
 | `columns` | two lists of blocks | yes | none | `[left, right]`. Each block is any leaf block |
 
 Gotchas: a `split` cannot contain another `split`. Columns hold only leaf blocks. Full-width images are not full width inside a column.

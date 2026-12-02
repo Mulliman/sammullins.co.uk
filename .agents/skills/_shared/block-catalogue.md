@@ -63,7 +63,7 @@ limit: positive integer (optional)
 | `statement` | `heading`, `variant`, `align`, `surface`, `lines` |
 | `adventCalendar` | `heading`, `subheading`, `wordmark`, `hero`, `calendar`, `start`, `doors`, `promoteUntil` |
 | `adventHub` | `calendar` |
-| `split` | `ratio`, `reverseOnMobile`, `sticky`, `narrow`, `columns` |
+| `split` | `ratio`, `reverseOnMobile`, `sticky`, `narrow`, `compare`, `columns` |
 | `disclosure` | `summary`, `badges`, `status`, `open`, `blocks` |
 | `section` | `surface`, `spacing`, `blocks` |
 
@@ -165,7 +165,7 @@ limit: positive integer (optional)
 | `hint` | string | no |  |
 | `note` | string | no |  |
 | `surface` | default \| muted \| inverse | no | `'default'` |
-| `logos` | z .array(z .object({ name: string (min 1), sub: string (min 1), logo: image(), icon: z.enum(iconNames), href: url, details: string (min 1), })  (refined: see notes) | no |  |
+| `logos` | z .array(z .object({ name: string (min 1), sub: string (min 1), label: string (min 1), logo: image(), icon: z.enum(iconNames), href: url, details: string (min 1), })  (refined: see notes) | no |  |
 
 ## `quote`
 
@@ -277,6 +277,7 @@ limit: positive integer (optional)
 | `reverseOnMobile` | boolean | no | `false` |
 | `sticky` | z.union([boolean, start \| end]) | no | `false` |
 | `narrow` | boolean | no | `false` |
+| `compare` | boolean | no | `false` |
 | `columns` | z.tuple([list of leaf, list of leaf]) | yes |  |
 
 ## `disclosure`

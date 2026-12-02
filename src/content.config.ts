@@ -188,6 +188,8 @@ const leafBlocks = (image: ImageFn) => {
             name: z.string().min(1),
             /** Optional secondary label shown quietly under the name in the `icons` variant (e.g. "now RNID"). */
             sub: z.string().min(1).optional(),
+            /** A short visible label under a badge (e.g. "Professional"), for when the badge is too small to read. */
+            label: z.string().min(1).optional(),
             logo: image().optional(),
             /** A line icon from src/lib/icons.ts, shown in place of a third-party logo. */
             icon: z.enum(iconNames).optional(),
@@ -413,6 +415,9 @@ export const blockSchema = (image: ImageFn) => {
     sticky: z.union([z.boolean(), z.enum(['start', 'end'])]).default(false),
     /** Keep both columns within the narrow text measure, so short text and small logos sit together. */
     narrow: z.boolean().default(false),
+    /** Two things side by side (Sam, 2 December 2026): columns line up at the top, and a lone badge in
+        each is small (a little bigger than an icon) and centred, so both sit at the same height. */
+    compare: z.boolean().default(false),
     columns: z.tuple([z.array(leaf), z.array(leaf)]),
   });
   // `section` is one full-width band (background and spacing) holding components in order, as the
