@@ -36,7 +36,7 @@ Turns source material into one article file, on its own branch, with a PR for Sa
    - `hero` with `variant: plain`, `heading` (the title) and `subheading` (the description). It becomes the dark article header.
    - The text in `section` blocks that alternate `default` and `muted`. Each one opens with an `intro` heading, then `prose` and visual components. There's no `body` block and no Markdown body.
    - A `cards` block of related reading. Link only pages that exist (check the path under `src/content/`); `href` values are site paths with trailing slashes, for example `/software/the-imposter/`.
-   - The closing `intro`, "Give it a go!".
+   - A closing `intro` with a short lead line and one or two CTA buttons (no heading needed; see `sam-article-style`).
    - Use only blocks and fields from the catalogue. If the piece wants a component that doesn't exist, suggest it in the PR.
 6. **Write the text** in the `prose` blocks. Plain, specific, first person, British English. Show what was built and what went wrong. Use `###` for subheadings (the section's `intro` heading is the h2), one or two per section, and at most three paragraphs under each. No raw HTML (it is escaped). No inline `style`. Link external sites with full URLs.
 7. **Images.** Choose figures with `sam-article-style` and make the cover with `sam-thumbnail`. If the article needs images, use the `add-images` skill first, then reference them relative to the .md file (`../../assets/media/<folder>/<name>.avif` from `src/content/articles/`).

@@ -71,7 +71,7 @@ const structures: Structure[] = [
       'Hero (plain, replaced by the article header)',
       'Body (the Markdown)',
       'Cards (related articles)',
-      'Intro (Give it a go!)',
+      'Intro (closing next step and CTA)',
     ],
     example: { label: 'See it rendered', href: '/articles/page-structure-example-article/' },
     skeleton: {
@@ -100,7 +100,12 @@ const structures: Structure[] = [
     id: 'software-product',
     title: 'Software product page',
     use: 'The page for a piece of software: what it is, what it does, and where to get it. Set status: legacy for a product that is no longer developed. Links to its docs go in a card row.',
-    order: ['Hero (plain)', 'Body (the product description)', 'Cards (links to the docs)', 'Intro (Give it a go!)'],
+    order: [
+      'Hero (plain)',
+      'Body (the product description)',
+      'Cards (links to the docs)',
+      'Intro (closing next step and CTA)',
+    ],
     example: { label: 'See it rendered', href: '/software/page-structure-example-product/' },
     skeleton: {
       file: 'src/content/software/page-structure-example-product.md',

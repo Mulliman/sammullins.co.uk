@@ -59,7 +59,7 @@ blocks:
   - type: section # surface muted
   - …
   - type: cards # related reading: 2 or 3 cards, Sam's own work first
-  - type: intro # the close: "Give it a go!", one lead line, one cta
+  - type: intro # the close: one lead line and one or two CTA buttons (no heading needed)
 ```
 
 - **No `body` block and no Markdown body.** All the text lives in `prose` blocks inside sections. That also means no contents list, and Sam doesn't want one.
@@ -131,7 +131,7 @@ Rules for every image:
 ## The bottom of the page
 
 1. **Related reading:** a `cards` block (`variant: text`, `columns: 2` or `3`) with a heading such as "More from the new site". Sam's own related articles and pages first (his software, earlier articles on the same theme), then one outside link if it's what a reader would want next. Two or three cards.
-2. **Give it a go!** The closing `intro`: one lead line and one `cta` to the thing to try. The last section leads into it; there's no "Conclusion" and no recap.
+2. **The close:** an `intro` block with one lead line and one or two CTA buttons (`cta`, optional `secondaryCta`) pointing to the next step, with no heading needed. The last section leads into it; there's no "Conclusion" and no recap.
 3. **Series links** follow automatically (see "The default article").
 
 Alternate surfaces through these too: if the last section is `muted`, the cards are `default` and the intro `muted`.

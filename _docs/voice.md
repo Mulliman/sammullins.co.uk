@@ -17,8 +17,8 @@ Full guide for AI drafting. The short version for AGENTS.md is the Essentials se
 - Explain tech in one clause ("X is a Y that does Z"), then say why it was chosen.
 - Credit other people's tools and writing by name with a link, and say what each one saved.
 - Open with what the thing is or the problem that started it. No throat-clearing.
-- Close with one practical next step: a link, a command or "Give it a go!". Once per piece.
-- Use the house structures: numbered series ("5 cool things I used to build..."), "What's New in...", "Other articles in the series", "Give it a go!" cards, "Week N:" albums.
+- Close with one practical next step: a link, a command, or a short lead line with one or two CTA buttons. Once per piece.
+- Use the house structures: numbered series ("5 cool things I used to build..."), "What's New in...", "Other articles in the series", "Week N:" albums.
 - Exclamation marks: fine in titles and CTAs, at most one in running body text.
 - No emojis. No bullet lists of hyped benefits.
 - Never invent numbers, versions, dates, benchmarks or links. Put a placeholder in square brackets and ask Sam.
@@ -108,7 +108,7 @@ Roughly one wry line per long piece, usually in an intro or an aside. It is neve
 
 ### Words and phrases
 
-Used: "I'd say", "Overall", "Luckily", "I really rate", "a couple of", "pretty well", "to my knowledge", "give it a go", "free and open source", "a huge amount of", "I found".
+Used: "I'd say", "Overall", "Luckily", "I really rate", "a couple of", "pretty well", "to my knowledge", "free and open source", "a huge amount of", "I found".
 
 Not used: "revolutionary", "game-changing", "delve", "leverage" and similar hype. A grep of all the sources found no em dashes in the articles or the top-level pages (one in `software/xstatic-for-umbraco/deploying-using-git.md`, which is out of the top-level set). Treat the em dash as banned.
 
@@ -128,7 +128,7 @@ Each rule can be checked by reading the draft.
 8. Use British spellings: favourite, honour, colour, -ise endings, licence (noun).
 9. Keep first-person claims in "I". Use "we" only for a real team or a family, named in the sentence.
 10. Use a number only if Sam supplied it. Otherwise use a bracketed placeholder, for example "[n] of [n] runs".
-11. End with one practical next step: a link, a command, or "Give it a go!" once.
+11. End with one practical next step: a link, a command, or a short closing intro with CTA buttons, once.
 12. Use an exclamation mark at most once in running body text. Titles and CTAs may have one.
 13. Set `authorship: sam-ai` on any page whose words an AI drafted.
 

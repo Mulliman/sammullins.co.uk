@@ -28,7 +28,6 @@ blocks:
       kind: "article"
       limit: 2
   - type: "intro"
-    heading: "[Give it a go!]"
     lead: "[One practical next step: a link, a command, or the thing the reader can try.]"
     cta:
       label: "[Button label]"

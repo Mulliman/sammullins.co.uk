@@ -27,7 +27,6 @@ blocks:
         href: "/software/page-structure-example-product/page-structure-example-docs/"
         cta: "[Read the docs]"
   - type: "intro"
-    heading: "[Give it a go!]"
     lead: "[The one practical next step: install it, or read the first docs page.]"
     surface: "muted"
     cta:
