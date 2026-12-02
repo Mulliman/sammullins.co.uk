@@ -103,8 +103,8 @@ Every page follows the symmetry design rules in [`_docs/decisions.md`](_docs/dec
 - Explain tech in one clause ("X is a Y that does Z"), then say why it was chosen.
 - Credit other people's tools and writing by name with a link, and say what each one saved.
 - Open with what the thing is or the problem that started it. No throat-clearing.
-- Close with one practical next step: a link, a command or "Give it a go!". Once per piece.
-- Use the house structures: numbered series ("5 cool things I used to build..."), "What's New in...", "Other articles in the series", "Give it a go!" cards, "Week N:" albums.
+- Close with one practical next step: a link, a command, or a short lead line with one or two CTA buttons. Once per piece.
+- Use the house structures: numbered series ("5 cool things I used to build..."), "What's New in...", "Other articles in the series", "Week N:" albums.
 - Sentence case for every title, heading and button: capitalise only the first word and proper nouns ("Five constraints that stop my site becoming slop"). Never Title Case, even where an old article used it.
 - Exclamation marks: fine in titles and CTAs, at most one in running body text.
 - No emojis. No bullet lists of hyped benefits.
