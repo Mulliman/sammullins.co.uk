@@ -21,7 +21,7 @@ blocks:
         items:
           - title: "AI-assisted development"
             icon: "bot"
-            text: "A Claude Certified Architect, Professional (CCA-P) and Foundations (CCA-F). I write real application code with Claude Code, GitHub Copilot, Antigravity and OpenCode, and share Claude skills across my team."
+            text: "A Claude Certified Architect, Professional (CCAR-P) and Foundations (CCAR-F). I write real application code with Claude Code, GitHub Copilot, Antigravity and OpenCode, and share Claude skills across my team."
           - title: "C# and .NET"
             icon: "braces"
             text: "Over a decade of C# on .NET Framework and .NET Core: MVC, Web API, WebForms, SignalR and some WPF."
