@@ -20,23 +20,27 @@ blocks:
   - type: "section"
     surface: "default"
     blocks:
+      - type: "intro"
+        heading: "One issue is all it takes"
       - type: "prose"
         lead: true
         markdown: |-
-          On 16 November, Heather raised three issues and ported one of her earlier pull requests to [xStatic](/software/xstatic-for-umbraco/)'s version 17 branch, adding a setting to exclude chosen document types from generation. xStatic is my free, open-source static site generator for [Umbraco](https://umbraco.com/), and seeing that PR made me realise people were still using it and relying on it. All it takes is a small amount of interest to make a big change, so thank you, Heather.
+          [xStatic](/software/xstatic-for-umbraco/) is my free, open-source static site generator for [Umbraco](https://umbraco.com/). After 5 years, you start to wonder if upgrading, testing, and releasing new versions is worth the effort. Dua Lipa once sang "One kiss is all it takes"; well, for me, I just needed an issue.
 
-          A week later, xStatic had releases for Umbraco 17 and 18, a beta for 19, and nearly 400 automated tests where there had been 13. That week was the move from maintaining it code-first, where I wrote every change and acted as my own safety net, to an agent-first workflow where the build is the safety net instead.
+          In mid-November, Heather raised a GitHub issue and a PR porting one of her earlier pull requests to xStatic's version 17 branch, adding a setting to exclude chosen document types from generation. The fact that someone was still using the product enough to contribute their improvements to the rest of the community was all the motivation I needed to push on and release the latest versions, so thank you, Heather.
+
+          More importantly, if someone is putting their time into improving xStatic, I need to be sure it is tested. Manually doing thorough QA across three different versions is very time-consuming though, so it was time to make some improvements.
   - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
-        heading: "Don't start now: why I paused the Umbraco 18 release"
-        lead: "Upgrading the code wasn't the bottleneck; trusting it enough to release was."
+        heading: "Don't start now: fixing the process before diving into the release"
+        lead: "Resisting the urge to jump straight into a release, and building a process that works for contributors and agents alike."
       - type: "prose"
         markdown: |-
-          I had actually started an Umbraco 18 branch back on 2 October, and then left it sitting for over six weeks. Every time I looked at it, I found something more interesting to do than regression-test the package by hand so I could publish it. Until November, every release followed the same manual routine on my own machine: write the change, click through the backoffice to check it, and tag a release.
+          I had actually started an Umbraco 18 branch back on 2 October, and then left it sitting for over six weeks. Until November, every release followed the same manual routine on my own machine: write the change, click through the backoffice to check it, and tag a release. With Umbraco now running a long-term support release (17) alongside newer majors (18 and 19), every fix lands three times, and manually checking all three was the main reason I kept putting releases off.
 
-          With Umbraco now running a long-term support release (17) alongside newer majors (18 and 19), every fix lands three times. If I was going to keep maintaining multiple versions of xStatic, I needed it to be as easy as possible. Rather than forcing the v18 release out straight away, I stepped back to build the guardrails and automation that would let coding agents do the heavy lifting safely.
+          When Heather's PR landed, it would have been easy to dive headfirst into merging it and pushing out the overdue builds. Instead, I stepped back to think about the process itself. If you build a testing and release process solid enough to take contributions from other people safely, it does double duty: it is the exact same foundation that makes agent-first development much more effective too. When the tests and CI are the safety net instead of my memory, coding agents can do the heavy lifting across all three versions without me worrying about what they might break.
       - type: "figures"
         items:
           - title: "v17.2.0 (17 Nov)"
