@@ -30,7 +30,8 @@
     "format:check": "prettier --check .",
     "brand:kit": "node scripts/brand/kit.mjs",
     "changelog": "node scripts/changelog.mjs",
-    "merge-policy": "node scripts/merge-policy.mjs"
+    "merge-policy": "node scripts/merge-policy.mjs",
+    "thumbnail:social": "node scripts/thumbnail/social-frame.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
