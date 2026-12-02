@@ -9,7 +9,7 @@ blocks:
     variant: "plain"
     align: "center"
     heading: "CV"
-    subheading: "A C# and TypeScript Sitecore & Umbraco web developer moving into AI development as a Claude Certified Architect, Foundations."
+    subheading: "A C# and TypeScript Sitecore & Umbraco web developer moving into AI development as a Claude Certified Architect, Professional."
   - type: "section"
     surface: "default"
     blocks:
@@ -21,7 +21,7 @@ blocks:
         items:
           - title: "AI-assisted development"
             icon: "bot"
-            text: "A Claude Certified Architect, Foundations (CCA-F). I write real application code with Claude Code, GitHub Copilot, Antigravity and OpenCode, and share Claude skills across my team."
+            text: "A Claude Certified Architect, Professional (CCA-P) and Foundations (CCA-F). I write real application code with Claude Code, GitHub Copilot, Antigravity and OpenCode, and share Claude skills across my team."
           - title: "C# and .NET"
             icon: "braces"
             text: "Over a decade of C# on .NET Framework and .NET Core: MVC, Web API, WebForms, SignalR and some WPF."
