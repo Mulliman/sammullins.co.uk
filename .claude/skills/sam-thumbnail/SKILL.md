@@ -117,6 +117,13 @@ Only ever **Nano Banana, through an Antigravity agent**. Antigravity has a built
    For example: `'One PR is all it takes, as a neon sign, with a pull-request icon in neon tube.'`
 
 2. **In the PR:** attach or describe `guides.png`, list the alt text under "Alt text for approval" as `add-images` does, name any extra font with its licence, and say whether an image model was used.
+3. **AIdvent social frame (for LinkedIn).** For any AIdvent article (`advent.day` set), also render the `1080 × 1080` square AIdvent-framed image for native LinkedIn uploads:
+
+   ```bash
+   pnpm thumbnail:social -- --slug <slug> [--with-title]
+   ```
+
+   Pass `--with-title` when the cover art uses a thematic hook rather than the full article title (for example, Day 2's cassette cover); omit it when the cover already displays the full title. Output lands at `.thumbnails/<slug>/social.png` (git-ignored, ready for Sam to attach to the LinkedIn post).
 
 ## Not this skill
 
