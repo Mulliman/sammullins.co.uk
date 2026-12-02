@@ -17,7 +17,7 @@ const { block, nested = false } = Astro.props;
 const Heading = block.heading || nested ? 'h3' : 'h2';
 ---
 
-<Section nested={nested} surface={block.surface}>
+<Section nested={nested} surface={block.surface} width={block.width}>
   {block.heading && <h2 class="figures__heading">{block.heading}</h2>}
   <ol class:list={['figures', `figures--${block.variant}`, `figures--${block.align}`]}>
     {block.items.map((item) => (
