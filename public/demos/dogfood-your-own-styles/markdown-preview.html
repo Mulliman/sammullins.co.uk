@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>desk.md</title><style>
+:root{color-scheme:light dark}
+body{margin:0;background:#fff;color:#1f2328}
+.markdown-body{box-sizing:border-box;max-width:980px;margin:0 auto;padding:45px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;word-wrap:break-word}
+@media (max-width:767px){.markdown-body{padding:15px}}
+.markdown-body h1,.markdown-body h2,.markdown-body h3{margin-top:24px;margin-bottom:16px;font-weight:600;line-height:1.25}
+.markdown-body h1{font-size:2em;padding-bottom:.3em;border-bottom:1px solid #d1d9e0b3}
+.markdown-body h2{font-size:1.5em;padding-bottom:.3em;border-bottom:1px solid #d1d9e0b3}
+.markdown-body h3{font-size:1.25em}
+.markdown-body p,.markdown-body blockquote,.markdown-body ul,.markdown-body ol,.markdown-body table,.markdown-body pre{margin-top:0;margin-bottom:16px}
+.markdown-body ul,.markdown-body ol{padding-left:2em}
+.markdown-body li+li{margin-top:.25em}
+.markdown-body blockquote{margin-left:0;margin-right:0;padding:0 1em;color:#59636e;border-left:.25em solid #d1d9e0}
+.markdown-body code{padding:.2em .4em;margin:0;font-size:85%;white-space:break-spaces;background-color:#818b981f;border-radius:6px;font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.markdown-body pre{padding:16px;overflow:auto;font-size:85%;line-height:1.45;background-color:#f6f8fa;border-radius:6px}
+.markdown-body pre code{padding:0;background:transparent;white-space:pre;font-size:100%}
+.markdown-body table{display:block;width:max-content;max-width:100%;overflow:auto;border-spacing:0;border-collapse:collapse}
+.markdown-body th,.markdown-body td{padding:6px 13px;border:1px solid #d1d9e0}
+.markdown-body th{font-weight:600}
+.markdown-body tr:nth-child(2n){background-color:#f6f8fa}
+.markdown-body a{color:#0969da;text-decoration:none}
+@media (prefers-color-scheme:dark){
+ body{background:#0d1117;color:#f0f6fc}
+ .markdown-body h1,.markdown-body h2{border-bottom-color:#3d444db3}
+ .markdown-body blockquote{color:#9198a1;border-left-color:#3d444d}
+ .markdown-body pre,.markdown-body tr:nth-child(2n){background-color:#151b23}
+ .markdown-body th,.markdown-body td{border-color:#3d444d}
+ .markdown-body code{background-color:#656c7633}
+ .markdown-body a{color:#4493f8}
+}
+</style></head><body><article class="markdown-body"><h1>Desk: Thursday 3 December</h1>
+<p>The site is live. Today: ship tomorrow's article, then tidy up after the launch.</p>
+<p>Seven items, in four phases. Phase one is the only one with a deadline: tomorrow's article goes out in the morning. If the day goes sideways, stop after phase one and nothing breaks.</p>
+<p>What the pass found, from the ticket status script and then checked by hand: most tickets are done, about a dozen are in progress, and two were still marked <code>review</code> long after their work merged (now closed). A few branches and one dependency-update PR are leftovers, and the local <code>main</code> is a few dozen commits behind <code>origin/main</code>.</p>
+<p>What the script can't see: uncommitted files (tomorrow's draft is one), agent worktrees, and acceptance criteria that need a person.</p>
+<blockquote>
+<p><strong>Correction: the launch overtook the tickets.</strong> The last backlog entry still listed the pre-launch path: copy, CV, the content gate and the pre-launch review, then cutover. The site launched with those four tickets still open. The launch itself was fine (the checks are in the launch notes); the tickets just never caught up, so the backlog described a plan that had already happened. Item 4 closes them.</p>
+<p><strong>Correction: the skill names an old checkout path.</strong> The pm-pass skill points at a checkout folder from an older machine. Every command below uses the current one. Worth a one-line fix to the skill (agent work).</p>
+</blockquote>
+<h2>Phase 1: ship tomorrow's article</h2>
+<p>The only item with a deadline. Approve it today and it publishes itself tomorrow.</p>
+<h3>1. Finish and open the PR for tomorrow's article</h3>
+<p><strong>Content</strong> · Advent series · PC</p>
+<p>Tomorrow's article in the advent series, about rendering agent reports with the site's own components. It is drafted, marked <code>sam-ai</code>, and exists only as an <strong>uncommitted file</strong> on its branch: no commit, no push, no PR. If this machine died tonight, so would the article.</p>
+<p><strong>Recommendation:</strong> Read it through once on the dev server, then commit and push before anything else today. Use a screenshot of this desk page as the main image: it shows the idea better than a paragraph can. Content waits for my approval label, then auto-merge publishes it on the day.</p>
+<ol>
+<li>Start the dev server and read the article.</li>
+</ol>
+<p><code>bash
+   pnpm -C ~/code/my-site dev</code></p>
+<ol>
+<li>Commit the draft as it stands, so it exists somewhere other than this disk.</li>
+</ol>
+<p><code>bash
+   git -C ~/code/my-site add src/content/articles/
+   git -C ~/code/my-site commit -m "content: add tomorrow's advent article"</code></p>
+<ol>
+<li>Run every local gate.</li>
+</ol>
+<p><code>bash
+   pnpm -C ~/code/my-site verify</code></p>
+<ol>
+<li>Push and open the PR.</li>
+</ol>
+<p><code>bash
+   git -C ~/code/my-site push -u origin HEAD
+   gh pr create --base main --fill</code></p>
+<ol>
+<li>Turn on auto-merge. The merge policy check stays red until tomorrow because of the future <code>date:</code>.</li>
+</ol>
+<p><code>bash
+   gh pr merge --auto --squash</code></p>
+<ol>
+<li>When the words are right, add the approval label on GitHub after the last push. Only I can do this.</li>
+</ol>
+<h2>Phase 2: watch the launch</h2>
+<p>Two clean weeks with no unexplained 404s close the launch.</p>
+<h3>2. Set up Google Search Console and submit the sitemap</h3>
+<p><strong>Account</strong> · Tickets 704, 1204 · Phone or PC</p>
+<p>Search Console is Google's report of what it crawls and what fails, with nothing added to the page. One ticket asks for a Domain property verified by a DNS TXT record; the cutover ticket asks for the sitemap to be submitted. Neither is done, so the post-launch 404 watch only has analytics.</p>
+<p><strong>Recommendation:</strong> Do it today: the coverage report takes a few days to fill, and the watch window is only two weeks. Drop the ticket's "baseline of the old site" criterion: the old site is gone, so there is no baseline to take.</p>
+<ol>
+<li>Open Search Console, add a <strong>Domain</strong> property for the site and copy the TXT record it gives you.</li>
+</ol>
+<p><code>text
+   https://search.google.com/search-console</code></p>
+<ol>
+<li>Add that TXT record on the apex domain in the DNS provider.</li>
+<li>Back in Search Console, press Verify. DNS can take a few minutes.</li>
+<li>Under Sitemaps, submit the sitemap index.</li>
+</ol>
+<p><code>text
+   https://www.example.co.uk/sitemap-index.xml</code></p>
+<ol>
+<li>Tell an agent "704 verified, drop the baseline"; it ticks both tickets.</li>
+</ol>
+<h3>3. Tick the last two hosting settings checks</h3>
+<p><strong>Account</strong> · Ticket 701 · Phone or PC</p>
+<p>Ticket 701 is the hosting configuration. Everything an agent can see is done. Two criteria need my login: the dashboard shows no functions, forms or identity, and the build settings are empty, so <code>netlify.toml</code> is the only build config.</p>
+<p><strong>Recommendation:</strong> Five minutes in the hosting dashboard, then 701 closes. It has stayed open for weeks only because nobody else can look.</p>
+<ol>
+<li>Open the site's configuration in the hosting dashboard.</li>
+<li>Under Build &amp; deploy, check the build command and publish directory are empty or come from <code>netlify.toml</code>.</li>
+<li>Check Functions, Forms and Identity each show nothing in use.</li>
+<li>Tell an agent what I saw; it ticks 701 in a tickets-only PR.</li>
+</ol>
+<h2>Phase 3: decisions only I can make</h2>
+<p>Each is a one-line reply, and each one makes the ticket list true again.</p>
+<h3>4. Close the pre-launch tickets the launch overtook</h3>
+<p><strong>Decision</strong> · Tickets 1201, 1203, 508 · Phone</p>
+<p>Three tickets describe gates before a launch that has already happened:</p>
+<table>
+<thead>
+<tr>
+<th>Ticket</th>
+<th>What it was</th>
+<th>State now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1201</td>
+<td>Content gate: new home copy, CV, a current build, a few new articles</td>
+<td>Home copy redone, several new articles live</td>
+</tr>
+<tr>
+<td>1203</td>
+<td>Pre-launch review on the preview site</td>
+<td>Domain, TLS, legacy URL and indexing checks done on production</td>
+</tr>
+<tr>
+<td>508</td>
+<td>Copy refresh, waiting on my approval</td>
+<td>Shipped through a later copy PR that I approved</td>
+</tr>
+</tbody>
+</table>
+<p>Not done from 1203: a screen-reader spot check, a phone click-through and an Open Graph validator run.</p>
+<p><strong>Recommendation:</strong> Close all three, each with a note pointing at the evidence. Move the three unrun checks into one small post-launch ticket rather than keep a pre-launch ticket open after launch. That is the PM's judgement call; strike it if I'd rather run them first.</p>
+<ol>
+<li>Reply "close 1201, 1203 and 508, new ticket for the leftover checks", or say which to keep open.</li>
+<li>An agent writes the notes and the new ticket in one tickets-only PR, which merges itself.</li>
+</ol>
+<h3>5. Drop the video hero to unblock the home and CV tickets</h3>
+<p><strong>Decision</strong> · Tickets 310, 312, 314, 1307 · Phone</p>
+<p>310 is a home hero with a short looping video of me. Last week I chose the current home page as the base and closed the related PR. 310 is still <code>ready</code> at top priority, and three other tickets list it as a dependency, so they can never become ready.</p>
+<p><strong>Recommendation:</strong> Drop 310: move it to low priority as a someday idea and take it out of the other tickets' dependencies. Then check whether the home builds grid (312) is still wanted, since the redesign already rebuilt the home page.</p>
+<ol>
+<li>Reply "drop 310" (or "keep 310" and say when I might film the clip).</li>
+<li>An agent updates the four tickets in a tickets-only PR and reports whether 312 is already covered.</li>
+</ol>
+<h3>6. Confirm this page format works</h3>
+<p><strong>Decision</strong> · Ticket 1004 · Phone</p>
+<p>1004 is the pm-pass skill and this desk page. Every criterion is ticked except the last: I run a pass and confirm the format works, or say what to change. This is that pass.</p>
+<p><strong>Recommendation:</strong> If phase one got done from this page without a question, confirm it and 1004 closes.</p>
+<ol>
+<li>Reply "1004 confirmed", or list what to change.</li>
+</ol>
+<h2>Phase 4: housekeeping</h2>
+<p>One proposal to approve as a batch. Nothing here matters to readers.</p>
+<h3>7. Approve a tidy-up of three branches and one stale PR</h3>
+<p><strong>Housekeeping</strong> · Branches and PRs · PC</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Why it can go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A local branch for an article that has already merged</td>
+<td>Its remote branch is already deleted</td>
+</tr>
+<tr>
+<td>A remote branch for a copy draft</td>
+<td>Its PR was closed in favour of a later one</td>
+</tr>
+<tr>
+<td>A remote branch for the portrait hero experiment</td>
+<td>Its PR was closed; the idea was not taken forward</td>
+</tr>
+<tr>
+<td>A lock file maintenance PR from the dependency bot</td>
+<td>Its build has failed for weeks; the bot opens a fresh one on schedule</td>
+</tr>
+<tr>
+<td>Local <code>main</code></td>
+<td>A few dozen commits behind <code>origin/main</code>, nothing of its own</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation:</strong> Approve the whole batch. Nothing in it holds work that isn't already on <code>main</code> or deliberately dropped, and the tip of every branch is recorded so it can be undone.</p>
+<ol>
+<li>Fast-forward local <code>main</code> without checking it out.</li>
+</ol>
+<p><code>bash
+   git -C ~/code/my-site fetch origin main:main</code></p>
+<ol>
+<li>Delete the merged local branch.</li>
+</ol>
+<p><code>bash
+   git -C ~/code/my-site branch -D content/merged-article</code></p>
+<ol>
+<li>Delete the two remote branches from closed PRs.</li>
+</ol>
+<p><code>bash
+   git -C ~/code/my-site push origin --delete content/old-copy-draft hero-portrait-experiment</code></p>
+<ol>
+<li>Close the stale dependency PR.</li>
+</ol>
+<p><code>bash
+   gh pr close &lt;number&gt; -c "Stale; the bot will open a fresh one."</code></p>
+<h2>Gaps this page ran into</h2>
+<p>Comparing this page with a generic agent page found five, and each was fixed in the components, not here: badges sit beside the title on wide screens, each kind has its own tint, a titled callout drops its "Tip:" prefix, one-line commands lose their header bar, and a left-aligned heading stays on the same edge as the column it heads. A second review found the rows too narrow for a title and three badges, so a disclosure can now be wide (960px). Working pages also get no site footer, a header that scrolls away and a spacing toggle beside the theme toggle.</p>
+<h2>What changed on disk</h2>
+<ul>
+<li><strong>A tickets-only branch and PR</strong>: two tickets closed with verification notes, and a dated entry in the backlog. Merged itself once checks passed.</li>
+<li><strong>This page</strong>: built from a git-ignored JSON file, never committed.</li>
+<li><strong>Not touched</strong>: the working checkout and its uncommitted draft, every other branch and PR.</li>
+<li><strong>Left for me</strong>: items 1 to 7. Nothing was deleted or closed.</li>
+</ul></article></body></html>

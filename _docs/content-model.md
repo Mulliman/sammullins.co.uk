@@ -255,7 +255,7 @@ A grid of images that open in a dialog lightbox.
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `heading` | string | no | none | Section heading |
-| `images` | list, at least 1 | yes | none | Each item is an image reference plus `caption` (optional) |
+| `images` | list, at least 1 | yes | none | Each item is an image reference plus `caption` (optional) and `demo` (optional): a real page under `/demos/` (`.html` or `.txt`, kept in `public/demos/`) that the thumbnail links to and the lightbox shows in an iframe, with an "Open in a new tab" link. Only `/demos/*` may be framed (`netlify.toml`). |
 
 ```yaml
 - type: gallery

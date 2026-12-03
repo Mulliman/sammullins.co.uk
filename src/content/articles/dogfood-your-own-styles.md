@@ -127,7 +127,7 @@ blocks:
         lead: "The same words each time; only the way they're shown changes."
       - type: "prose"
         markdown: |-
-          To show the difference, I took the plan my PM pass wrote for me on 3 December, stripped out anything private, and had it rendered four ways: the raw Markdown an agent gives you by default, that Markdown in a GitHub-style preview, a standalone HTML page with no design system behind it, and the single file `desk.mjs` builds from this site's own blocks. Each shot is the same item, opened at the same place.
+          To show the difference, I took the plan my PM pass wrote for me on 3 December, stripped out anything private, and had it rendered four ways: the raw Markdown an agent gives you by default, that Markdown in a GitHub-style preview, a standalone HTML page with no design system behind it, and the single file `desk.mjs` builds from this site's own blocks. Each shot is the same item, opened at the same place, and each one opens the real file, so you can scroll, expand and copy for yourself.
 
           The plain HTML version is one an agent wrote from the same content with no design system to follow, so it reaches for the look you usually get: a purple gradient header, emoji and a shadow on every card. It wasn't captured from a separate run, but I'd say it's a fair example of what you get by default.
       - type: "gallery"
@@ -136,15 +136,19 @@ blocks:
           - src: "../../assets/media/dogfood-your-own-styles/1-raw-markdown.avif"
             alt: "The plan as raw Markdown in a monospace font, with hash marks, asterisks and code fences around two URLs."
             caption: "Raw Markdown: what an agent hands you by default."
+            demo: "/demos/dogfood-your-own-styles/plan.txt"
           - src: "../../assets/media/dogfood-your-own-styles/2-markdown-preview.avif"
             alt: "The same plan in a GitHub-style Markdown preview, where the numbered steps restart at 1 after each code block."
             caption: "Rendered Markdown: readable, but the steps restart at 1 after every code block."
+            demo: "/demos/dogfood-your-own-styles/markdown-preview.html"
           - src: "../../assets/media/dogfood-your-own-styles/3-plain-html.avif"
             alt: "The same plan as a generic HTML page with numbered purple phase discs, emoji device icons, coloured pills and dark code boxes."
             caption: "Plain HTML with no design system: tidy, and exactly like every other agent report."
+            demo: "/demos/dogfood-your-own-styles/plain.html"
           - src: "../../assets/media/dogfood-your-own-styles/4-dogfooded.avif"
             alt: "The same plan built from this site's blocks: a centred phase heading, an open disclosure with filled badges on the title line, a recommendation callout and numbered steps with Copy buttons."
             caption: "Dogfooded: the site's own disclosure, badge, callout and steps blocks, in one HTML file."
+            demo: "/demos/dogfood-your-own-styles/dogfooded.html"
   - type: "section"
     surface: "muted"
     blocks:

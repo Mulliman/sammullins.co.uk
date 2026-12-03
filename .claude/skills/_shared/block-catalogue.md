@@ -136,7 +136,7 @@ limit: positive integer (optional)
 | `heading` | string | no |  |
 | `columns` | number (min 1) (max 4) | no | `3` |
 | `surface` | default \| muted \| inverse | no | `'default'` |
-| `images` | z.array(imageRef and (z.object({ caption: string }))) (min 1) | no |  |
+| `images` | z .array(imageRef and (z.object({ caption: string, demo: z .string() .regex(/^\\/demos\\/[\\w/-]+\\.(html\|txt)$/) , }),),)  (min 1) | no |  |
 
 ## `cards`
 

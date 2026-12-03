@@ -32,6 +32,21 @@
     Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Resource-Policy = "same-site"
 
+# Live demo pages a gallery opens in its viewer (day 4 article). Only this site may frame them;
+# everything else on the site still refuses to be framed at all. They are self-contained files with
+# their own inline script and style, so their CSP allows those and nothing from the network.
+[[headers]]
+  for = "/demos/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    X-Frame-Options = "SAMEORIGIN"
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/demos/*.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
 # Legacy media is hotlinked from GitHub, NuGet, npm and our.umbraco.com, so allow cross-origin use.
 [[headers]]
   for = "/media/*"

@@ -129,7 +129,20 @@ const leafBlocks = (image: ImageFn) => {
     heading: z.string().optional(),
     columns: z.number().int().min(1).max(4).default(3),
     surface: surface.default('default'),
-    images: z.array(img.and(z.object({ caption: z.string().optional() }))).min(1),
+    images: z
+      .array(
+        img.and(
+          z.object({
+            caption: z.string().optional(),
+            /** A real page under /demos/ to open in the viewer instead of the full image, so readers can scroll and click it. */
+            demo: z
+              .string()
+              .regex(/^\/demos\/[\w/-]+\.(html|txt)$/)
+              .optional(),
+          }),
+        ),
+      )
+      .min(1),
   });
 
   const cardItem = z.object({
