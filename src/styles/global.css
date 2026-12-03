@@ -405,6 +405,27 @@
     text-align: center;
   }
 
+  /* The one close button for every dialog and popover: a round × top right. Each component positions it;
+     the look lives here so they cannot drift apart. */
+  .close-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text-strong);
+    font-size: var(--step-1);
+    line-height: var(--leading-hero);
+    box-shadow: var(--shadow-card-rest);
+    cursor: pointer;
+  }
+  .close-button:hover {
+    background: var(--color-bg-muted);
+  }
+
   /* Buttons, as UIkit's default (outlined) and secondary (dark) buttons. */
   /* Ticket 210: one solid, quiet button. Ink on paper (paper on ink on inverse bands), Figtree and a
      small radius. The label says where it goes; there is no decorative arrow. */
