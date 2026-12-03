@@ -161,7 +161,7 @@ blocks:
         lead: true
         align: "center"
         markdown: |-
-          Foundations gives you four scenarios, drawn from a bank of six, each with several questions. Professional has a new scenario for every question, so you have to keep switching context. It also often gives you several 'correct' answers, and you have to pick the best, which is a bit harder.
+          Foundations gives you four scenarios, drawn from a bank of six, each with several questions. Professional has a new scenario for every question, so you have to keep switching context. Professional also often gives you several 'correct' answers, and you have to pick which most accurately addresses the question, which is a bit harder.
       - type: "prose"
         markdown: |-
           Both are proctored, online or at a test centre, with multiple-choice and multiple-response questions. Both are scored from 100 to 1,000, with a pass mark of 720, and the credential lasts 12 months.
@@ -210,55 +210,11 @@ blocks:
           Foundations tests Claude itself. Professional tests judgement you can bring from anywhere.
       - type: "prose"
         markdown: |-
-          Foundations expects you to know the Claude APIs, the Agent SDK, Claude Code and MCP, and nobody has years of experience with those, because the field is new to everyone. Professional recommends three years or more in systems architecture or platform engineering, plus six months with Claude. On the version I sat, that was "Claude or comparable LLM-based systems"; from 7 December it's Claude in production, and the new guide treats Foundations as assumed knowledge (recommended, not required). If you sit Professional after that, my "No" is less safe.
+          Foundations expects you to know the Claude APIs, the Agent SDK, Claude Code and MCP, and nobody has years of experience with those, because the field is new to everyone. Professional recommends three years or more in systems architecture or platform engineering, plus six months with Claude. On the version I sat, that was "Claude or comparable LLM-based systems"; from 7 December it's Claude in production, and the new guide treats Foundations as assumed knowledge (recommended, not required). If you sit Professional after December 7th, general AI knowledge may not be enough.
 
           Professional drew on what I've done for 15 years in the industry, five of them in enterprise: managing stakeholders, talking to architecture teams, diagnosing problems, and proposing solutions. I didn't learn that for the exam. I'd also been using AI agents for my own projects and at work before I sat either. Without that you'd be starting from the ground up, and Anthropic's Associate and Developer exams are the place to begin.
   - type: "section"
     surface: "muted"
-    blocks:
-      - type: "intro"
-        heading: "How much prep does Anthropic suggest?"
-      - type: "split"
-        ratio: "1:1"
-        narrow: true
-        compare: true
-        columns:
-          - - type: "logoWall"
-              variant: "badges"
-              logos:
-                - name: "Claude Certified Architect, Foundations"
-                  logo: "../../assets/media/badges/cca-f.avif"
-                  label: "Foundations"
-            - type: "prose"
-              align: "center"
-              markdown: |-
-                Not stated
-
-                Seven free courses, untimed, plus hands-on builds
-          - - type: "logoWall"
-              variant: "badges"
-              logos:
-                - name: "Claude Certified Architect, Professional"
-                  logo: "../../assets/media/badges/cca-p.avif"
-                  label: "Professional"
-            - type: "prose"
-              align: "center"
-              markdown: |-
-                About 12 hours
-
-                Five free courses, by Anthropic's timings
-      - type: "prose"
-        lead: true
-        align: "center"
-        markdown: |-
-          Anthropic doesn't put a number on either, but its own courses for Professional add up to about 12 hours.
-      - type: "prose"
-        markdown: |-
-          Anthropic's [certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications) links free prep courses on its Partner Academy. For Foundations there are seven, including Building with the Claude API, Claude Code in Action, and Introduction to Model Context Protocol, with no timings listed. The guide also says to build things: an agent with the Agent SDK, a Claude Code setup for a real project, MCP tools, and an extraction pipeline.
-
-          For Professional there are five: Claude Platform and Solution Design (238 minutes), Stakeholder Engagement, Lifecycle and GTM (178), Enterprise Integration and Production (158), Responsible AI, Safety and Risk for Architects (114), and Team Enablement and Operational Productivity (45). That's 733 minutes. The guide adds building and running at least one end-to-end Claude solution, and self-assessing against each objective.
-  - type: "section"
-    surface: "default"
     blocks:
       - type: "intro"
         heading: "How much prep time did I do?"
@@ -302,7 +258,7 @@ blocks:
 
           For Professional, I took the three practice exams in a [Udemy practice exam pack](https://www.udemy.com/course/claude-certified-architect-professional-practice-exam-pack/), 2 hours each. I scored over 90% in every one, so it was probably overkill; I genuinely think that a competent system design nerd with enterprise experience could reason their way to a pass. The only other thing was a 30-minute NotebookLM podcast while driving, to hear a few things a second way.
   - type: "section"
-    surface: "muted"
+    surface: "default"
     blocks:
       - type: "intro"
         heading: "What did I score?"
@@ -344,7 +300,7 @@ blocks:
         markdown: |-
           Both scores are more than 160 points above the pass mark, which is more than enough to know you've passed when you press 'Submit exam'. I've obviously left marks on the table, and if you're a completist, very high marks are within reach with some proper preparation.
   - type: "section"
-    surface: "default"
+    surface: "muted"
     blocks:
       - type: "intro"
         heading: "What do they tell you about the person?"
@@ -386,7 +342,7 @@ blocks:
         markdown: |-
           A Foundations pass signals someone who has learned the core patterns for building agents with Claude, well enough to spot the wrong design under time pressure. A Professional pass signals judgement across the wider system: fitting Claude into what an organisation already runs, proving it works, governing the risks, and explaining the trade-offs to people who aren't developers. Anthropic's guide is written for "mid- to senior-level technical professionals", and that matches how it felt.
   - type: "section"
-    surface: "muted"
+    surface: "default"
     blocks:
       - type: "intro"
         heading: "Which one is more valuable?"
@@ -428,7 +384,7 @@ blocks:
         markdown: |-
           If you'll be the one implementing Claude applications, Foundations is the one that teaches you something you'll use the next day. Professional sounds better to people who don't know the specifics, and it shows a well-rounded, experienced professional, but most of what it tests you'll have learned on the job rather than for the exam.
   - type: "section"
-    surface: "default"
+    surface: "muted"
     blocks:
       - type: "intro"
         lead: "You don't need to sit the exam to use the syllabus. Mark each domain you've done in a real job; the gaps are your study list."
