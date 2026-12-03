@@ -2,7 +2,7 @@
 id: "211"
 title: Header shell with the nav split out, an optional sticky bar, a back-to-top arrow and a sharp logo on hover
 epic: Design system
-status: review
+status: done
 priority: p2
 size: S
 owner: agent
@@ -44,3 +44,7 @@ The PM desk page (ticket 1004) renders through `BaseLayout`, which hard-wired th
 - `pnpm check`, `pnpm lint`, `pnpm build` (84 pages) and `pnpm test` (108 pass) on this branch.
 - Dev server, /articles/ at 1280px: the stuck bar is 56px with the logo, nav, toggle and arrow centred on one line, the arrow sits at the far right level with the toggle, and clicking it scrolls to the top with no hash; the arrow collapses again once unstuck. At 375px the bar is 48px, every control sits between 2px and 46px, and the arrow ends at 356px, inside the 16px gutter.
 - Built the 23 November desk: no nav markup; the theme toggle, back-to-top link and their inline scripts are present; styles and fonts inlined (281 KB).
+
+## Verification (3 December 2026, PM pass)
+
+On `main`: `src/components/SiteNav.astro` exists, `features.stickyHeader: true` is in `src/data/site.yaml`, and `src/pages/pm-desk/[id].astro` renders without the nav. The 3 December desk page was built with `pnpm pm:desk` on this header. No open PR and no unmerged branch, so closed as `done`.
