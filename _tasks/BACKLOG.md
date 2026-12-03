@@ -6,6 +6,8 @@ What's left between today and launch, in the order to do it. It replaces the "Su
 
 ## Where things stand
 
+**3 December 2026 (PM pass).** The site launched on 1 December 2026 (`_docs/launch.md`); 1204 stays `in-progress` until two weeks with no unexplained 404s (15 December). 210 and 211 were in `review` with all criteria met and the work on `main`, so both are now `done`. Waiting on Sam: whether 1201 and 1203 (pre-launch gates) close now that launch has happened, whether 310 (live portrait hero) is dropped (its PR #31 was closed and 210 kept the current home), 704 (Search Console), the two Netlify UI checks on 701, and a branch tidy-up proposal (the closed PRs #25 and #31 left their branches behind; Renovate's PR #38 has failed since 16 November). Agent worktrees and uncommitted files are not visible to `pnpm tasks:status`.
+
 **23 November 2026 (PM pass).** 209 (new logo, masthead header, fonts) and 906 (scroll animations) were merged on 13 November (PRs #33 and #32) and are now `done`. 807 (merge tiers) merged in PR #40 on 16 November but stays `in-progress`: four repo settings are Sam's. Open PRs: #25 (508 launch copy, draft, now conflicting with `main`), #31 (310 about hero, draft) and #38 (Renovate). `210-design-2026` (the 2026 component pass, direction A) has 3 commits not on `main`, no PR and no ticket on `main`; it waits on three decisions from Sam.
 
 - **Content:** no new article is on the site yet (newest: December 2022). In the private content repo, two launch drafts are in review (The Imposter, built three times: 1,341 words, 12 open findings; No AI to agent first: 564 words, 22 open findings) and five more are idea stubs. The 24-article advent calendar is not reachable by Christmas; see the desk page.
