@@ -282,7 +282,7 @@ blocks:
 
                 At work, our tech lead and I took what I'd learned and moved the team to an AI-first workflow, with developers reviewing the output and a shared marketplace of Claude skills.
 
-                Along the way I became a [Claude Certified Architect, Foundations](https://www.credly.com/badges/fd2ce096-8dd2-40df-90cd-421011cfa5b2/public_url) (CCA-F), then a [Claude Certified Architect, Professional](https://www.credly.com/badges/a553e2de-25f7-4a53-800b-74d5512b61e0/public_url) (CCA-P).
+                Along the way I became a [Claude Certified Architect, Foundations](https://www.credly.com/badges/fd2ce096-8dd2-40df-90cd-421011cfa5b2/public_url) (CCAR-F), then a [Claude Certified Architect, Professional](https://www.credly.com/badges/a553e2de-25f7-4a53-800b-74d5512b61e0/public_url) (CCAR-P).
   - type: "section"
     surface: "default"
     blocks:

@@ -1,0 +1,41 @@
+<style>
+  .cover { position: relative; width: var(--cover-w); height: var(--cover-h); overflow: hidden;
+    background: radial-gradient(ellipse at 50% 55%, #1b2a4a 0%, #0d1528 60%, #070b16 100%);
+    font-family: 'Figtree', sans-serif; color: #fff; }
+  .scales { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .badge { position: absolute; width: 270px; height: 270px; object-fit: contain; top: 592px;
+    filter: drop-shadow(0 10px 26px rgba(0,0,0,.55)); }
+  .badge.f { left: calc(50% - 410px - 135px); }
+  .badge.p { left: calc(50% + 410px - 135px); }
+  .words { position: absolute; left: var(--safe-x); width: var(--safe-w); top: calc(var(--safe-y) + 20px); text-align: center; }
+  .kicker { font-size: 38px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #c9d4ee; margin-bottom: 16px; }
+  .title { font-size: 96px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+  .title .vs { color: #e0a84a; font-weight: 700; }
+</style>
+<div class="cover">
+  <svg class="scales" viewBox="0 0 2400 1350" aria-hidden="true">
+    <defs>
+      <linearGradient id="brass" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#f2cf85"/><stop offset=".5" stop-color="#d49b3f"/><stop offset="1" stop-color="#9c6a22"/>
+      </linearGradient>
+    </defs>
+    <rect x="1187" y="520" width="26" height="560" rx="10" fill="url(#brass)"/>
+    <path d="M1070 1095 Q1200 1035 1330 1095 Z" fill="url(#brass)"/>
+    <rect x="1040" y="1090" width="320" height="24" rx="12" fill="url(#brass)"/>
+    <g stroke="#d9ad5c" stroke-width="5" fill="none">
+      <path d="M790 528 L650 862"/><path d="M790 528 L930 862"/>
+      <path d="M1610 528 L1470 862"/><path d="M1610 528 L1750 862"/>
+    </g>
+    <rect x="780" y="518" width="840" height="20" rx="10" fill="url(#brass)"/>
+    <circle cx="1200" cy="528" r="32" fill="url(#brass)"/>
+    <circle cx="1200" cy="528" r="11" fill="#7a521a"/>
+    <path d="M620 860 Q790 950 960 860 Z" fill="url(#brass)"/>
+    <path d="M1440 860 Q1610 950 1780 860 Z" fill="url(#brass)"/>
+  </svg>
+  <img class="badge f" src="../../../../src/assets/media/badges/cca-f.avif" alt="" data-safe="square">
+  <img class="badge p" src="../../../../src/assets/media/badges/cca-p.avif" alt="" data-safe="square">
+  <div class="words">
+    <div class="kicker">Claude Certified Architect</div>
+    <div class="title">Foundations <span class="vs">vs</span><br>Professional</div>
+  </div>
+</div>
