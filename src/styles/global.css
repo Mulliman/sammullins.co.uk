@@ -805,6 +805,34 @@
     white-space: pre;
     line-height: var(--leading-code);
   }
+  /* Ticket 1007: one line, no bar. The language goes to screen readers only and the Copy button sits
+     inside the box at the right; the line scrolls under its own padding, never under the button. */
+  .code--compact {
+    position: relative;
+  }
+  .code--compact .code__bar {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    padding: 0 var(--space-2xs);
+    background: none;
+    border: 0;
+  }
+  .code--compact .code__lang {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .code--compact pre {
+    border-top: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+  }
+  .js .code--compact pre {
+    padding-right: 5.5rem;
+  }
   /* Ticket 1505: an excerpt, or a link to the whole file, sits in a foot that mirrors the top bar. */
   .code--foot pre {
     border-radius: 0;

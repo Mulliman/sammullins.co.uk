@@ -49,7 +49,8 @@ test('steps: an ordered list, and a step with code gets the code figure and its 
 
 test('fenced code in block Markdown gets the same figure and Copy button', () => {
   const prose = between('Fenced code in block Markdown', '</table>');
-  assert.match(prose, /<figure class="code" data-code>/);
+  // One line, so it is the compact figure (ticket 1007): no visible bar, Copy button kept.
+  assert.match(prose, /<figure class="code code--compact" data-code>/);
   assert.match(prose, /<code class="language-bash">pnpm build<\/code>/);
 });
 

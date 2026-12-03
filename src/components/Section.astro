@@ -32,8 +32,11 @@ const { nested = false, surface = 'default', width = 'normal', tight = false, cl
     max-width: var(--container-narrow);
     margin-inline: auto;
   }
-  /* Left-aligned intros snap flush to the container's left margin while keeping a readable measure. */
-  .nested-block--narrow:has(> :global(.intro--left)) {
+  /* Left-aligned intros snap flush to the container's left margin while keeping a readable measure,
+     but only when the band holds something full width for them to line up with. In a band of narrow
+     blocks they stay on the narrow column, so the heading and what it heads share one left edge
+     (ticket 1007). */
+  :global(:has(> .nested-block:not(.nested-block--narrow))) > .nested-block--narrow:has(> :global(.intro--left)) {
     margin-inline: 0;
   }
   /* Components inside one section: the original's grid margin between stacked items. */

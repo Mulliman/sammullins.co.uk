@@ -37,6 +37,8 @@ interface Props {
   themeToggle?: boolean;
   /** Masthead-to-bar on scroll (ticket 211). Defaults to features.stickyHeader in site.yaml. */
   stickyHeader?: boolean | undefined;
+  /** The site footer (ticket 1007). Off for working pages like the PM desk, which need no nav, socials or licence. */
+  footer?: boolean;
 }
 
 const {
@@ -54,6 +56,7 @@ const {
   nav = true,
   themeToggle = true,
   stickyHeader,
+  footer = true,
 } = Astro.props;
 
 const site = await getSite();
@@ -172,10 +175,12 @@ const ogAlt = og ? imageAlt : site.name;
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <Footer>
-      <slot name="footer-actions" slot="actions" />
-      <slot name="colophon" slot="colophon" />
-    </Footer>
+    {footer && (
+      <Footer>
+        <slot name="footer-actions" slot="actions" />
+        <slot name="colophon" slot="colophon" />
+      </Footer>
+    )}
     <ConsoleSecret />
     <CopyCode />
   </body>

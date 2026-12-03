@@ -558,7 +558,7 @@ A row that is closed by default and opens to show its blocks: a native `<details
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `summary` | string (one line of Markdown) | yes | none | The row's title |
-| `badges` | list of `{ label, tone }` | no | none | Short labels after the title. `tone` is `neutral` (default), `note`, `tip` or `warning`; it colours the edge only, so the label must say what it means |
+| `badges` | list of `{ label, tone }` | no | none | Short labels after the title. `tone` is `neutral` (default), `note`, `tip` or `warning`; it tints the whole badge (ticket 1007), but the label must still say what it means. On a wide screen the badges sit on the title's line, right-aligned; on a phone they wrap under it |
 | `status` | `todo` or `done` | no | `todo` | `done` strikes the title and adds a "Done" badge |
 | `open` | boolean | no | `false` | Start open |
 | `blocks` | list of blocks | yes | none | Any leaf block except `hero` |
