@@ -167,6 +167,7 @@
     --measure: 68ch; /* about 75 characters of Atkinson Hyperlegible Next */
     --container: 1200px;
     --container-narrow: 800px; /* the original's 2/3-width text column */
+    --container-wide: 960px; /* a wide disclosure (ticket 1007): room for a title and its badges on one line */
     /* Shape (ticket 205): one small radius, one large. The soft shadow is a theme token (--shadow-soft). */
     --radius: 4px;
     --radius-m: 8px; /* cards, callouts, tiles and buttons (ticket 210) */
@@ -328,6 +329,20 @@
   }
 }
 
+/* Compact spacing (ticket 1007), set by the spacing toggle on working pages (the PM desk). It redefines
+   only the between-components and between-sections tiers, roughly 60% of normal, and keeps the
+   three-tier rule (ticket 208): each tier at most half the next, so content still sits closer to its own
+   heading than to the next band. Space inside components is untouched, so nothing gets cramped. */
+@layer tokens {
+  :root[data-density='compact'] {
+    --space-m: clamp(1rem, 0.9755rem + 0.1087vw, 1.0625rem);
+    --space-l: clamp(1.5rem, 1.4511rem + 0.2174vw, 1.625rem);
+    --space-l-xl: clamp(1.5rem, 1.2554rem + 1.087vw, 2.125rem);
+    --space-m-l: clamp(1rem, 0.9022rem + 0.4348vw, 1.25rem);
+    --space-section: clamp(1.75rem, 1.5054rem + 1.087vw, 2.375rem);
+  }
+}
+
 @layer layout {
   .container {
     width: min(100% - 2 * var(--gutter), var(--container));
@@ -335,6 +350,10 @@
   }
   .container--narrow {
     width: min(100% - 2 * var(--gutter), var(--container-narrow));
+    margin-inline: auto;
+  }
+  .container--wide {
+    width: min(100% - 2 * var(--gutter), var(--container-wide));
     margin-inline: auto;
   }
 

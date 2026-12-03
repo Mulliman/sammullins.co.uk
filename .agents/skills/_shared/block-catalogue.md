@@ -64,7 +64,7 @@ limit: positive integer (optional)
 | `adventCalendar` | `heading`, `subheading`, `wordmark`, `hero`, `calendar`, `start`, `doors`, `promoteUntil` |
 | `adventHub` | `calendar` |
 | `split` | `ratio`, `reverseOnMobile`, `sticky`, `narrow`, `compare`, `columns` |
-| `disclosure` | `summary`, `badges`, `status`, `open`, `blocks` |
+| `disclosure` | `summary`, `badges`, `status`, `open`, `width`, `blocks` |
 | `section` | `surface`, `spacing`, `blocks` |
 
 ## `hero`
@@ -288,6 +288,7 @@ limit: positive integer (optional)
 | `badges` | list of badge | no |  |
 | `status` | todo \| done | no | `'todo'` |
 | `open` | boolean | no | `false` |
+| `width` | narrow \| wide | no | `'narrow'` |
 | `blocks` | z.array(z.discriminatedUnion('type', nestable)) (min 1) | yes |  |
 
 ## `section`

@@ -561,6 +561,7 @@ A row that is closed by default and opens to show its blocks: a native `<details
 | `badges` | list of `{ label, tone }` | no | none | Short labels after the title. `tone` is `neutral` (default), `note`, `tip` or `warning`; it tints the whole badge (ticket 1007), but the label must still say what it means. On a wide screen the badges sit on the title's line, right-aligned; on a phone they wrap under it |
 | `status` | `todo` or `done` | no | `todo` | `done` strikes the title and adds a "Done" badge |
 | `open` | boolean | no | `false` | Start open |
+| `width` | `narrow` or `wide` | no | `narrow` | `wide` makes the row 960px instead of 800px, so a title and up to three badges share one line (ticket 1007). Text inside keeps its reading measure. Use it for every row in a list, not just one |
 | `blocks` | list of blocks | yes | none | Any leaf block except `hero` |
 
 Gotchas: no `hero`, `split`, `section` or `disclosure` inside a disclosure. A disclosure can sit inside a `section`, which is the usual place for a list of them.

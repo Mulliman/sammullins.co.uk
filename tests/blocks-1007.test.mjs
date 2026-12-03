@@ -47,3 +47,28 @@ test('the desk route has no footer and no sticky header', () => {
   assert.match(route, /footer=\{false\}/);
   assert.match(route, /stickyHeader=\{false\}/);
 });
+
+test('a wide disclosure sits on the wide column; others stay on the narrow one', () => {
+  // A disclosure renders in its own band (container--*) or nested in a section (nested-block--*).
+  const rows = [...html.matchAll(/<div class="([^"]*)"[^>]*>\s*<details class="disclosure/g)].map((m) => m[1]);
+  assert.ok(
+    rows.some((c) => /(container|nested-block)--wide/.test(c)),
+    'the style guide has a wide disclosure',
+  );
+  assert.ok(
+    rows.some((c) => /(container|nested-block)--narrow/.test(c)),
+    'and a narrow one',
+  );
+  const css = readFileSync(join('src', 'styles', 'global.css'), 'utf8');
+  assert.match(css, /--container-wide:\s*960px/);
+});
+
+test('the desk route offers the spacing toggle, which only tightens the space tokens', () => {
+  const route = readFileSync(join('src', 'pages', 'pm-desk', '[id].astro'), 'utf8');
+  assert.match(route, /densityToggle=\{true\}/);
+  const css = readFileSync(join('src', 'styles', 'global.css'), 'utf8');
+  const compact = css.match(/:root\[data-density='compact'\]\s*\{([^}]*)\}/)?.[1] ?? '';
+  const names = [...compact.matchAll(/(--[\w-]+):/g)].map((m) => m[1]);
+  assert.ok(names.length > 0, 'compact spacing redefines some tokens');
+  for (const n of names) assert.match(n, /^--space-/, `${n} is a space token`);
+});

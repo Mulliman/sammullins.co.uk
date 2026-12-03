@@ -1,0 +1,89 @@
+---
+/**
+ * Spacing toggle (ticket 1007). Switches the page between the site's normal spacing and a compact one,
+ * for working pages like the PM desk, where seeing more rows at once matters more than air. It sets
+ * data-density="compact" on <html>, which redefines the section and between-component space tokens
+ * (global.css), so every block tightens together and nothing is styled per page. The choice is kept
+ * in localStorage and applied before first paint by the head script in BaseLayout. Shown only once JS
+ * has run, like the theme toggle.
+ */
+---
+
+<button type="button" class="density-toggle js-only" data-density-toggle aria-pressed="false">
+  <svg
+    aria-hidden="true"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M4 12h16"></path>
+    <path class="density-toggle__compact" d="M12 3v6M9 6l3 3 3-3M12 21v-6M9 18l3-3 3 3"></path>
+    <path class="density-toggle__wide" d="M12 9V3M9 6l3-3 3 3M12 15v6M9 18l3 3 3-3"></path>
+  </svg>
+  <span class="density-toggle__label">Compact spacing</span>
+</button>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-density-toggle]');
+  const root = document.documentElement;
+  const isCompact = () => root.dataset.density === 'compact';
+  const sync = () => btn?.setAttribute('aria-pressed', String(isCompact()));
+  btn?.addEventListener('click', () => {
+    const next = isCompact() ? 'normal' : 'compact';
+    if (next === 'compact') root.dataset.density = next;
+    else delete root.dataset.density;
+    try {
+      localStorage.setItem('density', next);
+    } catch {
+      // Storage blocked (private mode): the spacing still applies for this page.
+    }
+    sync();
+  });
+  sync();
+</script>
+
+<style>
+  .density-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    padding: var(--space-2xs);
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    cursor: pointer;
+    color: var(--color-text-muted);
+  }
+  .density-toggle:hover {
+    color: var(--color-heading);
+  }
+  /* The icon shows what a click does: arrows pointing in while spacing is normal, out while compact.
+     (Not three lines: on a phone that reads as a menu button.) */
+  .density-toggle__wide {
+    display: none;
+  }
+  .density-toggle[aria-pressed='true'] .density-toggle__wide {
+    display: inline;
+  }
+  .density-toggle[aria-pressed='true'] .density-toggle__compact {
+    display: none;
+  }
+  /* Icon only; the label stays for screen readers, with aria-pressed for the state. */
+  .density-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  html:not(.js) .density-toggle {
+    display: none;
+  }
+</style>

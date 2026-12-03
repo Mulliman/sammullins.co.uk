@@ -34,6 +34,7 @@ const desk = z
 
 // The masthead without the site nav (ticket 211): the desk is a working page, not part of the site.
 // No footer and a header that scrolls away (ticket 1007): a plan needs no socials, licence or sticky bar.
+// A spacing toggle beside the theme toggle, so Sam can see more rows at once when he wants to.
 ---
 
 <BaseLayout
@@ -43,6 +44,7 @@ const desk = z
   nav={false}
   footer={false}
   stickyHeader={false}
+  densityToggle={true}
 >
   <Blocks blocks={desk.blocks as Block[]} />
 </BaseLayout>
