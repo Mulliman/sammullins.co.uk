@@ -6,17 +6,9 @@
   .words { position: absolute; left: var(--safe-x); width: var(--safe-w); top: calc(var(--safe-y) + 10px); text-align: center; }
   .kicker { font-size: 38px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #f0c9a0; margin-bottom: 18px; }
   .title { font-size: 92px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
-  .chips { position: absolute; left: 0; width: 100%; top: 610px; height: 210px; }
-  .chip { position: absolute; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 700; font-size: 40px;
-    padding: 12px 30px; border-radius: 999px; box-shadow: 0 8px 18px rgba(0,0,0,.45); white-space: nowrap; }
-  .c1 { left: 760px; top: 70px; background: #dbe7fb; color: #173a7a; transform: rotate(-8deg); }
-  .c2 { left: 1000px; top: 18px; background: #f6d9d9; color: #7a1f1f; transform: rotate(5deg); }
-  .c3 { left: 1300px; top: 66px; background: #eeeeee; color: #2b2b2b; transform: rotate(-4deg); }
-  .c4 { left: 1460px; top: 128px; background: #fff; color: #1d1d1d; border-radius: 12px; font-size: 36px; border: 2px solid #cfcfcf; transform: rotate(9deg); }
-  .c5 { left: 860px; top: 140px; background: #e3f1e6; color: #1c5a2c; transform: rotate(3deg); }
 </style>
 <div class="cover">
-  <svg class="art" viewBox="0 0 2400 1350" aria-hidden="true"><g transform="translate(0 -130)">
+  <svg class="art" viewBox="0 0 2400 1350" aria-hidden="true"><g transform="translate(0 -190)">
     <defs>
       <linearGradient id="bowl" x1="0" x2="0" y1="0" y2="1">
         <stop offset="0" stop-color="#e2552f"/><stop offset=".6" stop-color="#b8361a"/><stop offset="1" stop-color="#7f230f"/>
@@ -28,7 +20,7 @@
     <ellipse cx="1200" cy="1235" rx="520" ry="46" fill="#000" opacity=".45"/>
     <!-- bowl body -->
     <path d="M700 930 L800 1210 Q1200 1260 1600 1210 L1700 930 Z" fill="url(#bowl)"/>
-    <!-- food mound behind the chips -->
+    <!-- food -->
     <ellipse cx="1200" cy="935" rx="470" ry="70" fill="#5b3a22"/>
     <!-- rim -->
     <ellipse cx="1200" cy="930" rx="505" ry="58" fill="none" stroke="url(#rim)" stroke-width="34"/>
@@ -39,13 +31,6 @@
       <circle cx="92" cy="-20" r="24"/><circle cx="92" cy="20" r="24"/>
     </g>
   </g></svg>
-  <div class="chips" data-safe="square">
-    <span class="chip c1">Badge</span>
-    <span class="chip c2">Callout</span>
-    <span class="chip c3">Steps</span>
-    <span class="chip c4">Copy</span>
-    <span class="chip c5">Disclosure</span>
-  </div>
   <div class="words">
     <div class="kicker">AIdvent 2026 · Day 4</div>
     <div class="title">Day to day dogfooding<br>your design</div>

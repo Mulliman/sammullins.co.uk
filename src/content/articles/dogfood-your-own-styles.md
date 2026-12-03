@@ -4,7 +4,7 @@ description: "Make your agents render their HTML reports with your real componen
 date: "2026-12-04"
 cover:
   src: "../../assets/media/dogfood-your-own-styles/cover.avif"
-  alt: "AIdvent 2026, Day 4. Day to day dogfooding your design. A dog bowl filled with component pieces labelled Badge, Callout, Steps, Copy and Disclosure."
+  alt: "AIdvent 2026, Day 4. Day to day dogfooding your design. A dog bowl with a bone on its side."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
