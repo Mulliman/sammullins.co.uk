@@ -41,12 +41,11 @@ const first = block.items[0]!;
 
     <dialog class="live-viewer" data-live-viewer aria-label={block.button}>
       <div class="live-viewer__bar">
-        <div class="live-viewer__tabs" role="tablist" aria-label="Versions">
+        <div class="button-group live-viewer__tabs" role="tablist" aria-label="Versions">
           {block.items.map((item, i) => (
             <button
               type="button"
               role="tab"
-              class="live-viewer__tab"
               aria-selected={i === 0 ? 'true' : 'false'}
               tabindex={i === 0 ? 0 : -1}
               data-src={item.src}
@@ -190,8 +189,8 @@ const first = block.items[0]!;
     overflow: hidden;
   }
 
-  /* Tabs, then the new-tab link and the close button. On a phone the controls go on top and the
-     tabs get their own row, scrolling sideways if they don't fit. */
+  /* Tabs (the shared button group), then the new-tab link and the close button. On a phone the
+     controls go on top and the tabs take the whole row below, so every tab fits on screen. */
   .live-viewer__bar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -201,12 +200,7 @@ const first = block.items[0]!;
   }
   .live-viewer__tabs {
     grid-area: tabs;
-    display: flex;
-    gap: var(--space-3xs);
-    overflow-x: auto;
-  }
-  .live-viewer__tab {
-    flex: none;
+    justify-self: start;
   }
   .live-viewer__open {
     grid-area: open;
@@ -221,8 +215,10 @@ const first = block.items[0]!;
         'open . close'
         'tabs tabs tabs';
     }
+    .live-viewer__tabs {
+      justify-self: stretch;
+    }
   }
-  .live-viewer__tab,
   .live-viewer__open {
     min-height: 2.75rem;
     padding: var(--space-3xs) var(--space-s);
@@ -233,15 +229,8 @@ const first = block.items[0]!;
     font-size: var(--step--1);
     cursor: pointer;
   }
-  .live-viewer__tab:hover,
   .live-viewer__open:hover {
     background: var(--color-media-control-hover);
-  }
-  .live-viewer__tab[aria-selected='true'] {
-    background: var(--color-surface);
-    color: var(--color-text-strong);
-    border-color: var(--color-surface);
-    font-weight: var(--weight-strong);
   }
   .live-viewer__open {
     display: inline-flex;
