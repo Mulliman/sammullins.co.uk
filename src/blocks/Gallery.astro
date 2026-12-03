@@ -56,14 +56,24 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     <dialog class="lightbox" data-lightbox aria-label={viewerLabel}>
       <div class="lightbox__bar">
         <p class="lightbox__count" aria-live="polite"></p>
-        {firstDemo && (
-          <a class="lightbox__btn lightbox__open" href={firstDemo} data-open-tab target="_blank" rel="noopener" hidden>
-            Open in a new tab
-          </a>
-        )}
-        <button type="button" class="lightbox__btn" data-close>
-          Close
-        </button>
+        <div class="lightbox__tools">
+          {firstDemo && (
+            <a
+              class="lightbox__btn lightbox__open"
+              href={firstDemo}
+              data-open-tab
+              target="_blank"
+              rel="noopener"
+              hidden
+            >
+              Open in a new tab
+            </a>
+          )}
+          <button type="button" class="close-button" data-close>
+            <span class="visually-hidden">Close</span>
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
       </div>
       <figure class="lightbox__figure">
         <!-- A 1px transparent placeholder: the script sets the real src when the lightbox opens. -->
@@ -199,10 +209,10 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
       }
     });
 
-    // The dialog fills the screen, so a click anywhere but a control, the picture or its caption
-    // counts as a click on the backdrop and closes.
+    // The dialog fills the screen, so a click anywhere but a control, the picture, the demo frame or
+    // the caption counts as a click on the backdrop and closes.
     dialog.addEventListener('click', (e) => {
-      if (!(e.target as Element).closest('button, img, figcaption')) closeDialog();
+      if (!(e.target as Element).closest('button, a, img, iframe, figcaption')) closeDialog();
     });
 
     dialog.addEventListener('pointerdown', (e) => {
@@ -357,16 +367,11 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     height: auto;
     object-fit: contain;
   }
-  /* A demo page: the viewer takes the whole height, and the frame gets whatever the bar, caption
-     and buttons leave, so Previous and Next stay on screen. */
-  .lightbox[open]:has(.lightbox__frame:not([hidden])) {
-    height: 100dvh;
-    max-height: 100dvh;
-  }
+  /* A demo page has no natural height, so the frame fills all the space the bar, caption and
+     buttons leave. */
   .lightbox:has(.lightbox__frame:not([hidden])) .lightbox__figure {
-    flex: 1;
-    min-height: 0;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
     justify-items: stretch;
   }
   .lightbox__frame {
@@ -382,8 +387,12 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
   .lightbox__img[hidden] {
     display: none;
   }
+  .lightbox__tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
   .lightbox__open {
-    margin-inline-start: auto;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
