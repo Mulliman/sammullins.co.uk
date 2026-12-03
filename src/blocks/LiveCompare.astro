@@ -1,0 +1,263 @@
+---
+/**
+ * `liveCompare` block (day 4 article): one picture of several versions of a page and a single button
+ * that opens the real files in a full-screen viewer, a tab per version, each in a same-site iframe the
+ * reader can scroll and click. Without JS the button is replaced by plain links to the files.
+ * The files live in public/demos/; netlify.toml lets only this site frame /demos/*.
+ */
+import Section from '../components/Section.astro';
+import Pic from '../components/Pic.astro';
+import type { BlockOf } from '../lib/content';
+
+interface Props {
+  block: BlockOf<'liveCompare'>;
+  nested?: boolean;
+}
+const { block, nested = false } = Astro.props;
+const first = block.items[0]!;
+---
+
+<Section nested={nested}>
+  <div class="live-compare" data-live-compare>
+    <figure class="live-compare__figure">
+      <Pic src={block.image.src} alt={block.image.decorative ? '' : block.image.alt} />
+      {block.caption && <figcaption class="live-compare__caption">{block.caption}</figcaption>}
+    </figure>
+
+    <div class="live-compare__actions">
+      <button type="button" class="button js-only" data-live-open>
+        {block.button}
+      </button>
+      <p class="live-compare__links no-js-only">
+        Open the real pages:
+        {block.items.map((item, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={item.src}>{item.label}</a>
+          </>
+        ))}
+      </p>
+    </div>
+
+    <dialog class="live-viewer" data-live-viewer aria-label={block.button}>
+      <div class="live-viewer__bar">
+        <div class="live-viewer__tabs" role="tablist" aria-label="Versions">
+          {block.items.map((item, i) => (
+            <button
+              type="button"
+              role="tab"
+              class="live-viewer__tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-src={item.src}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <a class="live-viewer__open" href={first.src} target="_blank" rel="noopener" data-live-tab-link>
+          Open in a new tab
+        </a>
+        <button type="button" class="close-button" data-close>
+          <span class="visually-hidden">Close</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <iframe class="live-viewer__frame" title={first.label} allow="clipboard-write" data-live-frame></iframe>
+    </dialog>
+  </div>
+</Section>
+
+<script>
+  /** Opens the viewer and switches its tabs. Progressive: without JS the links above do the job. */
+  function enhance(root: HTMLElement) {
+    if (root.dataset.ready) return;
+    const dialog = root.querySelector<HTMLDialogElement>('dialog[data-live-viewer]');
+    const openBtn = root.querySelector<HTMLButtonElement>('[data-live-open]');
+    if (!dialog || !openBtn) return;
+    const frame = dialog.querySelector<HTMLIFrameElement>('[data-live-frame]')!;
+    const tabLink = dialog.querySelector<HTMLAnchorElement>('[data-live-tab-link]')!;
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-close]')!;
+    const tabs = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    let current = 0;
+
+    const select = (i: number, focus = false) => {
+      current = (i + tabs.length) % tabs.length;
+      tabs.forEach((tab, j) => {
+        tab.setAttribute('aria-selected', String(j === current));
+        tab.tabIndex = j === current ? 0 : -1;
+      });
+      const tab = tabs[current]!;
+      frame.title = tab.textContent?.trim() ?? '';
+      frame.src = tab.dataset.src ?? '';
+      tabLink.href = tab.dataset.src ?? '';
+      if (focus) tab.focus();
+    };
+
+    const close = () => dialog.close();
+
+    openBtn.addEventListener('click', () => {
+      select(current);
+      dialog.showModal();
+      tabs[current]!.focus();
+    });
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
+    dialog.querySelector('[role="tablist"]')!.addEventListener('keydown', (e) => {
+      const key = (e as KeyboardEvent).key;
+      if (key === 'ArrowRight') select(current + 1, true);
+      else if (key === 'ArrowLeft') select(current - 1, true);
+      else if (key === 'Home') select(0, true);
+      else if (key === 'End') select(tabs.length - 1, true);
+      else return;
+      e.preventDefault();
+    });
+    closeBtn.addEventListener('click', close);
+
+    // Keys pressed inside a page never reach the dialog, so pass Escape on. Same site, so its document is reachable.
+    frame.addEventListener('load', () => {
+      try {
+        frame.contentDocument?.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') close();
+        });
+      } catch {
+        // Not reachable: the close button still works.
+      }
+    });
+
+    // Unload the page on close, and give focus back to the button that opened the viewer.
+    dialog.addEventListener('close', () => {
+      frame.removeAttribute('src');
+      openBtn.focus();
+    });
+
+    root.dataset.ready = '1';
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-live-compare]').forEach(enhance);
+</script>
+
+<style>
+  /* Text width, not the full container: it's a taster, and the button is the point. */
+  .live-compare {
+    max-width: var(--measure);
+    margin-inline: auto;
+  }
+  .live-compare__figure {
+    margin: 0;
+  }
+  .live-compare :global(img) {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+  .live-compare__caption {
+    margin-top: var(--space-2xs);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+  .live-compare__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-s);
+  }
+  .live-compare__links {
+    margin: 0;
+    text-align: center;
+  }
+
+  /* The viewer fills the screen, like the gallery's lightbox: a bar of tabs, then the page. */
+  .live-viewer {
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-s) var(--gutter);
+    border: 0;
+    background: transparent;
+    color: var(--color-on-media-soft);
+  }
+  .live-viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+  .live-viewer::backdrop {
+    background: var(--color-media-backdrop);
+  }
+  :global(html:has(.live-viewer[open])) {
+    overflow: hidden;
+  }
+
+  /* Tabs, then the new-tab link and the close button. On a phone the controls go on top and the
+     tabs get their own row, scrolling sideways if they don't fit. */
+  .live-viewer__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: 'tabs open close';
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .live-viewer__tabs {
+    grid-area: tabs;
+    display: flex;
+    gap: var(--space-3xs);
+    overflow-x: auto;
+  }
+  .live-viewer__tab {
+    flex: none;
+  }
+  .live-viewer__open {
+    grid-area: open;
+  }
+  .live-viewer__bar .close-button {
+    grid-area: close;
+  }
+  @media (max-width: 47.99rem) {
+    .live-viewer__bar {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        'open . close'
+        'tabs tabs tabs';
+    }
+  }
+  .live-viewer__tab,
+  .live-viewer__open {
+    min-height: 2.75rem;
+    padding: var(--space-3xs) var(--space-s);
+    border: 1px solid var(--color-media-control-border);
+    border-radius: var(--radius);
+    background: var(--color-media-control);
+    color: var(--color-on-media-soft);
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+  .live-viewer__tab:hover,
+  .live-viewer__open:hover {
+    background: var(--color-media-control-hover);
+  }
+  .live-viewer__tab[aria-selected='true'] {
+    background: var(--color-surface);
+    color: var(--color-text-strong);
+    border-color: var(--color-surface);
+    font-weight: var(--weight-strong);
+  }
+  .live-viewer__open {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .live-viewer :focus-visible {
+    outline-color: var(--color-media-focus);
+  }
+
+  .live-viewer__frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--color-frame);
+  }
+</style>

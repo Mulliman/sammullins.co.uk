@@ -7,7 +7,7 @@
 
 # Block catalogue
 
-Every page body is a list of blocks in front matter under `blocks:`. Each block has a `type` and the fields below. 24 types. Field reference and gotchas: [`_docs/content-model.md`](../../../_docs/content-model.md).
+Every page body is a list of blocks in front matter under `blocks:`. Each block has a `type` and the fields below. 25 types. Field reference and gotchas: [`_docs/content-model.md`](../../../_docs/content-model.md).
 
 Field types are as written in the Zod schema. "optional" means the key may be left out. A "default" is what the site uses when the key is left out.
 
@@ -58,6 +58,7 @@ limit: positive integer (optional)
 | `nextPrev` | `prev`, `next`, `hub` |
 | `timeline` | `heading`, `surface`, `items` |
 | `embed` | `provider`, `id`, `title`, `poster` |
+| `liveCompare` | `image`, `caption`, `button`, `items` |
 | `steps` | `heading`, `items` |
 | `figures` | `heading`, `variant`, `width`, `align`, `surface`, `items` |
 | `indexList` | `heading`, `variant`, `width`, `size`, `surface`, `items` |
@@ -136,7 +137,7 @@ limit: positive integer (optional)
 | `heading` | string | no |  |
 | `columns` | number (min 1) (max 4) | no | `3` |
 | `surface` | default \| muted \| inverse | no | `'default'` |
-| `images` | z .array(imageRef and (z.object({ caption: string, demo: z .string() .regex(/^\\/demos\\/[\\w/-]+\\.(html\|txt)$/) , }),),)  (min 1) | no |  |
+| `images` | z.array(imageRef and (z.object({ caption: string }))) (min 1) | no |  |
 
 ## `cards`
 
@@ -211,6 +212,15 @@ limit: positive integer (optional)
 | `id` | string.regex(/^[\\w-]{6,20}$/) | yes |  |
 | `title` | string (min 1) | yes |  |
 | `poster` | imageRef | no |  |
+
+## `liveCompare`
+
+| field | type | required | default |
+|---|---|---|---|
+| `image` | imageRef | yes |  |
+| `caption` | string | no |  |
+| `button` | string | no | `'Compare the real pages'` |
+| `items` | z .array(z.object({ label: string (min 1), src: string.regex(/^\\/demos\\/[\\w/-]+\\.(html\|txt)$/), }),) .min(2) | yes |  |
 
 ## `steps`
 

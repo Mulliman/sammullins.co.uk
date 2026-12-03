@@ -3,8 +3,6 @@
  * `gallery` block (ticket 304): a masonry grid of links to full-size images.
  * Without JS each thumbnail simply opens the full image. The script in this file
  * enhances the grid into a native <dialog> lightbox (keyboard, swipe, focus return).
- * An image with a `demo` stands in for a real page under /demos/: the link opens that page, and the
- * lightbox shows it in a same-site iframe the reader can scroll and click.
  */
 import { getImage } from 'astro:assets';
 import Section from '../components/Section.astro';
@@ -24,11 +22,9 @@ const items = await Promise.all(
       width: Math.min(2000, img.src.width),
       format: 'webp',
     });
-    return { img, href: img.demo ?? full.src };
+    return { img, href: full.src };
   }),
 );
-// Only a gallery with demo pages gets the frame and the new-tab link; the script fills them per item.
-const firstDemo = block.images.find((img) => img.demo)?.demo;
 const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image viewer';
 ---
 
@@ -39,15 +35,8 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     <ul class:list={['gallery__grid', `gallery--cols-${block.columns}`]}>
       {items.map(({ img, href }, i) => (
         <li class="gallery__item">
-          <a
-            class:list={['gallery__link', img.demo && 'gallery__link--demo']}
-            href={href}
-            data-caption={img.caption}
-            data-index={i}
-            data-demo={img.demo ? '' : undefined}
-          >
+          <a class="gallery__link" href={href} data-caption={img.caption} data-index={i}>
             <Pic src={img.src} alt={img.decorative ? '' : img.alt} preset={block.columns <= 2 ? 'half' : 'card'} />
-            {img.demo && <span class="gallery__live">Try the real page</span>}
           </a>
         </li>
       ))}
@@ -56,24 +45,10 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     <dialog class="lightbox" data-lightbox aria-label={viewerLabel}>
       <div class="lightbox__bar">
         <p class="lightbox__count" aria-live="polite"></p>
-        <div class="lightbox__tools">
-          {firstDemo && (
-            <a
-              class="lightbox__btn lightbox__open"
-              href={firstDemo}
-              data-open-tab
-              target="_blank"
-              rel="noopener"
-              hidden
-            >
-              Open in a new tab
-            </a>
-          )}
-          <button type="button" class="close-button" data-close>
-            <span class="visually-hidden">Close</span>
-            <span aria-hidden="true">×</span>
-          </button>
-        </div>
+        <button type="button" class="close-button" data-close>
+          <span class="visually-hidden">Close</span>
+          <span aria-hidden="true">×</span>
+        </button>
       </div>
       <figure class="lightbox__figure">
         <!-- A 1px transparent placeholder: the script sets the real src when the lightbox opens. -->
@@ -83,13 +58,6 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
           alt=""
           decoding="async"
         />
-        {firstDemo && <iframe
-          class="lightbox__frame"
-          data-frame
-          title="Demo page"
-          allow="clipboard-write"
-          hidden
-        ></iframe>}
         <figcaption class="lightbox__caption" hidden></figcaption>
       </figure>
       <div class="lightbox__nav">
@@ -115,8 +83,6 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     if (!dialog || links.length === 0) return;
 
     const img = dialog.querySelector<HTMLImageElement>('.lightbox__img')!;
-    const frame = dialog.querySelector<HTMLIFrameElement>('[data-frame]');
-    const openTab = dialog.querySelector<HTMLAnchorElement>('[data-open-tab]');
     const caption = dialog.querySelector<HTMLElement>('.lightbox__caption')!;
     const count = dialog.querySelector<HTMLElement>('.lightbox__count')!;
     const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-close]')!;
@@ -131,27 +97,14 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     let startType = '';
 
     const preload = (i: number) => {
-      const link = links[wrap(i)]!;
-      if (!('demo' in link.dataset)) new Image().src = link.href;
+      new Image().src = links[wrap(i)]!.href;
     };
 
     const show = (i: number) => {
       current = wrap(i);
       const link = links[current]!;
-      const alt = link.querySelector('img')?.alt ?? '';
-      const isDemo = 'demo' in link.dataset && !!frame && !!openTab;
-      // A demo is a real page: show it in the frame, with a way out to a full tab.
-      img.hidden = isDemo;
-      if (frame && openTab) frame.hidden = openTab.hidden = !isDemo;
-      if (isDemo && frame && openTab) {
-        frame.title = alt || link.dataset.caption || 'Demo page';
-        if (frame.getAttribute('src') !== link.getAttribute('href')) frame.src = link.href;
-        openTab.href = link.href;
-      } else {
-        img.src = link.href;
-        img.alt = alt;
-        frame?.removeAttribute('src');
-      }
+      img.src = link.href;
+      img.alt = link.querySelector('img')?.alt ?? '';
       caption.textContent = link.dataset.caption ?? '';
       caption.hidden = !link.dataset.caption;
       count.textContent = `${current + 1} of ${n}`;
@@ -170,7 +123,6 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     // event, handled below.
     const closeDialog = () => {
       dialog.close();
-      frame?.removeAttribute('src');
       opener?.focus();
       opener = null;
     };
@@ -181,17 +133,6 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
         e.preventDefault();
         open(i, link);
       });
-    });
-
-    // Keys pressed inside a demo page never reach the dialog, so pass Escape on (arrows stay with the page, which may scroll).
-    frame?.addEventListener('load', () => {
-      try {
-        frame.contentDocument?.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') closeDialog();
-        });
-      } catch {
-        // Not same-origin: the Close button still works.
-      }
     });
 
     prevBtn.hidden = nextBtn.hidden = n < 2;
@@ -209,10 +150,10 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
       }
     });
 
-    // The dialog fills the screen, so a click anywhere but a control, the picture, the demo frame or
-    // the caption counts as a click on the backdrop and closes.
+    // The dialog fills the screen, so a click anywhere but a control, the picture or its caption
+    // counts as a click on the backdrop and closes.
     dialog.addEventListener('click', (e) => {
-      if (!(e.target as Element).closest('button, a, img, iframe, figcaption')) closeDialog();
+      if (!(e.target as Element).closest('button, img, figcaption')) closeDialog();
     });
 
     dialog.addEventListener('pointerdown', (e) => {
@@ -235,7 +176,6 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
 
     // Escape is native. Return focus to the thumbnail that opened the viewer.
     dialog.addEventListener('close', () => {
-      frame?.removeAttribute('src');
       opener?.focus();
       opener = null;
     });
@@ -283,24 +223,7 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     margin-bottom: var(--space-s);
   }
   .gallery__link {
-    position: relative;
     display: block;
-  }
-  /* Marks a thumbnail that opens a real page rather than a bigger picture. */
-  .gallery__live {
-    position: absolute;
-    right: var(--space-xs);
-    bottom: var(--space-xs);
-    padding: var(--space-3xs) var(--space-xs);
-    border-radius: var(--radius);
-    background: var(--color-bg-inverse);
-    color: var(--color-text-inverse);
-    font-size: var(--step--1);
-    font-weight: 600;
-    box-shadow: var(--shadow-soft);
-  }
-  .gallery__link--demo:hover .gallery__live {
-    text-decoration: underline;
   }
   /* The original's 5px white photo border. */
   .gallery__link :global(img) {
@@ -366,36 +289,6 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     width: auto;
     height: auto;
     object-fit: contain;
-  }
-  /* A demo page has no natural height, so the frame fills all the space the bar, caption and
-     buttons leave. */
-  .lightbox:has(.lightbox__frame:not([hidden])) .lightbox__figure {
-    grid-template-rows: minmax(0, 1fr) auto;
-    align-content: stretch;
-    justify-items: stretch;
-  }
-  .lightbox__frame {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    border: 0;
-    border-radius: var(--radius);
-    background: var(--color-frame);
-  }
-  .lightbox__frame[hidden],
-  .lightbox__img[hidden] {
-    display: none;
-  }
-  .lightbox__tools {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-  }
-  .lightbox__open {
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
   }
   .lightbox__caption {
     font-size: var(--step--1);

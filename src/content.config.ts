@@ -129,20 +129,7 @@ const leafBlocks = (image: ImageFn) => {
     heading: z.string().optional(),
     columns: z.number().int().min(1).max(4).default(3),
     surface: surface.default('default'),
-    images: z
-      .array(
-        img.and(
-          z.object({
-            caption: z.string().optional(),
-            /** A real page under /demos/ to open in the viewer instead of the full image, so readers can scroll and click it. */
-            demo: z
-              .string()
-              .regex(/^\/demos\/[\w/-]+\.(html|txt)$/)
-              .optional(),
-          }),
-        ),
-      )
-      .min(1),
+    images: z.array(img.and(z.object({ caption: z.string().optional() }))).min(1),
   });
 
   const cardItem = z.object({
@@ -277,6 +264,26 @@ const leafBlocks = (image: ImageFn) => {
     poster: img.optional(),
   });
 
+  /**
+   * One picture of several versions of a page, with a single button that opens the real files side by
+   * side in a viewer: a tab per version, each shown in a same-site iframe the reader can use (day 4 article).
+   * The files live in public/demos/; netlify.toml lets only this site frame /demos/*.
+   */
+  const liveCompare = z.object({
+    type: z.literal('liveCompare'),
+    image: img,
+    caption: z.string().optional(),
+    button: z.string().default('Compare the real pages'),
+    items: z
+      .array(
+        z.object({
+          label: z.string().min(1),
+          src: z.string().regex(/^\/demos\/[\w/-]+\.(html|txt)$/),
+        }),
+      )
+      .min(2),
+  });
+
   /** Numbered steps (ticket 1005). Each step is Markdown, optionally followed by a command or snippet with a Copy button. */
   const steps = z.object({
     type: z.literal('steps'),
@@ -406,6 +413,7 @@ const leafBlocks = (image: ImageFn) => {
     nextPrev,
     timeline,
     embed,
+    liveCompare,
     steps,
     figures,
     indexList,

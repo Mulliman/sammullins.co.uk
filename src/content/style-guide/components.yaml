@@ -894,6 +894,21 @@ embed-poster:
       src: ../../assets/demo/demo.jpg
       alt: Poster frame, a beach portrait
 
+live-compare:
+  title: Four versions, one button
+  block:
+    type: liveCompare
+    image:
+      src: ../../assets/demo/demo.jpg
+      alt: A beach portrait, standing in for a picture of the versions
+    caption: The button opens the real files, a tab each.
+    button: Compare the real pages
+    items:
+      - label: Raw Markdown
+        src: /demos/dogfood-your-own-styles/plan.txt
+      - label: Dogfooded
+        src: /demos/dogfood-your-own-styles/dogfooded.html
+
 split-1-1:
   title: Ratio 1:1
   block:

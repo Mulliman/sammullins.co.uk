@@ -44,6 +44,10 @@ export const BLOCK_GUIDE: Record<Block['type'], { title: string; summary: string
     summary: 'A dated list of roles, certificates, milestones or education.',
   },
   embed: { title: 'Embed', summary: 'A YouTube video that loads only after the reader clicks it.' },
+  liveCompare: {
+    title: 'Live compare',
+    summary: 'One picture of several versions of a page, and a button that opens the real files in tabs.',
+  },
   split: {
     title: 'Split',
     summary: 'Two columns of blocks, with a ratio and an option to reverse them on a phone.',
