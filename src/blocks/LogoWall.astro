@@ -61,7 +61,12 @@ const idBase = nextId('logo');
                     </a>
                   </p>
                 )}
-                <button class="logos__pop-close" type="button" popovertarget={popId} popovertargetaction="hide">
+                <button
+                  class="close-button logos__pop-close"
+                  type="button"
+                  popovertarget={popId}
+                  popovertargetaction="hide"
+                >
                   <span class="visually-hidden">Close</span>
                   <span aria-hidden="true">×</span>
                 </button>
@@ -197,7 +202,7 @@ const idBase = nextId('logo');
   .logos__pop {
     width: min(22rem, calc(100vw - 2 * var(--gutter)));
     margin: auto;
-    padding: var(--space-s) calc(2.75rem + var(--space-2xs)) var(--space-s) var(--space-s);
+    padding: var(--space-s) calc(2.75rem + var(--space-s)) var(--space-s) var(--space-s);
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-m);
     background: var(--color-surface);
@@ -258,22 +263,7 @@ const idBase = nextId('logo');
   }
   .logos__pop-close {
     position: absolute;
-    inset: var(--space-3xs) var(--space-3xs) auto auto;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius);
-    background: none;
-    color: var(--color-text-muted);
-    font-size: var(--step-1);
-    line-height: var(--leading-hero);
-    cursor: pointer;
-  }
-  .logos__pop-close:hover {
-    color: var(--color-text-strong);
+    inset: var(--space-2xs) var(--space-2xs) auto auto;
   }
   @media (prefers-reduced-motion: no-preference) {
     .logos__pop {

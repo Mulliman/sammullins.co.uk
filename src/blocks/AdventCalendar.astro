@@ -287,7 +287,7 @@ const glade = pines(
             </p>
           </div>
           <form method="dialog" class="advent-pop__close-form">
-            <button class="advent-pop__close" type="submit">
+            <button class="close-button" type="submit">
               <span class="visually-hidden">Close</span>
               <span aria-hidden="true">×</span>
             </button>
@@ -314,7 +314,7 @@ const glade = pines(
       )}
     </div>
     <form method="dialog" class="advent-pop__close-form">
-      <button class="advent-pop__close" type="submit">
+      <button class="close-button" type="submit">
         <span class="visually-hidden">Close</span>
         <span aria-hidden="true">×</span>
       </button>
@@ -1021,24 +1021,6 @@ const glade = pines(
     position: absolute;
     inset: var(--space-2xs) var(--space-2xs) auto auto;
     margin: 0;
-  }
-  .advent-pop__close {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: var(--color-surface);
-    color: var(--color-text-strong);
-    font-size: var(--step-1);
-    line-height: var(--leading-hero);
-    box-shadow: var(--shadow-card-rest);
-    cursor: pointer;
-  }
-  .advent-pop__close:hover {
-    background: var(--color-bg-muted);
   }
 
   /* Entry: the dialog rises in as the door finishes opening. Exit is instant where browsers can't animate it. */

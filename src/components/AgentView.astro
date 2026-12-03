@@ -34,7 +34,7 @@ const { href } = Astro.props;
       </p>
     </div>
     <form method="dialog" class="agent-panel__close-form">
-      <button class="agent-panel__close" type="submit">
+      <button class="close-button agent-panel__close" type="submit">
         <span class="visually-hidden">Close</span>
         <span aria-hidden="true">×</span>
       </button>
@@ -305,21 +305,7 @@ const { href } = Astro.props;
     inset: var(--space-s) var(--space-s) auto auto;
     margin: 0;
   }
-  .agent-panel__close {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: var(--color-surface);
-    color: var(--color-text-strong);
-    font-size: var(--step-1);
-    line-height: var(--leading-hero);
-    box-shadow: var(--shadow-card-rest);
-    cursor: pointer;
-  }
+  /* The shared .close-button; the panel is already bg-muted, so its hover lifts to the page colour. */
   .agent-panel__close:hover {
     background: var(--color-bg);
   }
