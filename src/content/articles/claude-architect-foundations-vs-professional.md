@@ -167,8 +167,6 @@ blocks:
           Both are proctored, online or at a test centre, with multiple-choice and multiple-response questions. Both are scored from 100 to 1,000, with a pass mark of 720, and the credential lasts 12 months.
 
           There was plenty of time to read each question twice, work through the options, read the question again, and come back to the ones I'd flagged. The Professional questions are often dense, which makes the exam seem harder at first look, but Foundations requires specific Claude knowledge, which you can only gain through training or practical experience.
-
-          Cheekily, Professional occasionally fits five or six questions into one, and as far as I can tell you only get the mark if all of them are right.
   - type: "section"
     surface: "default"
     blocks:
@@ -360,7 +358,7 @@ blocks:
             - type: "prose"
               align: "center"
               markdown: |-
-                For building
+                For learning
 
                 If you want to implement Claude applications and understand the nuts and bolts
           - - type: "logoWall"
