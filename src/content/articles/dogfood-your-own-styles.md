@@ -2,6 +2,9 @@
 title: "Day to day dogfooding your design"
 description: "Make your agents render their HTML reports with your real component library, and every gap in your design system shows up before you build a page."
 date: "2026-12-04"
+cover:
+  src: "../../assets/media/dogfood-your-own-styles/cover.avif"
+  alt: "AIdvent 2026, Day 4. Day to day dogfooding your design. A dog bowl filled with component pieces labelled Badge, Callout, Steps, Copy and Disclosure."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
@@ -120,6 +123,63 @@ blocks:
     surface: "default"
     blocks:
       - type: "intro"
+        heading: "One plan, four formats"
+        lead: "The same words each time; only the way they're shown changes."
+      - type: "prose"
+        markdown: |-
+          To show the difference, I took the plan my PM pass wrote for me on 3 December, stripped out anything private, and had it rendered four ways: the raw Markdown an agent gives you by default, that Markdown in a GitHub-style preview, a standalone HTML page with no design system behind it, and the single file `desk.mjs` builds from this site's own blocks. Each shot is the same item, opened at the same place.
+
+          The plain HTML version is one an agent wrote from the same content with no design system to follow, so it reaches for the look you usually get: a purple gradient header, emoji and a shadow on every card. It wasn't captured from a separate run, but I'd say it's a fair example of what you get by default.
+      - type: "gallery"
+        columns: 2
+        images:
+          - src: "../../assets/media/dogfood-your-own-styles/1-raw-markdown.avif"
+            alt: "The plan as raw Markdown in a monospace font, with hash marks, asterisks and code fences around two URLs."
+            caption: "Raw Markdown: what an agent hands you by default."
+          - src: "../../assets/media/dogfood-your-own-styles/2-markdown-preview.avif"
+            alt: "The same plan in a GitHub-style Markdown preview, where the numbered steps restart at 1 after each code block."
+            caption: "Rendered Markdown: readable, but the steps restart at 1 after every code block."
+          - src: "../../assets/media/dogfood-your-own-styles/3-plain-html.avif"
+            alt: "The same plan as a generic HTML page with numbered purple phase discs, emoji device icons, coloured pills and dark code boxes."
+            caption: "Plain HTML with no design system: tidy, and exactly like every other agent report."
+          - src: "../../assets/media/dogfood-your-own-styles/4-dogfooded.avif"
+            alt: "The same plan built from this site's blocks: a centred phase heading, an open disclosure with filled badges on the title line, a recommendation callout and numbered steps with Copy buttons."
+            caption: "Dogfooded: the site's own disclosure, badge, callout and steps blocks, in one HTML file."
+  - type: "section"
+    surface: "muted"
+    blocks:
+      - type: "intro"
+        heading: "When the generic page looked better"
+        lead: "If a page made of real blocks loses to a generic one, the blocks have a gap."
+      - type: "split"
+        ratio: "1:1"
+        compare: true
+        columns:
+          - - type: "image"
+              image:
+                src: "../../assets/media/dogfood-your-own-styles/first-dogfood.avif"
+                alt: "The first dogfooded desk: a left-aligned phase heading on a different edge to the expanders below it, badges on a second line, a Tip: Recommendation callout and a text header bar over a one-line URL."
+              caption: "Before: the first dogfooded desk, on 3 December."
+          - - type: "image"
+              image:
+                src: "../../assets/media/dogfood-your-own-styles/4-dogfooded.avif"
+                alt: "The rebuilt desk: a centred phase heading, wider expanders with filled badges on the title line, a plain Recommendation callout and compact one-line code with a Copy button."
+              caption: "After: the same item once the components were fixed."
+      - type: "prose"
+        markdown: |-
+          ### My own design lost the first round
+
+          When I put the first dogfooded version next to the generic one, I wasn't convinced mine was better. The narrow expanders with their badges on a second line didn't look good at all, and I wasn't sure about the left-aligned titles either. So I asked the agent which parts of the generic design were actually better, and it gave me an honest list: badges on the same line as the title scan like a table, the phase headings and the expanders started on two different left edges, the kind badges only had a thin coloured edge so they all looked the same, the callout printed "Tip: Recommendation", and a one-line URL got a whole header bar to itself.
+
+          None of those were problems with that one page. They were gaps in the components, and every article on this site had them too. The generic page hid them because it was styled from scratch to fit its content; mine showed them because it could only use what the site has.
+
+          ### Fixed once, for every page
+
+          Under the rule, the fix goes in the components, never in the page. All five went into [ticket 1007](https://github.com/Mulliman/sammullins.co.uk/blob/main/_tasks/1007-dogfood-page-polish.md): filled badges that sit on the title's line when there's room, callouts that drop the "Tip:" prefix when they have a title, one-line code without the header bar, and headings that share the expanders' edge. I then asked Google's [Gemini](https://gemini.google.com/) for a second opinion, and it spotted that with the badges inline, the 800px expanders were now too narrow and titles wrapped. That added a wide setting for disclosures and a spacing toggle next to the theme toggle. The agent also wrote what it learned into a new [`dogfood-page`](https://github.com/Mulliman/sammullins.co.uk/blob/main/.agents/skills/dogfood-page/SKILL.md) skill, so the next report starts from the better version.
+  - type: "section"
+    surface: "default"
+    blocks:
+      - type: "intro"
         heading: "Is it worth setting up?"
         lead: "Only if you already have a front end to test."
       - type: "prose"
@@ -130,9 +190,12 @@ blocks:
   - type: "cards"
     heading: "More from this site"
     variant: "text"
-    columns: 2
+    columns: 3
     surface: "muted"
     items:
+      - title: "The dogfood-page skill"
+        text: "The rule, the page recipe and the checks for building agent reports from this site's own blocks."
+        href: "https://github.com/Mulliman/sammullins.co.uk/blob/main/.agents/skills/dogfood-page/SKILL.md"
       - title: "Five constraints that stop my site becoming slop"
         text: "AIdvent Day 1: the block schema, checks and rules behind this site."
         href: "/articles/the-new-site-stack/"
