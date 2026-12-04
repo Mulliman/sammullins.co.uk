@@ -433,6 +433,9 @@ export const blockSchema = (image: ImageFn) => {
     badges: z.array(badge).optional(),
     status: z.enum(['todo', 'done']).default('todo'),
     open: z.boolean().default(false),
+    // `wide` (ticket 1007) gives a list of badged rows 960px instead of the 800px text column, so a
+    // title and its badges share one line. Text inside keeps its own measure.
+    width: z.enum(['narrow', 'wide']).default('narrow'),
     blocks: z.array(z.discriminatedUnion('type', nestable)).min(1),
   });
   const section = z.object({

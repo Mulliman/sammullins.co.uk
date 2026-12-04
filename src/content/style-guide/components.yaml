@@ -1084,6 +1084,7 @@ disclosure-todo:
     type: disclosure
     summary: Create the Netlify site so pull requests get previews
     status: todo
+    width: narrow
     badges:
       - label: Account
         tone: warning
@@ -1113,6 +1114,23 @@ disclosure-done:
     blocks:
       - type: prose
         markdown: Closed on 6 November. The remaining criteria were dropped by choice.
+
+disclosure-wide:
+  title: Wide, for a list of badged rows
+  block:
+    type: disclosure
+    summary: Review and merge the dogfooding article
+    width: wide
+    badges:
+      - label: Review
+        tone: tip
+      - label: Ticket 1006
+        tone: neutral
+      - label: Phone or PC
+        tone: neutral
+    blocks:
+      - type: prose
+        markdown: The row is 960px instead of 800px, so the title and three badges share one line. Text inside keeps its reading measure.
 
 figures-columns-default:
   title: Columns, default surface

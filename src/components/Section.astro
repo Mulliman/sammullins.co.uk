@@ -7,7 +7,7 @@
 interface Props {
   nested?: boolean;
   surface?: 'default' | 'muted' | 'inverse';
-  width?: 'normal' | 'narrow';
+  width?: 'normal' | 'narrow' | 'wide';
   tight?: boolean;
   class?: string;
   label?: string;
@@ -16,12 +16,18 @@ const { nested = false, surface = 'default', width = 'normal', tight = false, cl
 ---
 
 {nested ? (
-  <div class:list={['nested-block', { 'nested-block--narrow': width === 'narrow' }, cls]}>
+  <div
+    class:list={[
+      'nested-block',
+      { 'nested-block--narrow': width === 'narrow', 'nested-block--wide': width === 'wide' },
+      cls,
+    ]}
+  >
     <slot />
   </div>
 ) : (
   <section class:list={['section', `surface-${surface}`, { 'section--tight': tight }, cls]} aria-label={label}>
-    <div class={width === 'narrow' ? 'container--narrow' : 'container'}>
+    <div class={width === 'normal' ? 'container' : `container--${width}`}>
       <slot />
     </div>
   </section>
@@ -32,8 +38,16 @@ const { nested = false, surface = 'default', width = 'normal', tight = false, cl
     max-width: var(--container-narrow);
     margin-inline: auto;
   }
-  /* Left-aligned intros snap flush to the container's left margin while keeping a readable measure. */
-  .nested-block--narrow:has(> :global(.intro--left)) {
+  .nested-block--wide {
+    max-width: var(--container-wide);
+    margin-inline: auto;
+  }
+  /* Left-aligned intros snap flush to the container's left margin while keeping a readable measure,
+     but only when the band holds something full width for them to line up with. In a band of narrow
+     blocks they stay on the narrow column, so the heading and what it heads share one left edge
+     (ticket 1007). */
+  :global(:has(> .nested-block:not(.nested-block--narrow, .nested-block--wide)))
+    > .nested-block--narrow:has(> :global(.intro--left)) {
     margin-inline: 0;
   }
   /* Components inside one section: the original's grid margin between stacked items. */

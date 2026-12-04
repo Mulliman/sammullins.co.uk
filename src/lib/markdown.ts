@@ -130,8 +130,12 @@ function figureShell(
   const first = code.trim().split('\n')[0]!.trim();
   const gist = first.length > 48 ? `${first.slice(0, 47)}…` : first;
   const label = `${filename ? `Code: ${filename}` : `Code (${lang})`}${gist ? `, ${gist}` : ''}`;
+  // Ticket 1007: a single line with no filename or foot (a command, a URL) drops the header bar and
+  // keeps only its Copy button, inside the box. A bar labelled "text" over one line was all frame.
+  const compact = !filename && !foot && !code.trimEnd().includes('\n');
+  const cls = ['code', foot && 'code--foot', compact && 'code--compact'].filter(Boolean).join(' ');
   return (
-    `<figure class="${foot ? 'code code--foot' : 'code'}" data-code>` +
+    `<figure class="${cls}" data-code>` +
     (filename ? `<figcaption class="code__filename">${escapeHtml(filename)}</figcaption>` : '') +
     `<div class="code__bar"><span class="code__lang">${lang}</span>` +
     `<button type="button" class="code__copy js-only" data-copy>Copy</button></div>` +

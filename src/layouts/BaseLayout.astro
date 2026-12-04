@@ -35,8 +35,12 @@ interface Props {
   nav?: boolean;
   /** The header's theme toggle (ticket 211). Off where the page ships without its scripts. */
   themeToggle?: boolean;
+  /** A spacing toggle beside it (ticket 1007), for working pages like the PM desk. */
+  densityToggle?: boolean;
   /** Masthead-to-bar on scroll (ticket 211). Defaults to features.stickyHeader in site.yaml. */
   stickyHeader?: boolean | undefined;
+  /** The site footer (ticket 1007). Off for working pages like the PM desk, which need no nav, socials or licence. */
+  footer?: boolean;
 }
 
 const {
@@ -53,7 +57,9 @@ const {
   theme = 'default',
   nav = true,
   themeToggle = true,
+  densityToggle = false,
   stickyHeader,
+  footer = true,
 } = Astro.props;
 
 const site = await getSite();
@@ -158,6 +164,14 @@ const ogAlt = og ? imageAlt : site.name;
         }
       })();
     </script>
+    {densityToggle && <script is:inline>
+      // Compact spacing (1007) before first paint, only on pages that offer the spacing toggle.
+      try {
+        if (localStorage.getItem('density') === 'compact') document.documentElement.dataset.density = 'compact';
+      } catch {
+        // Storage blocked: normal spacing.
+      }
+    </script>}
     <!-- Page transitions wait until the main content is parsed, so a slow page never fades in half drawn. -->
     <link rel="expect" href="#content" blocking="render" />
   </head>
@@ -165,17 +179,19 @@ const ogAlt = og ? imageAlt : site.name;
     <a class="skip-link" href="#content">
       Skip to content
     </a>
-    <Header themeToggle={themeToggle} sticky={stickyHeader ?? site.features.stickyHeader}>
+    <Header themeToggle={themeToggle} densityToggle={densityToggle} sticky={stickyHeader ?? site.features.stickyHeader}>
       {nav && <SiteNav variant="desktop" />}
       {nav && <SiteNav variant="mobile" slot="menu" />}
     </Header>
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <Footer>
-      <slot name="footer-actions" slot="actions" />
-      <slot name="colophon" slot="colophon" />
-    </Footer>
+    {footer && (
+      <Footer>
+        <slot name="footer-actions" slot="actions" />
+        <slot name="colophon" slot="colophon" />
+      </Footer>
+    )}
     <ConsoleSecret />
     <CopyCode />
   </body>

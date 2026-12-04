@@ -15,11 +15,11 @@ interface Props {
   nested?: boolean;
 }
 const { block, nested = false } = Astro.props;
-const { summary, badges = [], status, open } = block;
+const { summary, badges = [], status, open, width = 'narrow' } = block;
 const done = status === 'done';
 ---
 
-<Section nested={nested} width="narrow" tight>
+<Section nested={nested} width={width} tight>
   <details class:list={['disclosure', { 'disclosure--done': done }]} open={open}>
     <summary class="disclosure__summary">
       <span class="disclosure__title" set:html={mdInline(summary)} />
@@ -112,6 +112,32 @@ const done = status === 'done';
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3xs);
+  }
+  /* Ticket 1007: on a wide row the badges sit on the title's line, right-aligned, so a closed list
+     scans like a table (every kind in one column) and each row is one line high. On a phone they
+     wrap under the title, where there is no room beside it. */
+  @media (min-width: 48rem) {
+    .disclosure__summary {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+    }
+    .disclosure__summary::before {
+      transform: translateY(-0.05em) rotate(-45deg);
+    }
+    .disclosure[open] > .disclosure__summary::before {
+      transform: translateY(-0.2em) rotate(45deg);
+    }
+    .disclosure__badges {
+      grid-column: 3;
+      grid-row: 1;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+    }
+  }
+
+  /* The row is a surface of its own, so a neutral badge keeps the muted fill even in a muted band. */
+  .disclosure :global(.badge--neutral) {
+    background: var(--color-bg-muted);
   }
 
   .disclosure--done .disclosure__title {

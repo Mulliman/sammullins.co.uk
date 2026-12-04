@@ -1,7 +1,7 @@
 ---
 /**
- * Callout (ticket 302): a note with a tone. Tone is conveyed by an icon and a visible text label,
- * never by colour alone. `legacy` is the archive banner used on archived pages.
+ * Callout (ticket 302): a note with a tone. Tone is conveyed by the icon's shape and a text label
+ * (visible, or hidden behind a title: ticket 1007), never by colour alone. `legacy` is the archive banner used on archived pages.
  */
 import Section from '../components/Section.astro';
 import { md } from '../lib/markdown';
@@ -21,7 +21,8 @@ const labels = {
   legacy: 'From the archive',
 } as const;
 const label = labels[tone];
-// Tone label and title share one line ("Tip: Title"), so nothing is stacked above the title.
+// With a title, the title is the label (ticket 1007): "Tip: Recommendation" read as a stutter. The tone
+// is still in the icon's shape, and in a visually hidden prefix so a screen reader hears "Tip: ...".
 const showTitle = Boolean(title) && title !== label;
 ---
 
@@ -66,7 +67,7 @@ const showTitle = Boolean(title) && title !== label;
         )}
       </svg>
       <span>
-        <span class="callout__tone">{showTitle ? `${label}: ` : label}</span>
+        <span class:list={['callout__tone', { 'visually-hidden': showTitle }]}>{showTitle ? `${label}: ` : label}</span>
         {showTitle && <span class="callout__title">{title}</span>}
       </span>
     </p>

@@ -49,7 +49,7 @@ Sam has confirmed this format. Treat it as settled.
 
 1. **One closed `disclosure` per item.** Sam does one thing at a time.
 2. **Every item assumes total memory loss.** Say what the thing _is_ (the ticket, what it touches, why it exists) before saying what to do.
-3. **Steps are numbered, in execution order, with real commands.** Not "review the PR" but `gh pr create --base main --head 207-colour-tokens --fill` or the github.com URL. **Every command names its checkout**: the main checkout is `C:\Development\Websites\sammullins.co.uk\sammullins.co.uk` and there are agent worktrees, so write `git -C <path>` or the full path, never a bare `cd`.
+3. **Steps are numbered, in execution order, with real commands.** Not "review the PR" but `gh pr create --base main --head 207-colour-tokens --fill` or the github.com URL. **Every command names its checkout**: there are agent worktrees, and Sam works on more than one machine, so find the main checkout with `git worktree list` (the first line) and write `git -C <that path>`, never a bare `cd` or a path remembered from an earlier pass.
 4. **Group items into phases and say why the phases come in that order**, so Sam knows he can stop after phase one. The usual order: _clear the review queue_ (work already done, waiting on him) → _unblock the critical path_ (accounts, DNS, the launch content gate) → _decisions only you can make_ → _housekeeping_ (branch tidy-ups, as a proposal).
 5. **Recommend; do not offer a menu.** Give the answer and the reason. He can overrule a recommendation in seconds; he can't re-derive an analysis in seconds.
 6. **Corrections get their own prominent block at the top**, never folded quietly into a paragraph: if an earlier page, `BACKLOG.md` or a ticket said something that turned out to be wrong, say so, and say what misled you.
@@ -61,25 +61,16 @@ Aim for 3 to 8 items. Every item is something only Sam can do; if delegable agen
 
 The SbS version of this contract (`sbs-tasks/PM.md`, job 8) is where it came from; read it for the reasoning behind each rule.
 
-### Building it: dogfood the site, never style it
+### Building it
 
-**The desk page is made only of the site's own blocks and rendered by the site's own build. You write no CSS, no HTML and no `style` attributes for it, ever.** This is how Sam sees where the site has gaps: anything the blocks can't express shows up on the page as a gap rather than being hidden by a one-off style. Hand-writing CSS that copies the token values is a lookalike, not a use of the site, and it drifts the moment a token changes. That mistake was made on the first pass (6 November 2026) and corrected the same night.
+**Use the `dogfood-page` skill.** The desk page is made only of the site's own blocks and built by the site's own build; that skill has the recipe (centred hero and band headings with one-line subtitles, one `disclosure` per item with its badges on the title's line, a Recommendation callout and `steps` with commands), the checks, the public-version rules and what to do when a block falls short. Write the desk to `.desk/desk.json` and build it with `pnpm pm:desk`.
 
-1. Write the desk as `.desk/desk.json` (git-ignored: it describes Sam's own to-dos, and the repo is public): `{ id, title, description, blocks }`. `blocks` are ordinary site blocks, validated by the real schema in `src/content.config.ts`, so an invented block or field fails the build. Read `.agents/skills/_shared/block-catalogue.md` and the style guide's components page for what exists. Generate the JSON with a small script in the scratchpad if writing Markdown inside JSON by hand gets awkward.
-2. Use the **sections > components** technique, as the site does: every part of the page is a `section` band holding components in order, and surfaces alternate (`default`, `muted`) so the parts separate visually without any styling of your own. The shape that works:
-   - a `hero` (`variant: plain`, left-aligned): the page name and the one-line state of things;
-   - a `section` with the intro `prose` and one `callout` (`tone: warning`) per correction;
-   - one `section` per phase: an `intro` (the phase heading and why it comes in that order), then one `disclosure` per item. Its `summary` is the item number and title. Its `badges` are the kind (tone: review `tip`, account `warning`, content and decision `note`, housekeeping `neutral`), one badge for all its tickets ("Tickets 207, 313"), and where it can be done. Inside it go a `prose` saying what the thing is, a `callout` (`tone: tip`, title "Recommendation"), and a `steps` block whose steps carry their commands as `code`, so each gets a Copy button. Tables go in `prose`; they stack on a phone;
-   - a `section` (`muted`) listing the gaps this page ran into;
-   - a `section` (`surface: inverse`) for what changed on disk.
-3. Build it: `pnpm pm:desk` (`node scripts/pm/desk.mjs [desk.json] [out.html]`). It runs the real `astro build` with the `pm-desk` route switched on, then folds the result into one file (compiled CSS inlined, fonts as data URIs, site links pointed at the live site). It writes `.desk/desk.html` for publishing and `.desk/desk.preview.html` for a local look.
-4. Load the `artifact-design` skill, as the Artifact tool requires, but take only its page contract from it: this page's design is the site's. Publish `.desk/desk.html` with the `Artifact` tool (icon: `checklist`). Republish the same file path to update it in place.
+The desk-specific parts on top of that recipe:
 
-**When a block can't do what the contract above asks** (collapsing an item, a tag, a done state), do the nearest thing the blocks allow, and **write the gap up as a new ticket** in the Blocks epic (1005 is the model: what was missing, why it's a general need, what the page did instead). Then list it in the page's gaps section. Never paper over a gap with CSS. Before calling something a gap, check it on the built page: on 6 November two "gaps" drafted from memory turned out to be wrong.
-
-Check the built page at phone width (375px) and desktop with every `disclosure` open, and confirm `document.documentElement.scrollWidth` is no wider than the window. Long commands and long badges are the usual causes of sideways scrolling.
-
-No eyebrows (labels above titles): Sam has rejected them.
+- One `section` per phase, in the order above, each opening with an `intro` that says why the phase comes where it does, in one line.
+- The first band holds the lead `prose` (the finding, with quantities) and one warning `callout` per correction.
+- A `muted` gaps band and an `inverse` band for what changed on disk, matching the footer rule above.
+- Icon `checklist` when publishing.
 
 ## How to talk to Sam
 
@@ -95,6 +86,6 @@ No eyebrows (labels above titles): Sam has rejected them.
 - Every finding on the page was confirmed by hand, not copied from the script.
 - No ticket moved to `done` without a Verification note.
 - Anything destructive is a proposal, not an action.
-- The desk page is published, built by `pnpm pm:desk` from site blocks only, every item has a recommendation, and the footer matches what is on disk.
+- The desk page is published, built by `pnpm pm:desk` from site blocks only (the `dogfood-page` skill), every item has a recommendation, and the footer matches what is on disk.
 - Every gap the page ran into is in ticket 1005 (or its successor) and in the page's gaps section.
 - Ideas raised along the way that are out of scope are new tickets (or one line each in `BACKLOG.md`), not silent scope creep.

@@ -14,6 +14,7 @@
  *   default slot   the nav (SiteNav, or a microsite's own)
  *   slot "menu"    a mobile menu, placed after the tools
  *   themeToggle    the theme toggle between them (default true)
+ *   densityToggle  a spacing toggle beside it, for working pages (default false, ticket 1007)
  *   sticky         masthead-to-bar on scroll (default: features.stickyHeader in site.yaml). When false
  *                  the masthead simply scrolls away with the page.
  *
@@ -23,14 +24,16 @@
 import Logo from './Logo.astro';
 import { getSite } from '../lib/content';
 import ThemeToggle from './ThemeToggle.astro';
+import DensityToggle from './DensityToggle.astro';
 
 interface Props {
   themeToggle?: boolean;
+  densityToggle?: boolean;
   sticky?: boolean;
 }
 
 const site = await getSite();
-const { themeToggle = true, sticky = site.features.stickyHeader } = Astro.props;
+const { themeToggle = true, densityToggle = false, sticky = site.features.stickyHeader } = Astro.props;
 ---
 
 <header class:list={['site-header', { 'site-header--sticky': sticky }]} data-site-header>
@@ -45,9 +48,10 @@ const { themeToggle = true, sticky = site.features.stickyHeader } = Astro.props;
 
     <div class="site-header__end">
       <slot />
-      {themeToggle && (
+      {(themeToggle || densityToggle) && (
         <div class="site-header__tools">
-          <ThemeToggle />
+          {densityToggle && <DensityToggle />}
+          {themeToggle && <ThemeToggle />}
         </div>
       )}
       <slot name="menu" />
