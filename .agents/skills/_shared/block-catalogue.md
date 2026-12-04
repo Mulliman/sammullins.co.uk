@@ -59,7 +59,7 @@ limit: positive integer (optional)
 | `embed` | `provider`, `id`, `title`, `poster` |
 | `liveCompare` | `image`, `caption`, `button`, `items` |
 | `steps` | `heading`, `items` |
-| `figures` | `heading`, `variant`, `width`, `align`, `surface`, `items` |
+| `figures` | `heading`, `variant`, `direction`, `width`, `align`, `surface`, `items` |
 | `indexList` | `heading`, `variant`, `width`, `size`, `surface`, `items` |
 | `statement` | `heading`, `variant`, `align`, `surface`, `lines` |
 | `adventCalendar` | `heading`, `subheading`, `wordmark`, `hero`, `calendar`, `start`, `doors`, `promoteUntil` |
@@ -234,6 +234,7 @@ limit: positive integer (optional)
 |---|---|---|---|
 | `heading` | string | no |  |
 | `variant` | columns \| ladder | no | `'columns'` |
+| `direction` | up \| down | no | `'up'` |
 | `width` | normal \| narrow | no | `'normal'` |
 | `align` | center \| left | no | `'center'` |
 | `surface` | default \| muted \| inverse | no | `'default'` |

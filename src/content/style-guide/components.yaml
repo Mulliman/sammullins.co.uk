@@ -1174,6 +1174,7 @@ figures-ladder-muted:
   block:
     type: figures
     variant: ladder
+    direction: up
     align: center
     surface: muted
     items:
@@ -1193,6 +1194,25 @@ figures-ladder-muted:
         value: "500,000"
         suffix: colleagues
         text: Carrying the team on through a TUPE transfer.
+
+figures-ladder-down:
+  title: Ladder stepping down, in the text column
+  block:
+    type: figures
+    variant: ladder
+    direction: down
+    width: narrow
+    surface: default
+    items:
+      - title: Before
+        value: "18,000"
+        text: The heaviest figure, with the full bar, comes first.
+      - title: Then
+        value: "1,000"
+        text: Each step after it is lighter and shorter.
+      - title: Now
+        value: "0"
+        text: The last is the lightest.
 
 figures-columns-inverse:
   title: Columns, inverse surface

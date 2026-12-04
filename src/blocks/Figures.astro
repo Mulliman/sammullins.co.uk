@@ -2,7 +2,8 @@
 /**
  * `figures` block: oversized editorial metrics and scale progressions.
  * `variant: columns` sets key figures side by side; `variant: ladder` adds progressive
- * typographic weight and proportional monochrome scale bars for stepped growth.
+ * typographic weight and proportional monochrome scale bars for stepped growth. A ladder with
+ * `direction: down` steps the other way, heaviest first, so a fall reads left to right.
  */
 import Section from '../components/Section.astro';
 import Pic from '../components/Pic.astro';
@@ -19,7 +20,14 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
 
 <Section nested={nested} surface={block.surface} width={block.width}>
   {block.heading && <h2 class="figures__heading">{block.heading}</h2>}
-  <ol class:list={['figures', `figures--${block.variant}`, `figures--${block.align}`]}>
+  <ol
+    class:list={[
+      'figures',
+      `figures--${block.variant}`,
+      `figures--${block.align}`,
+      { 'figures--down': block.variant === 'ladder' && block.direction === 'down' },
+    ]}
+  >
     {block.items.map((item) => (
       <li class="figures__item">
         {item.logo ? (
@@ -272,6 +280,26 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
     width: 44%;
   }
   .figures--ladder .figures__item:nth-child(3) .figures__fill {
+    width: 100%;
+  }
+
+  /* Ladder, direction down: counted from the end, so the last figure is the lightest and shortest. */
+  .figures--ladder.figures--down .figures__item:nth-last-child(1) .figures__value {
+    font-weight: 350;
+  }
+  .figures--ladder.figures--down .figures__item:nth-last-child(2) .figures__value {
+    font-weight: 540;
+  }
+  .figures--ladder.figures--down .figures__item:nth-last-child(n + 3) .figures__value {
+    font-weight: 760;
+  }
+  .figures--ladder.figures--down .figures__item:nth-last-child(1) .figures__fill {
+    width: 12%;
+  }
+  .figures--ladder.figures--down .figures__item:nth-last-child(2) .figures__fill {
+    width: 44%;
+  }
+  .figures--ladder.figures--down .figures__item:nth-last-child(n + 3) .figures__fill {
     width: 100%;
   }
 
