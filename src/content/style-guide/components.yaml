@@ -1174,6 +1174,7 @@ figures-ladder-muted:
   block:
     type: figures
     variant: ladder
+    direction: up
     align: center
     surface: muted
     items:
