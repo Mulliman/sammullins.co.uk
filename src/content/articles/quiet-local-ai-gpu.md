@@ -4,7 +4,7 @@ description: "Back when I thought investing in at least some GPU capacity for ru
 date: "2026-12-06"
 cover:
   src: "../../assets/media/quiet-local-ai-gpu/cover.avif"
-  alt: "AIdvent 2026, Day 6. There’s no point buying silicon, if you can’t stand the sound. A graphics card at night with both fans stopped, under a crescent moon."
+  alt: "AIdvent 2026, Day 6. There’s no point buying silicon, if you can’t stand the sound. A graphics card drawn as a loudspeaker, its two fans as the speaker cones, with sound waves coming off both sides."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
@@ -22,9 +22,9 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          The one time I ran AI in the living room, I got banned from doing it there.
+          The one time I ran AI inference in the living room, it was made very apparent that using the lounge as a data center was unacceptable.
 
-          I'd brought my laptop in to run a long research task, and some [ComfyUI](https://github.com/Comfy-Org/ComfyUI) image generation while I was interested in that. My wife was shocked at how loud it was. The fans were screaming, and the laptop went back down to the office and has never been allowed out again when I'm doing GPU work. To be fair, it isn't just her. I don't like the noise either; it's antisocial, and it makes the desk shake.
+          I'd brought my laptop in to run a long research task, and some [ComfyUI](https://github.com/Comfy-Org/ComfyUI) image generation. My wife was shocked at how loud it was. The fans were screaming, and the laptop went back down to the office and has never been allowed out again when I'm doing GPU work. To be fair, it isn't just her, the sound was unbearable even with headphones on and it made the desk shake.
   - type: "section"
     surface: "muted"
     blocks:
