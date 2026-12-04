@@ -71,6 +71,9 @@ blocks:
           - title: "My next best video"
             value: "1,000"
             text: "YouTube views, roughly."
+          - title: "People playing it"
+            value: "0"
+            text: "Offline the whole time the views climbed."
   - type: "section"
     surface: "default"
     blocks:
