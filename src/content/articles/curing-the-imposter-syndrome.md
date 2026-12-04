@@ -8,7 +8,7 @@ tags: ["aidvent-2026"]
 advent:
   calendar: "aidvent-2026"
   day: 5
-# Words from sammullins-content/articles/the-imposter-built-three-times/draft.md, copied verbatim. Layout only.
+# Words from sammullins-content/articles/curing-the-imposter-syndrome/draft.md, copied verbatim. Layout only.
 blocks:
   - type: "hero"
     variant: "plain"
@@ -41,7 +41,7 @@ blocks:
         width: "wide"
         frame: "none"
         image:
-          src: "../../assets/media/the-imposter-built-three-times/stack-2021.avif"
+          src: "../../assets/media/curing-the-imposter-syndrome/stack-2021.avif"
           alt: "Diagram of the 2021 stack: an Ionic and Angular app calling an ASP.NET Core API, which stores the game in Cosmos DB and pushes the whole game to every phone through SignalR, with a generated API client as the fifth part."
         caption: "The 2021 stack: five moving parts."
   - type: "section"
@@ -99,7 +99,7 @@ blocks:
         width: "wide"
         frame: "none"
         image:
-          src: "../../assets/media/the-imposter-built-three-times/stack-now.avif"
+          src: "../../assets/media/curing-the-imposter-syndrome/stack-now.avif"
           alt: "Diagram of the stack now: phones running a React and Tailwind PWA connect over WebSockets to one Cloudflare Worker, which holds a Durable Object per game with its rules, SQLite storage and WebSockets, and sends each phone only its own view."
         caption: "The stack now: one Worker, with a Durable Object for each game."
   - type: "section"
@@ -117,10 +117,10 @@ blocks:
       - type: "gallery"
         columns: 2
         images:
-          - src: "../../assets/media/the-imposter-built-three-times/first-port-grid.avif"
+          - src: "../../assets/media/curing-the-imposter-syndrome/first-port-grid.avif"
             alt: "The first port on a phone, mid-round: a four-by-four grid of colour words with the secret word, Orange, highlighted."
             caption: "The option grid, rebuilt by hand for the first port."
-          - src: "../../assets/media/the-imposter-built-three-times/first-port-clues.avif"
+          - src: "../../assets/media/curing-the-imposter-syndrome/first-port-clues.avif"
             alt: "The first port on a phone: three players' clues, citrus, sunset and pumpkin, with the fourth player still typing."
             caption: "Clues coming in, in the same port."
   - type: "section"
