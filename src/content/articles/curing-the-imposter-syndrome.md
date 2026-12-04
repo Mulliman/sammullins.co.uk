@@ -20,7 +20,7 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          Six years ago I launched The Imposter, a party game for phones. Everyone gets the same word from a grid, except one player, who gets nothing and has to bluff through a few rounds of clues and accusations without being caught. You join with a five digit code and play in the browser.
+          Six years ago I launched The Imposter, a party game for phones. Everyone gets the same word from a grid, except one player, who gets nothing and has to bluff through a few rounds of clues and accusations without being caught. You join with a short code and play in the browser.
 
           Then it got so sick with security warnings and upgrade problems that I took it offline, and I didn't think it would recover. This year I rebuilt it from scratch with AI, and it is healthier now than it has ever been. What I learned from it is not to get attached to old architectures, and to be much more ambitious than just upgrading what you have.
   - type: "section"
@@ -75,7 +75,7 @@ blocks:
             text: "YouTube views, roughly."
           - title: "People playing it"
             value: "0"
-            text: "Offline the whole time the views climbed."
+            text: "Effectively dead the whole time the views climbed."
   - type: "section"
     surface: "default"
     blocks:
@@ -85,7 +85,7 @@ blocks:
         markdown: |-
           So in October I started again rather than trying another upgrade. I used Claude Code, across several sessions. Most of the commits credit Claude Opus 5.5, with some Sonnet 5.5 and Haiku 5.5 mixed in.
 
-          It is now on Cloudflare. One Worker serves a React app, built with Vite and Tailwind, as a PWA, and hosts a Durable Object per game. A Durable Object is a small piece of server code with its own storage, and Cloudflare runs exactly one of each by name; here the name is the game's five digit code. Its storage is SQLite, and its WebSockets can hibernate, so when nobody is talking Cloudflare takes the game out of memory and the phones stay connected.
+          It is now on Cloudflare. One Worker serves a React app, built with Vite and Tailwind, as a PWA, and hosts a Durable Object per game. A Durable Object is a small piece of server code with its own storage, and Cloudflare runs exactly one of each by name; here the name is the game's five digit code. Its storage is SQLite, and its WebSockets can hibernate, so when nobody is talking, Cloudflare takes the game out of memory and the phones stay connected.
 
           Cosmos DB went, because the game's state lives in the object that is already holding the game, and SignalR went with it, since the WebSockets are part of the same object. The types are shared between the Worker and the app, so there is no client to generate either. It is TypeScript from the rules through to the screens.
 
@@ -104,9 +104,9 @@ blocks:
         heading: "Complications: the UI"
       - type: "prose"
         markdown: |-
-          The rebuild slowed down at the screens, and it wasn't because the AI couldn't write the code. Ionic is a component library, and this game leans on its option grid and slides. A slide is a full-screen panel that holds one decision and moves you to the next, and most of the old game's screens were built from them. The new app was React and Tailwind with no Ionic in it, and slides had gone from Ionic itself by version 7, so each piece had to be rebuilt one at a time to look and behave like the old game. The option grid and the slides took the longest.
+          The rebuild slowed down at the screens, and it wasn't because the AI couldn't write the code. Ionic is a component library, and the old game leaned on it for the option grid and the slides. A slide is a full-screen panel that holds one decision and moves you to the next, and most of the old game's screens were built from them. The new app was React and Tailwind with no Ionic in it, and slides had gone from Ionic itself by version 7, so each piece had to be rebuilt one at a time to look and behave like the old game. The option grid and the slides took the longest.
 
-          So the day after the port, I moved the same code into one repository with my other games, so that I could build many more games on the same framework without starting from scratch each time. The rebuilt components stopped being one game's private problem and became a shared package, and since then I've built three more games on it: Blowhard, Ends in Tiers and Spoof. The screens are the same screens, and the game's own components file is less than half the size it was.
+          So the day after the port, I moved the same code into a monorepo, so that I could build many more games on the same framework without starting from scratch each time. The rebuilt components stopped being one game's private problem and became a shared package, and since then I've built three more games on it: Blowhard, Ends in Tiers, and Spoof. The screens are the same screens, and the game's own components file is less than half the size it was.
       - type: "image"
         width: "content"
         frame: "none"
@@ -135,7 +135,7 @@ blocks:
         markdown: |-
           ### Each phone sees only its own game
 
-          The best thing about the new version is the change the old one needed most: each player is now sent only their own view of the game. In 2020 the API broadcast the whole game to every player and the client hid the imposter's word. Now that word is never in the imposter's payload at all, and a test asserts that every player's view is identical apart from their own role, word, clue and accusation. Hiding something in the browser is not hiding it; sending it only to the person who should see it is.
+          The best thing about the new version is the change the old one needed most: each player is now sent only their own view of the game. In 2020 the API broadcast the whole game to every player and the client hid the word from the imposter. Now that word is never in the imposter's payload at all, and a test asserts that every player's view is identical apart from their own role, word, clue and accusation. Hiding something in the browser is not hiding it; sending it only to the person who should see it is.
 
           The same is true of the smaller leaks. Somebody who joins as a spectator mid-round gets no word. Nobody is sent anyone else's accusation until everyone has made one, and the wagers stay off the wire until the round is finished.
 
