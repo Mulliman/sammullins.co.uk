@@ -112,8 +112,8 @@ blocks:
         frame: "none"
         image:
           src: "../../assets/media/curing-the-imposter-syndrome/first-port.avif"
-          alt: "Two phones from the October port, mid-round. On the left, a four-by-four grid of colour words with the secret word, Orange, highlighted. On the right, three players' clues, citrus, sunset and pumpkin, with the fourth player still typing."
-        caption: "The option grid and clues coming in, in the October port."
+          alt: "Two phones from the October port, still in the old style, mid-round. On the left, the option grid of sixteen colours with the secret word, Pink, highlighted. On the right, the answers so far, flamingo, blush and paint, with Tom still to answer."
+        caption: "The October port before its redesign, still in the old style: the option grid, and the answers coming in."
   - type: "section"
     surface: "default"
     blocks:
