@@ -40,7 +40,7 @@ Shared fields come from one base schema. Each collection adds its own.
 |---|---|---|---|---|
 | `title` | string, min 1 char | yes | none | Page title, used in `<title>` and headings |
 | `description` | string, 1 to 200 chars | yes | none | SEO description and card text |
-| `date` | date | articles: yes. Others: optional | none | Publication date. Write as `"2021-04-07"` (quoted) |
+| `date` | date | articles: yes. Others: optional | none | Publication date. Write as `"2021-04-07"` (quoted). On articles and albums, a future date holds the entry out of production builds until that day (midnight UTC); previews still show it |
 | `updated` | date | no | none | Last substantive update, shown in the colophon |
 | `tags` | string list | no | `[]` | Used by `cards` and `listing` queries (`tags`) |
 | `cover` | image reference (see below) | no | none | Social and card image |

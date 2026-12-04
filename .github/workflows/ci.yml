@@ -74,8 +74,12 @@ jobs:
       - name: Skills catalogue and .claude mirror are up to date
         if: steps.changes.outputs.code == 'true'
         run: node scripts/skills/block-catalogue.mjs --check && node scripts/skills/sync.mjs --check
+      # Build scheduled (future-dated) posts too, so they are checked before they merge. Production
+      # builds leave them out until their date (src/lib/scheduled.ts).
       - if: steps.changes.outputs.code == 'true'
         run: pnpm build
+        env:
+          SHOW_FUTURE_POSTS: 'true'
       - if: steps.changes.outputs.code == 'true'
         run: pnpm test
       - name: Dependency audit (high and critical)
