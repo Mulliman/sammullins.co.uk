@@ -1,0 +1,56 @@
+<style>
+  .cover { position: relative; width: var(--cover-w); height: var(--cover-h); overflow: hidden;
+    background: radial-gradient(ellipse at 50% 45%, #08c27e 0%, #04a66a 55%, #027a4d 100%);
+    font-family: 'Figtree', sans-serif; color: #fff; }
+  .pattern { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stack { position: absolute; left: var(--safe-x); width: var(--safe-w); top: var(--safe-y); height: var(--safe-h);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .kicker { font-size: 40px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #d9fff0; margin-bottom: 6px; }
+  .word { font-size: 150px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; text-shadow: 0 6px 0 rgba(0,60,35,.35); }
+  .logo { position: relative; width: 1180px; height: 393px; margin: 18px 0 22px; }
+  .logo img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 10px 0 rgba(0,60,35,.3)); }
+  .logo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+</style>
+<div class="cover">
+  <!-- Faint medical crosses, mostly in the outer bands, which the square crop may lose. -->
+  <svg class="pattern" viewBox="0 0 2400 1350" aria-hidden="true">
+    <g fill="#ffffff" opacity=".09">
+      <g transform="translate(180 220) rotate(-12)"><rect x="-22" y="-70" width="44" height="140" rx="10"/><rect x="-70" y="-22" width="140" height="44" rx="10"/></g>
+      <g transform="translate(330 1080) rotate(10)"><rect x="-16" y="-50" width="32" height="100" rx="8"/><rect x="-50" y="-16" width="100" height="32" rx="8"/></g>
+      <g transform="translate(2200 260) rotate(14)"><rect x="-16" y="-50" width="32" height="100" rx="8"/><rect x="-50" y="-16" width="100" height="32" rx="8"/></g>
+      <g transform="translate(2080 1050) rotate(-8)"><rect x="-22" y="-70" width="44" height="140" rx="10"/><rect x="-70" y="-22" width="140" height="44" rx="10"/></g>
+      <g transform="translate(120 660)"><rect x="-12" y="-38" width="24" height="76" rx="6"/><rect x="-38" y="-12" width="76" height="24" rx="6"/></g>
+      <g transform="translate(2290 700)"><rect x="-12" y="-38" width="24" height="76" rx="6"/><rect x="-38" y="-12" width="76" height="24" rx="6"/></g>
+    </g>
+  </svg>
+
+  <div class="stack">
+    <div class="kicker">AIdvent 2026 · Day 5</div>
+    <div class="word">Curing</div>
+    <div class="logo" data-safe>
+      <img src="logo.png" alt="">
+      <!-- Drawn over the logo, in its own 1180 x 393 space. -->
+      <svg viewBox="0 0 1180 393" aria-hidden="true">
+        <defs>
+          <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9ef"/></linearGradient>
+        </defs>
+        <!-- Plasters: one low on the "i" (top left to bottom right), one on the top-right corner by the "r". -->
+        <symbol id="plaster" viewBox="-152 -40 304 80" overflow="visible">
+          <rect x="-150" y="-38" width="300" height="76" rx="38" fill="#f4c79a" stroke="#c98d5a" stroke-width="5"/>
+          <rect x="-46" y="-30" width="92" height="60" rx="10" fill="#e8ad78"/>
+          <g fill="#c98d5a"><circle cx="-100" cy="-12" r="4"/><circle cx="-100" cy="12" r="4"/><circle cx="-80" cy="0" r="4"/><circle cx="100" cy="-12" r="4"/><circle cx="100" cy="12" r="4"/><circle cx="80" cy="0" r="4"/></g>
+        </symbol>
+        <use href="#plaster" x="-152" y="-40" width="304" height="80" transform="translate(95 262) scale(.62) rotate(35)"/>
+        <use href="#plaster" x="-152" y="-40" width="304" height="80" transform="translate(1055 146) scale(.62) rotate(35)"/>
+        <!-- Thermometer: out of the moustache, angled down and to the right. -->
+        <g transform="translate(612 268) rotate(28)">
+          <rect x="0" y="-15" width="250" height="30" rx="15" fill="url(#glass)" stroke="#9aa9b2" stroke-width="5"/>
+          <circle cx="262" cy="0" r="26" fill="#e3203f" stroke="#9aa9b2" stroke-width="5"/>
+          <rect x="70" y="-6" width="190" height="12" rx="6" fill="#e3203f"/>
+          <g stroke="#9aa9b2" stroke-width="4"><line x1="90" y1="-15" x2="90" y2="-4"/><line x1="125" y1="-15" x2="125" y2="-4"/><line x1="160" y1="-15" x2="160" y2="-4"/><line x1="195" y1="-15" x2="195" y2="-4"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="word">Syndrome</div>
+  </div>
+</div>

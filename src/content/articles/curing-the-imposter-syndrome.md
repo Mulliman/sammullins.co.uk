@@ -2,6 +2,9 @@
 title: "Curing The Imposter syndrome"
 description: "How my 2020 party game The Imposter went from offline and stuck on upgrades to healthier than ever, by rebuilding it from scratch with AI."
 date: "2026-12-05"
+cover:
+  src: "../../assets/media/curing-the-imposter-syndrome/cover.avif"
+  alt: "Curing The Imposter Syndrome, AIdvent 2026 Day 5, with the game's logo wearing two plasters and a thermometer."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
