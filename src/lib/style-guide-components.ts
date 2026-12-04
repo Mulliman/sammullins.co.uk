@@ -68,7 +68,8 @@ export const BLOCK_GUIDE: Record<Block['type'], { title: string; summary: string
   },
   figures: {
     title: 'Figures',
-    summary: 'Oversized editorial metrics side by side, or a ladder with progressive weight and scale bars.',
+    summary:
+      'Oversized editorial metrics side by side, or a ladder with progressive weight and scale bars, stepping up or down.',
   },
   indexList: {
     title: 'Index list',
