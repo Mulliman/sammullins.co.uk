@@ -112,8 +112,8 @@ blocks:
         frame: "none"
         image:
           src: "../../assets/media/curing-the-imposter-syndrome/first-port.avif"
-          alt: "Two phones from the October port, still in the old style, mid-round. On the left, the option grid of sixteen colours with the secret word, Pink, highlighted. On the right, the answers so far, flamingo, blush and paint, with Tom still to answer."
-        caption: "The October port before its redesign, still in the old style: the option grid, and the answers coming in."
+          alt: "Four phones from the October port, still in the old style: the home screen with a white card and a Learn to play button; the lobby listing Sam as host with Priya, Tom and Jess; the option grid of sixteen colours with the secret word, Pink, highlighted; and the answers so far, flamingo, blush and paint, with Tom still to answer."
+        caption: "The October port before its redesign, still in the old style: home, lobby, the option grid, and the answers coming in."
   - type: "section"
     surface: "default"
     blocks:
@@ -129,8 +129,8 @@ blocks:
         frame: "none"
         image:
           src: "../../assets/media/curing-the-imposter-syndrome/now.avif"
-          alt: "Two phones from the game as it is now, in the same round. On the left, the option grid of sixteen colour buttons with the secret word, Pink, highlighted. On the right, the clues as bubbles, flamingo, blush and paint, with Tom still typing."
-        caption: "The game now, in the same round: the option grid, and the clues coming in."
+          alt: "Four phones from the game as it is now, in the same round: the home screen with Host a game and Join with a code; the lobby with the game code in tiles and the four players as avatars; the option grid of sixteen colour buttons with the secret word, Pink, highlighted; and the clues as bubbles, flamingo, blush and paint, with Tom still typing."
+        caption: "The game now, in the same round: home, lobby, the option grid, and the clues coming in."
       - type: "prose"
         markdown: |-
           ### Each phone sees only its own game
