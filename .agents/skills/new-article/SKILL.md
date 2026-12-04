@@ -49,7 +49,9 @@ Turns source material into one article file, on its own branch, with a PR for Sa
     - a checklist of the gates you ran and their result,
     - any open questions for Sam,
     - the footer line `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
-      Do not pass `--auto`, do not run `gh pr merge`.
+    - for an article that must go live on a set day, `Merge after: YYYY-MM-DD [HH:MM]` (Europe/London; date-only means 00:01). A future front matter `date:` holds it too.
+      Do not pass `--auto`, do not run `gh pr merge`, even when Sam has added `sam-approved` or the PR is scheduled: the hold only works if GitHub enforces `Merge policy` (`pnpm merge-gate`), and enabling auto-merge is Sam's call.
+    - If Sam has enabled auto-merge and you must push again (a cover, a fix), run `gh pr merge --disable-auto` first and tell him: a push after auto-merge is on can miss the merge, as #119's cover did.
 12. **Stop.** Report the PR URL. Sam reviews and merges.
 
 ## Outputs

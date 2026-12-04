@@ -11,7 +11,8 @@ import {
   evaluateSchedule,
   isDatedContentFile,
 } from '../scripts/merge-policy.mjs';
-import { selectFailedPolicyRun } from '../scripts/merge-schedule-sweep.mjs';
+import { selectFailedPolicyRun, policyNeverStarted } from '../scripts/merge-schedule-sweep.mjs';
+import { requiredChecks, policyRunHealth, evaluateGate } from '../scripts/merge-gate-health.mjs';
 
 const tier = (files, extra = {}) => classify({ files, ...extra }).tier;
 
@@ -54,6 +55,7 @@ test('content, URLs, hosting, CI, dependencies and agent rules are tier 2', () =
     '.claude/settings.json',
     'scripts/merge-policy.mjs',
     'scripts/merge-schedule-sweep.mjs',
+    'scripts/merge-gate-health.mjs',
     'tests/merge-policy.test.mjs',
     'tests/hygiene.test.mjs',
     'tests/hygiene-rules.mjs',
@@ -256,4 +258,74 @@ test('selectFailedPolicyRun: selects only a completed failed latest run', () => 
     ]),
     { id: 3, status: 'completed', conclusion: 'failure' },
   );
+});
+
+test('policyNeverStarted: flags a latest run GitHub refused to start', () => {
+  assert.equal(policyNeverStarted([]), false);
+  assert.equal(policyNeverStarted([{ status: 'completed', conclusion: 'failure' }]), false);
+  assert.equal(
+    policyNeverStarted([
+      { status: 'completed', conclusion: 'startup_failure' },
+      { status: 'completed', conclusion: 'success' },
+    ]),
+    true,
+  );
+});
+
+// The 4 Dec 2026 incident (PR #119 live a day early): the ruleset as it was, and runs that never started.
+const rulesWithout = [
+  { type: 'pull_request', parameters: {} },
+  {
+    type: 'required_status_checks',
+    parameters: {
+      required_status_checks: [
+        { context: 'Accessibility (axe, WCAG 2.2 AA)' },
+        { context: 'Check, test and build' },
+        { context: 'Internal links' },
+        { context: 'title' },
+        { context: 'Lighthouse budgets' },
+      ],
+    },
+  },
+];
+const rulesWith = [
+  ...rulesWithout,
+  { type: 'required_status_checks', parameters: { required_status_checks: [{ context: 'Merge policy' }] } },
+];
+const started = [{ id: 3, status: 'completed', conclusion: 'failure' }];
+const refused = [
+  { id: 5, status: 'in_progress', conclusion: null },
+  { id: 4, status: 'completed', conclusion: 'startup_failure' },
+  { id: 3, status: 'completed', conclusion: 'startup_failure' },
+  { id: 2, status: 'completed', conclusion: 'success' },
+];
+
+test('merge gate health: required checks are merged across rulesets', () => {
+  assert.ok(!requiredChecks(rulesWithout).includes('Merge policy'));
+  assert.ok(requiredChecks(rulesWith).includes('Merge policy'));
+  assert.deepEqual(requiredChecks([]), []);
+});
+
+test('merge gate health: counts the startup_failure streak', () => {
+  assert.deepEqual(
+    { ok: policyRunHealth(refused).ok, streak: policyRunHealth(refused).streak },
+    { ok: false, streak: 2 },
+  );
+  assert.equal(policyRunHealth(started).ok, true);
+  assert.equal(policyRunHealth([]).ok, true);
+});
+
+test('merge gate health: the 4 Dec incident fails on both causes and names the auto-merge PR', () => {
+  const pulls = [
+    { number: 119, title: 'content: AIdvent Day 5', auto_merge: { merge_method: 'squash' } },
+    { number: 120, title: 'fix: gap', auto_merge: null },
+  ];
+  const r = evaluateGate({ rules: rulesWithout, runs: refused, pulls });
+  assert.equal(r.ok, false);
+  assert.equal(r.problems.length, 2);
+  assert.deepEqual(r.atRisk, ['PR #119 (content: AIdvent Day 5) has auto-merge enabled']);
+  assert.equal(evaluateGate({ rules: rulesWith, runs: refused }).ok, false);
+  assert.equal(evaluateGate({ rules: rulesWithout, runs: started }).ok, false);
+  const healthy = evaluateGate({ rules: rulesWith, runs: started, pulls });
+  assert.deepEqual(healthy, { ok: true, problems: [], atRisk: [] });
 });

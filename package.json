@@ -31,6 +31,7 @@
     "brand:kit": "node scripts/brand/kit.mjs",
     "changelog": "node scripts/changelog.mjs",
     "merge-policy": "node scripts/merge-policy.mjs",
+    "merge-gate": "node scripts/merge-gate-health.mjs",
     "thumbnail:social": "node scripts/thumbnail/social-frame.mjs"
   },
   "dependencies": {

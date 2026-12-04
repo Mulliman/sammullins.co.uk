@@ -41,7 +41,7 @@ export const SAM_PATHS = [
   [/^\.claude\/settings(\.local)?\.json$/, 'agent permissions'],
   [/^_docs\/(decisions|voice)\.md$/, 'the decisions record or voice guide'],
   [
-    /^(scripts\/merge-policy\.mjs|scripts\/merge-schedule-sweep\.mjs|tests\/merge-policy\.test\.mjs)$/,
+    /^(scripts\/merge-policy\.mjs|scripts\/merge-schedule-sweep\.mjs|scripts\/merge-gate-health\.mjs|tests\/merge-policy\.test\.mjs)$/,
     'the merge policy itself',
   ],
   [/^tests\/hygiene(-rules)?(\.test)?\.mjs$/, 'security and hygiene regression guards'],
@@ -440,7 +440,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     ? `Waiting for Sam: he adds the \`${APPROVAL_LABEL}\` label (after the latest push) and merges.`
     : schedule.held
       ? schedule.releaseAt
-        ? `Held until **${formatLondonTime(schedule.releaseAt)}** (swept each morning at 07:00 ${SCHEDULE_TIMEZONE}).`
+        ? `Held until **${formatLondonTime(schedule.releaseAt)}** (re-checked just after midnight and at about 07:07 ${SCHEDULE_TIMEZONE}).`
         : 'Held: fix the invalid schedule date above.'
       : tier < 2
         ? 'Passes. Merge with `gh pr merge --auto --squash` once the required checks are green.'

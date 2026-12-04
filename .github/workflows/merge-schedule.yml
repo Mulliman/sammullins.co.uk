@@ -1,11 +1,15 @@
-# Morning sweep for scheduled PRs: re-runs failed `Merge policy` checks once a PR's
+# Sweep for scheduled PRs: re-runs failed `Merge policy` checks once a PR's
 # `Merge after:` timestamp (or future content front matter `date:`) has passed.
 # Never merges PRs itself: GitHub's native auto-merge (when enabled by Sam) merges on green.
+# The health job fails (and GitHub emails Sam) if the gate isn't enforced: see scripts/merge-gate-health.mjs.
 name: Merge schedule sweep
 
 on:
   schedule:
-    # ~07:07 Europe/London year-round: 06:07 UTC in BST, 07:07 UTC in GMT (idempotent).
+    # Just after midnight Europe/London, the default `Merge after:` time (00:01):
+    # 23:05 UTC is 00:05 in BST; 00:05 UTC is 00:05 in GMT. The other run in each pair is a no-op.
+    - cron: '5 23,0 * * *'
+    # ~07:07 Europe/London year-round, a backstop for a late or missed midnight run.
     - cron: '7 6,7 * * *'
   workflow_dispatch:
 
@@ -31,3 +35,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/merge-schedule-sweep.mjs
+
+  health:
+    name: Merge gate health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Merge policy is required and starting
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/merge-gate-health.mjs
