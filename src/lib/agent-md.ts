@@ -101,6 +101,14 @@ async function blockToMd(b: Block, entry: AnyEntry): Promise<string> {
         .join('\n');
     case 'embed':
       return `[Video: ${b.title}](https://www.youtube.com/watch?v=${b.id})`;
+    case 'liveCompare':
+      return [
+        img(b.image),
+        b.caption && `_${b.caption}_`,
+        b.items.map((i) => `- [${i.label}](${abs(i.src)})`).join('\n'),
+      ]
+        .filter(Boolean)
+        .join('\n\n');
     case 'split': {
       const cols = await Promise.all(
         b.columns.map(async (col) => (await Promise.all(col.map((x) => blockToMd(x, entry)))).join('\n\n')),

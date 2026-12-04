@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Desk – 3 December</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f5f7fb; color: #1f2937; margin: 0; line-height: 1.6; }
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: #fff; border-radius: 16px; padding: 32px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(79,70,229,.25); }
+  header h1 { margin: 0 0 8px; font-size: 30px; }
+  header p { margin: 0; opacity: .9; font-size: 17px; }
+  .card { background: #fff; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .alert { border-left: 4px solid #f59e0b; background: #fffbeb; border-radius: 8px; padding: 14px 18px; margin-bottom: 12px; }
+  .alert strong { color: #92400e; }
+  h2 { font-size: 22px; margin: 36px 0 6px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { background: #4f46e5; color: #fff; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+  .phase-lead { color: #6b7280; margin: 0 0 16px; }
+  details { background: #fff; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border: 1px solid #e5e7eb; }
+  details[open] { box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+  summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 16px; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▶"; font-size: 11px; color: #9ca3af; transition: transform .2s; }
+  details[open] summary::before { transform: rotate(90deg); }
+  .title { flex: 1 1 260px; }
+  .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .blue { background: #dbeafe; color: #1e40af; } .amber { background: #fef3c7; color: #92400e; }
+  .purple { background: #ede9fe; color: #5b21b6; } .grey { background: #f3f4f6; color: #374151; } .green { background: #d1fae5; color: #065f46; }
+  .body { padding: 0 20px 20px; }
+  .rec { background: #ecfdf5; border-left: 4px solid #10b981; border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+  .rec strong { color: #065f46; }
+  ol.steps li { margin-bottom: 10px; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .9em; }
+  :not(pre) > code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; }
+  footer { background: #111827; color: #d1d5db; border-radius: 12px; padding: 20px 24px; margin-top: 32px; }
+  footer h2 { color: #fff; margin-top: 0; }
+  footer code { background: #374151 !important; color: #f9fafb; }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>📋 Desk: Thursday 3 December</h1>
+  <p>The site is live. Today: ship tomorrow&#x27;s article, then tidy up after the launch.</p>
+</header>
+<div class="card"><p>Seven items, in four phases. Phase one is the only one with a deadline: tomorrow's article goes out in the morning. If the day goes sideways, stop after phase one and nothing breaks.</p>
+<p>What the pass found, from the ticket status script and then checked by hand: most tickets are done, about a dozen are in progress, and two were still marked <code>review</code> long after their work merged (now closed). A few branches and one dependency-update PR are leftovers, and the local <code>main</code> is a few dozen commits behind <code>origin/main</code>.</p>
+<p>What the script can't see: uncommitted files (tomorrow's draft is one), agent worktrees, and acceptance criteria that need a person.</p></div>
+<div class="alert"><strong>⚠️ Correction: the launch overtook the tickets</strong><p>The last backlog entry still listed the pre-launch path: copy, CV, the content gate and the pre-launch review, then cutover. The site launched with those four tickets still open. The launch itself was fine (the checks are in the launch notes); the tickets just never caught up, so the backlog described a plan that had already happened. Item 4 closes them.</p></div>
+<div class="alert"><strong>⚠️ Correction: the skill names an old checkout path</strong><p>The pm-pass skill points at a checkout folder from an older machine. Every command below uses the current one. Worth a one-line fix to the skill (agent work).</p></div>
+<h2><span class="num">1</span>Ship tomorrow&#x27;s article</h2>
+<p class="phase-lead">The only item with a deadline. Approve it today and it publishes itself tomorrow.</p>
+<details>
+  <summary><span class="title">1. Finish and open the PR for tomorrow&#x27;s article</span>
+    <span class="pill blue">Content</span>
+    <span class="pill grey">Advent series</span>
+    <span class="pill grey">💻 PC</span>
+  </summary>
+  <div class="body">
+    <p>Tomorrow's article in the advent series, about rendering agent reports with the site's own components. It is drafted, marked <code>sam-ai</code>, and exists only as an <strong>uncommitted file</strong> on its branch: no commit, no push, no PR. If this machine died tonight, so would the article.</p>
+    <div class="rec"><strong>💡 Recommendation:</strong> Read it through once on the dev server, then commit and push before anything else today. Use a screenshot of this desk page as the main image: it shows the idea better than a paragraph can. Content waits for my approval label, then auto-merge publishes it on the day.</div>
+    <ol class="steps"><li>Start the dev server and read the article.<pre><code>pnpm -C ~/code/my-site dev</code></pre></li><li>Commit the draft as it stands, so it exists somewhere other than this disk.<pre><code>git -C ~/code/my-site add src/content/articles/
+git -C ~/code/my-site commit -m &quot;content: add tomorrow&#x27;s advent article&quot;</code></pre></li><li>Run every local gate.<pre><code>pnpm -C ~/code/my-site verify</code></pre></li><li>Push and open the PR.<pre><code>git -C ~/code/my-site push -u origin HEAD
+gh pr create --base main --fill</code></pre></li><li>Turn on auto-merge. The merge policy check stays red until tomorrow because of the future <code>date:</code>.<pre><code>gh pr merge --auto --squash</code></pre></li><li>When the words are right, add the approval label on GitHub after the last push. Only I can do this.</li></ol>
+  </div>
+</details>
+<h2><span class="num">2</span>Watch the launch</h2>
+<p class="phase-lead">Two clean weeks with no unexplained 404s close the launch.</p>
+<details>
+  <summary><span class="title">2. Set up Google Search Console and submit the sitemap</span>
+    <span class="pill amber">Account</span>
+    <span class="pill grey">Tickets 704, 1204</span>
+    <span class="pill grey">📱💻 Phone or PC</span>
+  </summary>
+  <div class="body">
+    <p>Search Console is Google's report of what it crawls and what fails, with nothing added to the page. One ticket asks for a Domain property verified by a DNS TXT record; the cutover ticket asks for the sitemap to be submitted. Neither is done, so the post-launch 404 watch only has analytics.</p>
+    <div class="rec"><strong>💡 Recommendation:</strong> Do it today: the coverage report takes a few days to fill, and the watch window is only two weeks. Drop the ticket's "baseline of the old site" criterion: the old site is gone, so there is no baseline to take.</div>
+    <ol class="steps"><li>Open Search Console, add a <strong>Domain</strong> property for the site and copy the TXT record it gives you.<pre><code>https://search.google.com/search-console</code></pre></li><li>Add that TXT record on the apex domain in the DNS provider.</li><li>Back in Search Console, press Verify. DNS can take a few minutes.</li><li>Under Sitemaps, submit the sitemap index.<pre><code>https://www.example.co.uk/sitemap-index.xml</code></pre></li><li>Tell an agent "704 verified, drop the baseline"; it ticks both tickets.</li></ol>
+  </div>
+</details>
+<details>
+  <summary><span class="title">3. Tick the last two hosting settings checks</span>
+    <span class="pill amber">Account</span>
+    <span class="pill grey">Ticket 701</span>
+    <span class="pill grey">📱💻 Phone or PC</span>
+  </summary>
+  <div class="body">
+    <p>Ticket 701 is the hosting configuration. Everything an agent can see is done. Two criteria need my login: the dashboard shows no functions, forms or identity, and the build settings are empty, so <code>netlify.toml</code> is the only build config.</p>
+    <div class="rec"><strong>💡 Recommendation:</strong> Five minutes in the hosting dashboard, then 701 closes. It has stayed open for weeks only because nobody else can look.</div>
+    <ol class="steps"><li>Open the site's configuration in the hosting dashboard.</li><li>Under Build &amp; deploy, check the build command and publish directory are empty or come from <code>netlify.toml</code>.</li><li>Check Functions, Forms and Identity each show nothing in use.</li><li>Tell an agent what I saw; it ticks 701 in a tickets-only PR.</li></ol>
+  </div>
+</details>
+<h2><span class="num">3</span>Decisions only I can make</h2>
+<p class="phase-lead">Each is a one-line reply, and each one makes the ticket list true again.</p>
+<details>
+  <summary><span class="title">4. Close the pre-launch tickets the launch overtook</span>
+    <span class="pill purple">Decision</span>
+    <span class="pill grey">Tickets 1201, 1203, 508</span>
+    <span class="pill grey">📱 Phone</span>
+  </summary>
+  <div class="body">
+    <p>Three tickets describe gates before a launch that has already happened:</p>
+<table>
+<thead>
+<tr>
+<th>Ticket</th>
+<th>What it was</th>
+<th>State now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1201</td>
+<td>Content gate: new home copy, CV, a current build, a few new articles</td>
+<td>Home copy redone, several new articles live</td>
+</tr>
+<tr>
+<td>1203</td>
+<td>Pre-launch review on the preview site</td>
+<td>Domain, TLS, legacy URL and indexing checks done on production</td>
+</tr>
+<tr>
+<td>508</td>
+<td>Copy refresh, waiting on my approval</td>
+<td>Shipped through a later copy PR that I approved</td>
+</tr>
+</tbody>
+</table>
+<p>Not done from 1203: a screen-reader spot check, a phone click-through and an Open Graph validator run.</p>
+    <div class="rec"><strong>💡 Recommendation:</strong> Close all three, each with a note pointing at the evidence. Move the three unrun checks into one small post-launch ticket rather than keep a pre-launch ticket open after launch. That is the PM's judgement call; strike it if I'd rather run them first.</div>
+    <ol class="steps"><li>Reply "close 1201, 1203 and 508, new ticket for the leftover checks", or say which to keep open.</li><li>An agent writes the notes and the new ticket in one tickets-only PR, which merges itself.</li></ol>
+  </div>
+</details>
+<details>
+  <summary><span class="title">5. Drop the video hero to unblock the home and CV tickets</span>
+    <span class="pill purple">Decision</span>
+    <span class="pill grey">Tickets 310, 312, 314, 1307</span>
+    <span class="pill grey">📱 Phone</span>
+  </summary>
+  <div class="body">
+    <p>310 is a home hero with a short looping video of me. Last week I chose the current home page as the base and closed the related PR. 310 is still <code>ready</code> at top priority, and three other tickets list it as a dependency, so they can never become ready.</p>
+    <div class="rec"><strong>💡 Recommendation:</strong> Drop 310: move it to low priority as a someday idea and take it out of the other tickets' dependencies. Then check whether the home builds grid (312) is still wanted, since the redesign already rebuilt the home page.</div>
+    <ol class="steps"><li>Reply "drop 310" (or "keep 310" and say when I might film the clip).</li><li>An agent updates the four tickets in a tickets-only PR and reports whether 312 is already covered.</li></ol>
+  </div>
+</details>
+<details>
+  <summary><span class="title">6. Confirm this page format works</span>
+    <span class="pill purple">Decision</span>
+    <span class="pill grey">Ticket 1004</span>
+    <span class="pill grey">📱 Phone</span>
+  </summary>
+  <div class="body">
+    <p>1004 is the pm-pass skill and this desk page. Every criterion is ticked except the last: I run a pass and confirm the format works, or say what to change. This is that pass.</p>
+    <div class="rec"><strong>💡 Recommendation:</strong> If phase one got done from this page without a question, confirm it and 1004 closes.</div>
+    <ol class="steps"><li>Reply "1004 confirmed", or list what to change.</li></ol>
+  </div>
+</details>
+<h2><span class="num">4</span>Housekeeping</h2>
+<p class="phase-lead">One proposal to approve as a batch. Nothing here matters to readers.</p>
+<details>
+  <summary><span class="title">7. Approve a tidy-up of three branches and one stale PR</span>
+    <span class="pill grey">Housekeeping</span>
+    <span class="pill grey">Branches and PRs</span>
+    <span class="pill grey">💻 PC</span>
+  </summary>
+  <div class="body">
+    <table>
+<thead>
+<tr>
+<th>What</th>
+<th>Why it can go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A local branch for an article that has already merged</td>
+<td>Its remote branch is already deleted</td>
+</tr>
+<tr>
+<td>A remote branch for a copy draft</td>
+<td>Its PR was closed in favour of a later one</td>
+</tr>
+<tr>
+<td>A remote branch for the portrait hero experiment</td>
+<td>Its PR was closed; the idea was not taken forward</td>
+</tr>
+<tr>
+<td>A lock file maintenance PR from the dependency bot</td>
+<td>Its build has failed for weeks; the bot opens a fresh one on schedule</td>
+</tr>
+<tr>
+<td>Local <code>main</code></td>
+<td>A few dozen commits behind <code>origin/main</code>, nothing of its own</td>
+</tr>
+</tbody>
+</table>
+    <div class="rec"><strong>💡 Recommendation:</strong> Approve the whole batch. Nothing in it holds work that isn't already on <code>main</code> or deliberately dropped, and the tip of every branch is recorded so it can be undone.</div>
+    <ol class="steps"><li>Fast-forward local <code>main</code> without checking it out.<pre><code>git -C ~/code/my-site fetch origin main:main</code></pre></li><li>Delete the merged local branch.<pre><code>git -C ~/code/my-site branch -D content/merged-article</code></pre></li><li>Delete the two remote branches from closed PRs.<pre><code>git -C ~/code/my-site push origin --delete content/old-copy-draft hero-portrait-experiment</code></pre></li><li>Close the stale dependency PR.<pre><code>gh pr close &lt;number&gt; -c &quot;Stale; the bot will open a fresh one.&quot;</code></pre></li></ol>
+  </div>
+</details>
+<h2>🧩 Gaps this page ran into</h2><div class="card"><p>Comparing this page with a generic agent page found five, and each was fixed in the components, not here: badges sit beside the title on wide screens, each kind has its own tint, a titled callout drops its "Tip:" prefix, one-line commands lose their header bar, and a left-aligned heading stays on the same edge as the column it heads. A second review found the rows too narrow for a title and three badges, so a disclosure can now be wide (960px). Working pages also get no site footer, a header that scrolls away and a spacing toggle beside the theme toggle.</p></div>
+<footer><h2>🗂️ What changed on disk</h2><ul>
+<li><strong>A tickets-only branch and PR</strong>: two tickets closed with verification notes, and a dated entry in the backlog. Merged itself once checks passed.</li>
+<li><strong>This page</strong>: built from a git-ignored JSON file, never committed.</li>
+<li><strong>Not touched</strong>: the working checkout and its uncommitted draft, every other branch and PR.</li>
+<li><strong>Left for me</strong>: items 1 to 7. Nothing was deleted or closed.</li>
+</ul></footer>
+</div>
+</body>
+</html>

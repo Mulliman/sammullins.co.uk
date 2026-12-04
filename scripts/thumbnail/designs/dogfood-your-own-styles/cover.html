@@ -1,0 +1,38 @@
+<style>
+  .cover { position: relative; width: var(--cover-w); height: var(--cover-h); overflow: hidden;
+    background: radial-gradient(ellipse at 50% 70%, #3a2a1f 0%, #221811 55%, #120c08 100%);
+    font-family: 'Figtree', sans-serif; color: #fff; }
+  .art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .words { position: absolute; left: var(--safe-x); width: var(--safe-w); top: calc(var(--safe-y) + 10px); text-align: center; }
+  .kicker { font-size: 46px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #f0c9a0; margin-bottom: 18px; }
+  .title { font-size: 118px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
+</style>
+<div class="cover">
+  <svg class="art" viewBox="0 0 2400 1350" aria-hidden="true"><g transform="translate(0 -150)">
+    <defs>
+      <linearGradient id="bowl" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#e2552f"/><stop offset=".6" stop-color="#b8361a"/><stop offset="1" stop-color="#7f230f"/>
+      </linearGradient>
+      <linearGradient id="rim" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#f27a52"/><stop offset="1" stop-color="#c9441f"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="1200" cy="1235" rx="520" ry="46" fill="#000" opacity=".45"/>
+    <!-- bowl body -->
+    <path d="M700 930 L800 1210 Q1200 1260 1600 1210 L1700 930 Z" fill="url(#bowl)"/>
+    <!-- food -->
+    <ellipse cx="1200" cy="935" rx="470" ry="70" fill="#5b3a22"/>
+    <!-- rim -->
+    <ellipse cx="1200" cy="930" rx="505" ry="58" fill="none" stroke="url(#rim)" stroke-width="34"/>
+    <!-- bone motif on the bowl -->
+    <g fill="#f6e7d2" opacity=".9" transform="translate(1200 1100)">
+      <rect x="-90" y="-16" width="180" height="32" rx="16"/>
+      <circle cx="-92" cy="-20" r="24"/><circle cx="-92" cy="20" r="24"/>
+      <circle cx="92" cy="-20" r="24"/><circle cx="92" cy="20" r="24"/>
+    </g>
+  </g></svg>
+  <div class="words">
+    <div class="kicker">AIdvent 2026 · Day 4</div>
+    <div class="title">Day to day dogfooding<br>your design</div>
+  </div>
+</div>

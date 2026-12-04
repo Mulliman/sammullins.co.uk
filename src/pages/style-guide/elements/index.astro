@@ -80,6 +80,27 @@ const anchorSample = {
     </p>
   </div>
 
+  <h3>Button group</h3>
+  <p>
+    The <code>.button-group</code> class puts toggle buttons on one shared track, for switching between views of the
+    same thing. Mark the one that is on with <code>aria-selected</code> (tabs) or <code>aria-pressed</code> (toggles).
+    The buttons share the width equally and always fit the screen: on a phone a long label wraps to two lines.
+  </p>
+  <div class="button-group" role="group" aria-label="Example views">
+    <button type="button" aria-pressed="true">
+      Raw Markdown
+    </button>
+    <button type="button" aria-pressed="false">
+      Markdown preview
+    </button>
+    <button type="button" aria-pressed="false">
+      Plain HTML
+    </button>
+    <button type="button" aria-pressed="false">
+      Dogfooded
+    </button>
+  </div>
+
   <h3>Show focus</h3>
   <p>
     Tab through the four controls below. Each one should show the focus ring, offset from its edge so it stays clear of

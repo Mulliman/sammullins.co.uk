@@ -80,3 +80,10 @@ export function pageThemeNames() {
   const list = /pageThemes = \[([^\]]*)\]/.exec(src)?.[1] ?? '';
   return [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]);
 }
+
+/**
+ * Built site pages: every .html in dist except the demo pages under /demos/. Those are deliberately
+ * not site pages (an article's "before" files, shown in a gallery's viewer), so they carry no site
+ * CSP meta, analytics or twin; netlify.toml locks them down with its own header CSP instead.
+ */
+export const sitePages = () => walk(DIST, (p) => p.endsWith('.html') && !/^[\\/]demos[\\/]/.test(p.slice(DIST.length)));

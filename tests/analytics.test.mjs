@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, DIST, walk } from './helpers.mjs';
+import { ROOT, DIST, sitePages } from './helpers.mjs';
 
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8');
 
@@ -19,7 +19,7 @@ test('vendored count.js matches the checksum recorded in _docs/analytics.md', ()
 
 test('every page loads count.js (no_onload) then analytics.js, both same-origin', () => {
   const offenders = [];
-  for (const f of walk(DIST, (p) => p.endsWith('.html'))) {
+  for (const f of sitePages()) {
     const html = readFileSync(f, 'utf8');
     const count = html.indexOf('src="/js/count.js"');
     const start = html.indexOf('src="/js/analytics.js"');

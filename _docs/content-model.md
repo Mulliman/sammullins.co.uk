@@ -268,6 +268,30 @@ A grid of images that open in a dialog lightbox.
       alt: "The second photo"
 ```
 
+### `liveCompare`
+
+One picture of several versions of a page, and one button that opens the real files in a full-screen viewer with a tab per version. Each version shows in a same-site iframe the reader can scroll and click, with an "Open in a new tab" link. Without JS the button becomes plain links to the files.
+
+| Field | Type | Required | Default | Meaning |
+|---|---|---|---|---|
+| `image` | image reference | yes | none | The picture of all the versions together |
+| `caption` | string | no | none | Caption under the picture |
+| `button` | string | no | `Compare the real pages` | The button's label, and the viewer's name |
+| `items` | list, at least 2 | yes | none | Each has `label` (the tab) and `src`: a `.html` or `.txt` file under `/demos/`, kept in `public/demos/`. Only `/demos/*` may be framed (`netlify.toml`) |
+
+```yaml
+- type: liveCompare
+  image:
+    src: ../../assets/media/abc123/versions.avif
+    alt: "The same page in two styles, side by side"
+  button: "Compare the two pages"
+  items:
+    - label: "Before"
+      src: /demos/abc123/before.html
+    - label: "After"
+      src: /demos/abc123/after.html
+```
+
 ### `cards`
 
 Links to other pages or to external sites, from a manual list or a query.

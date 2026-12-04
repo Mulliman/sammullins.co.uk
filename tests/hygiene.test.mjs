@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, relative } from 'node:path';
 import sharp from 'sharp';
-import { ROOT, DIST, walk } from './helpers.mjs';
+import { ROOT, walk, sitePages } from './helpers.mjs';
 import {
   GMAIL,
   GOOGLE_TRACKING_OR_FONTS,
@@ -21,7 +21,7 @@ import {
   hasExif,
 } from './hygiene-rules.mjs';
 
-const html = () => walk(DIST, (p) => p.endsWith('.html'));
+const html = sitePages;
 const srcFiles = () => [
   ...walk(join(ROOT, 'src'), (p) => /\.(astro|ts|mjs|md|yaml|json|css)$/.test(p)),
   ...walk(join(ROOT, 'public'), (p) => /\.(txt|html|js|json)$/.test(p)),
