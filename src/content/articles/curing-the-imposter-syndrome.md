@@ -123,6 +123,16 @@ blocks:
         markdown: |-
           It is the best it has ever been: one Worker where there were five moving parts, and screens that nothing else has to duplicate. The old rules had a state that could never be reached, a finished round that vanished, and a host whose departure deleted the game for everyone. Those are all fixed now. The game code is five digits rather than five hex characters, which is a small change and a real one when you are reading it out across a room.
 
+          It looks better too. The port matched the old styles as closely as it could, and once it worked I challenged the agent to improve the whole UI, really just as an experiment. It worked very well. It kept the pink, mint and green and the cards on green, and changed nearly everything else: new fonts, player avatars, a secret card you hold to peek at, and clues that come in as bubbles. It also fixed the contrast of the white text on the green.
+      - type: "image"
+        width: "content"
+        frame: "none"
+        image:
+          src: "../../assets/media/curing-the-imposter-syndrome/now.avif"
+          alt: "Two phones from the game as it is now, in the same round. On the left, the option grid of sixteen colour buttons with the secret word, Pink, highlighted. On the right, the clues as bubbles, flamingo, blush and paint, with Tom still typing."
+        caption: "The game now, in the same round: the option grid, and the clues coming in."
+      - type: "prose"
+        markdown: |-
           ### Each phone sees only its own game
 
           The best thing about the new version is the change the old one needed most: each player is now sent only their own view of the game. In 2021 the API broadcast the whole game to every player and the client hid the imposter's word. Now that word is never in the imposter's payload at all, and a test asserts that every player's view is identical apart from their own role, word, clue and accusation. Hiding something in the browser is not hiding it; sending it only to the person who should see it is.
