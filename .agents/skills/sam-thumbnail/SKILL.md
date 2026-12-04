@@ -68,6 +68,7 @@ The outer bands (left and right of the square) are free for art that can be lost
 
 5. **Look, then iterate.** Open `guides.png` and the three crops. Check the JSON `text` list: it should hold every word on the cover and nothing else. Two or three passes are normal; show Sam the one you'd pick.
 6. **Keep the design.** Once Sam approves it, commit the fragment (and any local art or font) with the article's content PR at `scripts/thumbnail/designs/<slug>/cover.html`, so the cover can be re-rendered and the next agent can learn from it. Until then, keep it outside the repo or in `.thumbnails/`.
+   Before pushing the cover to an open content PR, check `gh pr view <n> --json autoMergeRequest,state`. If auto-merge is on, run `gh pr merge <n> --disable-auto` first and tell Sam; if the PR has merged, open a new PR. A push after auto-merge is on can miss the merge: #119's cover was left behind and went in #121.
 
 ## Procedure: a title card
 
