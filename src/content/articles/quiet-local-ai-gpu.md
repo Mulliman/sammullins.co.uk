@@ -1,10 +1,10 @@
 ---
-title: "Quiet local AI: a power limit, a clock lock and a new cooler"
-description: "My 16 GB graphics card sat unused because it was loud and crashed the PC. Two settings and a quieter CPU cooler made local AI usable at home."
+title: "There's no point buying silicon, if you can't stand the sound"
+description: "Back when I thought investing in at least some GPU capacity for running local inference was good value for money, I bought a shiny new GPU and then proceeded to avoid using it for months."
 date: "2026-12-06"
 cover:
   src: "../../assets/media/quiet-local-ai-gpu/cover.avif"
-  alt: "AIdvent 2026, Day 6. Quiet local AI. A power limit, a clock lock and a new cooler. A graphics card at night with both fans stopped, under a crescent moon."
+  alt: "AIdvent 2026, Day 6. There’s no point buying silicon, if you can’t stand the sound. A graphics card at night with both fans stopped, under a crescent moon."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
@@ -14,8 +14,8 @@ advent:
 blocks:
   - type: "hero"
     variant: "plain"
-    heading: "Quiet local AI: a power limit, a clock lock and a new cooler"
-    subheading: "My 16 GB graphics card sat unused because it was loud and crashed the PC. Two settings and a quieter CPU cooler made local AI usable at home."
+    heading: "There's no point buying silicon, if you can't stand the sound"
+    subheading: "Back when I thought investing in at least some GPU capacity for running local inference was good value for money, I bought a shiny new GPU and then proceeded to avoid using it for months. Here's how I fixed it."
   - type: "section"
     surface: "default"
     blocks:
@@ -32,7 +32,7 @@ blocks:
         heading: "The card that sat unused"
       - type: "prose"
         markdown: |-
-          My desktop has a 16 GB graphics card, an ASUS RTX 5060 Ti, which should have been the better machine for local models. In practice I barely used it. Under inference it was loud, and worse, it would take the whole PC down. I looked at a mini PC and an external GPU enclosure instead, and if they weren't so expensive I'd probably have bought them.
+          My desktop has a 16 GB graphics card, an ASUS RTX 5060 Ti, which should have been the better machine for local models. In practice I barely used it. Under inference it was loud, and worse, it would take the whole PC down. I looked at a mini PC and an external GPU enclosure instead, and if they weren't so expensive I'd probably have bought them and stuffed them somewhere else in the house, less conspicuous.
   - type: "section"
     surface: "default"
     blocks:
@@ -58,14 +58,17 @@ blocks:
 
           After both settings:
       - type: "figures"
+        width: "narrow"
         items:
           - title: "Under load"
-            value: "67 to 78"
-            suffix: " W"
+            value: "67 to 78 W"
+            text: "While a model is generating"
           - title: "Between prompts"
-            value: "8 to 16"
-            suffix: " W"
-            text: "At about 44 °C, with the fans stopped"
+            value: "8 to 16 W"
+            text: "Waiting for the next prompt"
+          - title: "Card temperature"
+            value: "44 °C"
+            text: "About that between prompts, with the fans stopped"
       - type: "prose"
         markdown: |-
           That's about half the 150 W limit. The firmware wouldn't let me set the power any lower, but capping the clock got there anyway, because the card draws far less at lower clocks.
@@ -78,7 +81,7 @@ blocks:
         heading: "Then a quieter CPU cooler"
       - type: "prose"
         markdown: |-
-          The second was replacing the CPU cooler with a [Thermalright Phantom Spirit 120 SE](https://www.thermalright.com/product/phantom-spirit-120-se/), the one with seven heat pipes. Strictly, it didn't fix anything. It's just much, much quieter, and that is what made me happy to leave a model running for hours.
+          The second was replacing the CPU cooler, which was just the stock one that came with the CPU, with a [Thermalright Phantom Spirit 120 SE](https://www.thermalright.com/product/phantom-spirit-120-se/), the one with seven heat pipes. Strictly, it didn't fix anything. It's just much, much quieter, and that is what made me happy to leave a model running for hours.
   - type: "section"
     surface: "default"
     blocks:
@@ -86,7 +89,7 @@ blocks:
         heading: "What it saved"
       - type: "prose"
         markdown: |-
-          Between them, the two changes made the PC I already had quiet and stable enough to run models without annoying my wife. The mini PC and the enclosure can wait until they're cheaper.
+          Between them, the two changes made the PC I already had quiet and stable enough to run models without annoying my wife. Running a model is now quieter than running `npm i`.
   - type: "section"
     surface: "muted"
     blocks:
@@ -99,14 +102,14 @@ blocks:
             code:
               lang: "text"
               code: "nvidia-smi -q -d POWER"
-          - text: "Set it with `nvidia-smi -pl`. Mine was 150."
+          - text: "Set it with `nvidia-smi -pl`, in watts. On my RTX 5060 Ti that was 150."
             code:
               lang: "text"
-              code: "nvidia-smi -pl 150"
-          - text: "Then cap the clocks with `-lgc` and see whether you notice any difference."
+              code: "nvidia-smi -pl <watts>"
+          - text: "Then cap the clocks with `-lgc`, as the lowest and highest clock in MHz, and see whether you notice any difference. I used 210 and 2,100."
             code:
               lang: "text"
-              code: "nvidia-smi -lgc 210,2100"
+              code: "nvidia-smi -lgc <min>,<max>"
           - text: "If you don't like the result, `nvidia-smi -rgc` or a reboot puts the clocks back."
             code:
               lang: "text"
@@ -114,7 +117,7 @@ blocks:
           - text: "Both settings reset on restart, so to keep them, put them in one start-up task running as SYSTEM, chained through `cmd /c`, because `nvidia-smi` takes one change per call."
             code:
               lang: "text"
-              code: 'cmd /c "nvidia-smi -pl 150 && nvidia-smi -lgc 210,2100"'
+              code: 'cmd /c "nvidia-smi -pl <watts> && nvidia-smi -lgc <min>,<max>"'
   - type: "intro"
     surface: "default"
     lead: "Every door so far, and the ones still to open."
