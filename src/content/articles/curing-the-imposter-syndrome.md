@@ -36,7 +36,7 @@ blocks:
 
           Each one earned its place at the time. The price was that five things have to stay in step, and one of them is a server I have to keep running.
       - type: "image"
-        width: "wide"
+        width: "content"
         frame: "none"
         image:
           src: "../../assets/media/curing-the-imposter-syndrome/stack-2021.avif"
@@ -91,7 +91,7 @@ blocks:
 
           The models are far better now, but the bigger change was the job I gave this one. It was writing a new game on a new stack, rather than dragging an old one through years of breaking changes. It was good at the parts I would have found tedious and easy to get wrong: the rules, the wire protocol and the tests around both.
       - type: "image"
-        width: "wide"
+        width: "content"
         frame: "none"
         image:
           src: "../../assets/media/curing-the-imposter-syndrome/stack-now.avif"
@@ -106,18 +106,14 @@ blocks:
         markdown: |-
           The rebuild slowed down at the screens, and it wasn't because the agent couldn't write the code. Ionic is a component library, and this game leans on its option grid and slides. A slide is a full-screen panel that holds one decision and moves you to the next, and most of the old game's screens were built from them. The new app was React and Tailwind with no Ionic in it, and slides had gone from Ionic itself by version 7, so each piece had to be rebuilt one at a time to look and behave like the old game. The option grid and the slides took the longest.
 
-          I still rate Ionic. That was rather the problem. An agent makes the writing faster; it does not know what a slide should do.
-
           So the day after the port, I moved the same code into one repository with my other games, so that I could build many more games on the same framework without starting from scratch each time. The rebuilt components stopped being one game's private problem and became a shared package, and since then I've built three more games on it: Blowhard, Ends in Tiers and Spoof. The screens are the same screens, and the game's own components file is less than half the size it was.
-      - type: "gallery"
-        columns: 2
-        images:
-          - src: "../../assets/media/curing-the-imposter-syndrome/first-port-grid.avif"
-            alt: "The first port on a phone, mid-round: a four-by-four grid of colour words with the secret word, Orange, highlighted."
-            caption: "The option grid, rebuilt in the October port."
-          - src: "../../assets/media/curing-the-imposter-syndrome/first-port-clues.avif"
-            alt: "The first port on a phone: three players' clues, citrus, sunset and pumpkin, with the fourth player still typing."
-            caption: "Clues coming in, in the October port."
+      - type: "image"
+        width: "content"
+        frame: "none"
+        image:
+          src: "../../assets/media/curing-the-imposter-syndrome/first-port.avif"
+          alt: "Two phones from the October port, mid-round. On the left, a four-by-four grid of colour words with the secret word, Orange, highlighted. On the right, three players' clues, citrus, sunset and pumpkin, with the fourth player still typing."
+        caption: "The option grid and clues coming in, in the October port."
   - type: "section"
     surface: "default"
     blocks:
@@ -132,23 +128,7 @@ blocks:
           The best thing about the new version is the change the old one needed most: each player is now sent only their own view of the game. In 2021 the API broadcast the whole game to every player and the client hid the imposter's word. Now that word is never in the imposter's payload at all, and a test asserts that every player's view is identical apart from their own role, word, clue and accusation. Hiding something in the browser is not hiding it; sending it only to the person who should see it is.
 
           The same is true of the smaller leaks. Somebody who joins as a spectator mid-round gets no word. Nobody is sent anyone else's accusation until everyone has made one, and the wagers stay off the wire until the round is finished.
-      - type: "code"
-        lang: "ts"
-        filename: "apps/imposter/test/view.test.ts"
-        excerpt: true
-        code: |-
-          expect(must(viewOf("cat").round).role).toBe("imposter");
-          expect(must(viewOf("cat").round).word).toBeNull();
 
-          // Apart from your own role/word/answer/accusation, every player sees exactly
-          // the same thing, so nothing else in a view can single out the imposter.
-          const reference = shared(viewOf("ann"));
-          for (const view of Object.values(views)) {
-            expect(shared(view)).toEqual(reference);
-            expect(JSON.stringify(view)).not.toMatch(/imposterId|isImposter/);
-          }
-      - type: "prose"
-        markdown: |-
           ### A deploy in the middle of a game
 
           A deploy restarts every Durable Object and drops every socket. The client reconnects with a token it keeps in the browser and rejoins as the same player, with the same role and score. Stored games are migrated when they load, so a game that was dealt under the old rules still opens under the new ones, and a tab left open from before a deploy reloads itself between rounds, or offers a reload button mid-round, rather than carrying on with the old app. That is the sort of work that is easy to claim and easy to get wrong, so it is checked by tests rather than by me saying so.
@@ -160,23 +140,8 @@ blocks:
       - type: "prose"
         markdown: |-
           If you have a project you gave up on because upgrading it was too painful, open it again. Start a new repo on a stack you would choose today, point an agent at the old one as the spec for the rules, and expect the screens to take the time. Keep the components somewhere the next project can use them. Bringing The Imposter back is what gave me the framework for three more games.
-  - type: "cards"
-    heading: "More on The Imposter"
-    variant: "text"
-    columns: 3
-    surface: "default"
-    items:
-      - title: "5 cool things I used to build The Imposter"
-        text: "The 2021 build in full: Ionic, Angular, ASP.NET Core, SignalR and Cosmos DB."
-        href: "/articles/5-cool-things-i-used-to-build-the-imposter/"
-      - title: "How to play The Imposter"
-        text: "The rules, and how a round runs, in a short video."
-        href: "/articles/how-to-play-the-imposter/"
-      - title: "The Imposter"
-        text: "The game's own page."
-        href: "/party-games/the-imposter/"
   - type: "intro"
-    surface: "muted"
+    surface: "default"
     lead: |-
       It runs at [imposter.sammullinsai.workers.dev](https://imposter.sammullinsai.workers.dev/), on a Workers address while I attach the domain I want it to live at. The old Firebase address now just says the game has moved, and points there.
     cta:
