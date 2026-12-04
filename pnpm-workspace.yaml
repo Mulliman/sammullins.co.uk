@@ -13,7 +13,7 @@ saveExact: true
 engineStrict: true
 # GHSA-g3hv-75wg-m249: ESLint pulls in minimatch 10.x (dev only). Remove once ESLint depends on >= 11.0.1.
 overrides:
-  'minimatch@>=7.0.0 <11.0.1': 11.0.9
+  'minimatch@>=7.0.0 <11.0.1': 11.0.10
   # GHSA-ghv9-86vm-4v8m: ESLint pulls in cross-spawn 7.0.6 (dev only). Remove once ESLint depends on >= 7.1.0.
   'cross-spawn@>=7.0.0 <7.1.0': 7.1.2
   # Lockfile maintenance resolved @emnapi/runtime 2.0.0-beta, which crashes @astrojs/ts-content-mapper
