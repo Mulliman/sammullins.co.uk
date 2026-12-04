@@ -63,17 +63,18 @@ blocks:
 
           I don't think all of those people were looking for my game. There is another imposter word game with much the same name, and I suspect a lot of the views come from people searching for that. Either way, it told me people still wanted to play something like it, and mine wasn't there.
       - type: "figures"
+        variant: "ladder"
         width: "narrow"
         items:
-          - title: "How to play The Imposter"
-            value: "18,000"
-            text: "YouTube views since December 2020, from YouTube Studio on 4 December 2026."
-          - title: "My next best video"
-            value: "1,000"
-            text: "YouTube views, roughly."
           - title: "People playing it"
             value: "0"
             text: "Offline the whole time the views climbed."
+          - title: "My next best video"
+            value: "1,000"
+            text: "YouTube views, roughly."
+          - title: "How to play The Imposter"
+            value: "18,000"
+            text: "YouTube views since December 2020, from YouTube Studio on 4 December 2026."
   - type: "section"
     surface: "default"
     blocks:
