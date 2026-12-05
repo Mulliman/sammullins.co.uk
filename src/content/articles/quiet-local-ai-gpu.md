@@ -101,22 +101,27 @@ blocks:
           - text: "From an Administrator prompt, `nvidia-smi -q -d POWER` shows the lowest limit your card accepts."
             code:
               lang: "text"
+              effect: "read-only"
               code: "nvidia-smi -q -d POWER"
           - text: "Set it with `nvidia-smi -pl`, in watts. On my RTX 5060 Ti that was 150."
             code:
               lang: "text"
+              effect: "changes"
               code: "nvidia-smi -pl <watts>"
           - text: "Then cap the clocks with `-lgc`, as the lowest and highest clock in MHz, and see whether you notice any difference. I used 210 and 2,100."
             code:
               lang: "text"
+              effect: "changes"
               code: "nvidia-smi -lgc <min>,<max>"
           - text: "If you don't like the result, `nvidia-smi -rgc` or a reboot puts the clocks back."
             code:
               lang: "text"
+              effect: "changes"
               code: "nvidia-smi -rgc"
           - text: "Both settings reset on restart, so to keep them, put them in one start-up task running as SYSTEM, chained through `cmd /c`, because `nvidia-smi` takes one change per call."
             code:
               lang: "text"
+              effect: "changes"
               code: 'cmd /c "nvidia-smi -pl <watts> && nvidia-smi -lgc <min>,<max>"'
   - type: "intro"
     surface: "default"
