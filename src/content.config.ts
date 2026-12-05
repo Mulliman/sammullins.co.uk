@@ -10,6 +10,7 @@ import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { pageThemes } from './styles/themes';
 import { iconNames } from './lib/icons';
+import { scheduled } from './lib/scheduled';
 
 type ImageFn = SchemaContext['image'];
 
@@ -516,7 +517,8 @@ const pages = defineCollection({
 });
 
 const articles = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  // Future-dated entries are left out of production builds (src/lib/scheduled.ts).
+  loader: scheduled(glob({ pattern: '**/*.md', base: './src/content/articles' })),
   schema: ({ image }) =>
     base(image).extend({
       date: z.coerce.date(),
@@ -541,7 +543,7 @@ const software = defineCollection({
 });
 
 const albums = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/albums' }),
+  loader: scheduled(glob({ pattern: '**/*.md', base: './src/content/albums' })),
   schema: ({ image }) => base(image).extend({ date: z.coerce.date().optional() }),
 });
 

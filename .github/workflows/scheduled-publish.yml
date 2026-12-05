@@ -1,0 +1,34 @@
+# Scheduled publish: production builds leave out content dated in the future (src/lib/scheduled.ts), so a
+# dated post goes live only when production is rebuilt on its date. Each night this rebuilds production
+# through a Netlify build hook if any article or album's `date:` arrived in the last day.
+#
+# Needs the repo secret NETLIFY_BUILD_HOOK (Netlify: Site configuration > Build & deploy > Build hooks,
+# branch `main`). Without it the run fails when something is due, so a missed publish is visible.
+name: Scheduled publish
+
+on:
+  schedule:
+    # Date-only `date:` values are midnight UTC; 00:10 UTC is 00:10 GMT or 01:10 BST.
+    - cron: '10 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Rebuild production if content is due
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Trigger the Netlify build hook
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: node scripts/scheduled-publish.mjs
