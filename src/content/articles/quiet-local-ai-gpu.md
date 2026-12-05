@@ -37,24 +37,13 @@ blocks:
     surface: "default"
     blocks:
       - type: "intro"
-        heading: "Fix one: limit the card"
+        number: 1
+        heading: "Limit the card"
       - type: "prose"
         markdown: |-
-          The first was capping the card's power with `nvidia-smi`, the command-line tool that comes with NVIDIA's driver. I asked for less than the card allows, and the error told me the lowest limit its firmware would accept, so I set that: `nvidia-smi -pl 150`, 150 watts.
-      - type: "code"
-        lang: "text"
-        filename: "nvidia-smi -q -d POWER"
-        excerpt: true
-        code: |-
-          GPU Ceiling Power Limit
-              Current Power Limit     : 150.00 W
-              Requested Power Limit   : 150.00 W
-              Default Power Limit     : 180.00 W
-          Min Power Limit             : 150.00 W
-          Max Power Limit             : 198.00 W
-      - type: "prose"
-        markdown: |-
-          That helped, but the step that mattered was capping the clock speed at 2,100 MHz: `nvidia-smi -lgc 210,2100`. The two numbers are the lowest and highest clock the card may run at, so it still drops right down between prompts. Both settings reset when the PC restarts, so they run from a task at start-up.
+          The first change was capping the card's power with `nvidia-smi`, the command-line tool that comes with NVIDIA's driver. I asked for less than the card allows, and the error told me the lowest limit its firmware would accept, so I set that: 150 watts.
+
+          That helped, but the step that mattered was capping the clock speed at 2,100 MHz. You give it the lowest and highest clock the card may run at, so it still drops right down between prompts.
 
           After both settings:
       - type: "figures"
@@ -74,68 +63,8 @@ blocks:
           That's about half the 150 W limit. The firmware wouldn't let me set the power any lower, but capping the clock got there anyway, because the card draws far less at lower clocks.
 
           I haven't noticed it being any slower. Generating each token is mostly reading the weights out of video memory, so memory bandwidth sets the pace more than the clock speed does. Reading a long prompt in is compute work, so that part should take a hit; I haven't timed it.
-  - type: "section"
-    surface: "muted"
-    blocks:
-      - type: "intro"
-        heading: "Then a quieter CPU cooler"
-      - type: "prose"
-        markdown: |-
-          The second was replacing the CPU cooler, which was just the stock one that came with the CPU, with a [Thermalright Phantom Spirit 120 SE](https://www.thermalright.com/product/phantom-spirit-120-se/), the one with seven heat pipes. Strictly, it didn't fix anything. It's just much, much quieter, and that is what made me happy to leave a model running for hours.
-  - type: "section"
-    surface: "default"
-    blocks:
-      - type: "intro"
-        heading: "Then tune the fans"
-      - type: "prose"
-        markdown: |-
-          The third was the case fans. Out of the box, a lot of motherboards ramp the fans straight off the CPU temperature with little smoothing, so every short jump makes them rev up and down, and that rise and fall is more noticeable than a steady hum. Don't judge noise by RPM, either. The fastest fan in my case is the little one on the chipset, but the bigger, slower fans were the ones I noticed.
 
-          There are two places to fix it: the fan settings in the BIOS (Q-Fan on my ASUS board), or an app in Windows.
-
-          | | BIOS fan curves | An app such as Fan Control |
-          | --- | --- | --- |
-          | Install | Nothing | A Windows app, with a driver to reach the hardware |
-          | Runs | From power-on, whatever Windows is doing | Only while the app is running; before that, or if it crashes, the BIOS curve takes over |
-          | Sensors | Usually the CPU or a motherboard sensor | Any sensor it can read, including the graphics card |
-          | Smoothing | Depends on the board; some have a step-up and step-down time, some nothing | Hysteresis and response time on every curve |
-          | Changes | Reboot into the BIOS, change it, reboot to try it | Live, and you hear the difference straight away |
-          | Agents | Describe the settings, then type its answer back in | The settings are one file it can read and rewrite |
-
-          If your board's BIOS has decent curves and smoothing, start there; nothing extra runs, and it can't stop working. I went for [Fan Control](https://getfancontrol.com/), a free Windows app by Rem0o, because its whole setup is a file I could hand to an agent. If you use an app, leave a sensible curve in the BIOS too, since that is what runs whenever the app isn't.
-
-          Either way, a good setup has each curve reading the right temperature (the CPU's for the CPU cooler), enough smoothing that short spikes are ignored, a minimum above each fan's stall point, every curve still reaching full speed well before the chip's limit, and the graphics card left on its own fan curve. A liquid cooler's pump, and any chipset or VRM fan, should never be allowed to stop.
-
-          With Fan Control, I got there in four steps.
-      - type: "indexList"
-        variant: "numbered"
-        width: "narrow"
-        items:
-          - title: "Calibrate every fan"
-            text: "Fan Control's auto-setup pairs each control with the fan it drives, and measures the speed where each one stalls and where it starts again. Calibrated doesn't mean controlled, though. Until you switch a fan's control on, the BIOS is still in charge."
-          - title: "Save the profile"
-            text: "The whole setup, calibration included, is one JSON file."
-          - title: "Give it to an agent"
-            text: "Any decent model will do. Tell it which physical fan is which and what you care about (quiet, in my case), and ask for a new file with the reason for every change. Check its answer against the list above."
-          - title: "Import it, then check it"
-            text: "Import it as a new configuration, so you can switch back to the old one, and set the app to start with Windows. Check each curve reads the temperature it should, because an agent can't see your sensor list. Then put the machine under load for 10 to 15 minutes and watch the CPU, graphics card and motherboard temperatures, and that the fans really do speed up, before you trust it."
-      - type: "prose"
-        markdown: |-
-          With the new profile, my CPU runs at about 70 °C under load.
-  - type: "section"
-    surface: "muted"
-    blocks:
-      - type: "intro"
-        heading: "What it saved"
-      - type: "prose"
-        markdown: |-
-          Between them, the changes made the PC I already had quiet and stable enough to run models without annoying my wife. Running a model is now quieter than running `npm i`.
-  - type: "section"
-    surface: "default"
-    blocks:
-      - type: "intro"
-        heading: "Give it a go"
-        lead: "If your card is loud under AI work, try a power limit before you buy anything."
+          If your card is loud under AI work, try this before you buy anything:
       - type: "steps"
         items:
           - text: "`nvidia-smi -q -d POWER` shows your card's default power limit and the lowest it accepts. Note both down. Most laptop graphics chips won't let you change the limit at all."
@@ -165,10 +94,53 @@ blocks:
               lang: "text"
               effect: "permanent"
               code: '/c "nvidia-smi -pl <watts> && nvidia-smi -lgc <min>,<max>"'
-  - type: "intro"
+  - type: "section"
     surface: "muted"
-    lead: "Every door so far, and the ones still to open."
-    cta:
-      label: "Open the AIdvent calendar"
-      href: "/aidvent/"
+    blocks:
+      - type: "intro"
+        number: 2
+        heading: "Swap the stock CPU cooler"
+      - type: "prose"
+        markdown: |-
+          The second was replacing the CPU cooler, which was just the stock one that came with the CPU, with a [Thermalright Phantom Spirit 120 SE](https://www.thermalright.com/product/phantom-spirit-120-se/), the one with seven heat pipes. Strictly, it didn't fix anything. It's just much, much quieter, and that is what made me happy to leave a model running for hours.
+  - type: "section"
+    surface: "default"
+    blocks:
+      - type: "intro"
+        number: 3
+        heading: "Tune the fans"
+      - type: "prose"
+        markdown: |-
+          The third was the case fans. Out of the box, a lot of motherboards ramp the fans straight off the CPU temperature with little smoothing, so every short jump makes them rev up and down, and that rise and fall is more noticeable than a steady hum. Don't judge noise by RPM, either. The fastest fan in my case is the little one on the chipset, but the bigger, slower fans were the ones I noticed.
+
+          You can tune them in the BIOS's fan settings (Q-Fan on my ASUS board), or with an app in Windows.
+      - type: "indexList"
+        variant: "ruled"
+        width: "narrow"
+        items:
+          - title: "BIOS fan curves"
+            text: "Nothing to install, and they work from power-on, whatever Windows is doing. Most boards only read the CPU or a motherboard temperature, smoothing depends on the board, and every change means a reboot. To use an agent, you describe the settings and type its answer back in."
+          - title: "An app, such as Fan Control"
+            text: "It can read any sensor, including the graphics card's, smooths every curve, and changes apply straight away. Its settings are one file an agent can read and rewrite. It only works while it's running, though, so the BIOS curve still applies before Windows starts or if the app crashes, and it installs a driver to reach the hardware."
+      - type: "prose"
+        markdown: |-
+          If your BIOS has decent curves and smoothing, start there; nothing extra runs, and it can't stop working. I went for [Fan Control](https://getfancontrol.com/), a free Windows app by Rem0o, because its whole setup is a file I could hand to an agent. If you use an app, leave a sensible curve in the BIOS too, since that is what runs whenever the app isn't.
+
+          Either way, a good setup has each curve reading the right temperature (the CPU's for the CPU cooler), enough smoothing that short spikes are ignored, a minimum above each fan's stall point, every curve still reaching full speed well before the chip's limit, and the graphics card left on its own fan curve. A liquid cooler's pump, and any chipset or VRM fan, should never be allowed to stop.
+
+          With Fan Control, I got there in four steps:
+      - type: "steps"
+        items:
+          - text: "**Calibrate every fan.** Fan Control's auto-setup pairs each control with the fan it drives, and measures the speed where each one stalls and where it starts again. Calibrated doesn't mean controlled, though. Until you switch a fan's control on, the BIOS is still in charge."
+          - text: "**Save the profile.** The whole setup, calibration included, is one JSON file."
+          - text: "**Give it to an agent.** Any decent model will do. Tell it which physical fan is which and what you care about (quiet, in my case), and ask for a new file with the reason for every change. Check its answer against the list above."
+          - text: "**Import it, then check it.** Import it as a new configuration, so you can switch back to the old one, and set the app to start with Windows. Check each curve reads the temperature it should, because an agent can't see your sensor list. Then put the machine under load for 10 to 15 minutes and watch the CPU, graphics card and motherboard temperatures, and that the fans really do speed up, before you trust it."
+  - type: "section"
+    surface: "muted"
+    blocks:
+      - type: "intro"
+        heading: "What it saved"
+      - type: "prose"
+        markdown: |-
+          Between them, the changes made the PC I already had quiet and stable enough to run models without annoying my wife. Running a model is now quieter than running `npm i`.
 ---
