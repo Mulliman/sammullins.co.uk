@@ -142,5 +142,5 @@ blocks:
         heading: "What it saved"
       - type: "prose"
         markdown: |-
-          Between them, the changes made the PC I already had quiet and stable enough to run models without annoying my wife. Running a model is now quieter than running `npm i`.
+          With these changes in place, I can run inference on my own machine without hesitation, at any time of day or night, and I still get the 35 tokens per second I was seeing before with models like Gemma 4 12B and Qwen3.6-35B-A3B. It's also made my PC quieter in general. I can no longer tell when one of my worktrees runs `npm i` or `astro build`, whereas before I could hear (and feel) it. My laptop, on the other hand... well, there's only so much you can do.
 ---
