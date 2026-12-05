@@ -86,12 +86,35 @@ blocks:
     surface: "default"
     blocks:
       - type: "intro"
+        heading: "Then let an agent tune the fans"
+      - type: "prose"
+        markdown: |-
+          The third was the case fans. The BIOS fan curve has no smoothing. A Ryzen's temperature jumps for a moment every time something wakes up, and the fans revved to match. I installed [Fan Control](https://getfancontrol.com/), a free Windows app by Rem0o that takes over the motherboard's fan headers, and set it to start with Windows.
+      - type: "indexList"
+        variant: "numbered"
+        width: "narrow"
+        items:
+          - title: "Calibrate every fan"
+            text: "Its auto-setup pairs each control with the fan it drives, and measures where each one stalls and restarts. Calibrated doesn't mean controlled, though. Every fan's toggle was still off, so the BIOS was still in charge."
+          - title: "Save the profile"
+            text: "Fan Control keeps the whole setup, calibration included, in one JSON file."
+          - title: "Give it to an agent"
+            text: "I gave the file to Claude and asked for a new version with the settings it recommended, and why. It used the calibration: my case fans stall below about 26%, so it never lets them drop under 30%. It added hysteresis and a response time so short spikes are ignored, and it spotted that the default curve read a motherboard sensor and topped out at 30%, so the CPU fans would never have sped up under load."
+          - title: "Import it, then check it"
+            text: "Copy the new file into Fan Control's Configurations folder and switch to it. The agent couldn't see my sensor list and had to guess the CPU temperature sensor, so check each curve's temperature source before you trust it."
+      - type: "prose"
+        markdown: |-
+          The noisiest fan turned out to be, I think, the small one on the chipset. The BIOS ran it at up to about 2,100 RPM; the new profile holds it at a flat 25%.
+  - type: "section"
+    surface: "muted"
+    blocks:
+      - type: "intro"
         heading: "What it saved"
       - type: "prose"
         markdown: |-
-          Between them, the two changes made the PC I already had quiet and stable enough to run models without annoying my wife. Running a model is now quieter than running `npm i`.
+          Between them, the changes made the PC I already had quiet and stable enough to run models without annoying my wife. Running a model is now quieter than running `npm i`.
   - type: "section"
-    surface: "muted"
+    surface: "default"
     blocks:
       - type: "intro"
         heading: "Give it a go"
@@ -124,7 +147,7 @@ blocks:
               effect: "changes"
               code: 'cmd /c "nvidia-smi -pl <watts> && nvidia-smi -lgc <min>,<max>"'
   - type: "intro"
-    surface: "default"
+    surface: "muted"
     lead: "Every door so far, and the ones still to open."
     cta:
       label: "Open the AIdvent calendar"
