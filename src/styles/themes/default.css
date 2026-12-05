@@ -57,6 +57,8 @@
     --color-note: #0b57d0;
     --color-tip: #1f6f3a;
     --color-warning: #a4262c;
+    /* What a command does (code blocks): read only uses --color-tip, permanent uses --color-warning */
+    --color-caution: #7a5700;
 
     /* On photos and video: the same in both themes, because the media is the background */
     --color-media-bg: #000000;
@@ -158,6 +160,7 @@
     --color-note: #8ab4ff;
     --color-tip: #8fd6a2;
     --color-warning: #ff8a80;
+    --color-caution: #f2c35b;
     --logo-primary: #ffffff;
     --logo-secondary: #c2c4c8;
     --tok-comment: #9aa4ad;

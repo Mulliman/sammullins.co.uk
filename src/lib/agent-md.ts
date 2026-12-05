@@ -5,6 +5,7 @@ import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import { adventHubFor, containsBlock, hubIsLive, runQuery, urlFor, type AnyEntry, type Block } from './content';
 import { lastChanged } from './git';
+import { codeEffects } from './markdown';
 
 const SITE = 'https://www.sammullins.co.uk';
 
@@ -78,6 +79,7 @@ async function blockToMd(b: Block, entry: AnyEntry): Promise<string> {
       return `> ${b.text.replace(/\n/g, '\n> ')}${b.attribution ? `\n>\n> — ${b.attribution}` : ''}`;
     case 'code':
       return [
+        b.effect && `${codeEffects[b.effect].label}:`,
         `\`\`\`${b.lang}\n${b.code}\n\`\`\``,
         (b.excerpt || b.source) &&
           `${b.excerpt ? `An excerpt${b.filename ? ` of ${b.filename}` : ''}.` : ''}${b.source ? `${b.excerpt ? ' ' : ''}Full file: ${b.source}` : ''}`,
@@ -125,7 +127,7 @@ async function blockToMd(b: Block, entry: AnyEntry): Promise<string> {
         ...b.items.map((s, i) => {
           const text = `${i + 1}. ${s.text.replace(/\n/g, '\n   ')}`;
           return s.code
-            ? `${text}\n\n   \`\`\`${s.code.lang}\n   ${s.code.code.replace(/\n/g, '\n   ')}\n   \`\`\``
+            ? `${text}\n\n   ${s.code.effect ? `${codeEffects[s.code.effect].label}:\n\n   ` : ''}\`\`\`${s.code.lang}\n   ${s.code.code.replace(/\n/g, '\n   ')}\n   \`\`\``
             : text;
         }),
       ]

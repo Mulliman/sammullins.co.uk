@@ -26,8 +26,8 @@ test('one-line code is compact and keeps its Copy button and language; longer co
   }
   for (const f of full) {
     assert.ok(
-      lines(f) > 1 || /code__filename|code__foot/.test(f.body),
-      'only multi-line, named or footed code keeps the bar',
+      lines(f) > 1 || /code__filename|code__foot|code__effect/.test(f.body),
+      'only multi-line, named, footed or effect-marked code keeps the bar',
     );
   }
 });
