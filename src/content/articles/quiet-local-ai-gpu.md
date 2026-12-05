@@ -86,10 +86,27 @@ blocks:
     surface: "default"
     blocks:
       - type: "intro"
-        heading: "Then let an agent tune the fans"
+        heading: "Then tune the fans"
       - type: "prose"
         markdown: |-
-          The third was the case fans. Most motherboard fan curves have little or no smoothing, so every short jump in CPU temperature makes the fans rev up and down, and that rise and fall is more noticeable than a steady hum. I installed [Fan Control](https://getfancontrol.com/), a free Windows app by Rem0o that takes over the motherboard's fan headers, set it to start with Windows, and let an agent write the profile.
+          The third was the case fans. Out of the box, a lot of motherboards ramp the fans straight off the CPU temperature with little smoothing, so every short jump makes them rev up and down, and that rise and fall is more noticeable than a steady hum. Don't judge noise by RPM, either. The fastest fan in my case is the little one on the chipset, but the bigger, slower fans were the ones I noticed.
+
+          There are two places to fix it: the fan settings in the BIOS (Q-Fan on my ASUS board), or an app in Windows.
+
+          | | BIOS fan curves | An app such as Fan Control |
+          | --- | --- | --- |
+          | Install | Nothing | A Windows app, with a driver to reach the hardware |
+          | Runs | From power-on, whatever Windows is doing | Only while the app is running; before that, or if it crashes, the BIOS curve takes over |
+          | Sensors | Usually the CPU or a motherboard sensor | Any sensor it can read, including the graphics card |
+          | Smoothing | Depends on the board; some have a step-up and step-down time, some nothing | Hysteresis and response time on every curve |
+          | Changes | Reboot into the BIOS, change it, reboot to try it | Live, and you hear the difference straight away |
+          | Agents | Describe the settings, then type its answer back in | The settings are one file it can read and rewrite |
+
+          If your board's BIOS has decent curves and smoothing, start there; nothing extra runs, and it can't stop working. I went for [Fan Control](https://getfancontrol.com/), a free Windows app by Rem0o, because its whole setup is a file I could hand to an agent. If you use an app, leave a sensible curve in the BIOS too, since that is what runs whenever the app isn't.
+
+          Either way, a good setup has each curve reading the right temperature (the CPU's for the CPU cooler), enough smoothing that short spikes are ignored, a minimum above each fan's stall point, every curve still reaching full speed well before the chip's limit, and the graphics card left on its own fan curve. A liquid cooler's pump, and any chipset or VRM fan, should never be allowed to stop.
+
+          With Fan Control, I got there in four steps.
       - type: "indexList"
         variant: "numbered"
         width: "narrow"
@@ -99,12 +116,12 @@ blocks:
           - title: "Save the profile"
             text: "The whole setup, calibration included, is one JSON file."
           - title: "Give it to an agent"
-            text: "Any decent model will do. Tell it which physical fan is which, what you care about (quiet, in my case), and ask for a new file and the reason for every change. Good advice looks like this: each curve reads the right temperature (the CPU's for the CPU cooler), smoothing so short spikes are ignored, a minimum above each fan's stall point, every curve still reaching full speed well before the chip's limit, and the graphics card left on its own fan curve. A liquid cooler's pump, and any chipset or VRM fan, should never be allowed to stop; if in doubt, leave them on the BIOS."
+            text: "Any decent model will do. Tell it which physical fan is which and what you care about (quiet, in my case), and ask for a new file with the reason for every change. Check its answer against the list above."
           - title: "Import it, then check it"
-            text: "Import it as a new configuration, so you can switch back to the old one. Check each curve reads the temperature it should, because an agent can't see your sensor list. Then put the machine under load for 10 to 15 minutes and watch the CPU, graphics card and motherboard temperatures, and that the fans really do speed up, before you trust it."
+            text: "Import it as a new configuration, so you can switch back to the old one, and set the app to start with Windows. Check each curve reads the temperature it should, because an agent can't see your sensor list. Then put the machine under load for 10 to 15 minutes and watch the CPU, graphics card and motherboard temperatures, and that the fans really do speed up, before you trust it."
       - type: "prose"
         markdown: |-
-          Don't judge noise by RPM. The fastest fan in my case is the little one on the chipset, but the bigger, slower fans were the ones I noticed. With the new profile, my CPU runs at about 70 °C under load.
+          With the new profile, my CPU runs at about 70 °C under load.
   - type: "section"
     surface: "muted"
     blocks:
