@@ -1084,6 +1084,7 @@ steps-with-code:
         code:
           lang: bash
           code: git status --short
+          effect: read-only
       - text: Push the branch and open a pull request against **main**.
         code:
           lang: bash
@@ -1092,6 +1093,27 @@ steps-with-code:
             git push -u origin my-branch
             gh pr create --base main --fill
       - text: Review the Files tab on GitHub, then squash and merge.
+
+steps-effects:
+  title: Commands marked with what they do to the reader's machine
+  block:
+    type: steps
+    items:
+      - text: Read only. Looks, changes nothing.
+        code:
+          lang: text
+          effect: read-only
+          code: nvidia-smi -q -d POWER
+      - text: Makes changes. A restart or another command puts it back.
+        code:
+          lang: text
+          effect: changes
+          code: nvidia-smi -pl <watts>
+      - text: Permanent change. It stays until the reader undoes it.
+        code:
+          lang: powershell
+          effect: permanent
+          code: 'Remove-Item -Recurse -Force .\old-builds'
 
 disclosure-todo:
   title: Closed, with badges

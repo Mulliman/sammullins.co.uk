@@ -213,6 +213,13 @@ const leafBlocks = (image: ImageFn) => {
     source: z.url().optional(),
   });
 
+  /**
+   * What running a command does to the reader's machine, shown on the code block so it is clear
+   * which commands are safe to try: it only looks, it changes something (undone by a restart or a
+   * matching command), or the change stays until the reader undoes it.
+   */
+  const codeEffect = z.enum(['read-only', 'changes', 'permanent']).optional();
+
   const code = z.object({
     type: z.literal('code'),
     lang: z.string().default('text'),
@@ -222,6 +229,7 @@ const leafBlocks = (image: ImageFn) => {
     excerpt: z.boolean().optional(),
     /** Ticket 1505: the whole file (for example on GitHub), linked under the code. */
     source: z.url().optional(),
+    effect: codeEffect,
   });
 
   /** A series link (ticket 1503): `label` replaces "Previous" or "Next" (e.g. "Day 2"), and `image` fills the tile. */
@@ -293,7 +301,12 @@ const leafBlocks = (image: ImageFn) => {
         z.object({
           text: z.string().min(1),
           code: z
-            .object({ lang: z.string().default('text'), code: z.string().min(1), filename: z.string().optional() })
+            .object({
+              lang: z.string().default('text'),
+              code: z.string().min(1),
+              filename: z.string().optional(),
+              effect: codeEffect,
+            })
             .optional(),
         }),
       )

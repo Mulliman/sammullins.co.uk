@@ -63,12 +63,14 @@ export function codeFigure({
   filename,
   excerpt = false,
   source,
+  effect,
 }: {
   lang?: string | undefined;
   code: string;
   filename?: string | undefined;
   excerpt?: boolean | undefined;
   source?: string | undefined;
+  effect?: CodeEffect | undefined;
 }) {
   const safeLang = lang.replace(/[^a-z0-9-]/gi, '') || 'text';
   const cls = `language-${safeLang}`;
@@ -81,6 +83,38 @@ export function codeFigure({
       (excerpt ? `<span class="code__more" aria-hidden="true">…</span>` : ''),
     `class="${cls}"`,
     codeFooter(excerpt, source, filename),
+    effect,
+  );
+}
+
+export type CodeEffect = 'read-only' | 'changes' | 'permanent';
+
+/**
+ * What a command does to the reader's machine, as a label in the code bar. The word and the icon's
+ * shape carry it (an eye, a pencil, a warning triangle), so it never relies on colour alone.
+ */
+export const codeEffects: Record<CodeEffect, { label: string; icon: string }> = {
+  'read-only': {
+    label: 'Read only',
+    icon: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  },
+  changes: {
+    label: 'Makes changes',
+    icon: '<path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+  },
+  permanent: {
+    label: 'Permanent change',
+    icon: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  },
+};
+
+function effectLabel(effect: CodeEffect) {
+  const { label, icon } = codeEffects[effect];
+  return (
+    `<span class="code__effect">` +
+    `<svg class="code__effect-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" ` +
+    `stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>` +
+    `${label}</span>`
   );
 }
 
@@ -124,20 +158,24 @@ function figureShell(
   codeHtml: string,
   preAttrs: string,
   foot = '',
+  effect?: CodeEffect,
 ) {
   // Each scrollable region needs a unique name (html-validate unique-landmark), so name it after its
   // first line as well as its language or filename.
   const first = code.trim().split('\n')[0]!.trim();
   const gist = first.length > 48 ? `${first.slice(0, 47)}…` : first;
-  const label = `${filename ? `Code: ${filename}` : `Code (${lang})`}${gist ? `, ${gist}` : ''}`;
+  const label = `${filename ? `Code: ${filename}` : `Code (${lang})`}${effect ? `, ${codeEffects[effect].label.toLowerCase()}` : ''}${gist ? `, ${gist}` : ''}`;
   // Ticket 1007: a single line with no filename or foot (a command, a URL) drops the header bar and
   // keeps only its Copy button, inside the box. A bar labelled "text" over one line was all frame.
-  const compact = !filename && !foot && !code.trimEnd().includes('\n');
-  const cls = ['code', foot && 'code--foot', compact && 'code--compact'].filter(Boolean).join(' ');
+  // A command marked with its effect keeps the bar, because the bar is where the effect shows.
+  const compact = !filename && !foot && !effect && !code.trimEnd().includes('\n');
+  const cls = ['code', foot && 'code--foot', compact && 'code--compact', effect && `code--${effect}`]
+    .filter(Boolean)
+    .join(' ');
   return (
     `<figure class="${cls}" data-code>` +
     (filename ? `<figcaption class="code__filename">${escapeHtml(filename)}</figcaption>` : '') +
-    `<div class="code__bar"><span class="code__lang">${lang}</span>` +
+    `<div class="code__bar">${effect ? effectLabel(effect) : ''}<span class="code__lang">${lang}</span>` +
     `<button type="button" class="code__copy js-only" data-copy>Copy</button></div>` +
     `<pre ${preAttrs} tabindex="0" role="region" aria-label="${escapeHtml(label)}">${codeHtml}</pre>` +
     foot +

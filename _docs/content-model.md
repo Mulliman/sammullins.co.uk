@@ -415,6 +415,7 @@ A code sample with a language label and a Copy button (shown once JS has loaded)
 | `filename` | string | no | none | Shown above the code |
 | `excerpt` | boolean | no | none | The code is only part of a bigger file. It ends with an ellipsis line (left out of Copy), and "An excerpt" shows under it (ticket 1505) |
 | `source` | URL | no | none | The whole file, for example on GitHub (`…/blob/main/path?plain=1` shows the raw source). Linked under the code: "Read the full voice.md on GitHub" |
+| `effect` | `read-only`, `changes`, `permanent` | no | none | For a command the reader might run: what it does to their machine. Shows "Read only" (green, an eye), "Makes changes" (amber, a pencil: undone by a restart or another command) or "Permanent change" (red, a warning sign: stays until they undo it) in the bar. Mark every command in a how-to |
 
 ```yaml
 - type: code
@@ -433,7 +434,7 @@ A numbered list of steps. Each step is Markdown, optionally followed by a comman
 | `heading` | string | no | none | Heading above the list |
 | `items` | list | yes | none | The steps, at least one |
 | `items[].text` | string (Markdown) | yes | none | What to do |
-| `items[].code` | `{ lang, code, filename }` | no | none | A command or snippet for this step. `lang` defaults to `text` |
+| `items[].code` | `{ lang, code, filename, effect }` | no | none | A command or snippet for this step. `lang` defaults to `text`; `effect` works as on `code` |
 
 ```yaml
 - type: steps
@@ -443,6 +444,7 @@ A numbered list of steps. Each step is Markdown, optionally followed by a comman
       code:
         lang: bash
         code: "pnpm install --frozen-lockfile"
+        effect: changes
     - text: "Start the dev server and open **localhost:4321**."
 ```
 

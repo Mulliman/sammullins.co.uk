@@ -869,6 +869,51 @@
     font-family: var(--font-mono);
     text-transform: lowercase;
   }
+  /* What running the command does (read only, makes changes, permanent change). The bar takes a wash
+     of the tone and a stronger edge on the left; the label's word and icon carry the meaning. */
+  .code--read-only {
+    --effect: var(--color-tip);
+  }
+  .code--changes {
+    --effect: var(--color-caution);
+  }
+  .code--permanent {
+    --effect: var(--color-warning);
+  }
+  .code:is(.code--read-only, .code--changes, .code--permanent) :is(.code__filename, .code__bar, pre, .code__foot) {
+    border-left: 4px solid var(--effect);
+  }
+  .code:is(.code--read-only, .code--changes, .code--permanent) .code__bar {
+    background: color-mix(in srgb, var(--effect) 10%, var(--color-code-bg));
+  }
+  .code__effect {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    font-weight: var(--weight-strong);
+    color: var(--effect);
+  }
+  .code__effect + .code__lang {
+    margin-inline-end: auto;
+  }
+  .code__effect-icon {
+    flex: none;
+  }
+  /* On a phone the effect, the language and Copy don't fit in one bar; the effect matters more. */
+  @media (max-width: 30rem) {
+    .code__effect + .code__lang {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .code__effect {
+      margin-inline-end: auto;
+    }
+  }
   .code__copy {
     padding: var(--space-3xs) var(--space-xs);
     font-size: var(--step--1);

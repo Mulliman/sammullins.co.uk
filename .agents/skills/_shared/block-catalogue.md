@@ -53,7 +53,7 @@ limit: positive integer (optional)
 | `listing` | `heading`, `variant`, `surface` |
 | `logoWall` | `heading`, `variant`, `hint`, `note`, `surface`, `logos` |
 | `quote` | `variant`, `text`, `attribution`, `source` |
-| `code` | `lang`, `code`, `filename`, `excerpt`, `source` |
+| `code` | `lang`, `code`, `filename`, `excerpt`, `source`, `effect` |
 | `nextPrev` | `prev`, `next`, `hub` |
 | `timeline` | `heading`, `surface`, `items` |
 | `embed` | `provider`, `id`, `title`, `poster` |
@@ -186,6 +186,7 @@ limit: positive integer (optional)
 | `filename` | string | no |  |
 | `excerpt` | boolean | no |  |
 | `source` | url | no |  |
+| `effect` | codeEffect | yes |  |
 
 ## `nextPrev`
 
@@ -226,7 +227,7 @@ limit: positive integer (optional)
 | field | type | required | default |
 |---|---|---|---|
 | `heading` | string | no |  |
-| `items` | z .array(z.object({ text: string (min 1), code: z .object({ lang: string, code: string (min 1), filename: string }) , }),)  (min 1) | no | `'text'` |
+| `items` | z .array(z.object({ text: string (min 1), code: z .object({ lang: string, code: string (min 1), filename: string, effect: codeEffect, }) , }),)  (min 1) | no | `'text'` |
 
 ## `figures`
 
