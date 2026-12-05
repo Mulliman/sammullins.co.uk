@@ -1,35 +1,41 @@
 ---
 /**
  * An advent calendar's hub band: a strip of the calendar's night scene (black sky, pine forest, falling snow
- * and the wordmark), with the calendar's line and a button to open it. It ends each day's article (after the
- * days either side), ends every other article while the calendar is promoted, and is the `adventHub` block.
+ * and the wordmark), with the calendar's line, optional related articles from the calendar, and a button to
+ * open it. It ends each day's article, ends every other article while the calendar is promoted, and is the
+ * `adventHub` block.
  *
  * With `until` (YYYY-MM-DD, London) the band hides itself in the browser once that day has passed, so a
  * promotion ends on time even if the site isn't rebuilt. The build leaves it out after that day as well.
  */
+import Pic from './Pic.astro';
+import FallbackMedia from './FallbackMedia.astro';
 import { hubForest, FOREST_W, HUB_FOREST_H, HUB_TILE_W } from '../lib/advent-scene';
 import { wordmarkAsset } from '../lib/wordmark';
 import { nextId } from '../lib/ids';
 import { externalLinkAttrs } from '../lib/markdown';
-import type { AdventHubData } from '../lib/content';
+import type { AdventHubArticle, AdventHubData } from '../lib/content';
 
 interface Props {
   hub: AdventHubData;
+  /** Related articles from this calendar to surface inside the band (e.g. at the bottom of an article). */
+  articles?: AdventHubArticle[] | undefined;
   /** Hide the band after this day (YYYY-MM-DD, London time). */
   until?: string | undefined;
   /** Inside a section or split column: a rounded panel rather than a full-width band. */
   nested?: boolean;
 }
-const { hub, until, nested = false } = Astro.props;
+const { hub, articles = [], until, nested = false } = Astro.props;
 const titleId = nextId('advent-hub');
 const forestId = nextId('hub-forest');
 const trees = hubForest();
 const tiles = Array.from({ length: FOREST_W / HUB_TILE_W }, (_, i) => i * HUB_TILE_W);
 const wordmark = hub.wordmark ? wordmarkAsset(hub.wordmark) : undefined;
+const hasAnyCover = articles.some((a) => Boolean(a.cover));
 ---
 
 <aside
-  class:list={['advent-hub', { 'advent-hub--nested': nested }]}
+  class:list={['advent-hub', { 'advent-hub--nested': nested, 'advent-hub--articles': articles.length > 0 }]}
   aria-labelledby={titleId}
   data-advent-until={until}
 >
@@ -76,6 +82,44 @@ const wordmark = hub.wordmark ? wordmarkAsset(hub.wordmark) : undefined;
       )}
     </p>
     {hub.text && <p class="advent-hub__text">{hub.text}</p>}
+
+    {articles.length > 0 && (
+      <nav class="advent-hub__articles" aria-label={`More from ${hub.title}`}>
+        <ul class="advent-hub__grid">
+          {articles.map((item) => (
+            <li class="advent-hub__item">
+              <article class="advent-hub__card">
+                {hasAnyCover && (
+                  <div class="advent-hub__card-media">
+                    {item.cover ? (
+                      <Pic src={item.cover.src} alt="" preset="card" class="advent-hub__card-img" />
+                    ) : (
+                      <FallbackMedia class="advent-hub__card-img" />
+                    )}
+                  </div>
+                )}
+                <div class="advent-hub__card-body">
+                  <p class="advent-hub__card-day">
+                    Day {item.day}
+                    {item.role && (
+                      <>
+                        <span aria-hidden="true"> · </span>
+                        {item.role}
+                      </>
+                    )}
+                  </p>
+                  <a class="advent-hub__card-link" href={item.href}>
+                    {item.title}
+                  </a>
+                  <p class="advent-hub__card-desc">{item.description}</p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
     <a class="button advent-hub__button" href={hub.href} {...externalLinkAttrs(hub.href)}>
       {hub.cta}
     </a>
@@ -197,6 +241,163 @@ const wordmark = hub.wordmark ? wordmarkAsset(hub.wordmark) : undefined;
     line-height: var(--leading-lead);
     text-wrap: balance;
   }
+  /* Related articles inside the band: dark evergreen-tinted cards that sit naturally over the night sky.
+     Compact horizontal rows on narrow screens, symmetrical 3-up (or centred 1/2-up) cards on desktop. */
+  .advent-hub__articles {
+    width: 100%;
+    margin-block: var(--space-s) var(--space-2xs);
+  }
+  .advent-hub__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-s);
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 36rem;
+  }
+  .advent-hub__item {
+    display: flex;
+    min-width: 0;
+  }
+  .advent-hub__card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-xs);
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-xs);
+    border: 1px solid color-mix(in srgb, var(--color-advent-pine-3) 70%, transparent);
+    border-radius: var(--radius-m);
+    background: color-mix(in srgb, var(--color-advent-pine-1) 88%, var(--color-advent-sky));
+    color: var(--color-advent-heading);
+    text-align: left;
+    overflow: hidden;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      background-color var(--dur) var(--ease-out);
+  }
+  .advent-hub__card:not(:has(.advent-hub__card-media)) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-s);
+  }
+  .advent-hub__card:hover {
+    border-color: var(--color-advent-accent);
+    background: color-mix(in srgb, var(--color-advent-pine-2) 72%, var(--color-advent-sky));
+  }
+  .advent-hub__card:focus-within:has(:focus-visible) {
+    outline: 3px solid var(--color-advent-accent);
+    outline-offset: 3px;
+  }
+  .advent-hub__card-media {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--color-advent-inside);
+  }
+  .advent-hub__card-media :global(picture) {
+    display: block;
+  }
+  .advent-hub__card-media :global(:is(img, svg)) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .advent-hub__card:hover .advent-hub__card-media :global(:is(img, svg)) {
+    transform: scale(1.03);
+  }
+  .advent-hub__card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    min-width: 0;
+  }
+  .advent-hub__card-day {
+    margin: 0;
+    color: var(--color-advent-accent);
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-heading);
+    font-variant-numeric: tabular-nums;
+  }
+  .advent-hub__card-link {
+    color: var(--color-advent-heading);
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+    text-decoration: none;
+    text-wrap: balance;
+  }
+  .advent-hub__card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .advent-hub__card-link:focus-visible {
+    outline: none;
+  }
+  .advent-hub__card:hover .advent-hub__card-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .advent-hub__card-desc {
+    margin: 0;
+    color: var(--color-advent-sub);
+    font-size: var(--step--1);
+    line-height: var(--leading-small);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  @media (min-width: 52rem) {
+    .advent-hub__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: none;
+      gap: var(--space-s-m);
+    }
+    .advent-hub__grid:has(> .advent-hub__item:only-child) {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 24rem;
+    }
+    .advent-hub__grid:has(> .advent-hub__item:nth-child(2):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 48rem;
+    }
+    .advent-hub__card {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0;
+    }
+    .advent-hub__card-media {
+      border-radius: 0;
+    }
+    .advent-hub__card-body {
+      flex: 1;
+      padding: var(--space-s);
+      gap: var(--space-2xs);
+    }
+    .advent-hub__card-link {
+      font-size: var(--step-1);
+    }
+    .advent-hub__card-desc {
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+  }
+
   /* White on the black sky, turning pale gold on hover. */
   .advent-hub__button {
     margin-top: var(--space-2xs);
