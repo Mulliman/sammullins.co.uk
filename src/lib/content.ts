@@ -223,6 +223,7 @@ export async function adventNav(entry: CollectionEntry<'articles'>) {
 }
 
 export type AdventHubData = {
+  calendar: string;
   title: string;
   text?: string;
   href: string;
@@ -230,6 +231,16 @@ export type AdventHubData = {
   wordmark?: string;
   /** The last day it is promoted (YYYY-MM-DD, London), from the calendar's `promoteUntil`. */
   until?: string;
+};
+
+export type AdventHubArticle = {
+  day: number;
+  title: string;
+  description: string;
+  href: string;
+  /** Short role beside the day number on an advent article ("Previous", "Next", "Latest"). */
+  role?: 'Previous' | 'Next' | 'Latest';
+  cover?: CollectionEntry<'articles'>['data']['cover'];
 };
 
 /** Today's date in London as YYYY-MM-DD, the timezone the advent calendar works in. */
@@ -244,6 +255,7 @@ export async function adventHubFor(calendar: string): Promise<{ hub: AdventHubDa
     return {
       doors: cal.doors,
       hub: {
+        calendar,
         title: page.data.title,
         text: cal.subheading ?? page.data.description,
         href: urlFor(page),
@@ -254,6 +266,60 @@ export async function adventHubFor(calendar: string): Promise<{ hub: AdventHubDa
     };
   }
   return undefined;
+}
+
+/**
+ * Up to `limit` published articles from `calendar` to show inside the AdventHub band at the bottom of an
+ * article. On a day of the calendar itself, picks its immediate neighbours (Previous / Next) and fills any
+ * remaining slot with the newest other published days. On any other article, shows the newest published days.
+ */
+export async function adventHubArticles(calendar: string, currentId?: string, limit = 3): Promise<AdventHubArticle[]> {
+  const days = (await getCollection('articles'))
+    .filter((e) => e.data.advent?.calendar === calendar && !e.data.hidden)
+    .sort((a, b) => a.data.advent!.day - b.data.advent!.day);
+
+  const toItem = (e: CollectionEntry<'articles'>, role?: AdventHubArticle['role']): AdventHubArticle => ({
+    day: e.data.advent!.day,
+    title: e.data.title,
+    description: e.data.description,
+    href: urlFor(e),
+    ...(role ? { role } : {}),
+    ...(e.data.cover ? { cover: e.data.cover } : {}),
+  });
+
+  if (!currentId) {
+    return [...days]
+      .reverse()
+      .slice(0, limit)
+      .map((e) => toItem(e));
+  }
+
+  const idx = days.findIndex((e) => e.id === currentId);
+  if (idx === -1) {
+    return [...days]
+      .reverse()
+      .slice(0, limit)
+      .map((e) => toItem(e));
+  }
+
+  const latest = days.at(-1);
+  const prev = idx > 0 ? days[idx - 1] : undefined;
+  const next = idx < days.length - 1 ? days[idx + 1] : undefined;
+  const picked = new Map<string, AdventHubArticle>();
+
+  if (prev) picked.set(prev.id, toItem(prev, 'Previous'));
+  if (next) picked.set(next.id, toItem(next, 'Next'));
+
+  for (const e of [...days].reverse()) {
+    if (picked.size >= limit) break;
+    if (e.id === currentId || picked.has(e.id)) continue;
+    picked.set(e.id, toItem(e, latest && e.id === latest.id ? 'Latest' : undefined));
+  }
+
+  // On a day with a Next article, sort ascending (Previous -> Next -> Latest). On the latest day itself,
+  // sort descending so the most recent catch-up days appear first.
+  const list = [...picked.values()];
+  return next ? list.sort((a, b) => a.day - b.day) : list.sort((a, b) => b.day - a.day);
 }
 
 /** True while a hub should show: it has no end date, or today (London) is on or before it. */
