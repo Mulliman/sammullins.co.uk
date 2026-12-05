@@ -89,22 +89,22 @@ blocks:
         heading: "Then let an agent tune the fans"
       - type: "prose"
         markdown: |-
-          The third was the case fans. The BIOS fan curve has no smoothing. A Ryzen's temperature jumps for a moment every time something wakes up, and the fans revved to match. I installed [Fan Control](https://getfancontrol.com/), a free Windows app by Rem0o that takes over the motherboard's fan headers, and set it to start with Windows.
+          The third was the case fans. Most motherboard fan curves have little or no smoothing, so every short jump in CPU temperature makes the fans rev up and down, and that rise and fall is more noticeable than a steady hum. I installed [Fan Control](https://getfancontrol.com/), a free Windows app by Rem0o that takes over the motherboard's fan headers, set it to start with Windows, and let an agent write the profile.
       - type: "indexList"
         variant: "numbered"
         width: "narrow"
         items:
           - title: "Calibrate every fan"
-            text: "Its auto-setup pairs each control with the fan it drives, and measures where each one stalls and restarts. Calibrated doesn't mean controlled, though. Every fan's toggle was still off, so the BIOS was still in charge."
+            text: "Fan Control's auto-setup pairs each control with the fan it drives, and measures the speed where each one stalls and where it starts again. Calibrated doesn't mean controlled, though. Until you switch a fan's control on, the BIOS is still in charge."
           - title: "Save the profile"
-            text: "Fan Control keeps the whole setup, calibration included, in one JSON file."
+            text: "The whole setup, calibration included, is one JSON file."
           - title: "Give it to an agent"
-            text: "I gave the file to Claude and asked for a new version with the settings it recommended, and why. It used the calibration: my case fans stall below about 26%, so it never lets them drop under 30%. It added hysteresis and a response time so short spikes are ignored, and it spotted that the default curve read a motherboard sensor and topped out at 30%, so the CPU fans would never have sped up under load."
+            text: "Any decent model will do. Tell it which physical fan is which, what you care about (quiet, in my case), and ask for a new file and the reason for every change. Good advice looks like this: each curve reads the right temperature (the CPU's for the CPU cooler), smoothing so short spikes are ignored, a minimum above each fan's stall point, every curve still reaching full speed well before the chip's limit, and the graphics card left on its own fan curve. A liquid cooler's pump, and any chipset or VRM fan, should never be allowed to stop; if in doubt, leave them on the BIOS."
           - title: "Import it, then check it"
-            text: "Copy the new file into Fan Control's Configurations folder and switch to it. The agent couldn't see my sensor list and had to guess the CPU temperature sensor, so check each curve's temperature source before you trust it."
+            text: "Import it as a new configuration, so you can switch back to the old one. Check each curve reads the temperature it should, because an agent can't see your sensor list. Then put the machine under load for 10 to 15 minutes and watch the CPU, graphics card and motherboard temperatures, and that the fans really do speed up, before you trust it."
       - type: "prose"
         markdown: |-
-          The noisiest fan turned out to be, I think, the small one on the chipset. The BIOS ran it at up to about 2,100 RPM; the new profile holds it at a flat 25%.
+          Don't judge noise by RPM. The fastest fan in my case is the little one on the chipset, but the bigger, slower fans were the ones I noticed. With the new profile, my CPU runs at about 70 °C under load.
   - type: "section"
     surface: "muted"
     blocks:
@@ -121,31 +121,33 @@ blocks:
         lead: "If your card is loud under AI work, try a power limit before you buy anything."
       - type: "steps"
         items:
-          - text: "From an Administrator prompt, `nvidia-smi -q -d POWER` shows the lowest limit your card accepts."
+          - text: "`nvidia-smi -q -d POWER` shows your card's default power limit and the lowest it accepts. Note both down. Most laptop graphics chips won't let you change the limit at all."
             code:
               lang: "text"
               effect: "read-only"
               code: "nvidia-smi -q -d POWER"
-          - text: "Set it with `nvidia-smi -pl`, in watts. On my RTX 5060 Ti that was 150."
+          - text: "From an Administrator prompt (this step and the next two need one), set the limit with `nvidia-smi -pl`, in watts. On my RTX 5060 Ti that was 150."
             code:
               lang: "text"
               effect: "changes"
               code: "nvidia-smi -pl <watts>"
-          - text: "Then cap the clocks with `-lgc`, as the lowest and highest clock in MHz, and see whether you notice any difference. I used 210 and 2,100."
+          - text: "Then cap the clocks with `-lgc`, as the lowest and highest clock in MHz, and see whether you notice any difference. Pick a maximum below your card's normal boost clock, and keep a low minimum so it still idles down. I used 210 and 2,100. This needs an RTX 20-series card or newer."
             code:
               lang: "text"
               effect: "changes"
               code: "nvidia-smi -lgc <min>,<max>"
-          - text: "If you don't like the result, `nvidia-smi -rgc` or a reboot puts the clocks back."
+          - text: "If you don't like the result, `-rgc` puts the clocks back and `-pl` with the default from step 1 puts the power limit back. A reboot resets both."
             code:
               lang: "text"
               effect: "changes"
-              code: "nvidia-smi -rgc"
-          - text: "Both settings reset on restart, so to keep them, put them in one start-up task running as SYSTEM, chained through `cmd /c`, because `nvidia-smi` takes one change per call."
+              code: |-
+                nvidia-smi -rgc
+                nvidia-smi -pl <default watts>
+          - text: "Both settings reset on restart (and, as far as I know, after sleep or a driver update). To keep them, make one Task Scheduler task that runs as SYSTEM at start-up, with a 30-second delay so the driver is ready. Its program is `cmd.exe`, with these arguments, because `nvidia-smi` takes one change per call. Delete the task to undo it."
             code:
               lang: "text"
-              effect: "changes"
-              code: 'cmd /c "nvidia-smi -pl <watts> && nvidia-smi -lgc <min>,<max>"'
+              effect: "permanent"
+              code: '/c "nvidia-smi -pl <watts> && nvidia-smi -lgc <min>,<max>"'
   - type: "intro"
     surface: "muted"
     lead: "Every door so far, and the ones still to open."
