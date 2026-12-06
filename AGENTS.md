@@ -94,22 +94,23 @@ Every page follows the symmetry design rules in [`_docs/decisions.md`](_docs/dec
 
 ## Voice
 
-- Write as Sam, in the first person ("I"). Use "we" only when a team is actually meant.
+- Write as Sam, in the first person ("I"), switching to "you" for practical advice and takeaways. Use "we" only when a real team, family, or explicit group ("As developers, we…") is named in the sentence.
 - British English: favourite, honour, customisation, licence (noun). Prefer -ise spellings. Keep "program" for software, as Sam does.
 - Plain and specific. Name the tool, library, version or platform, and say what it was used for.
-- Say what broke or was harder than expected. Be honest about limits.
+- Say what broke, stalled, or was harder than expected. Be honest about limits and what wasn't measured.
 - Light, dry humour: at most one wry aside per piece. No jokes in code, steps or warnings.
-- No hype. Never use "revolutionary", "game-changing", "seamless", "delve", "leverage", "unlock", "supercharge", "cutting-edge", "robust" or "empower".
+- No hype. Never use "revolutionary", "game-changing", "game changer", "seamless", "delve", "leverage", "unlock", "supercharge", "cutting-edge", "robust" or "empower".
 - No em dashes (—) or en dashes as punctuation. Use full stops, commas, semicolons or brackets.
-- Mix sentence lengths: mostly medium, comma-led sentences, with the odd short closer.
+- Use the Oxford comma in lists of three or more.
+- Mix sentence lengths: mostly medium, comma-led sentences, with semicolons for linked points and the odd short closer.
 - Hedge once where unsure: "as far as I know", "I think", "seems to be".
 - Explain tech in one clause ("X is a Y that does Z"), then say why it was chosen.
 - Credit other people's tools and writing by name with a link, and say what each one saved.
 - Open with what the thing is or the problem that started it. No throat-clearing.
-- Close with one practical next step: a link, a command, or a short lead line with one or two CTA buttons. Once per piece.
+- Close with one practical next step (a link, a command, or a short lead line with one or two CTA buttons), or end on the outcome when actionable steps are already inline. Once per piece.
 - Use the house structures: numbered series ("5 cool things I used to build..."), "What's New in...", "Other articles in the series", "Week N:" albums.
 - Sentence case for every title, heading and button: capitalise only the first word and proper nouns ("Five constraints that stop my site becoming slop"). Never Title Case, even where an old article used it.
-- Exclamation marks: fine in titles and CTAs, at most one in running body text.
+- Exclamation marks: fine in titles and CTAs; default to zero in running body text (at most one if an aside earns it).
 - No emojis. No bullet lists of hyped benefits.
 - Never invent numbers, versions, dates, benchmarks or links. Put a placeholder in square brackets and ask Sam.
 - No job-seeking language: no "open to opportunities", "hire me", "passionate about", "excited to".

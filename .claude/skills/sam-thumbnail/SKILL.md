@@ -17,7 +17,7 @@ Makes `cover` for an article. The site uses it on cards (16:9), behind an advent
 
 ## Two kinds of cover
 
-- **Topical (preferred when there's a hook).** A one-off design built from the article: a pun on its title or its key line, the one object the story turns on (the PR, the GPU, the sketch), or its moment (a release tag, a door opening). Written as an HTML fragment with inline SVG art. Example: day 2's "One PR is all it takes" as a neon sign, with a pull-request glyph bent from neon tube.
+- **Topical (preferred when there's a hook).** A one-off design built from the article: a pun on its title or its key line, the one object the story turns on (the cassette, the scales, the dog bowl, the GPU loudspeaker), or its moment (a release tag, a door opening). Written as an HTML fragment with inline SVG art. Live Week 1 examples in `scripts/thumbnail/designs/`: Day 2's blue cassette single sleeve (`one-issue-is-all-it-takes`), Day 3's balanced brass scales (`claude-architect-foundations-vs-professional`), Day 4's dog bowl (`dogfood-your-own-styles`), Day 5's plastered logo (`curing-the-imposter-syndrome`), Day 6's GPU drawn as a loudspeaker (`quiet-local-ai-gpu`), and Day 7's orange cloud (`xstatic-cloudflare-deployers`).
 - **Title card (the fallback).** The site's own look: a kicker, the title, the logo and a quiet logo watermark, coloured by the theme. Use it when the piece has no visual hook, for a note, or when time is short.
 
 ## Crops and safe zones
@@ -41,7 +41,7 @@ The outer bands (left and right of the square) are free for art that can be lost
 ## Procedure: a topical cover
 
 1. **Find the hook.** Read the article (or `draft.md` and `## Sam's direction` in the content repo). If Sam has suggested a pun or an idea, start there. Otherwise write **three one-line concepts**, each pairing a hook (a pun, an object or a moment) with a visual treatment (a neon sign, a blueprint, a terminal, a sticky note, an Excalidraw sketch, a record sleeve, a sign on a door…), and let Sam pick one before you build. Skip this step only when Sam has already chosen.
-2. **References to songs, films and people.** A pun on a title or a famous line is fine ("One PR is all it takes"). Beyond that:
+2. **References to songs, films and people.** A pun on a title or a famous line is fine ("One issue is all it takes"). Beyond that:
    - no likeness of a real person;
    - no copy of a specific artwork, sleeve or poster;
    - no logos or trademarks;
@@ -115,7 +115,7 @@ Only ever **Nano Banana, through an Antigravity agent**. Antigravity has a built
      alt: '<every word on the cover, in reading order>. <one clause on the picture, if it carries meaning>'
    ```
 
-   For example: `'One PR is all it takes, as a neon sign, with a pull-request icon in neon tube.'`
+   For example: `'xstatic: one issue is all it takes, AIdvent 2026 Day 2, styled as a blue cassette single sleeve with a pull-request icon on the spine and 546 tests on the flap.'`
 
 2. **In the PR:** attach or describe `guides.png`, list the alt text under "Alt text for approval" as `add-images` does, name any extra font with its licence, and say whether an image model was used.
 3. **AIdvent social frame (for LinkedIn).** For any AIdvent article (`advent.day` set), also render the `1080 × 1080` square AIdvent-framed image for native LinkedIn uploads:

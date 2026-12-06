@@ -28,15 +28,15 @@ Turns source material into one article file, on its own branch, with a PR for Sa
 
 1. **Decide the slug.** Lowercase, hyphenated, from the title. It becomes the URL: `/articles/<slug>/`. Check that `src/content/articles/<slug>.md` does not already exist. If it does, stop.
 2. **Create the branch.** `git switch -c content/<slug>`.
-3. **Read the sources.** Follow `sam-voice` ("Before writing") and `sam-article-style`, then read two or three existing articles in `src/content/articles/` for tone and structure.
+3. **Read the sources.** Follow `sam-voice` ("Before writing") and `sam-article-style`, then read two of the newest published articles in `src/content/articles/` (including recent Sam-edited AIdvent articles) for current tone and structure.
 4. **Write the front matter.** Required: `title`, `description` (1 to 200 characters), `date` (quoted, `"YYYY-MM-DD"`, today unless Sam gives one), `authorship`. Optional: `tags`, `cover`, `kind` (leave as `article`).
    - `authorship: sam-ai` if you drafted the words. `authorship: sam` only if Sam wrote the words verbatim, which is rare for this skill. When unsure, use `sam-ai`.
    - Set `archived: false` for new work.
 5. **Blocks.** Follow "The default article" and "Sections" in `sam-article-style` unless Sam asks otherwise:
    - `hero` with `variant: plain`, `heading` (the title) and `subheading` (the description). It becomes the dark article header.
    - The text in `section` blocks that alternate `default` and `muted`. Each one opens with an `intro` heading, then `prose` and visual components. There's no `body` block and no Markdown body.
-   - A `cards` block of related reading. Link only pages that exist (check the path under `src/content/`); `href` values are site paths with trailing slashes, for example `/software/the-imposter/`.
-   - A closing `intro` with a short lead line and one or two CTA buttons (no heading needed; see `sam-article-style`).
+   - A `cards` block of related reading is optional for standalone articles and omitted on AIdvent articles (where `AdventHub` surfaces related articles automatically). Where used, link only pages that exist (check the path under `src/content/`); `href` values are site paths with trailing slashes, for example `/software/the-imposter/`.
+   - A top-level closing `intro` (alternating `surface:`) with a short lead line and one or two CTA buttons (no heading needed; see `sam-article-style`). Omit it when actionable `steps` already live inline and the final section closes cleanly on the outcome.
    - Use only blocks and fields from the catalogue. If the piece wants a component that doesn't exist, suggest it in the PR.
 6. **Write the text** in the `prose` blocks. Plain, specific, first person, British English. Show what was built and what went wrong. Use `###` for subheadings (the section's `intro` heading is the h2), one or two per section, and at most three paragraphs under each. No raw HTML (it is escaped). No inline `style`. Link external sites with full URLs.
 7. **Images.** Choose figures with `sam-article-style` and make the cover with `sam-thumbnail`. If the article needs images, use the `add-images` skill first, then reference them relative to the .md file (`../../assets/media/<folder>/<name>.avif` from `src/content/articles/`).

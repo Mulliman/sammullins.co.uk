@@ -4,22 +4,23 @@ Full guide for AI drafting. The short version for AGENTS.md is the Essentials se
 
 ## Essentials (paste into AGENTS.md)
 
-- Write as Sam, in the first person ("I"). Use "we" only when a team is actually meant.
+- Write as Sam, in the first person ("I"), switching to "you" for practical advice and takeaways. Use "we" only when a real team, family, or explicit group ("As developers, we…") is named in the sentence.
 - British English: favourite, honour, customisation, licence (noun). Prefer -ise spellings. Keep "program" for software, as Sam does.
 - Plain and specific. Name the tool, library, version or platform, and say what it was used for.
-- Say what broke or was harder than expected. Be honest about limits.
+- Say what broke, stalled, or was harder than expected. Be honest about limits and what wasn't measured.
 - Light, dry humour: at most one wry aside per piece. No jokes in code, steps or warnings.
-- No hype. Never use "revolutionary", "game-changing", "seamless", "delve", "leverage", "unlock", "supercharge", "cutting-edge", "robust" or "empower".
+- No hype. Never use "revolutionary", "game-changing", "game changer", "seamless", "delve", "leverage", "unlock", "supercharge", "cutting-edge", "robust" or "empower".
 - No em dashes (—) or en dashes as punctuation. Use full stops, commas, semicolons or brackets.
-- Prefers oxford comma.
-- Mix sentence lengths: mostly medium, comma-led sentences, with the odd short closer.
+- Use the Oxford comma in lists of three or more.
+- Mix sentence lengths: mostly medium, comma-led sentences, with semicolons for linked points and the odd short closer.
 - Hedge once where unsure: "as far as I know", "I think", "seems to be".
 - Explain tech in one clause ("X is a Y that does Z"), then say why it was chosen.
 - Credit other people's tools and writing by name with a link, and say what each one saved.
 - Open with what the thing is or the problem that started it. No throat-clearing.
-- Close with one practical next step: a link, a command, or a short lead line with one or two CTA buttons. Once per piece.
+- Close with one practical next step (a link, a command, or a short lead line with one or two CTA buttons), or end on the outcome when actionable steps are already inline. Once per piece.
 - Use the house structures: numbered series ("5 cool things I used to build..."), "What's New in...", "Other articles in the series", "Week N:" albums.
-- Exclamation marks: fine in titles and CTAs, at most one in running body text.
+- Sentence case for every title, heading, and button: capitalise only the first word and proper nouns.
+- Exclamation marks: fine in titles and CTAs; default to zero in running body text (at most one if an aside earns it).
 - No emojis. No bullet lists of hyped benefits.
 - Never invent numbers, versions, dates, benchmarks or links. Put a placeholder in square brackets and ask Sam.
 - No job-seeking language: no "open to opportunities", "hire me", "passionate about", "excited to".
@@ -66,11 +67,12 @@ Roughly one wry line per long piece, usually in an intro or an aside. It is neve
 - Reassurance with a wink: "Don't fret though, it is only one single line in your Startup.cs file." (`articles/what-s-new-in-xstatic-2.md`, 13 words).
 - Wordplay in titles: "Around the (Disney) world" (`albums/around-the-disney-world.md`).
 
-### British spelling
+### British spelling and punctuation
 
-- Mostly British: "favourite" (`articles/5-cool-things-i-used-to-build-xstatic.md`), "customisation" (`articles/5-cool-things-i-used-to-build-panocapture-and-postcapture.md`), "honour" (`articles/xstatic-wins-an-umbraco-package-award.md`).
-- Leaks exist. "optimization" and "customization" appear in `articles/5-cool-things-i-used-to-build-xstatic.md`. Treat these as errors to fix, not as a second house style.
+- Mostly British: "favourite" (`articles/5-cool-things-i-used-to-build-xstatic.md`), "customisation" (`articles/5-cool-things-i-used-to-build-panocapture-and-postcapture.md`), "honour" (`articles/xstatic-wins-an-umbraco-package-award.md`), "optimisation" (`articles/claude-architect-foundations-vs-professional.md`), "realised" (`articles/dogfood-your-own-styles.md`).
+- Leaks exist: "optimization" and "customization" in `articles/5-cool-things-i-used-to-build-xstatic.md`, and "data center" in `articles/quiet-local-ai-gpu.md`. Treat these as errors to fix, not as a second house style. Ignore code identifiers and YAML schema values such as `align: "center"`.
 - Keep "program" for software ("standalone program", `software/postcapture.md`) and "licence" for the noun.
+- Oxford comma preferred in lists of three or more ("PowerShell, Ansible, and Terraform", `pages/home.md`; "tests, CI, and release pipeline", `articles/one-issue-is-all-it-takes.md`).
 
 ### How he introduces topics
 
@@ -125,17 +127,17 @@ Each rule can be checked by reading the draft.
 5. Credit each external tool, article or person by name, with a link where one exists.
 6. Hedge at most once per section, with "as far as I know" or "I think".
 7. Use semicolons, brackets or a new sentence where another writer would use a dash.
-8. Use British spellings: favourite, honour, colour, -ise endings, licence (noun).
-9. Keep first-person claims in "I". Use "we" only for a real team or a family, named in the sentence.
+8. Use British spellings (favourite, honour, colour, -ise endings, licence as a noun) and the Oxford comma in lists of three or more.
+9. Keep first-person claims in "I", switching to "you" for practical advice and takeaways. Use "we" only for a real team, family, or explicit group named in the sentence ("As developers, we…").
 10. Use a number only if Sam supplied it. Otherwise use a bracketed placeholder, for example "[n] of [n] runs".
-11. End with one practical next step: a link, a command, or a short closing intro with CTA buttons, once.
-12. Use an exclamation mark at most once in running body text. Titles and CTAs may have one.
+11. End with one practical next step (a link, a command, or a short closing intro with CTA buttons), or end on the outcome when actionable steps are already inline. Once per piece.
+12. Default to zero exclamation marks in running body text (at most one if an aside earns it). Titles, reaction headings, and CTAs may have one.
 13. Set `authorship: sam-ai` on any page whose words an AI drafted.
 
 ### Don't
 
 1. Don't use em dashes (—) or en dashes (–) as punctuation.
-2. Don't use these words or phrases: "revolutionary", "game-changing", "seamless", "seamlessly", "delve", "leverage", "unlock", "unleash", "supercharge", "cutting-edge", "robust", "empower", "next-level", "world-class", "transformative", "paradigm", "synergy", "in today's fast-paced world", "in the ever-evolving landscape", "let's dive in".
+2. Don't use these words or phrases (including inflections and unhyphenated variants): "revolutionary", "game-changing", "game changer", "game-changer", "seamless", "seamlessly", "delve", "leverage", "unlock", "unleash", "supercharge", "cutting-edge", "robust", "empower", "next-level", "world-class", "transformative", "paradigm", "synergy", "in today's fast-paced world", "in the ever-evolving landscape", "let's dive in".
 3. Don't open with a throat-clearing sentence such as "In this article, we'll explore...".
 4. Don't close with "In conclusion", "I hope this helps" or a generic recap of what was just said.
 5. Don't use "we" to mean "I" on a one-person project.
@@ -148,9 +150,9 @@ Each rule can be checked by reading the draft.
 12. Don't call anything "production-ready", "enterprise-grade" or "10x" unless Sam used those words himself.
 13. Don't claim a result that was not checked. If a test or run was not done, say so or leave it out.
 
-## 4. Adapting for 2027
+## 4. Adapting for 2026 and beyond
 
-The site is now aimed at developers and AI enthusiasts. It is a demonstration of what I build and how I think, not a job pitch. Competence should show through the writing, not be stated as a sales line. Background facts supplied for this guide: Sam is a Claude Certified Architect (CCAF), uses Claude Code daily, and runs the Hermes agent and local models. Exact credential wording should be confirmed with Sam before it goes on the site.
+The site is now aimed at developers and AI enthusiasts. It is a demonstration of what I build and how I think, not a job pitch. Competence should show through the writing, not be stated as a sales line. Confirmed background facts (from `pages/cv.md` and `articles/claude-architect-foundations-vs-professional.md`): Sam holds both Claude Certified Architect, Professional (`CCAR-P`, December 2026) and Foundations (`CCAR-F`, August 2026), uses Claude Code, GitHub Copilot, Antigravity, and OpenCode, and runs local models and the Hermes agent.
 
 ### What carries over
 
@@ -254,6 +256,34 @@ Sections 1 to 5 came from Sam's 2021 and 2022 writing. This section comes from w
 
 - **He has under half an hour per piece.** Drafts reach him close to finished. Questions go at the top as a short numbered list, each answerable in one line, and not as placeholders buried in the text.
 - **His direction wins.** The `## Sam's direction` section of each `piece.md` beats the brief, the research and any reviewer. Rubric scores never outrank what he is keen to write about.
+
+## 7. Confirmed and refined from Week 1 published pages (December 2026)
+
+Section 6 came from the drafting process in the content repo. This section comes from the seven actual AIdvent pages published on the site for 1 to 7 December 2026 (listed in [voice-sources.md](voice-sources.md)), after Sam edited the copy, chose the layouts, and signed them off. Where it disagrees with an earlier section, this one wins. Paths are relative to `src/content/`.
+
+### Length and balance
+
+- **Real articles run 900 to 1,550 words total (about 520 to 1,475 prose words).** None of the seven Week 1 articles sat near 500 words total. Procedural or package pieces put nearly half their words into structured blocks (`articles/quiet-local-ai-gpu.md`: 735 prose / 928 total; `articles/xstatic-cloudflare-deployers.md`: 521 prose / 977 total). Deeper stories and comparisons run longer (`articles/constraints-stop-slop.md`: 1,439 total; `articles/curing-the-imposter-syndrome.md`: 1,565 total). Keep 500 words for a tight note (`kind: note`), not as the default article target.
+
+### Voice markers that came through strongly
+
+- **Honesty about inertia, fear, and unmeasured guesses, not just bugs.** Sam doesn't only log technical failures; he admits when a project sat untouched, when he avoided using kit he bought, or when he hasn't measured something. "I never found the time to get round to writing" (`articles/constraints-stop-slop.md`), "left it sitting for over six weeks" (`articles/one-issue-is-all-it-takes.md`), "that part should take a hit; I haven't timed it." (`articles/quiet-local-ai-gpu.md`), "may only backport it to 17 if someone asks" (`articles/xstatic-cloudflare-deployers.md`). AI drafts sound overly disciplined unless you keep these candid admissions in.
+- **Crisp engineering one-liners.** Almost every Week 1 article lands one to three plain-English principles that sum up a section without sounding like a slogan: "One says you can build it. The other says you could answer for it." (`articles/claude-architect-foundations-vs-professional.md`), "A report that needs a dev server running is a report you stop opening." (`articles/dogfood-your-own-styles.md`), "Hiding something in the browser is not hiding it" (`articles/curing-the-imposter-syndrome.md`).
+- **Grounded British idioms and domestic understatement.** Natural phrases carry warmth without trying to be clever: "going to the pub quiz" (`articles/constraints-stop-slop.md`), "where the bodies are buried" (`articles/one-issue-is-all-it-takes.md`), "a competent system design nerd" (`articles/claude-architect-foundations-vs-professional.md`), "using the lounge as a data center was unacceptable" (`articles/quiet-local-ai-gpu.md`), "already rated their products" (`articles/xstatic-cloudflare-deployers.md`).
+- **Direct address ("you") for takeaways and conditions.** "I" carries what Sam built, tried, and saw; "you" carries practical advice and trade-offs: "If you have a project you gave up on" (`articles/curing-the-imposter-syndrome.md`), "If your card is loud under AI work, try this" (`articles/quiet-local-ai-gpu.md`). Inclusive "we" appears once, explicitly anchored: "As developers, that's what we need to concentrate on" (`articles/xstatic-cloudflare-deployers.md`).
+- **Semicolons and colons replace dashes.** All seven articles have zero em or en dashes in prose and 33 semicolons between them. Use semicolons and colons freely to join linked clauses.
+- **Exclamation marks are near-zero in 2026 prose.** Across all seven articles there is one exclamation mark in running body prose (`10 Umbraco versions!`, `articles/constraints-stop-slop.md`) and one in a reaction heading (`Oh no! The generic page looked better`, `articles/dogfood-your-own-styles.md`). Default to zero in body text.
+
+### Headings, structure, and closings
+
+- **Theme headings use `Hook: plain gloss`.** When a pun or metaphor runs through an article, a colon pairs the reference with what the section is actually about, so readers who miss the joke still skim cleanly: "Don't start now: fixing the process before diving into the release" (`articles/one-issue-is-all-it-takes.md`), "Born healthy: the version I built by hand" (`articles/curing-the-imposter-syndrome.md`).
+- **Question headings work for comparisons and verdicts.** `articles/claude-architect-foundations-vs-professional.md` uses eight questions ("Who are they for?", "What do they cover?", "Which one is more valuable?"), each followed by a side-by-side comparison and a centred one-line verdict.
+- **Closings follow the piece, not a rigid template.** Five of the seven articles close with a top-level `intro` band and one or two CTA buttons. `articles/quiet-local-ai-gpu.md` already gives its actionable `steps` inline, so it ends on a "What it saved" section and a wry final line ("My laptop, on the other hand... well, there's only so much you can do.") instead of forcing a link button.
+
+### Leaks caught in Week 1
+
+- **Unhyphenated banned variants:** "game changer" made it into `articles/dogfood-your-own-styles.md` because the ban list only named "game-changing". Checks must catch inflections and space/hyphen variants.
+- **American spelling in prose:** "data center" slipped into `articles/quiet-local-ai-gpu.md`. Checks should flag American spellings in prose while ignoring YAML schema keys such as `align: "center"`.
 
 ### Open
 
