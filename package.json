@@ -12,7 +12,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro sync && tsc --noEmit --runExternalCode",
+    "check": "node scripts/check.mjs",
     "test": "node --test tests/*.test.mjs",
     "astro": "astro",
     "test:a11y": "node --test tests/a11y/*.test.mjs",
