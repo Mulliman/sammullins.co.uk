@@ -1,0 +1,138 @@
+<style>
+  .cover {
+    position: relative;
+    width: var(--cover-w);
+    height: var(--cover-h);
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 58%, #2e1d16 0%, #17121b 52%, #0c0a10 100%);
+    font-family: 'Figtree', sans-serif;
+    color: #fff;
+  }
+  .art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .words {
+    position: absolute;
+    left: calc(var(--safe-x) + 20px);
+    width: calc(var(--safe-w) - 40px);
+    top: calc(var(--safe-y) + 365px);
+    text-align: center;
+  }
+  .kicker {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #fff2dc;
+    text-shadow: 0 3px 14px rgba(55, 16, 0, 0.45);
+    margin-bottom: 26px;
+  }
+  .title {
+    font-size: 102px;
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    line-height: 1.09;
+    color: #ffffff;
+    text-shadow: 0 5px 22px rgba(55, 16, 0, 0.42);
+  }
+</style>
+<div class="cover">
+  <svg class="art" viewBox="0 0 2400 1350" aria-hidden="true">
+    <defs>
+      <radialGradient id="aura" cx="50%" cy="56%" r="44%">
+        <stop offset="0%" stop-color="#ff7a1a" stop-opacity="0.42" />
+        <stop offset="55%" stop-color="#e5530d" stop-opacity="0.14" />
+        <stop offset="100%" stop-color="#e5530d" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="cloudFill" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#ff993b" />
+        <stop offset="28%" stop-color="#ea5c14" />
+        <stop offset="68%" stop-color="#c93f0a" />
+        <stop offset="100%" stop-color="#a52d05" />
+      </linearGradient>
+      <linearGradient id="cloudHighlight" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#ffd29d" stop-opacity="0.65" />
+        <stop offset="45%" stop-color="#ff9a3c" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#ff9a3c" stop-opacity="0" />
+      </linearGradient>
+      <filter id="cloudShadow" x="-10%" y="-10%" width="120%" height="125%">
+        <feDropShadow dx="0" dy="28" stdDeviation="34" flood-color="#000000" flood-opacity="0.55" />
+      </filter>
+    </defs>
+
+    <!-- Warm sky glow behind the main cloud -->
+    <ellipse cx="1200" cy="730" rx="1080" ry="520" fill="url(#aura)" />
+
+    <!-- Subtle distant horizon clouds in outer bands (safe to crop in 1:1) -->
+    <g fill="#231822" opacity="0.5">
+      <path d="M-40 1050 Q120 930 290 990 Q410 890 570 970 L570 1360 L-40 1360 Z" />
+      <path d="M1830 990 Q1990 880 2150 960 Q2290 920 2450 1020 L2450 1360 L1830 1360 Z" />
+    </g>
+
+    <!-- Subtle twinkling specks in the dark upper sky -->
+    <g fill="#ffdcb8" opacity="0.35">
+      <circle cx="290" cy="260" r="4" />
+      <circle cx="470" cy="410" r="3" />
+      <circle cx="2110" cy="280" r="4" />
+      <circle cx="1940" cy="430" r="3" />
+      <circle cx="360" cy="640" r="3" />
+      <circle cx="2060" cy="670" r="3" />
+      <circle cx="710" cy="210" r="3" />
+      <circle cx="1710" cy="220" r="3" />
+    </g>
+
+    <!-- Main big orange cloud -->
+    <g filter="url(#cloudShadow)">
+      <path
+        d="M660 1095
+           C495 1095 390 985 390 855
+           C390 740 475 645 590 628
+           C618 465 758 345 930 345
+           C1005 345 1075 368 1132 408
+           C1202 292 1326 220 1468 220
+           C1672 220 1838 378 1848 580
+           C1948 612 2015 705 2015 815
+           C2015 972 1892 1095 1735 1095
+           Z"
+        fill="url(#cloudFill)"
+      />
+      <!-- Soft sunlit top rim -->
+      <path
+        d="M615 642
+           C642 490 772 375 930 375
+           C1002 375 1068 398 1122 438
+           C1188 326 1310 252 1465 252
+           C1650 252 1804 396 1818 584
+           C1780 435 1640 315 1465 315
+           C1322 315 1205 388 1140 492
+           C1080 448 1010 422 930 422
+           C790 422 668 518 615 642 Z"
+        fill="url(#cloudHighlight)"
+      />
+      <!-- Subtle crisp rim stroke -->
+      <path
+        d="M660 1095
+           C495 1095 390 985 390 855
+           C390 740 475 645 590 628
+           C618 465 758 345 930 345
+           C1005 345 1075 368 1132 408
+           C1202 292 1326 220 1468 220
+           C1672 220 1838 378 1848 580
+           C1948 612 2015 705 2015 815
+           C2015 972 1892 1095 1735 1095
+           Z"
+        fill="none"
+        stroke="#ffbc75"
+        stroke-opacity="0.32"
+        stroke-width="6"
+      />
+    </g>
+  </svg>
+  <div class="words">
+    <div class="kicker">AIdvent 2026 · Day 7</div>
+    <div class="title">Cloudflare for xStatic:<br>Workers, Pages, Buckets</div>
+  </div>
+</div>
