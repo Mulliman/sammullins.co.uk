@@ -15,7 +15,7 @@ engineStrict: true
 overrides:
   'minimatch@>=7.0.0 <11.0.1': 11.0.10
   # GHSA-ghv9-86vm-4v8m: ESLint pulls in cross-spawn 7.0.6 (dev only). Remove once ESLint depends on >= 7.1.0.
-  'cross-spawn@>=7.0.0 <7.1.0': 7.1.2
+  'cross-spawn@>=7.0.0 <7.1.0': 8.0.0
   # Lockfile maintenance resolved @emnapi/runtime 2.0.0-beta, which crashes @astrojs/ts-content-mapper
   # (TS18099 in `pnpm check`, Renovate PR #38). Hold it on 1.x until the mapper supports 2.x.
   '@emnapi/runtime': 1.11.3
