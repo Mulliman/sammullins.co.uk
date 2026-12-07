@@ -3,7 +3,7 @@ title: "Communicating with agents through a sketch pad"
 description: "Agents built 21 home pages from written briefs and I rejected them all. One Excalidraw sketch, shared with Claude over MCP, got the layout right that evening."
 date: "2026-12-09"
 cover:
-  src: "../../assets/media/excalidraw-sketch-pad-for-claude/cover.avif"
+  src: "../../assets/media/communicating-with-agents-through-a-sketch-pad/cover.avif"
   alt: "Communicating with agents through a sketch pad, AIdvent 2026 Day 9, over a hand-drawn stack of boxes like a page sketch."
 authorship: "sam-ai"
 archived: false
@@ -11,7 +11,7 @@ tags: ["aidvent-2026"]
 advent:
   calendar: "aidvent-2026"
   day: 9
-# Words from sammullins-content/articles/excalidraw-sketch-pad-for-claude/draft.md, copied verbatim. Layout only.
+# Words from sammullins-content/articles/communicating-with-agents-through-a-sketch-pad/draft.md, copied verbatim. Layout only.
 blocks:
   - type: "hero"
     variant: "plain"
@@ -38,7 +38,7 @@ blocks:
         width: "content"
         frame: "none"
         image:
-          src: "../../assets/media/excalidraw-sketch-pad-for-claude/skills-workflows.avif"
+          src: "../../assets/media/communicating-with-agents-through-a-sketch-pad/skills-workflows.avif"
           alt: "A hand-drawn flow of agent skills in Sketchbook: a /build loop from /campaign through /siege and /patrol, and a /repair loop beside it, with notes on budgets and routing."
       - type: "prose"
         markdown: |-
@@ -67,7 +67,7 @@ blocks:
         width: "content"
         frame: "none"
         image:
-          src: "../../assets/media/excalidraw-sketch-pad-for-claude/skills-tech-tree.avif"
+          src: "../../assets/media/communicating-with-agents-through-a-sketch-pad/skills-tech-tree.avif"
           alt: "An Excalidraw tech tree of agent skills in five bands, Command, Plan, Build, Verify and Operate, each tile naming a skill and its model tier."
   - type: "section"
     surface: "default"
@@ -81,7 +81,7 @@ blocks:
         width: "content"
         frame: "none"
         image:
-          src: "../../assets/media/excalidraw-sketch-pad-for-claude/homepage-sketch.avif"
+          src: "../../assets/media/communicating-with-agents-through-a-sketch-pad/homepage-sketch.avif"
           alt: "Sketchbook with the home page sketch open: hand-drawn boxes, each holding rough notes for one section of the page, and a sidebar listing sketch folders."
       - type: "prose"
         markdown: |-
