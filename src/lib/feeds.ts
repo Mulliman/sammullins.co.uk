@@ -4,7 +4,7 @@
  * The Umbraco feed is the one registered with the Umbraco Community blog directory (community.umbraco.com),
  * which feeds the Umbraco Discord bot and UMB.FYI, so it leaves out archived posts. Each item carries its
  * cover as a 1200px JPEG (`media:content` and `media:thumbnail`), the same image the page's `og:image` uses.
- * The endpoints are src/pages/rss/*.xml.ts; the FeedLinks component links an article to its feeds.
+ * The endpoints are src/pages/rss/*.xml.ts; the footer links every page to its feeds (FeedLinks).
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
@@ -16,7 +16,8 @@ const SITE = 'https://www.sammullins.co.uk';
 const UMBRACO_TAGS = ['umbraco', 'xstatic'];
 
 const listed = (a: Article) => !a.data.hidden && !a.data.noindex;
-const umbracoTagged = (a: Article) => a.data.tags.some((t) => UMBRACO_TAGS.includes(t.toLowerCase()));
+const umbracoTags = (tags: string[]) => tags.some((t) => UMBRACO_TAGS.includes(t.toLowerCase()));
+const umbracoTagged = (a: Article) => umbracoTags(a.data.tags);
 
 export interface Feed {
   id: 'articles' | 'umbraco';
@@ -47,8 +48,8 @@ export const feeds: Feed[] = [
   },
 ];
 
-/** The feeds an article page links to: always all articles, plus Umbraco when it's tagged for it. */
-export const feedsFor = (a: Article): Feed[] => feeds.filter((f) => f.id === 'articles' || umbracoTagged(a));
+/** The feeds a page's footer links to: always all articles, plus Umbraco when the page is tagged for it. */
+export const feedsFor = (tags: string[] = []): Feed[] => feeds.filter((f) => f.id === 'articles' || umbracoTags(tags));
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');

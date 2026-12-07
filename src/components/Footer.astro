@@ -9,9 +9,15 @@
  * panels a shade off the footer colour.
  */
 import Logo from './Logo.astro';
+import FeedLinks from './FeedLinks.astro';
 import { getSite } from '../lib/content';
 import { externalLinkAttrs, md } from '../lib/markdown';
 
+interface Props {
+  /** Tags that pick the RSS links under the nav (src/lib/feeds.ts). */
+  feedTags?: string[] | undefined;
+}
+const { feedTags } = Astro.props;
 const site = await getSite();
 const year = new Date().getFullYear();
 // The middle two boxes ("What do I do?" and "Free stuff!") come from site.yaml.
@@ -31,6 +37,7 @@ const cards = site.footerCards.slice(0, 2).map((c) => ({ title: c.title, textHtm
         ))}
       </ul>
     </nav>
+    <FeedLinks tags={feedTags} />
 
     <div class="footer-boxes">
       <div class="footer-box footer-box--brand">

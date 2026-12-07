@@ -242,7 +242,9 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     margin: 0;
     padding: var(--space-s) var(--gutter);
     border: 0;
-    background: transparent;
+    /* The dark colour sits on the dialog, which fills the screen, not on ::backdrop: it looks the same, and
+       axe can't see a backdrop, so it otherwise checks contrast against whatever page lies behind. */
+    background: var(--color-media-backdrop);
     color: var(--color-on-media-soft);
   }
   .lightbox[open] {
@@ -251,7 +253,7 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     gap: var(--space-xs);
   }
   .lightbox::backdrop {
-    background: var(--color-media-backdrop);
+    background: transparent;
   }
   :global(html:has(.lightbox[open])) {
     overflow: hidden;
