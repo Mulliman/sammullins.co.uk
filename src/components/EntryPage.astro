@@ -12,6 +12,7 @@ import Callout from '../blocks/Callout.astro';
 import NextPrev from '../blocks/NextPrev.astro';
 import AdventHub from './AdventHub.astro';
 import ArticleHeader from './ArticleHeader.astro';
+import FeedLinks from './FeedLinks.astro';
 import {
   containsBlock,
   urlFor,
@@ -149,6 +150,7 @@ const archiveBlock = {
   </div>
   {adventHub && <AdventHub hub={adventHub} articles={adventArticles} until={promoted?.until} />}
   {hasSeriesNav && <NextPrev block={{ type: 'nextPrev', ...series }} />}
+  {isArticle && <FeedLinks entry={entry as CollectionEntry<'articles'>} />}
   <AgentView href={`${url}index.md`} slot="footer-actions" />
   <Colophon entry={entry} slot="colophon" />
 </BaseLayout>
