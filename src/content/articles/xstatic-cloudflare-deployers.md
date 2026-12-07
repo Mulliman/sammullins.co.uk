@@ -7,7 +7,7 @@ cover:
   alt: "AIdvent 2026, Day 7. Cloudflare for xStatic: Workers, Pages, Buckets, set inside a big orange cloud against a dark sky."
 authorship: "sam-ai"
 archived: false
-tags: ["aidvent-2026"]
+tags: ["aidvent-2026", "umbraco", "xstatic"]
 advent:
   calendar: "aidvent-2026"
   day: 7
