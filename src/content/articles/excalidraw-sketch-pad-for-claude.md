@@ -1,10 +1,10 @@
 ---
-title: "Excalidraw as a sketch pad for Claude"
+title: "Communicating with agents through a sketch pad"
 description: "Agents built 21 home pages from written briefs and I rejected them all. One Excalidraw sketch, shared with Claude over MCP, got the layout right that evening."
 date: "2026-12-09"
 cover:
   src: "../../assets/media/excalidraw-sketch-pad-for-claude/cover.avif"
-  alt: "Excalidraw as a sketch pad for Claude, AIdvent 2026 Day 9, over a hand-drawn stack of boxes like a page sketch."
+  alt: "Communicating with agents through a sketch pad, AIdvent 2026 Day 9, over a hand-drawn stack of boxes like a page sketch."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
@@ -15,7 +15,7 @@ advent:
 blocks:
   - type: "hero"
     variant: "plain"
-    heading: "Excalidraw as a sketch pad for Claude"
+    heading: "Communicating with agents through a sketch pad"
     subheading: "Agents built 21 home pages from written briefs and I rejected them all. One Excalidraw sketch, shared with Claude over MCP, got the layout right that evening."
   - type: "section"
     surface: "default"
