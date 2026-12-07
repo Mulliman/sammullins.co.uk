@@ -7,7 +7,7 @@ cover:
   alt: "xstatic: one issue is all it takes, AIdvent 2026 Day 2, styled as a blue cassette single sleeve with a pull-request icon on the spine and 546 tests on the flap."
 authorship: "sam-ai"
 archived: false
-tags: ["aidvent-2026"]
+tags: ["aidvent-2026", "umbraco", "xstatic"]
 advent:
   calendar: "aidvent-2026"
   day: 2
