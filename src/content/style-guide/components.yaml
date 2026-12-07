@@ -1435,7 +1435,7 @@ advent-calendar-week:
   title: Advent calendar, six doors and no heading
   block:
     type: adventCalendar
-    calendar: aidvent-2026
+    calendar: style-guide-demo
     start: 2026-12-01
     doors: 6
 
