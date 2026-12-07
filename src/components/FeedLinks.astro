@@ -1,66 +1,61 @@
 ---
 /**
- * The RSS strip above the footer on article pages: all articles, plus the Umbraco and xStatic feed when the
- * article is tagged for it (src/lib/feeds.ts). A tight muted band, so it sits apart from the dark footer.
+ * RSS links under the footer nav, on every page: all articles, plus the Umbraco and xStatic feed when the
+ * page is tagged for it (src/lib/feeds.ts). Quieter than the nav above: smaller, muted, an icon each.
  */
-import type { CollectionEntry } from 'astro:content';
-import Section from './Section.astro';
 import Icon from './Icon.astro';
 import { feedsFor } from '../lib/feeds';
 
 interface Props {
-  entry: CollectionEntry<'articles'>;
+  tags?: string[] | undefined;
 }
-const links = feedsFor(Astro.props.entry);
+const links = feedsFor(Astro.props.tags);
 ---
 
-<Section surface="muted" tight label="RSS feeds">
-  <div class="feed-links">
-    <p class="feed-links__lead">Follow by RSS</p>
-    <ul class="feed-links__list">
-      {links.map((f) => (
-        <li>
-          <a class="button button--ghost feed-links__button" href={f.path} type="application/rss+xml">
-            <Icon name="rss" class="feed-links__icon" />
-            {f.label}
-            <span class="visually-hidden"> (RSS feed)</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-</Section>
+<ul class="feed-links" aria-label="RSS feeds">
+  {links.map((f) => (
+    <li>
+      <a class="feed-links__link" href={f.path} type="application/rss+xml">
+        <Icon name="rss" class="feed-links__icon" />
+        {f.label}
+        <span class="visually-hidden"> (RSS feed)</span>
+      </a>
+    </li>
+  ))}
+</ul>
 
 <style>
   .feed-links {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     justify-content: center;
-    gap: var(--space-xs) var(--space-s);
-  }
-  .feed-links__lead {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--step--1);
-    font-weight: var(--weight-strong);
-    color: var(--color-heading);
-  }
-  .feed-links__list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-xs);
-    margin: 0;
+    gap: var(--space-2xs) var(--space-m);
+    margin: calc(-1 * var(--space-s)) 0 0;
     padding: 0;
     list-style: none;
   }
-  .feed-links__button {
+  .feed-links__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: 500;
     white-space: nowrap;
+    text-decoration: none;
+    color: var(--color-text-inverse-muted);
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition:
+      background-size var(--dur) var(--ease-out),
+      color var(--dur-fast) var(--ease);
+  }
+  .feed-links__link:hover {
+    color: var(--color-text-inverse);
+    background-size: 100% 1px;
   }
   .feed-links :global(.feed-links__icon) {
     flex: none;
-    width: 1.1em;
-    height: 1.1em;
+    width: 1.05em;
+    height: 1.05em;
   }
 </style>

@@ -51,13 +51,28 @@ test('articles feed: every Umbraco item and more, newest first', { skip: !built 
   assert.ok(!slugs.has('page-structure-example-article'), 'hidden examples are left out');
 });
 
-test('article pages link to their feeds above the footer', { skip: !built }, () => {
+/** The RSS links in a page's footer, in order. */
+const footerFeeds = (html) =>
+  [
+    ...(html.split('<footer')[1] ?? '').matchAll(/<a class="[^"]*feed-links__link[^"]*" href="(\/rss\/[a-z]+\.xml)"/g),
+  ].map((m) => m[1]);
+
+test('the footer links each article to its feeds, under the nav', { skip: !built }, () => {
   for (const i of items('articles')) {
-    const feeds = [...i.html.matchAll(/<a class="[^"]*feed-links__button[^"]*" href="(\/rss\/[a-z]+\.xml)"/g)].map(
-      (m) => m[1],
-    );
     const umbraco = i.tags.includes('umbraco') || i.tags.includes('xstatic');
-    assert.deepEqual(feeds, umbraco ? ['/rss/articles.xml', '/rss/umbraco.xml'] : ['/rss/articles.xml'], i.title);
+    assert.deepEqual(
+      footerFeeds(i.html),
+      umbraco ? ['/rss/articles.xml', '/rss/umbraco.xml'] : ['/rss/articles.xml'],
+      i.title,
+    );
+    const footer = i.html.split('<footer')[1];
+    assert.ok(footer.indexOf('feed-links') > footer.indexOf('</nav>'), `${i.title}: feeds sit under the footer nav`);
+  }
+});
+
+test('other pages link the articles feed only', { skip: !built }, () => {
+  for (const page of ['index.html', join('cv', 'index.html'), join('software', 'index.html')]) {
+    assert.deepEqual(footerFeeds(readFileSync(join(DIST, page), 'utf8')), ['/rss/articles.xml'], page);
   }
 });
 
