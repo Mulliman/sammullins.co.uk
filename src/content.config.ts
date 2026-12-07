@@ -318,7 +318,7 @@ const leafBlocks = (image: ImageFn) => {
   const figures = z.object({
     type: z.literal('figures'),
     heading: z.string().optional(),
-    variant: z.enum(['columns', 'ladder']).default('columns'),
+    variant: z.enum(['columns', 'ladder', 'cards']).default('columns'),
     /** ladder only. up: each figure is heavier, with a longer bar, than the one before it. down: the reverse, so the first figure is the heaviest. */
     direction: z.enum(['up', 'down']).default('up'),
     /** narrow: the text column's width, to line up with the intros and prose around it in a section. */

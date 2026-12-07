@@ -1,10 +1,13 @@
 ---
 /**
- * Article header (ticket 313): title, description, then a meta row below the title
- * (date, reading time and series part). Nothing sits above the title.
+ * Article header (ticket 313): optional small emblem above the title, then title, description, and meta row
+ * (date, reading time and series part).
  * Ticket 1503: the header sits on a band. Articles open on the dark (inverse) band a plain hero uses, notes on
  * the muted one, and an article with a picture hero keeps the plain page background above its picture.
  */
+import Pic from './Pic.astro';
+import type { BlockOf } from '../lib/content';
+
 interface Props {
   title: string;
   description: string;
@@ -15,13 +18,33 @@ interface Props {
   /** Archived articles get the archive note here, aligned with the article. */
   archived?: boolean;
   surface?: 'default' | 'muted' | 'inverse';
+  /** Optional small artwork or emblem centred above the title (passed from a leading plain hero's `logo`). */
+  logo?: BlockOf<'hero'>['logo'] | undefined;
+  /** Optional decorative background image behind the header text (passed from a leading plain hero's `image`). */
+  backdrop?: BlockOf<'hero'>['image'] | undefined;
 }
-const { title, description, date, minutes, part, archived = false, surface = 'default' } = Astro.props;
+const { title, description, date, minutes, part, archived = false, surface = 'default', logo, backdrop } = Astro.props;
 const fmt = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<header class:list={['article-head', `surface-${surface}`, { 'article-head--band': surface !== 'default' }]}>
+<header
+  class:list={[
+    'article-head',
+    `surface-${surface}`,
+    { 'article-head--band': surface !== 'default', 'article-head--backdrop': Boolean(backdrop) },
+  ]}
+>
+  {backdrop && (
+    <div class="article-head__bg" aria-hidden="true">
+      <Pic src={backdrop.src} alt="" preset="full" />
+    </div>
+  )}
   <div class="container">
+    {logo && (
+      <div class="article-head__logo">
+        <Pic src={logo.src} alt={logo.decorative ? '' : logo.alt} preset="logo" priority />
+      </div>
+    )}
     <h1 class="article-head__title">{title}</h1>
     <p class="article-head__lead">{description}</p>
     <ul class="article-head__meta">
@@ -48,12 +71,38 @@ const fmt = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ye
   /* 509-symmetry: the title, meta and subtitle are centred. No rule under the header; the space below it
      does the separating. */
   .article-head {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     padding-block: var(--space-section) var(--space-l);
     text-align: center;
+  }
+  .article-head__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .article-head__bg :global(picture),
+  .article-head__bg :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   /* On a band, the space below the header is the band's own, and the next section starts its own spacing. */
   .article-head--band {
     padding-block: var(--space-section);
+  }
+  .article-head__logo {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto var(--space-s);
+  }
+  .article-head__logo :global(img) {
+    display: block;
+    height: clamp(2.5rem, 5.5vw, 3.6rem);
+    width: auto;
   }
   .article-head__title {
     max-width: 22ch;
