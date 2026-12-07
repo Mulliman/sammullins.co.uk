@@ -75,8 +75,12 @@ const article =
 // Ticket 1503 (Sam, 29 November 2026): an article opens on a dark band, as a plain hero does, and a note
 // (no hero) on a muted one. An article with a picture hero keeps the light header above its picture.
 let headerSurface: 'default' | 'muted' | 'inverse' = 'muted';
+let headerLogo: BlockOf<'hero'>['logo'] | undefined;
+let headerImage: BlockOf<'hero'>['image'] | undefined;
 if (article && blocks[0]?.type === 'hero') {
   if (blocks[0].variant === 'plain' || !blocks[0].image) {
+    headerLogo = blocks[0].logo;
+    headerImage = blocks[0].image;
     blocks = blocks.slice(1);
     headerSurface = 'inverse';
   } else headerSurface = 'default';
@@ -137,6 +141,8 @@ const archiveBlock = {
       part={article.part}
       archived={data.archived}
       surface={headerSurface}
+      logo={headerLogo}
+      backdrop={headerImage}
     />
   )}
   {data.archived && blocks[0]?.type === 'hero' && <Blocks blocks={[blocks[0]]} Content={Content} />}

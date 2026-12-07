@@ -235,7 +235,7 @@ limit: positive integer (optional)
 | field | type | required | default |
 |---|---|---|---|
 | `heading` | string | no |  |
-| `variant` | columns \| ladder | no | `'columns'` |
+| `variant` | columns \| ladder \| cards | no | `'columns'` |
 | `direction` | up \| down | no | `'up'` |
 | `width` | normal \| narrow | no | `'normal'` |
 | `align` | center \| left | no | `'center'` |

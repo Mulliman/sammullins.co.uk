@@ -123,6 +123,12 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-m) var(--space-l);
     }
+    .figures:has(> :nth-child(2):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .figures:has(> :only-child) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .figures__item {
@@ -148,6 +154,17 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
   }
   .figures--center .figures__text {
     max-width: 22rem;
+  }
+
+  /* Cards variant (509-symmetry): shadow-only surface cards matching Card.astro, no hairline border. */
+  .figures--cards {
+    gap: var(--space-m);
+  }
+  .figures--cards .figures__item {
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card-rest);
+    border-radius: var(--radius-m);
+    padding: var(--space-m) var(--space-m-l);
   }
 
   .figures__title {
