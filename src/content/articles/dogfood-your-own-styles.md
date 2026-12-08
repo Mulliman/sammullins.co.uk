@@ -16,6 +16,14 @@ blocks:
     variant: "plain"
     heading: "Day to day dogfooding your design"
     subheading: "Forget getting agents to report in Markdown: HTML is much more effective. Couple that with your real component library and you'll find gaps and bugs before anyone else does."
+    logo:
+      src: "../../assets/media/dogfood-your-own-styles/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/dogfood-your-own-styles/header-backdrop.avif"
+      alt: ""
+      decorative: true
   - type: "section"
     surface: "default"
     blocks:

@@ -16,6 +16,14 @@ blocks:
     variant: "plain"
     heading: "Cloudflare for xStatic: Workers, Pages, Buckets"
     subheading: "Don't just implement with AI, ideate and innovate: how Claude helped with xStatic's Cloudflare integration."
+    logo:
+      src: "../../assets/media/xstatic-cloudflare-deployers/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/xstatic-cloudflare-deployers/header-backdrop.avif"
+      alt: ""
+      decorative: true
   - type: "section"
     surface: "default"
     blocks:

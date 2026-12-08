@@ -17,6 +17,14 @@ blocks:
     variant: "plain"
     heading: "Curing The Imposter syndrome"
     subheading: "How my 2020 party game The Imposter went from offline and stuck on upgrades to healthier than ever, by rebuilding it from scratch with AI."
+    logo:
+      src: "../../assets/media/curing-the-imposter-syndrome/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/curing-the-imposter-syndrome/header-backdrop.avif"
+      alt: ""
+      decorative: true
   - type: "section"
     surface: "default"
     blocks:

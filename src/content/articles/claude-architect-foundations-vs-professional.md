@@ -18,6 +18,14 @@ blocks:
     variant: "plain"
     heading: "Claude Certified Architect: Foundations vs Professional"
     subheading: "Both Claude Architect exams can get you certified status, but one demonstrates you have specialist knowledge and the other general enterprise wisdom."
+    logo:
+      src: "../../assets/media/claude-architect-foundations-vs-professional/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/claude-architect-foundations-vs-professional/header-backdrop.avif"
+      alt: ""
+      decorative: true
   - type: "section"
     surface: "default"
     blocks:
