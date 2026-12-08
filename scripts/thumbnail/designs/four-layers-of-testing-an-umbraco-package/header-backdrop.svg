@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 10 backdrop: deep midnight indigo with subtle blueprint lines and corner layer echoes. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0" stop-color="#172347" />
+      <stop offset=".55" stop-color="#0d1328" />
+      <stop offset="1" stop-color="#070a14" />
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="0%" r="55%">
+      <stop offset="0" stop-color="#34d399" stop-opacity=".18" />
+      <stop offset=".55" stop-color="#38bdf8" stop-opacity=".06" />
+      <stop offset="1" stop-color="#0d1328" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="2400" height="960" fill="url(#bg)" />
+  <rect width="2400" height="960" fill="url(#aura)" />
+  <!-- Subtle blueprint grid in outer wings (centre stays calm behind hero text) -->
+  <g stroke="#6482c4" stroke-opacity=".12" stroke-width="2">
+    <line x1="160" y1="0" x2="160" y2="960" />
+    <line x1="340" y1="0" x2="340" y2="960" />
+    <line x1="520" y1="0" x2="520" y2="960" />
+    <line x1="1880" y1="0" x2="1880" y2="960" />
+    <line x1="2060" y1="0" x2="2060" y2="960" />
+    <line x1="2240" y1="0" x2="2240" y2="960" />
+    <line x1="0" y1="220" x2="620" y2="220" />
+    <line x1="0" y1="480" x2="560" y2="480" />
+    <line x1="0" y1="740" x2="620" y2="740" />
+    <line x1="1780" y1="220" x2="2400" y2="220" />
+    <line x1="1840" y1="480" x2="2400" y2="480" />
+    <line x1="1780" y1="740" x2="2400" y2="740" />
+  </g>
+  <!-- Subtle isometric diamond echoes in far corners -->
+  <g fill="none" stroke-width="2.5" opacity=".2">
+    <path d="M180 620 L340 670 L180 720 L20 670 Z" stroke="#4f6ef7" />
+    <path d="M180 575 L340 625 L180 675 L20 625 Z" stroke="#38bdf8" />
+    <path d="M180 530 L340 580 L180 630 L20 580 Z" stroke="#f59e0b" />
+    <path d="M180 485 L340 535 L180 585 L20 535 Z" stroke="#34d399" />
+
+    <path d="M2220 340 L2380 390 L2220 440 L2060 390 Z" stroke="#4f6ef7" />
+    <path d="M2220 295 L2380 345 L2220 395 L2060 345 Z" stroke="#38bdf8" />
+    <path d="M2220 250 L2380 300 L2220 350 L2060 300 Z" stroke="#f59e0b" />
+    <path d="M2220 205 L2380 255 L2220 305 L2060 255 Z" stroke="#34d399" />
+  </g>
+  <!-- Small schematic dots -->
+  <g fill="#7dd3fc" opacity=".32">
+    <circle cx="340" cy="220" r="4" /><circle cx="520" cy="480" r="3.5" /><circle cx="340" cy="740" r="4" />
+    <circle cx="2060" cy="220" r="4" /><circle cx="1880" cy="480" r="3.5" /><circle cx="2060" cy="740" r="4" />
+  </g>
+</svg>

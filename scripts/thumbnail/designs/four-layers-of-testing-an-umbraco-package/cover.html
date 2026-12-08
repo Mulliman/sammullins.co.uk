@@ -1,0 +1,129 @@
+<style>
+  .cover {
+    position: relative;
+    width: var(--cover-w);
+    height: var(--cover-h);
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 42%, #192650 0%, #0d1328 58%, #070a14 100%);
+    font-family: 'Figtree', sans-serif;
+    color: #fff;
+  }
+  .art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .words {
+    position: absolute;
+    left: calc(var(--safe-x) + 32px);
+    width: calc(var(--safe-w) - 64px);
+    top: calc(var(--safe-y) + 555px);
+    text-align: center;
+  }
+  .kicker {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7ee8c6;
+    text-shadow: 0 3px 16px rgba(4, 10, 26, 0.75);
+    margin-bottom: 22px;
+  }
+  .title {
+    font-size: 92px;
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    line-height: 1.08;
+    color: #ffffff;
+    text-shadow: 0 6px 26px rgba(4, 10, 26, 0.8);
+  }
+</style>
+<div class="cover">
+  <svg class="art" viewBox="0 0 2400 1350" aria-hidden="true">
+    <defs>
+      <radialGradient id="topGlow" cx="50%" cy="32%" r="42%">
+        <stop offset="0%" stop-color="#34d399" stop-opacity="0.28" />
+        <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.1" />
+        <stop offset="100%" stop-color="#0d1328" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="layer1" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%" stop-color="#4f6ef7" />
+        <stop offset="100%" stop-color="#283996" />
+      </linearGradient>
+      <linearGradient id="layer2" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%" stop-color="#38bdf8" />
+        <stop offset="100%" stop-color="#0e6e9c" />
+      </linearGradient>
+      <linearGradient id="layer3" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%" stop-color="#f59e0b" />
+        <stop offset="100%" stop-color="#b45309" />
+      </linearGradient>
+      <linearGradient id="layer4" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%" stop-color="#34d399" />
+        <stop offset="100%" stop-color="#059669" />
+      </linearGradient>
+      <filter id="slabShadow" x="-15%" y="-15%" width="130%" height="145%">
+        <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020617" flood-opacity="0.65" />
+      </filter>
+    </defs>
+
+    <!-- Soft ambient emerald/cyan glow behind the stack -->
+    <ellipse cx="1200" cy="430" rx="880" ry="380" fill="url(#topGlow)" />
+
+    <!-- Subtle blueprint grid in outer wings (safe to crop on 1:1) -->
+    <g stroke="#6482c4" stroke-opacity="0.12" stroke-width="2">
+      <line x1="180" y1="0" x2="180" y2="1350" />
+      <line x1="360" y1="0" x2="360" y2="1350" />
+      <line x1="540" y1="0" x2="540" y2="1350" />
+      <line x1="1860" y1="0" x2="1860" y2="1350" />
+      <line x1="2040" y1="0" x2="2040" y2="1350" />
+      <line x1="2220" y1="0" x2="2220" y2="1350" />
+      <line x1="0" y1="240" x2="2400" y2="240" />
+      <line x1="0" y1="480" x2="2400" y2="480" />
+      <line x1="0" y1="720" x2="2400" y2="720" />
+      <line x1="0" y1="960" x2="2400" y2="960" />
+    </g>
+
+    <!-- Outer decorative schematic nodes -->
+    <g fill="#7dd3fc" opacity="0.28">
+      <circle cx="360" cy="240" r="7" />
+      <circle cx="540" cy="480" r="6" />
+      <circle cx="1860" cy="480" r="6" />
+      <circle cx="2040" cy="240" r="7" />
+      <circle cx="360" cy="960" r="6" />
+      <circle cx="2040" cy="960" r="6" />
+    </g>
+
+    <!-- Four stacked isometric test layers (bottom = Unit, top = Live Umbraco + Playwright) -->
+    <g filter="url(#slabShadow)" transform="translate(0 58)" data-safe="square">
+      <!-- Layer 1 (bottom): Indigo / C# Unit -->
+      <path d="M1200 412 L1520 510 L1200 608 L880 510 Z" fill="url(#layer1)" stroke="#93a8ff" stroke-opacity="0.48" stroke-width="4" stroke-linejoin="round" />
+      <path d="M880 510 L1200 608 L1200 634 L880 536 Z" fill="#1e2a70" />
+      <path d="M1520 510 L1200 608 L1200 634 L1520 536 Z" fill="#151f54" />
+
+      <!-- Layer 2: Cyan / Client Vitest -->
+      <path d="M1200 330 L1520 428 L1200 526 L880 428 Z" fill="url(#layer2)" stroke="#bae6fd" stroke-opacity="0.52" stroke-width="4" stroke-linejoin="round" />
+      <path d="M880 428 L1200 526 L1200 552 L880 454 Z" fill="#0b557a" />
+      <path d="M1520 428 L1200 526 L1200 552 L1520 454 Z" fill="#083f5c" />
+
+      <!-- Layer 3: Amber / SQLite Integration -->
+      <path d="M1200 248 L1520 346 L1200 444 L880 346 Z" fill="url(#layer3)" stroke="#fde68a" stroke-opacity="0.55" stroke-width="4" stroke-linejoin="round" />
+      <path d="M880 346 L1200 444 L1200 470 L880 372 Z" fill="#92400e" />
+      <path d="M1520 346 L1200 444 L1200 470 L1520 372 Z" fill="#78350f" />
+
+      <!-- Layer 4 (top): Emerald / Live Umbraco + Playwright -->
+      <path d="M1200 166 L1520 264 L1200 362 L880 264 Z" fill="url(#layer4)" stroke="#a7f3d0" stroke-opacity="0.72" stroke-width="4.5" stroke-linejoin="round" />
+      <path d="M880 264 L1200 362 L1200 388 L880 290 Z" fill="#047857" />
+      <path d="M1520 264 L1200 362 L1200 388 L1520 290 Z" fill="#065f46" />
+
+      <!-- Crisp checkmark badge centred on the top emerald layer -->
+      <ellipse cx="1200" cy="264" rx="74" ry="42" fill="#064e3b" fill-opacity="0.55" stroke="#d1fae5" stroke-opacity="0.6" stroke-width="4" />
+      <path d="M1168 265 L1192 281 L1236 248" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </svg>
+  <div class="words">
+    <div class="kicker">AIdvent 2026 · Day 10</div>
+    <div class="title">Four layers of testing<br>for an Umbraco package</div>
+  </div>
+</div>
