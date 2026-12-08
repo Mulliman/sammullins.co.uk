@@ -20,6 +20,7 @@ import NextPrev from '../blocks/NextPrev.astro';
 import Timeline from '../blocks/Timeline.astro';
 import Embed from '../blocks/Embed.astro';
 import LiveCompare from '../blocks/LiveCompare.astro';
+import Diagram from '../blocks/Diagram.astro';
 import Split from '../blocks/Split.astro';
 import BodySection, { type TocItem } from '../blocks/Body.astro';
 import SectionBlock from '../blocks/SectionBlock.astro';
@@ -82,6 +83,8 @@ function assertNever(x: never): never {
       return <Embed block={block} nested={nested} />;
     case 'liveCompare':
       return <LiveCompare block={block} nested={nested} />;
+    case 'diagram':
+      return <Diagram block={block} nested={nested} />;
     case 'split':
       return <Split block={block} Content={Content} nested={nested} />;
     case 'steps':

@@ -293,6 +293,16 @@ const leafBlocks = (image: ImageFn) => {
       .min(2),
   });
 
+  /** Build-time Mermaid diagram rendered to accessible, theme-aware inline SVG via beautiful-mermaid. */
+  const diagram = z.object({
+    type: z.literal('diagram'),
+    code: z.string().min(1),
+    alt: z.string().min(1),
+    caption: z.string().optional(),
+    width: z.enum(['content', 'wide']).default('content'),
+    surface: surface.default('default'),
+  });
+
   /** Numbered steps (ticket 1005). Each step is Markdown, optionally followed by a command or snippet with a Copy button. */
   const steps = z.object({
     type: z.literal('steps'),
@@ -430,6 +440,7 @@ const leafBlocks = (image: ImageFn) => {
     timeline,
     embed,
     liveCompare,
+    diagram,
     steps,
     figures,
     indexList,

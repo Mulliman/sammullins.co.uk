@@ -909,6 +909,47 @@ live-compare:
       - label: Dogfooded
         src: /demos/dogfood-your-own-styles/dogfooded.html
 
+diagram-content:
+  title: Content width (default surface)
+  block:
+    type: diagram
+    width: content
+    surface: default
+    alt: Simple flowchart from Pull request to Fast checks to Merge.
+    caption: Compiled to inline SVG at build time, following the active theme.
+    code: |-
+      flowchart LR
+        PR[Pull request] --> Checks[Fast checks] --> Merge[Merge]
+
+diagram-wide-muted:
+  title: Wide (muted surface)
+  block:
+    type: diagram
+    width: wide
+    surface: muted
+    alt: Pipeline flowchart from PR checks to Release E2E to Publish.
+    code: |-
+      flowchart LR
+        subgraph PR[Every PR]
+          U[Unit tests]
+          C[Client checks]
+        end
+        subgraph Rel[Release gate]
+          E[Playwright E2E]
+        end
+        PR --> Rel --> Pub[Publish]
+
+diagram-inverse:
+  title: Inverse surface
+  block:
+    type: diagram
+    width: content
+    surface: inverse
+    alt: Flowchart from Author to Build to Static HTML.
+    code: |-
+      flowchart LR
+        A[Author] --> B[Astro build] --> C[Static HTML]
+
 split-1-1:
   title: Ratio 1:1
   block:

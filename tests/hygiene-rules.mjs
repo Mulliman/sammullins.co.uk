@@ -16,7 +16,7 @@ export const INLINE_STYLE =
 
 /** `set:html` is allowed only with sanitising helpers, escaped JSON-LD, or trusted build-time assets. */
 export const SET_HTML_ALLOWED =
-  /set:html=\{(?:(?:md|mdInline|codeFigure)\([^}]*\)|JSON\.stringify\([^}]*\)\.replace\(\/<\/g,\s*['"]\\\\u003c['"]\)|(?:logoSvg|wordmarkSvg|bodyHtml|textHtml|html))\}/;
+  /set:html=\{(?:(?:md|mdInline|codeFigure|renderDiagram)\([^}]*\)|JSON\.stringify\([^}]*\)\.replace\(\/<\/g,\s*['"]\\\\u003c['"]\)|(?:logoSvg|wordmarkSvg|bodyHtml|textHtml|html))\}/;
 
 /** Lines in an .astro file that use set:html without an allowed helper. */
 export const unsafeSetHtml = (source) =>
