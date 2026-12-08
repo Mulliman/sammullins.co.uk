@@ -1,0 +1,166 @@
+<style>
+  .cover {
+    position: relative;
+    width: var(--cover-w);
+    height: var(--cover-h);
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 54%, #10324f 0%, #091d32 54%, #050f1c 100%);
+    font-family: 'Figtree', sans-serif;
+    color: #0b1a2a;
+  }
+  .art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .words {
+    position: absolute;
+    left: calc(var(--safe-x) + 30px);
+    width: calc(var(--safe-w) - 60px);
+    top: calc(var(--safe-y) + 385px);
+    text-align: center;
+  }
+  .kicker {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #3b2600;
+    margin-bottom: 22px;
+  }
+  .title {
+    font-size: 104px;
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    line-height: 1.08;
+    color: #0b1a2a;
+  }
+</style>
+<div class="cover">
+  <svg class="art" viewBox="0 0 2400 1350" aria-hidden="true">
+    <defs>
+      <radialGradient id="waterGlow" cx="50%" cy="58%" r="48%">
+        <stop offset="0%" stop-color="#facc15" stop-opacity="0.26" />
+        <stop offset="55%" stop-color="#0ea5e9" stop-opacity="0.12" />
+        <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="subFill" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#fde047" />
+        <stop offset="35%" stop-color="#facc15" />
+        <stop offset="78%" stop-color="#eab308" />
+        <stop offset="100%" stop-color="#ca8a04" />
+      </linearGradient>
+      <linearGradient id="subHighlight" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.72" />
+        <stop offset="55%" stop-color="#fde047" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="towerFill" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#facc15" />
+        <stop offset="100%" stop-color="#d99a06" />
+      </linearGradient>
+      <linearGradient id="propFill" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#f59e0b" />
+        <stop offset="100%" stop-color="#b45309" />
+      </linearGradient>
+      <filter id="subShadow" x="-10%" y="-10%" width="120%" height="125%">
+        <feDropShadow dx="0" dy="28" stdDeviation="32" flood-color="#000000" flood-opacity="0.52" />
+      </filter>
+    </defs>
+
+    <!-- Warm underwater aura -->
+    <ellipse cx="1200" cy="770" rx="1120" ry="500" fill="url(#waterGlow)" />
+
+    <!-- Subtle ocean-floor silhouettes in outer bands -->
+    <g fill="#081829" opacity="0.7">
+      <path d="M-40 1160 Q180 1080 420 1140 Q580 1100 760 1180 L760 1360 L-40 1360 Z" />
+      <path d="M1660 1170 Q1880 1090 2120 1145 Q2280 1110 2450 1170 L2450 1360 L1660 1360 Z" />
+    </g>
+
+    <!-- Gentle bubbles in outer bands (safe to crop in 1:1) -->
+    <g fill="none" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="5">
+      <circle cx="250" cy="540" r="24" />
+      <circle cx="295" cy="455" r="14" />
+      <circle cx="220" cy="390" r="9" />
+      <circle cx="380" cy="310" r="16" />
+      <circle cx="2130" cy="490" r="22" />
+      <circle cx="2070" cy="395" r="13" />
+      <circle cx="2165" cy="330" r="9" />
+      <circle cx="1980" cy="280" r="15" />
+    </g>
+
+    <!-- Big simplistic yellow submarine -->
+    <g filter="url(#subShadow)">
+      <!-- Tail propeller & fins (left outer band) -->
+      <path d="M350 725 L260 665 L260 895 L350 835 Z" fill="url(#propFill)" />
+      <rect x="208" y="758" width="58" height="44" rx="12" fill="#d97706" />
+      <ellipse cx="204" cy="712" rx="22" ry="62" fill="#f59e0b" />
+      <ellipse cx="204" cy="848" rx="22" ry="62" fill="#f59e0b" />
+      <circle cx="204" cy="780" r="22" fill="#fde047" />
+
+      <!-- Periscope (top centre) -->
+      <path
+        d="M1200 320 L1200 210 Q1200 175 1235 175 L1295 175"
+        fill="none"
+        stroke="#eab308"
+        stroke-width="26"
+        stroke-linecap="round"
+      />
+      <rect x="1282" y="152" width="32" height="46" rx="10" fill="#fde047" />
+      <rect x="1308" y="162" width="12" height="26" rx="4" fill="#38bdf8" />
+
+      <!-- Conning tower / sail -->
+      <path
+        d="M995 495 L1035 330 Q1045 298 1078 298 L1322 298 Q1355 298 1365 330 L1405 495 Z"
+        fill="url(#towerFill)"
+      />
+      <!-- Small tower window -->
+      <circle cx="1200" cy="390" r="34" fill="#0b2239" stroke="#fef08a" stroke-width="10" />
+      <circle cx="1188" cy="378" r="9" fill="#7dd3fc" opacity="0.65" />
+
+      <!-- Main rounded submarine hull -->
+      <rect
+        x="340"
+        y="468"
+        width="1720"
+        height="624"
+        rx="312"
+        fill="url(#subFill)"
+      />
+
+      <!-- Top gloss highlight on hull -->
+      <path
+        d="M640 492 L1760 492 C1880 492 1975 568 2012 670 C1958 595 1868 548 1758 548 L642 548 C532 548 442 595 388 670 C425 568 520 492 640 492 Z"
+        fill="url(#subHighlight)"
+      />
+
+      <!-- Subtle bottom trim stripe -->
+      <path
+        d="M520 1018 L1880 1018"
+        stroke="#a16207"
+        stroke-opacity="0.32"
+        stroke-width="10"
+        stroke-linecap="round"
+      />
+
+      <!-- Crisp rim stroke -->
+      <rect
+        x="340"
+        y="468"
+        width="1720"
+        height="624"
+        rx="312"
+        fill="none"
+        stroke="#fef08a"
+        stroke-opacity="0.45"
+        stroke-width="6"
+      />
+    </g>
+  </svg>
+
+  <div class="words">
+    <div class="kicker">AIdvent 2026 · Day 8</div>
+    <div class="title">We all dev on a<br>multi-sub machine</div>
+  </div>
+</div>
