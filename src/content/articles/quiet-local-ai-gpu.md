@@ -16,6 +16,14 @@ blocks:
     variant: "plain"
     heading: "There's no point buying silicon, if you can't stand the sound"
     subheading: "Back when I thought investing in at least some GPU capacity for running local inference was good value for money, I bought a shiny new GPU and then proceeded to avoid using it for months. Here's how I fixed it."
+    logo:
+      src: "../../assets/media/quiet-local-ai-gpu/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/quiet-local-ai-gpu/header-backdrop.avif"
+      alt: ""
+      decorative: true
   - type: "section"
     surface: "default"
     blocks:

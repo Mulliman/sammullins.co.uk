@@ -11,6 +11,14 @@ blocks:
     align: "center"
     heading: "~~Jack of all trades?~~ Sam with software skills"
     subheading: "I'm Sam, a web developer in Bournemouth."
+    logo:
+      src: "../../assets/media/home/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/home/header-backdrop.avif"
+      alt: ""
+      decorative: true
     ctas:
       - label: "See what I've built"
         href: "/software/"

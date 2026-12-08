@@ -17,6 +17,14 @@ blocks:
     variant: "plain"
     heading: "Building technical confidence to release xStatic"
     subheading: "How one contributor's issue and pull request pushed me to rebuild xStatic's tests, CI, and release pipeline for agents across Umbraco 17, 18, and 19."
+    logo:
+      src: "../../assets/media/one-issue-is-all-it-takes/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/one-issue-is-all-it-takes/header-backdrop.avif"
+      alt: ""
+      decorative: true
   - type: "section"
     surface: "default"
     blocks:

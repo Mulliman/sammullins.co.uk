@@ -19,6 +19,14 @@ blocks:
     variant: "plain"
     heading: "Five constraints that stop my site becoming slop"
     subheading: "AI defaults to generic copy and generic websites. Thoughtful guardrails turn it into a way to build and write something good."
+    logo:
+      src: "../../assets/media/constraints-stop-slop/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/constraints-stop-slop/header-backdrop.avif"
+      alt: ""
+      decorative: true
   - type: "section"
     surface: "default"
     blocks:
