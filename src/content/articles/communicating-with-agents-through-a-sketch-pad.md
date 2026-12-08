@@ -18,11 +18,11 @@ blocks:
     heading: "Communicating with agents through a sketch pad"
     subheading: "Agents built 21 home pages from written briefs and I rejected them all. One Excalidraw sketch, shared with Claude over MCP, got the layout right that evening."
     logo:
-      src: "../../assets/media/communicating-with-agents-through-a-sketch-pad/sketch-emblem.avif"
+      src: "../../assets/media/communicating-with-agents-through-a-sketch-pad/sketchpad-emblem.avif"
       alt: ""
       decorative: true
     image:
-      src: "../../assets/media/communicating-with-agents-through-a-sketch-pad/sketch-backdrop.avif"
+      src: "../../assets/media/communicating-with-agents-through-a-sketch-pad/sketchpad-backdrop.avif"
       alt: ""
       decorative: true
   - type: "section"
