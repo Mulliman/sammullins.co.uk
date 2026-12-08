@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 6 backdrop: the cover's plum, with sound waves fading out into the outer bands. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="80%" r="80%">
+      <stop offset="0" stop-color="#3a1630"/><stop offset=".6" stop-color="#1d0b18"/><stop offset="1" stop-color="#0d050b"/>
+    </radialGradient>
+  </defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+  <g fill="none" stroke="#ff4fa3" stroke-width="14" stroke-linecap="round">
+    <g opacity=".14"><path d="M440 300 Q360 480 440 660"/><path d="M1960 300 Q2040 480 1960 660"/></g>
+    <g opacity=".09"><path d="M320 200 Q200 480 320 760"/><path d="M2080 200 Q2200 480 2080 760"/></g>
+    <g opacity=".05"><path d="M200 100 Q40 480 200 860"/><path d="M2200 100 Q2360 480 2200 860"/></g>
+  </g>
+</svg>

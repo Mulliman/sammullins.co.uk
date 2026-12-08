@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Day 1 emblem: a guardrail of five posts, one per constraint. -->
+  <defs>
+    <linearGradient id="post" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fbf4e2"/><stop offset="1" stop-color="#d8cdb2"/>
+    </linearGradient>
+    <linearGradient id="rail" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f7d774"/><stop offset=".55" stop-color="#e9b83c"/><stop offset="1" stop-color="#b9861b"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity=".5"/>
+    </filter>
+  </defs>
+  <ellipse cx="640" cy="640" rx="520" ry="30" fill="#000" opacity=".35"/>
+  <g filter="url(#shadow)">
+    <g fill="url(#post)">
+      <rect x="165" y="170" width="78" height="460" rx="20"/>
+      <rect x="395" y="170" width="78" height="460" rx="20"/>
+      <rect x="601" y="170" width="78" height="460" rx="20"/>
+      <rect x="807" y="170" width="78" height="460" rx="20"/>
+      <rect x="1037" y="170" width="78" height="460" rx="20"/>
+    </g>
+    <g fill="#c2b694" opacity=".6">
+      <rect x="165" y="170" width="18" height="460" rx="9"/>
+      <rect x="395" y="170" width="18" height="460" rx="9"/>
+      <rect x="601" y="170" width="18" height="460" rx="9"/>
+      <rect x="807" y="170" width="18" height="460" rx="9"/>
+      <rect x="1037" y="170" width="18" height="460" rx="9"/>
+    </g>
+    <rect x="110" y="235" width="1060" height="92" rx="30" fill="url(#rail)"/>
+    <rect x="110" y="395" width="1060" height="92" rx="30" fill="url(#rail)"/>
+    <g fill="#fff6d6" opacity=".55">
+      <rect x="140" y="246" width="1000" height="14" rx="7"/>
+      <rect x="140" y="406" width="1000" height="14" rx="7"/>
+    </g>
+    <g fill="#8a6412">
+      <circle cx="204" cy="281" r="11"/><circle cx="434" cy="281" r="11"/><circle cx="640" cy="281" r="11"/><circle cx="846" cy="281" r="11"/><circle cx="1076" cy="281" r="11"/>
+      <circle cx="204" cy="441" r="11"/><circle cx="434" cy="441" r="11"/><circle cx="640" cy="441" r="11"/><circle cx="846" cy="441" r="11"/><circle cx="1076" cy="441" r="11"/>
+    </g>
+  </g>
+</svg>

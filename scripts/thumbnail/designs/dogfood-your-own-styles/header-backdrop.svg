@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 4 backdrop: the cover's warm brown kitchen, with a trail of paw prints in the outer bands. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="70%" r="75%">
+      <stop offset="0" stop-color="#3a2a1f"/><stop offset=".55" stop-color="#221811"/><stop offset="1" stop-color="#120c08"/>
+    </radialGradient>
+    <symbol id="paw" viewBox="-60 -70 120 130">
+      <ellipse cx="0" cy="18" rx="34" ry="28"/>
+      <ellipse cx="-38" cy="-18" rx="13" ry="17" transform="rotate(-20 -38 -18)"/>
+      <ellipse cx="-14" cy="-42" rx="13" ry="18"/>
+      <ellipse cx="14" cy="-42" rx="13" ry="18"/>
+      <ellipse cx="38" cy="-18" rx="13" ry="17" transform="rotate(20 38 -18)"/>
+    </symbol>
+  </defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+  <path d="M0 800 Q1200 740 2400 800 L2400 960 L0 960 Z" fill="#0f0a07" opacity=".55"/>
+  <g fill="#f0c9a0" opacity=".08">
+    <use href="#paw" x="120" y="700" width="120" height="130" transform="rotate(-30 180 765)"/>
+    <use href="#paw" x="260" y="560" width="110" height="120" transform="rotate(-20 315 620)"/>
+    <use href="#paw" x="200" y="390" width="100" height="110" transform="rotate(-35 250 445)"/>
+    <use href="#paw" x="350" y="230" width="90" height="100" transform="rotate(-20 395 280)"/>
+    <use href="#paw" x="2150" y="720" width="120" height="130" transform="rotate(30 2210 785)"/>
+    <use href="#paw" x="2020" y="570" width="110" height="120" transform="rotate(20 2075 630)"/>
+    <use href="#paw" x="2100" y="400" width="100" height="110" transform="rotate(35 2150 455)"/>
+    <use href="#paw" x="1960" y="240" width="90" height="100" transform="rotate(20 2005 290)"/>
+  </g>
+</svg>
