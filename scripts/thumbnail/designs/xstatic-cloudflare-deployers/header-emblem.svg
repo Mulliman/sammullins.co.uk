@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 150 1800 1013" width="1280" height="720">
+  <!-- Day 7 emblem: the cover's big orange cloud. -->
+  <defs>
+    <linearGradient id="cloudFill" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ff993b"/><stop offset="28%" stop-color="#ea5c14"/><stop offset="68%" stop-color="#c93f0a"/><stop offset="100%" stop-color="#a52d05"/>
+    </linearGradient>
+    <linearGradient id="cloudHighlight" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffd29d" stop-opacity="0.65"/><stop offset="45%" stop-color="#ff9a3c" stop-opacity="0.08"/><stop offset="100%" stop-color="#ff9a3c" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cloudShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="28" stdDeviation="30" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <path id="cloud" d="M660 1095 C495 1095 390 985 390 855 C390 740 475 645 590 628 C618 465 758 345 930 345 C1005 345 1075 368 1132 408 C1202 292 1326 220 1468 220 C1672 220 1838 378 1848 580 C1948 612 2015 705 2015 815 C2015 972 1892 1095 1735 1095 Z"/>
+  </defs>
+  <g filter="url(#cloudShadow)">
+    <use href="#cloud" fill="url(#cloudFill)"/>
+    <path d="M615 642 C642 490 772 375 930 375 C1002 375 1068 398 1122 438 C1188 326 1310 252 1465 252 C1650 252 1804 396 1818 584 C1780 435 1640 315 1465 315 C1322 315 1205 388 1140 492 C1080 448 1010 422 930 422 C790 422 668 518 615 642 Z" fill="url(#cloudHighlight)"/>
+    <use href="#cloud" fill="none" stroke="#ffbc75" stroke-opacity="0.32" stroke-width="6"/>
+  </g>
+</svg>

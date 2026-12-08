@@ -146,8 +146,8 @@ Big heading at the top of a page.
 |---|---|---|---|---|
 | `variant` | `image`, `blurred` or `plain` | no | `blurred` | `blurred` puts a blurred copy behind a framed image. `image` frames the photo with the heading below. `plain` is text only |
 | `heading` | string | yes | none | The heading text |
-| `subheading` | string | no | none | Text under the heading |
-| `image` | image reference | no | none | Required in practice for `image` and `blurred` variants |
+| `image` | image reference | no | none | Required in practice for `image` and `blurred` variants. On a `plain` hero (and an article's header) it is a decorative full-bleed backdrop behind the text: 2400 × 960, dark where the text sits, `decorative: true` |
+| `logo` | image reference | no | none | A product logo or emblem shown small above the heading, with a transparent background. Square in a page hero; an article header shows it about 3.6rem tall, so a 16:9 emblem works there. Header art sources and their renderer: `scripts/thumbnail/designs/<slug>/header-*.svg`, `scripts/thumbnail/header-art.mjs` |
 | `logo` | image reference | no | none | A product logo shown small above the heading. Use a square image with a transparent background |
 | `align` | `center` or `left` | no | `center` | Text alignment |
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="590 462 1220 686" width="1280" height="720">
+  <!-- Day 3 emblem: the cover's brass scales, balanced, with a badge in each pan. -->
+  <defs>
+    <linearGradient id="brass" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f2cf85"/><stop offset=".5" stop-color="#d49b3f"/><stop offset="1" stop-color="#9c6a22"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".5"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <rect x="1187" y="520" width="26" height="560" rx="10" fill="url(#brass)"/>
+    <path d="M1070 1095 Q1200 1035 1330 1095 Z" fill="url(#brass)"/>
+    <rect x="1040" y="1090" width="320" height="24" rx="12" fill="url(#brass)"/>
+    <g stroke="#d9ad5c" stroke-width="5" fill="none">
+      <path d="M790 528 L650 862"/><path d="M790 528 L930 862"/>
+      <path d="M1610 528 L1470 862"/><path d="M1610 528 L1750 862"/>
+    </g>
+    <rect x="780" y="518" width="840" height="20" rx="10" fill="url(#brass)"/>
+    <circle cx="1200" cy="528" r="32" fill="url(#brass)"/>
+    <circle cx="1200" cy="528" r="11" fill="#7a521a"/>
+    <image href="../../../../src/assets/media/badges/cca-f.avif" x="655" y="592" width="270" height="270"/>
+    <image href="../../../../src/assets/media/badges/cca-p.avif" x="1475" y="592" width="270" height="270"/>
+    <path d="M620 860 Q790 950 960 860 Z" fill="url(#brass)"/>
+    <path d="M1440 860 Q1610 950 1780 860 Z" fill="url(#brass)"/>
+  </g>
+</svg>

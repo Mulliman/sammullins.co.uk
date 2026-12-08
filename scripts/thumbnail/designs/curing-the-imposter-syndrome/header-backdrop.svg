@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 5 backdrop: the cover's green, deepened so white text keeps its contrast, with faint medical crosses. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#07603f"/><stop offset=".55" stop-color="#044a31"/><stop offset="1" stop-color="#022b1c"/>
+    </radialGradient>
+  </defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+  <g fill="#ffffff" opacity=".07">
+    <g transform="translate(180 200) rotate(-12)"><rect x="-22" y="-70" width="44" height="140" rx="10"/><rect x="-70" y="-22" width="140" height="44" rx="10"/></g>
+    <g transform="translate(360 760) rotate(10)"><rect x="-16" y="-50" width="32" height="100" rx="8"/><rect x="-50" y="-16" width="100" height="32" rx="8"/></g>
+    <g transform="translate(110 520)"><rect x="-12" y="-38" width="24" height="76" rx="6"/><rect x="-38" y="-12" width="76" height="24" rx="6"/></g>
+    <g transform="translate(2200 230) rotate(14)"><rect x="-16" y="-50" width="32" height="100" rx="8"/><rect x="-50" y="-16" width="100" height="32" rx="8"/></g>
+    <g transform="translate(2060 740) rotate(-8)"><rect x="-22" y="-70" width="44" height="140" rx="10"/><rect x="-70" y="-22" width="140" height="44" rx="10"/></g>
+    <g transform="translate(2300 500)"><rect x="-12" y="-38" width="24" height="76" rx="6"/><rect x="-38" y="-12" width="76" height="24" rx="6"/></g>
+  </g>
+</svg>

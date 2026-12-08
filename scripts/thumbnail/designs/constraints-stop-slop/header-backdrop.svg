@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 1 backdrop: the cover's evergreen, with its quiet diagonal bars in the outer bands. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#15301f"/><stop offset=".6" stop-color="#0f2318"/><stop offset="1" stop-color="#091610"/>
+    </radialGradient>
+  </defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+  <g fill="#1a3a27" opacity=".4">
+    <rect x="-80" y="80" width="200" height="760" rx="18" transform="rotate(45 20 460)"/>
+    <rect x="100" y="-60" width="200" height="760" rx="18" transform="rotate(45 200 320)"/>
+    <rect x="440" y="300" width="160" height="620" rx="18" transform="rotate(-45 520 610)"/>
+    <rect x="1960" y="-80" width="200" height="720" rx="18" transform="rotate(-45 2060 280)"/>
+    <rect x="2080" y="160" width="200" height="900" rx="18" transform="rotate(-45 2180 610)"/>
+    <rect x="1820" y="520" width="160" height="560" rx="18" transform="rotate(45 1900 800)"/>
+  </g>
+</svg>

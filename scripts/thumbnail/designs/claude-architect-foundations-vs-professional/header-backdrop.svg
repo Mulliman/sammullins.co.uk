@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 3 backdrop: the cover's night navy, with a warm brass glow and two faint pans' arcs. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="55%" r="75%">
+      <stop offset="0" stop-color="#1b2a4a"/><stop offset=".6" stop-color="#0d1528"/><stop offset="1" stop-color="#070b16"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="0%" r="60%">
+      <stop offset="0" stop-color="#e0a84a" stop-opacity=".16"/><stop offset="1" stop-color="#e0a84a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+  <rect width="2400" height="960" fill="url(#glow)"/>
+  <g fill="none" stroke="#d9ad5c" stroke-opacity=".07" stroke-width="6">
+    <path d="M80 640 Q290 780 500 640"/><path d="M150 520 L290 220 L430 520"/>
+    <path d="M1900 640 Q2110 780 2320 640"/><path d="M1970 520 L2110 220 L2250 520"/>
+  </g>
+</svg>

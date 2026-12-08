@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="650 615 1100 619" width="1280" height="720">
+  <!-- Day 4 emblem: the cover's dog bowl. -->
+  <defs>
+    <linearGradient id="bowl" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#e2552f"/><stop offset=".6" stop-color="#b8361a"/><stop offset="1" stop-color="#7f230f"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f27a52"/><stop offset="1" stop-color="#c9441f"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 -150)">
+    <ellipse cx="1200" cy="1235" rx="520" ry="46" fill="#000" opacity=".45"/>
+    <path d="M700 930 L800 1210 Q1200 1260 1600 1210 L1700 930 Z" fill="url(#bowl)"/>
+    <ellipse cx="1200" cy="935" rx="470" ry="70" fill="#5b3a22"/>
+    <g fill="#7a4e2e"><circle cx="1010" cy="925" r="26"/><circle cx="1090" cy="950" r="22"/><circle cx="1180" cy="918" r="28"/><circle cx="1270" cy="948" r="24"/><circle cx="1360" cy="922" r="26"/><circle cx="1430" cy="948" r="20"/></g>
+    <ellipse cx="1200" cy="930" rx="505" ry="58" fill="none" stroke="url(#rim)" stroke-width="34"/>
+    <g fill="#f6e7d2" opacity=".9" transform="translate(1200 1100)">
+      <rect x="-90" y="-16" width="180" height="32" rx="16"/>
+      <circle cx="-92" cy="-20" r="24"/><circle cx="-92" cy="20" r="24"/>
+      <circle cx="92" cy="-20" r="24"/><circle cx="92" cy="20" r="24"/>
+    </g>
+  </g>
+</svg>

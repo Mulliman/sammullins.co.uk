@@ -8,6 +8,9 @@
  * logo's bars drawn large and quiet beside the text, building in bar by bar like the header signature.
  * The text settles in on load with transform only (never opacity on the heading), so the LCP element
  * paints straight away.
+ *
+ * A plain hero with an `image` shows it as a decorative, full-bleed backdrop behind the text, as an article
+ * header does since AIdvent Day 8 (the home page uses it with a small `logo` emblem).
  */
 import Pic from '../components/Pic.astro';
 import Logo from '../components/Logo.astro';
@@ -45,6 +48,11 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
       {/* Tiny unless it sharpens on scroll (905): decoding and blurring the full photo cost the home page
           its Lighthouse budget (804) on CI. */}
       <Pic src={image.src} alt="" preset={sharpen ? 'wide' : 'backdrop'} priority={sharpen} />
+    </div>
+  )}
+  {variant === 'plain' && image && (
+    <div class="hero__art" aria-hidden="true">
+      <Pic src={image.src} alt="" preset="full" />
     </div>
   )}
   <div class="container hero__inner">
@@ -309,6 +317,21 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
       width: 11rem;
       opacity: 0.45;
     }
+  }
+
+  /* Plain hero backdrop: decorative art behind the text, as on an article header. */
+  .hero__art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .hero__art :global(picture),
+  .hero__art :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   /* Blurred backdrop: the same image, heavily blurred and darkened, behind everything. */
