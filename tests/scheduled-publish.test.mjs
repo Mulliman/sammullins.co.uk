@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { showFuturePosts, isFuture, publishTime, scheduled } from '../src/lib/scheduled.ts';
 import { frontMatterDate, dueEntries } from '../scripts/scheduled-publish.mjs';
 import { checkEnv } from '../scripts/check.mjs';
+import { steps as verifySteps } from '../scripts/verify.mjs';
 
 const now = new Date('2026-12-04T21:11:00Z');
 
@@ -92,4 +93,10 @@ test('dueEntries: only content dated in the last window, not future or old', () 
 test('pnpm check syncs with SHOW_FUTURE_POSTS=true so it checks future drafts and preserves dev assets', () => {
   assert.equal(showFuturePosts(checkEnv({})), true);
   assert.equal(showFuturePosts(checkEnv({ CONTEXT: 'production' })), true);
+});
+
+test('pnpm verify builds with SHOW_FUTURE_POSTS=true, as CI does, so it preserves dev assets', () => {
+  const build = verifySteps.find(([name]) => name === 'Build');
+  assert.ok(build, 'verify has a Build step');
+  assert.equal(showFuturePosts(build[3] ?? {}), true);
 });
