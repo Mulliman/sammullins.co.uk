@@ -33,12 +33,24 @@ blocks:
           A modern [Umbraco](https://umbraco.com/) package is not one codebase: it is C# services and controllers, a TypeScript and Lit backoffice client, database migrations, and a runtime that only shows its real bugs inside a live Umbraco host. Once you support multiple majors (such as Umbraco 17 LTS alongside 18 and 19), clicking through the backoffice by hand stops scaling quickly.
 
           Here is the four-layer testing pipeline I put together while rebuilding [xStatic](/software/xstatic-for-umbraco/) (the backstory is in [Day 2](/articles/one-issue-is-all-it-takes/)). The pattern works for any Umbraco package, and once the harness exists it lets coding agents add regression tests cheaply.
-      - type: "image"
+      - type: "diagram"
         width: "wide"
-        image:
-          src: "../../assets/media/four-layers-of-testing-an-umbraco-package/pipeline-diagram.avif"
-          alt: "Diagram of a four-layer Umbraco package test pipeline: pull requests run C# unit tests, backoffice client checks, and SQLite integration tests in under three minutes, while release tags spin up a throwaway Umbraco site in GitHub Actions for Playwright before packing and publishing to NuGet."
+        alt: "Four-layer Umbraco package test pipeline: pull requests run C# unit tests (435 tests), backoffice client checks (136 Vitest tests), and SQLite integration tests (13 tests) in under three minutes, while release tags spin up a throwaway Umbraco site in GitHub Actions for 16 Playwright specs before packing and publishing to NuGet."
         caption: "xStatic's four-layer pipeline: three fast layers on every pull request in test.yml, then a fresh Umbraco site with Playwright gating releases in e2e.yml."
+        code: |-
+          flowchart TD
+            subgraph PR["Every pull request (test.yml · under 3 min)"]
+              direction LR
+              L1["1. C# unit tests<br/>xUnit + Moq · 435 tests"]
+              L2["2. Backoffice client<br/>tsc + ESLint + Vitest · 136 tests"]
+              L3["3. DB & migrations<br/>NUnit + SQLite · 13 tests"]
+            end
+            subgraph Rel["Release gate (release.yml -> e2e.yml · ~11 min)"]
+              direction LR
+              E1["Read Umbraco major<br/>from .csproj"] --> E2["Scaffold SQLite site<br/>+ Clean Starter Kit"] --> E3["Trust dev HTTPS cert<br/>+ poll /contact/ & /umbraco"] --> E4["4. Playwright E2E<br/>16 specs + host smoke"]
+            end
+            PR -->|"v* tag or dry run"| Rel
+            Rel -->|"All green + major matches"| Pub["Pack 9 packages -> NuGet"]
   - type: "section"
     surface: "muted"
     blocks:
