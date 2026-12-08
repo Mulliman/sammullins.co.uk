@@ -46,7 +46,14 @@ const { block, nested = false } = Astro.props;
     margin-inline: auto;
     max-width: 100%;
     height: auto;
-    /* Map beautiful-mermaid's semantic SVG variables onto site theme tokens. */
+    /* Map beautiful-mermaid's base and semantic SVG variables onto site theme tokens. */
+    --bg: var(--color-surface);
+    --fg: var(--color-text-strong);
+    --surface: var(--color-code-bg);
+    --border: var(--color-border-strong);
+    --line: var(--color-border-strong);
+    --muted: var(--color-text-muted);
+    --accent: var(--color-link);
     --_text: var(--color-text-strong);
     --_text-sec: var(--color-text);
     --_text-muted: var(--color-text-muted);

@@ -919,7 +919,7 @@ diagram-content:
     caption: Compiled to inline SVG at build time, following the active theme.
     code: |-
       flowchart LR
-        PR[Pull request] --> Checks[Fast checks] --> Merge[Merge]
+        PR[Pull request] -->|on push| Checks[Fast checks] -->|green| Merge[Merge]
 
 diagram-wide-muted:
   title: Wide (muted surface)
