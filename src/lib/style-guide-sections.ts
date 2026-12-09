@@ -47,9 +47,10 @@ export const componentGroups: ComponentGroup[] = [
   },
   {
     slug: 'media',
-    title: 'Images and video',
-    summary: 'Single images, galleries with a lightbox, and video that loads only when played.',
-    types: ['image', 'gallery', 'embed', 'liveCompare'],
+    title: 'Images, diagrams and video',
+    summary:
+      'Single images, galleries with a lightbox, build-time Mermaid diagrams and video that loads only when played.',
+    types: ['image', 'gallery', 'embed', 'liveCompare', 'diagram'],
   },
   {
     slug: 'layout',

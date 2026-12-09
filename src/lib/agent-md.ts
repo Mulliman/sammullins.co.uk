@@ -111,6 +111,10 @@ async function blockToMd(b: Block, entry: AnyEntry): Promise<string> {
       ]
         .filter(Boolean)
         .join('\n\n');
+    case 'diagram':
+      return [b.alt, `\`\`\`mermaid\n${b.code.trim()}\n\`\`\``, b.caption && `_${b.caption}_`]
+        .filter(Boolean)
+        .join('\n\n');
     case 'split': {
       const cols = await Promise.all(
         b.columns.map(async (col) => (await Promise.all(col.map((x) => blockToMd(x, entry)))).join('\n\n')),

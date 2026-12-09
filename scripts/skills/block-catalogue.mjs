@@ -61,6 +61,7 @@ const ORDER = [
   'timeline',
   'embed',
   'liveCompare',
+  'diagram',
   'steps',
   'figures',
   'indexList',

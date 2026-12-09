@@ -1,0 +1,85 @@
+---
+/**
+ * `diagram` block: build-time Mermaid diagram rendered to accessible, theme-aware inline SVG.
+ * Uses only semantic `--color-*` tokens so it adapts automatically to light, dark, inverse,
+ * and seasonal page themes with zero client-side JavaScript.
+ */
+import Section from '../components/Section.astro';
+import { renderDiagram } from '../lib/mermaid';
+import { mdInline } from '../lib/markdown';
+import type { BlockOf } from '../lib/content';
+
+interface Props {
+  block: BlockOf<'diagram'>;
+  nested?: boolean;
+}
+const { block, nested = false } = Astro.props;
+---
+
+<Section nested={nested} surface={block.surface}>
+  <figure class:list={['diagram', `diagram--${block.width}`]}>
+    {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex -- scrollable diagram region must be keyboard-focusable (WCAG 2.1.1 / axe scrollable-region-focusable) */}
+    <div class="diagram__frame" tabindex="0" set:html={renderDiagram(block.code, block.alt)} />
+    {block.caption && <figcaption class="diagram__caption" set:html={mdInline(block.caption)} />}
+  </figure>
+</Section>
+
+<style>
+  .diagram {
+    margin: 0;
+    margin-inline: auto;
+  }
+  .diagram--content {
+    max-width: var(--container-narrow);
+  }
+  .diagram--wide {
+    max-width: 100%;
+  }
+  .diagram__frame {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    padding: var(--space-s-m);
+    overflow-x: auto;
+  }
+  .diagram__frame:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .diagram__frame :global(svg) {
+    display: block;
+    margin-inline: auto;
+    width: auto;
+    max-width: none;
+    height: auto;
+    /* Map beautiful-mermaid's base and semantic SVG variables onto site theme tokens. */
+    --bg: var(--color-surface);
+    --fg: var(--color-text-strong);
+    --surface: var(--color-code-bg);
+    --border: var(--color-border-strong);
+    --line: var(--color-border-strong);
+    --muted: var(--color-text-muted);
+    --accent: var(--color-link);
+    --_text: var(--color-text-strong);
+    --_text-sec: var(--color-text);
+    --_text-muted: var(--color-text-muted);
+    --_text-faint: var(--color-text-muted);
+    --_line: var(--color-border-strong);
+    --_arrow: var(--color-link);
+    --_node-fill: var(--color-code-bg);
+    --_node-stroke: var(--color-border-strong);
+    --_group-fill: var(--color-surface);
+    --_group-hdr: var(--color-code-bg);
+    --_inner-stroke: var(--color-border);
+    --_key-badge: var(--color-code-bg);
+  }
+  .diagram__frame :global(svg text) {
+    font-family: var(--font-sans);
+  }
+  .diagram__caption {
+    margin-top: var(--space-xs);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+</style>

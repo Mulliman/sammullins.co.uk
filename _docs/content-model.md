@@ -292,6 +292,28 @@ One picture of several versions of a page, and one button that opens the real fi
       src: /demos/abc123/after.html
 ```
 
+### `diagram`
+
+A Mermaid diagram compiled at build time via `beautiful-mermaid` into accessible, theme-aware inline SVG with zero client-side JavaScript. Styles follow the active site theme (`var(--color-*)`), marker IDs are scoped per diagram, and the Agent view renders the raw Mermaid fence alongside `alt`.
+
+| Field | Type | Required | Default | Meaning |
+|---|---|---|---|---|
+| `code` | string | yes | none | Mermaid source (`flowchart`, `sequenceDiagram`, `stateDiagram`, `classDiagram`, `erDiagram`) |
+| `alt` | string | yes | none | Accessible description announced via `<title>` / `aria-labelledby` |
+| `caption` | string | no | none | Caption under the diagram |
+| `width` | `content` or `wide` | no | `content` | Measure width (`content` stays inside `--container-narrow`) |
+| `surface` | `default`, `muted` or `inverse` | no | `default` | Background colour when standalone |
+
+```yaml
+- type: diagram
+  width: wide
+  alt: "Pull requests run fast unit and client checks; release tags run Playwright before publishing."
+  caption: "Four-layer test pipeline."
+  code: |-
+    flowchart LR
+      PR[Pull request] --> E2E[Playwright E2E] --> Publish[NuGet]
+```
+
 ### `cards`
 
 Links to other pages or to external sites, from a manual list or a query.

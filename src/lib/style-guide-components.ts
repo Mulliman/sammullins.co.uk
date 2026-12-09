@@ -48,6 +48,11 @@ export const BLOCK_GUIDE: Record<Block['type'], { title: string; summary: string
     title: 'Live compare',
     summary: 'One picture of several versions of a page, and a button that opens the real files in tabs.',
   },
+  diagram: {
+    title: 'Diagram',
+    summary:
+      'A Mermaid diagram compiled at build time into accessible, theme-aware inline SVG with zero client-side JavaScript.',
+  },
   split: {
     title: 'Split',
     summary: 'Two columns of blocks, with a ratio and an option to reverse them on a phone.',

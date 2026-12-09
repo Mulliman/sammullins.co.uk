@@ -7,7 +7,7 @@
 
 # Block catalogue
 
-Every page body is a list of blocks in front matter under `blocks:`. Each block has a `type` and the fields below. 25 types. Field reference and gotchas: [`_docs/content-model.md`](../../../_docs/content-model.md).
+Every page body is a list of blocks in front matter under `blocks:`. Each block has a `type` and the fields below. 26 types. Field reference and gotchas: [`_docs/content-model.md`](../../../_docs/content-model.md).
 
 Field types are as written in the Zod schema. "optional" means the key may be left out. A "default" is what the site uses when the key is left out.
 
@@ -59,6 +59,7 @@ limit: positive integer (optional)
 | `timeline` | `heading`, `surface`, `items` |
 | `embed` | `provider`, `id`, `title`, `poster` |
 | `liveCompare` | `image`, `caption`, `button`, `items` |
+| `diagram` | `code`, `alt`, `caption`, `width`, `surface` |
 | `steps` | `heading`, `items` |
 | `figures` | `heading`, `variant`, `direction`, `width`, `align`, `surface`, `items` |
 | `indexList` | `heading`, `variant`, `width`, `size`, `surface`, `items` |
@@ -222,6 +223,16 @@ limit: positive integer (optional)
 | `caption` | string | no |  |
 | `button` | string | no | `'Compare the real pages'` |
 | `items` | z .array(z.object({ label: string (min 1), src: string.regex(/^\\/demos\\/[\\w/-]+\\.(html\|txt)$/), }),) .min(2) | yes |  |
+
+## `diagram`
+
+| field | type | required | default |
+|---|---|---|---|
+| `code` | string (min 1) | yes |  |
+| `alt` | string (min 1) | yes |  |
+| `caption` | string | no |  |
+| `width` | content \| wide | no | `'content'` |
+| `surface` | default \| muted \| inverse | no | `'default'` |
 
 ## `steps`
 
