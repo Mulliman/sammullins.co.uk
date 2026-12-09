@@ -1,6 +1,6 @@
 ---
 title: "Layered testing for an Umbraco package"
-description: "A layered Umbraco package test setup that lets coding agents move fast: quick PR checks without Umbraco, plus Playwright on a fresh site for releases."
+description: "A layered Umbraco package test setup that lets coding agents move fast: quick PR checks without running an Umbraco site, plus Playwright on a fresh site for releases."
 date: "2026-12-10"
 cover:
   src: "../../assets/media/layered-testing-for-an-umbraco-package/cover.avif"
@@ -15,7 +15,7 @@ blocks:
   - type: "hero"
     variant: "plain"
     heading: "Layered testing for an Umbraco package"
-    subheading: "Give coding agents fast pull-request feedback without starting Umbraco, then gate releases with a throwaway Umbraco site and Playwright."
+    subheading: "Give coding agents fast pull-request feedback without running an Umbraco site, then gate releases with a throwaway Umbraco site and Playwright."
     logo:
       src: "../../assets/media/layered-testing-for-an-umbraco-package/header-emblem.avif"
       alt: ""
@@ -30,13 +30,13 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          A full-featured [Umbraco](https://umbraco.com/) package often spans several areas worth testing: C# services, a TypeScript and Lit (the Web Component library Umbraco's backoffice uses) client, database migrations, and how it behaves inside a real Umbraco site. Smaller packages may only need one or two of those, and larger ones might add performance, security, or external service integration tests on top. For [xStatic](/software/xstatic-for-umbraco/) (the backstory is in [Day 2](/articles/one-issue-is-all-it-takes/)), only the browser layer needs Umbraco running, so that is where I split the suite.
+          A full-featured [Umbraco](https://umbraco.com/) package often spans several areas worth testing: C# services, a TypeScript client built with Lit (the Web Component library Umbraco's backoffice uses), database migrations, and how it behaves inside a real Umbraco site. Smaller packages may only need one or two of those, and larger ones might add performance, security, or external service integration tests on top. For [xStatic](/software/xstatic-for-umbraco/) (the backstory is in [Day 2](/articles/one-issue-is-all-it-takes/)), only the browser layer needs a running Umbraco site, so that is where I split the suite.
 
           That split is what makes fast AI-assisted development safe across multiple Umbraco majors (17 LTS, 18, and 19): coding agents get sub-three-minute feedback on every pull request, while a throwaway Umbraco site and Playwright catch live-host bugs before anything ships.
       - type: "diagram"
         width: "wide"
-        alt: "Layered Umbraco package test pipeline in xStatic: every pull request runs C# unit tests (435 xUnit tests), backoffice client checks (136 Vitest tests), and database migration tests (13 NUnit tests) in under three minutes without starting Umbraco, while release tags spin up a fresh Umbraco site for 43 Playwright end-to-end tests before publishing 9 NuGet packages."
-        caption: "In xStatic, the fast layers never start Umbraco so agents and pull requests get quick feedback; the browser layer boots a real host before release."
+        alt: "Layered Umbraco package test pipeline in xStatic: every pull request runs C# unit tests (435 xUnit tests), backoffice client checks (136 Vitest tests), and database migration tests (13 NUnit tests) in under three minutes without running an Umbraco site, while release tags spin up a fresh Umbraco site for 43 Playwright end-to-end tests before publishing 9 NuGet packages."
+        caption: "In xStatic, the fast layers never run an Umbraco site so agents and pull requests get quick feedback; the browser layer boots a real host before release."
         code: |-
           flowchart LR
             subgraph PR["Every PR (< 3 min)"]
@@ -85,7 +85,7 @@ blocks:
         markdown: |-
           Unit and SQLite tests still cannot render Umbraco's backoffice in a real browser, prove the client and server are wired together against real content and media, or show that installing your package leaves the host site intact. That is the job of [Playwright](https://playwright.dev/), Microsoft's browser automation library.
 
-          Getting the first Playwright harness working used to be the slow part: for xStatic it took most of a weekend working section by section with older models to get a throwaway site booting, logging in, and cleaning up after itself for the first 11 tests. Once that harness existed, Claude Opus 5.5 added 16 more self-contained tests in a single evening, and two failed straight away on bugs unit tests could never see: unsigned image crop URLs (Umbraco rejects image-resize URLs without its security hash, while only logging the error) and JSON exports starting with a UTF-8 byte order mark that `JSON.parse` rejects.
+          Getting the first Playwright harness working used to be the slow part: for xStatic it took most of a weekend working section by section with older models to get a throwaway site booting, logging in, and cleaning up after itself for the first 11 tests. Once that harness existed, Claude Opus 5.5 added 16 more self-contained tests in a single evening, and two failed straight away on bugs unit tests could never see: unsigned image crop URLs (Umbraco refuses to resize an image URL without its security hash, and only says so in the log) and JSON exports starting with a UTF-8 byte order mark that `JSON.parse` rejects.
   - type: "section"
     surface: "muted"
     blocks:
