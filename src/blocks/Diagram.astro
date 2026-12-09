@@ -18,7 +18,8 @@ const { block, nested = false } = Astro.props;
 
 <Section nested={nested} surface={block.surface}>
   <figure class:list={['diagram', `diagram--${block.width}`]}>
-    <div class="diagram__frame" set:html={renderDiagram(block.code, block.alt)} />
+    {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex -- scrollable diagram region must be keyboard-focusable (WCAG 2.1.1 / axe scrollable-region-focusable) */}
+    <div class="diagram__frame" tabindex="0" set:html={renderDiagram(block.code, block.alt)} />
     {block.caption && <figcaption class="diagram__caption" set:html={mdInline(block.caption)} />}
   </figure>
 </Section>
@@ -41,10 +42,15 @@ const { block, nested = false } = Astro.props;
     padding: var(--space-s-m);
     overflow-x: auto;
   }
+  .diagram__frame:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
   .diagram__frame :global(svg) {
     display: block;
     margin-inline: auto;
-    max-width: 100%;
+    width: auto;
+    max-width: none;
     height: auto;
     /* Map beautiful-mermaid's base and semantic SVG variables onto site theme tokens. */
     --bg: var(--color-surface);
