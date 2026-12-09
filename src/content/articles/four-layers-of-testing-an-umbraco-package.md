@@ -30,7 +30,7 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          An [Umbraco](https://umbraco.com/) package has four surfaces to test: C# services, a TypeScript and Lit (the Web Component library Umbraco's backoffice uses) client, database migrations, and how it behaves inside a real Umbraco site. Only the last one needs Umbraco running, so that is where I split the suite while rebuilding [xStatic](/software/xstatic-for-umbraco/) (the backstory is in [Day 2](/articles/one-issue-is-all-it-takes/)).
+          A full-featured [Umbraco](https://umbraco.com/) package often spans four areas worth testing: C# services, a TypeScript and Lit (the Web Component library Umbraco's backoffice uses) client, database migrations, and how it behaves inside a real Umbraco site. Smaller packages may only need one or two of those, and larger ones might add performance, security, or external service integration tests on top. For [xStatic](/software/xstatic-for-umbraco/) (the backstory is in [Day 2](/articles/one-issue-is-all-it-takes/)), these four layers cover the core ground, and only the last one needs Umbraco running, which is where I split the suite.
 
           That split is what makes fast AI-assisted development safe across multiple Umbraco majors (17 LTS, 18, and 19): coding agents get sub-three-minute feedback on every pull request, while a throwaway Umbraco site and Playwright catch live-host bugs before anything ships.
       - type: "diagram"
@@ -117,7 +117,7 @@ blocks:
     blocks:
       - type: "intro"
         heading: "What CI still does not cover"
-        lead: "Two deliberate gaps where a local check or repo rule beats pretending CI covers everything."
+        lead: "Two deliberate gaps in this setup where a local check or repo rule beats pretending CI covers everything."
       - type: "indexList"
         variant: "columns"
         width: "narrow"
