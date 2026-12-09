@@ -1,10 +1,10 @@
 ---
-title: "Four layers of testing for an Umbraco package"
-description: "A four-layer Umbraco package test setup that lets coding agents move fast: quick PR checks without Umbraco, plus Playwright on a fresh site for releases."
+title: "Layered testing for an Umbraco package"
+description: "A layered Umbraco package test setup that lets coding agents move fast: quick PR checks without Umbraco, plus Playwright on a fresh site for releases."
 date: "2026-12-10"
 cover:
-  src: "../../assets/media/four-layers-of-testing-an-umbraco-package/cover.avif"
-  alt: "AIdvent 2026, Day 10. Four layers of testing for an Umbraco package, set below four stacked isometric slabs rising from indigo to an emerald pass check against a dark blueprint grid."
+  src: "../../assets/media/layered-testing-for-an-umbraco-package/cover.avif"
+  alt: "AIdvent 2026, Day 10. Layered testing for an Umbraco package, set below stacked isometric slabs rising from indigo to an emerald pass check against a dark blueprint grid."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026", "umbraco", "xstatic"]
@@ -14,14 +14,14 @@ advent:
 blocks:
   - type: "hero"
     variant: "plain"
-    heading: "Four layers of testing for an Umbraco package"
+    heading: "Layered testing for an Umbraco package"
     subheading: "Give coding agents fast pull-request feedback without starting Umbraco, then gate releases with a throwaway Umbraco site and Playwright."
     logo:
-      src: "../../assets/media/four-layers-of-testing-an-umbraco-package/header-emblem.avif"
+      src: "../../assets/media/layered-testing-for-an-umbraco-package/header-emblem.avif"
       alt: ""
       decorative: true
     image:
-      src: "../../assets/media/four-layers-of-testing-an-umbraco-package/header-backdrop.avif"
+      src: "../../assets/media/layered-testing-for-an-umbraco-package/header-backdrop.avif"
       alt: ""
       decorative: true
   - type: "section"
@@ -30,48 +30,48 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          A full-featured [Umbraco](https://umbraco.com/) package often spans four areas worth testing: C# services, a TypeScript and Lit (the Web Component library Umbraco's backoffice uses) client, database migrations, and how it behaves inside a real Umbraco site. Smaller packages may only need one or two of those, and larger ones might add performance, security, or external service integration tests on top. For [xStatic](/software/xstatic-for-umbraco/) (the backstory is in [Day 2](/articles/one-issue-is-all-it-takes/)), these four layers cover the core ground, and only the last one needs Umbraco running, which is where I split the suite.
+          A full-featured [Umbraco](https://umbraco.com/) package often spans several areas worth testing: C# services, a TypeScript and Lit (the Web Component library Umbraco's backoffice uses) client, database migrations, and how it behaves inside a real Umbraco site. Smaller packages may only need one or two of those, and larger ones might add performance, security, or external service integration tests on top. For [xStatic](/software/xstatic-for-umbraco/) (the backstory is in [Day 2](/articles/one-issue-is-all-it-takes/)), only the browser layer needs Umbraco running, so that is where I split the suite.
 
           That split is what makes fast AI-assisted development safe across multiple Umbraco majors (17 LTS, 18, and 19): coding agents get sub-three-minute feedback on every pull request, while a throwaway Umbraco site and Playwright catch live-host bugs before anything ships.
       - type: "diagram"
         width: "wide"
-        alt: "Four-layer Umbraco package test pipeline: every pull request runs C# unit tests (435 xUnit tests), backoffice client checks (136 Vitest tests), and database migration tests (13 NUnit tests) in under three minutes without starting Umbraco, while release tags spin up a fresh Umbraco site for 43 Playwright end-to-end tests before publishing 9 NuGet packages."
-        caption: "Layers 1 to 3 never start Umbraco so agents and pull requests get fast feedback; layer 4 boots a real host before release."
+        alt: "Layered Umbraco package test pipeline in xStatic: every pull request runs C# unit tests (435 xUnit tests), backoffice client checks (136 Vitest tests), and database migration tests (13 NUnit tests) in under three minutes without starting Umbraco, while release tags spin up a fresh Umbraco site for 43 Playwright end-to-end tests before publishing 9 NuGet packages."
+        caption: "In xStatic, the fast layers never start Umbraco so agents and pull requests get quick feedback; the browser layer boots a real host before release."
         code: |-
           flowchart LR
             subgraph PR["Every PR (< 3 min)"]
               direction TB
-              L1["1. C# unit tests<br/>xUnit · 435 tests"]
-              L2["2. Backoffice client<br/>Vitest · 136 tests"]
-              L3["3. DB migrations<br/>NUnit · 13 tests"]
+              L1["C# unit tests<br/>xUnit · 435 tests"]
+              L2["Backoffice client<br/>Vitest · 136 tests"]
+              L3["DB migrations<br/>NUnit · 13 tests"]
             end
             subgraph Rel["Release gate (~11 min)"]
               direction LR
-              E1["Boot fresh<br/>Umbraco site"] --> E2["4. Playwright E2E<br/>43 tests"] --> E3["Publish 9 packages<br/>to NuGet"]
+              E1["Boot fresh<br/>Umbraco site"] --> E2["Playwright E2E<br/>43 tests"] --> E3["Publish 9 packages<br/>to NuGet"]
             end
             PR -->|"v* tag"| Rel
   - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
-        heading: "Three fast layers for instant agent feedback"
+        heading: "Fast layers for instant agent feedback"
         lead: "If pull requests wait ten minutes for an Umbraco install, nobody iterates fast, human or agent."
       - type: "prose"
         markdown: |-
-          If you try to mock all of Umbraco inside unit tests, you end up testing your mocks instead of the CMS; if you boot Umbraco on every change, agent loops grind to a halt. In xStatic, `ci.yml` (calling [test.yml](https://github.com/Mulliman/xStatic-for-Umbraco/blob/master/.github/workflows/test.yml)) runs the three fast layers on every pull request in under three minutes, giving coding agents a tight loop to write code, run tests, and fix their own mistakes locally before opening a PR.
+          If you try to mock all of Umbraco inside unit tests, you end up testing your mocks instead of the CMS; if you boot Umbraco on every change, agent loops grind to a halt. In xStatic, `ci.yml` (calling [test.yml](https://github.com/Mulliman/xStatic-for-Umbraco/blob/master/.github/workflows/test.yml)) runs the fast layers on every pull request in under three minutes, giving coding agents a tight loop to write code, run tests, and fix their own mistakes locally before opening a PR.
       - type: "indexList"
         variant: "ruled"
         width: "narrow"
         items:
-          - title: "1. C# unit tests for pure package logic"
+          - title: "C# unit tests for pure package logic"
             icon: "code"
             meta: ["xUnit + Moq", "435 tests · ~11s"]
             text: "Keep anything that does not need a live Umbraco host in plain unit tests with [xUnit](https://xunit.net/) and Moq. An agent can run the full suite in seconds after every edit to verify core logic, transformers, and deployers without touching a CMS."
-          - title: "2. Backoffice client checks without a browser"
+          - title: "Backoffice client checks without a browser"
             icon: "layers"
             meta: ["tsc + ESLint + Vitest", "136 tests · 44s job"]
             text: "Run `tsc --noEmit`, ESLint (with `eslint-plugin-lit` and `eslint-plugin-wc`), and [Vitest](https://vitest.dev/) with `happy-dom` (a lightweight fake browser DOM for Node) on every PR so agents verify forms, contexts, and API helpers before the Vite build."
-          - title: "3. Real database and migration tests"
+          - title: "Real database and migration tests"
             icon: "database"
             meta: ["NUnit + SQLite", "13 tests · 6s"]
             text: "Mocking repositories hides schema bugs. Umbraco HQ's `Umbraco.Cms.Tests.Integration` NuGet package boots Umbraco's services in-process with a fresh database per test and no web server, using [NUnit](https://nunit.org/) because Umbraco's own base classes are built on it. xStatic uses this to test v13-to-v17 schema upgrades (`V13UpgradeTests`). CI only covers SQLite, which alters tables differently from SQL Server, though SQL Server is supported locally."
@@ -132,7 +132,7 @@ blocks:
   - type: "intro"
     surface: "muted"
     heading: "Build the harness once, then let agents move fast"
-    lead: "A solid test setup is what turns coding agents from a review burden into a real speed-up. Put the three fast layers on every pull request, script the throwaway Umbraco site once, and adding a regression test for the next bug report or Umbraco upgrade takes minutes rather than an afternoon."
+    lead: "A solid test setup is what turns coding agents from a review burden into a real speed-up. Put your fast, host-free layers on every pull request, script the throwaway Umbraco site once, and adding a regression test for the next bug report or Umbraco upgrade takes minutes rather than an afternoon."
     cta:
       label: "Read Testing.md in xStatic"
       href: "https://github.com/Mulliman/xStatic-for-Umbraco/blob/master/Testing.md"
