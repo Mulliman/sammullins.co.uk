@@ -43,7 +43,7 @@ blocks:
         width: "narrow"
         items:
           - title: "Mail lands in a folder"
-            text: "The agent never touches the mailbox and has no idea what the login is. [what puts each email into a local folder as a Markdown file] saves every email to a local folder as a Markdown file."
+            text: "A separate Python sync tool copies new email from Gmail to a local folder every 15 minutes, as Markdown, with the original HTML and attachments alongside. It's read-only at the protocol level: it opens the mailbox with IMAP's `EXAMINE` rather than `SELECT`, so the server refuses any change, and fetches with `BODY.PEEK[]`, so nothing is even marked as read. The app password lives in Windows Credential Manager. The agent never touches the mailbox and has no idea what the login is."
           - title: "A script filters it"
             text: "A small Python script picks out the ones that matter, using a list of senders and a few keywords, and skips the rest: the bank, the energy supplier, the furniture orders. It also pulls the text out of PDF attachments, because the letters that matter most tend to arrive as PDFs."
           - title: "Hermes files it"
@@ -70,7 +70,7 @@ blocks:
         heading: "What it doesn't do"
       - type: "prose"
         markdown: |-
-          Because Hermes only reads copies in a folder, it can't send or delete anything. That doesn't stop the text of an email acting as instructions to the model, because a language model can't reliably tell text it should follow from text it should only read. Rules written in the prompt don't count for much against that; the controls that do are the ones outside the agent.
+          Because Hermes only reads copies in a folder, it can't send or delete anything. That doesn't stop the text of an email acting as instructions to the model, because a language model can't reliably tell text it should follow from text it should only read. Rules written in the prompt don't count for much against that; the controls that do are the ones outside the agent. The read-only sync is one of those, because the mail server enforces it, not the model.
       - type: "callout"
         tone: "warning"
         title: "The weak spot"
