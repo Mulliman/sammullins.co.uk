@@ -43,7 +43,7 @@ blocks:
         width: "narrow"
         items:
           - title: "Mail lands in a folder"
-            text: "A separate Python sync tool copies new email from Gmail to a local folder every 15 minutes, as Markdown, with the original HTML and attachments alongside. It's read-only at the protocol level: it opens the mailbox with IMAP's `EXAMINE` rather than `SELECT`, so the server refuses any change, and fetches with `BODY.PEEK[]`, so nothing is even marked as read. The app password lives in Windows Credential Manager. The agent never touches the mailbox and has no idea what the login is."
+            text: "I built a small Python sync tool with Claude, from a short brief: outbound connections only, never change anything in Gmail, and keep the credentials away from the agents. It copies new email from Gmail to a local folder every 15 minutes, as Markdown, with the original HTML and attachments alongside. It's read-only at the protocol level: it opens the mailbox with IMAP's `EXAMINE` rather than `SELECT`, so the server refuses any change, and fetches with `BODY.PEEK[]`, so nothing is even marked as read. The app password lives in Windows Credential Manager. The agent never touches the mailbox and has no idea what the login is."
           - title: "A script filters it"
             text: "A small Python script picks out the ones that matter, using a list of senders and a few keywords, and skips the rest: the bank, the energy supplier, the furniture orders. It also pulls the text out of PDF attachments, because the letters that matter most tend to arrive as PDFs."
           - title: "Hermes files it"
