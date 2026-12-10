@@ -311,6 +311,7 @@
     background: var(--color-code-bg);
     padding: 0.1em 0.35em;
     border-radius: var(--radius);
+    overflow-wrap: anywhere;
   }
 
   /* A thematic break (509-symmetry: no hairlines): three small centred dots and space, not a rule. */

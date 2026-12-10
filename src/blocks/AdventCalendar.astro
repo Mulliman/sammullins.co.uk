@@ -673,7 +673,9 @@ const glade = pines(
     outline-offset: 3px;
   }
 
-  /* Behind the door: the article's cover, or a flat Christmas shape when it has none. */
+  /* Behind the door: the article's cover, or a flat Christmas shape when it has none.
+     Closed doors stay `display: none` so lazy-loaded covers behind shut doors do not
+     all fetch on initial load; they appear on peek, hover, focus, or open. */
   .advent__inside {
     position: absolute;
     inset: 0;
@@ -684,6 +686,9 @@ const glade = pines(
     background: var(--color-advent-inside);
     color: var(--color-advent-inside-text);
     box-shadow: var(--shadow-inset);
+  }
+  .advent__cell:not(.is-open):not(.is-peeking) .advent__door:not(:hover):not(:focus-visible) .advent__inside {
+    display: none;
   }
   .advent__pic {
     display: contents;

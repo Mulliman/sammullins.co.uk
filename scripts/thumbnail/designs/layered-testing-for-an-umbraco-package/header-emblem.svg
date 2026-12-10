@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Day 10 emblem: four stacked isometric test layers crowned with a pass check. -->
+  <defs>
+    <linearGradient id="layer1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#4f6ef7" />
+      <stop offset="100%" stop-color="#283996" />
+    </linearGradient>
+    <linearGradient id="layer2" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0e6e9c" />
+    </linearGradient>
+    <linearGradient id="layer3" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="layer4" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <filter id="slabShadow" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020617" flood-opacity="0.6" />
+    </filter>
+  </defs>
+  <g filter="url(#slabShadow)">
+    <!-- Layer 1 (bottom): Indigo / C# Unit -->
+    <path d="M640 392 L1010 505 L640 618 L270 505 Z" fill="url(#layer1)" stroke="#93a8ff" stroke-opacity="0.5" stroke-width="5" stroke-linejoin="round" />
+    <path d="M270 505 L640 618 L640 648 L270 535 Z" fill="#1e2a70" />
+    <path d="M1010 505 L640 618 L640 648 L1010 535 Z" fill="#151f54" />
+
+    <!-- Layer 2: Cyan / Client Vitest -->
+    <path d="M640 296 L1010 409 L640 522 L270 409 Z" fill="url(#layer2)" stroke="#bae6fd" stroke-opacity="0.55" stroke-width="5" stroke-linejoin="round" />
+    <path d="M270 409 L640 522 L640 552 L270 439 Z" fill="#0b557a" />
+    <path d="M1010 409 L640 522 L640 552 L1010 439 Z" fill="#083f5c" />
+
+    <!-- Layer 3: Amber / SQLite Integration -->
+    <path d="M640 200 L1010 313 L640 426 L270 313 Z" fill="url(#layer3)" stroke="#fde68a" stroke-opacity="0.58" stroke-width="5" stroke-linejoin="round" />
+    <path d="M270 313 L640 426 L640 456 L270 343 Z" fill="#92400e" />
+    <path d="M1010 313 L640 426 L640 456 L1010 343 Z" fill="#78350f" />
+
+    <!-- Layer 4 (top): Emerald / Live Umbraco + Playwright -->
+    <path d="M640 104 L1010 217 L640 330 L270 217 Z" fill="url(#layer4)" stroke="#a7f3d0" stroke-opacity="0.78" stroke-width="5" stroke-linejoin="round" />
+    <path d="M270 217 L640 330 L640 360 L270 247 Z" fill="#047857" />
+    <path d="M1010 217 L640 330 L640 360 L1010 247 Z" fill="#065f46" />
+
+    <!-- Checkmark badge on top layer -->
+    <ellipse cx="640" cy="217" rx="88" ry="50" fill="#064e3b" fill-opacity="0.55" stroke="#d1fae5" stroke-opacity="0.65" stroke-width="5" />
+    <path d="M602 218 L630 238 L682 198" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
