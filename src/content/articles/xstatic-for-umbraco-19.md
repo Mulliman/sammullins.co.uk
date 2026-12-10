@@ -1,10 +1,10 @@
 ---
-title: "xStatic 19 is out: same-day support for Umbraco 19"
-description: "xStatic 19.0.0 shipped the day Umbraco 19 did, with security updates for 17 and 18 alongside it. What changed, what breaks, and which version to use."
+title: "xStatic for Umbraco 19, plus security updates for 17 and 18"
+description: "xStatic 19.0.0 is out for Umbraco 19, with security updates for 17 and 18. What changed, what breaks, and which version to use."
 date: "2026-12-10"
 cover:
-  src: "../../assets/media/xstatic-19-same-day-umbraco-19/cover.avif"
-  alt: "Release, 10 December 2026. xStatic 19 is out: same-day support for Umbraco 19, on a dark title card with the Sam Mullins logo."
+  src: "../../assets/media/xstatic-for-umbraco-19/cover.avif"
+  alt: "Release, 10 December 2026. xStatic for Umbraco 19, plus security updates for 17 and 18, on a dark title card with the Sam Mullins logo."
 authorship: "sam-ai"
 archived: false
 theme: "xstatic"
@@ -12,24 +12,24 @@ tags: ["umbraco", "xstatic"]
 blocks:
   - type: "hero"
     variant: "plain"
-    heading: "xStatic 19 is out: same-day support for Umbraco 19"
-    subheading: "xStatic 19.0.0 shipped the day Umbraco 19 did, with security updates for 17 and 18 alongside it. What changed, what breaks, and which version to use."
+    heading: "xStatic for Umbraco 19, plus security updates for 17 and 18"
+    subheading: "xStatic 19.0.0 is out for Umbraco 19, with security updates for 17 and 18. What changed, what breaks, and which version to use."
   - type: "section"
     surface: "default"
     blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          Umbraco 19 came out on 10 December 2026, and [xStatic](/software/xstatic-for-umbraco/) 19.0.0 shipped the same day. All nine xStatic packages are released together, and they need Umbraco 19.0.0 or later on .NET 11.
+          Umbraco 19 came out on 10 December 2026, and [xStatic](/software/xstatic-for-umbraco/) 19.0.0 is out for it. All nine xStatic packages are released together, and they need Umbraco 19.0.0 or later on .NET 11.
       - type: "figures"
         width: "narrow"
         items:
-          - title: "Days after Umbraco 19"
-            value: "0"
-            text: "Both released on 10 December 2026."
           - title: "Packages released together"
             value: "9"
             text: "Every xStatic package moves to 19.0.0."
+          - title: "Minimum .NET version"
+            value: "11"
+            text: "With Umbraco 19.0.0 or later."
           - title: "Build warnings"
             value: "0"
             text: "The 19.0.0 build is clean."
@@ -70,7 +70,7 @@ blocks:
 
           ### Nothing goes to NuGet untested
 
-          The [release workflow](https://github.com/Mulliman/xStatic-for-Umbraco/blob/master/.github/workflows/release.yml) installs the packages on a fresh Umbraco site and runs Playwright against it before anything is published. That's what made a same-day release feel safe rather than brave. If you build packages yourself, it's the step I'd add first; I wrote up the full setup in [layered testing for an Umbraco package](/articles/layered-testing-for-an-umbraco-package/).
+          The [release workflow](https://github.com/Mulliman/xStatic-for-Umbraco/blob/master/.github/workflows/release.yml) installs the packages on a fresh Umbraco site and runs Playwright against it before anything is published. If you build packages yourself, it's the step I'd add first; I wrote up the full setup in [layered testing for an Umbraco package](/articles/layered-testing-for-an-umbraco-package/).
   - type: "section"
     surface: "default"
     blocks:
