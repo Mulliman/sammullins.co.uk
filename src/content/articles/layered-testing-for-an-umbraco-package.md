@@ -129,6 +129,11 @@ blocks:
           - title: "Generated API client drift"
             icon: "file-code"
             text: "CI compiles the checked-in backoffice TypeScript client without regenerating it from OpenAPI, so generator constraints (like the `@hey-api/openapi-ts` issue in [Day 2](/articles/one-issue-is-all-it-takes/)) live in repo rules rather than a test."
+      - type: "prose"
+        markdown: |-
+          ### One more layer: an AI scan of the codebase
+
+          One layer I have not covered here is running an AI scan over the codebase as part of your checks. If you are willing to spend money on inference, I have found it very effective, often catching logic gaps, edge cases, and subtle bugs that deterministic static analysers or pre-defined unit tests cannot see.
   - type: "intro"
     surface: "muted"
     heading: "Build the harness once, then let agents move fast"
