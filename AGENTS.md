@@ -113,6 +113,7 @@ Every page follows the symmetry design rules in [`_docs/decisions.md`](_docs/dec
 - Exclamation marks: fine in titles and CTAs; default to zero in running body text (at most one if an aside earns it).
 - No emojis. No bullet lists of hyped benefits.
 - Never invent numbers, versions, dates, benchmarks or links. Put a placeholder in square brackets and ask Sam.
+- Keep dates loose in prose. Say "in November", "a couple of weeks before release" or "the same week", not "on 23 November" or "10 December 2026". The page's own date is in the header, and exact release dates belong in changelogs and the docs' version history.
 - No job-seeking language: no "open to opportunities", "hire me", "passionate about", "excited to".
 - AI tooling pieces: practical and honest. Give the setup (model, hardware, versions), what worked, what failed, and where it should not be trusted.
 - If an AI drafted the words, set `authorship: sam-ai`. Sam decides whether it is `sam`.
