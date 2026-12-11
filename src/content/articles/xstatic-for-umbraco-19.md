@@ -21,18 +21,6 @@ blocks:
         lead: true
         markdown: |-
           Umbraco 19 came out on 10 December 2026, and [xStatic](/software/xstatic-for-umbraco/) 19.0.0 is out for it. All nine xStatic packages are released together, and they need Umbraco 19.0.0 or later on .NET 11.
-      - type: "figures"
-        width: "narrow"
-        items:
-          - title: "Packages released together"
-            value: "9"
-            text: "Every xStatic package moves to 19.0.0."
-          - title: "Minimum .NET version"
-            value: "11"
-            text: "With Umbraco 19.0.0 or later."
-          - title: "Build warnings"
-            value: "0"
-            text: "The 19.0.0 build is clean."
       - type: "code"
         lang: "powershell"
         code: "dotnet add package xStatic --version 19.0.0"
@@ -46,24 +34,7 @@ blocks:
       - type: "prose"
         markdown: |-
           I started the 19 line on 23 November, against Umbraco 19's first release candidate, and kept the betas in step with the 18 releases as they went out. By the time Umbraco 19.0.0 landed, building against it was a version bump, a test run and some cleanup.
-      - type: "indexList"
-        variant: "numbered"
-        width: "narrow"
-        items:
-          - title: "19.0.0-beta"
-            meta: ["23 Nov"]
-            text: "The first beta, for Umbraco 19.0.0-rc1 on .NET 11."
-          - title: "19.0.0-beta2"
-            meta: ["25 Nov"]
-            text: "Caught up with everything in 18.1.0."
-          - title: "19.0.0-beta3"
-            meta: ["27 Nov"]
-            text: "Picked up the front-end form post fix from 18.2.0."
-          - title: "19.0.0"
-            meta: ["10 Dec"]
-            text: "Built on the final Umbraco 19.0.0, with everything in 18.2.1, including the Cloudflare Workers deployer."
-      - type: "prose"
-        markdown: |-
+
           ### The one thing Umbraco 19 changed under me
 
           Umbraco 19 changed how the backoffice signs users in: it now uses a cookie rather than a bearer token. xStatic's backoffice API accepts both, so the backoffice works, and [remote operations](https://mulliman.github.io/xStatic-for-Umbraco/Remote-Operations.html) through Umbraco API users, which still get bearer tokens, keep working too.
@@ -150,7 +121,7 @@ blocks:
             text: "New features land here first."
           - title: "Umbraco 18: xStatic 18.2.1"
             meta: ["Bug and security fixes"]
-            text: "Still maintained, on its own branch, for fixes."
+            text: "No more new features; it only gets bug and security fixes from here."
           - title: "Umbraco 17 LTS: xStatic 17.5.1"
             meta: ["Long-term support"]
             text: "Kept going for as long as sites stay on Umbraco's LTS release."
