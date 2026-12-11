@@ -31,7 +31,7 @@ Run these on the finished text, then fix what they find:
 2. **Banned words (and variants):** search for every word in the guide's Don't list, item 2, including inflections and unhyphenated forms (such as `"game changer"` as well as `"game-changing"`).
 3. **The rest of the guide's Do and Don't lists:** British spelling in prose (flag `"data center"` while ignoring YAML fields like `align: "center"`), Oxford comma in lists of three or more, "we" only for a named team or explicit group, default to zero exclamation marks in body text (at most one), an opening without throat-clearing, and a close with one step (or the outcome when steps are already inline) and no recap.
 4. **The guide's Sections 6 and 7** ("Learned from the AIdvent drafts" and "Confirmed and refined from Week 1 published pages"), line by line.
-5. **Numbers:** every number, date and version traces to Sam or to a source you can name.
+5. **Numbers and dates:** every number, date and version traces to Sam or to a source you can name, and no exact day-and-month date is left in prose (`grep -n -iE "[0-9]{1,2}(st|nd|rd|th)? (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)" <file>`); loosen any you find to a month or a relative time.
 6. **The cold read:** read it once as a stranger. Mark any sentence that could have been written by someone who wasn't there, and replace it with the first-hand detail or cut it.
 
 In the content repo, the deeper checks are skills of their own: `voice-check` for the rules, `ai-slop-check` for prose that reads as AI-written, and `peer-review` for a second model. Use them before a piece goes to Sam. Don't re-implement them here.

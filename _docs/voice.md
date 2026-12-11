@@ -23,6 +23,7 @@ Full guide for AI drafting. The short version for AGENTS.md is the Essentials se
 - Exclamation marks: fine in titles and CTAs; default to zero in running body text (at most one if an aside earns it).
 - No emojis. No bullet lists of hyped benefits.
 - Never invent numbers, versions, dates, benchmarks or links. Put a placeholder in square brackets and ask Sam.
+- Keep dates loose in prose. Say "in November", "a couple of weeks before release" or "the same week", not "on 23 November" or "10 December 2026". The page's own date is in the header, and exact release dates belong in changelogs and the docs' version history.
 - No job-seeking language: no "open to opportunities", "hire me", "passionate about", "excited to".
 - AI tooling pieces: practical and honest. Give the setup (model, hardware, versions), what worked, what failed, and where it should not be trusted.
 - If an AI drafted the words, set `authorship: sam-ai`. Sam decides whether it is `sam`.
@@ -149,6 +150,7 @@ Each rule can be checked by reading the draft.
 11. Don't tell more than one joke per piece, and never in a technical step, warning or code comment.
 12. Don't call anything "production-ready", "enterprise-grade" or "10x" unless Sam used those words himself.
 13. Don't claim a result that was not checked. If a test or run was not done, say so or leave it out.
+14. Don't pin events to exact dates in running prose ("on 23 November", "10 December 2026"). Sam doesn't write like that; a month, "last week" or the order of events is enough. Exact dates go in front matter, changelogs and version tables.
 
 ## 4. Adapting for 2026 and beyond
 
