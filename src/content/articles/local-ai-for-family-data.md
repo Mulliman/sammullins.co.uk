@@ -1,6 +1,6 @@
 ---
-title: "Local AI for family data, without Silicon Valley"
-description: "How I built a source-checked wiki of our twins' school and NHS emails with Hermes Agent and a model on my own laptop, and where it could still leak."
+title: "Local AI data is for your family, not Silicon Valley"
+description: "How I built a source-checked wiki of our twins' school and specialist emails with Hermes Agent and models on my own laptop to see how realistic it is to control your own data."
 date: "2026-12-11"
 authorship: "sam-ai"
 archived: false
@@ -11,17 +11,17 @@ advent:
 blocks:
   - type: "hero"
     variant: "plain"
-    heading: "Local AI for family data, without Silicon Valley"
-    subheading: "How I built a source-checked wiki of our twins' school and NHS emails with Hermes Agent and a model on my own laptop, and where it could still leak."
+    heading: "Local AI data is for your family, not Silicon Valley"
+    subheading: "How I built a source-checked wiki of our twins' school and specialist emails with Hermes Agent and models on my own laptop to see how realistic it is to control your own data."
   - type: "section"
     surface: "default"
     blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          Our twins are four, and they need a bit more support than most children their age. That means more people involved, and more people means more email: letters and appointment updates from school and NHS staff, arriving in no particular order. None of it matters day to day, until a form or a meeting suddenly needs one detail from an email I read months ago.
+          Our twins are four, and between school and specialists a fair few people are involved in their care. That means a lot of emails, letters, and appointment updates coming in day to day. Rarely do they require immediate attention until a form or a meeting suddenly needs one detail from an email I read months ago.
 
-          So I built a small knowledge base for it, on my own laptop, with a model that runs there too. Nothing goes to a hosted model.
+          I wanted to build a small knowledge base for it all, but so much of the advice is to avoid giving hosted LLMs your personal data, let alone the data of another person that can't consent. So this was my chance to build a fully local system: local data storage, local AI models, local interfaces, and local messaging.
   - type: "section"
     surface: "muted"
     blocks:
@@ -37,7 +37,7 @@ blocks:
         heading: "The setup"
       - type: "prose"
         markdown: |-
-          The agent is [Hermes Agent](https://github.com/NousResearch/hermes-agent), an open source agent from Nous Research that keeps its memory and skills in local files and can run jobs on a schedule. I picked it over OpenClaw because it improves its own skills as it goes, and it felt the safer of the two. The model is [Qwen 3.6 35B A3B](https://huggingface.co/Qwen), running in [LM Studio](https://lmstudio.ai) on the laptop's 12 GB RTX 4080 mobile graphics card at about 30 tokens a second. It's a mixture-of-experts model, so only about 3 billion of its 35 billion parameters work on each token, which is why it runs at a usable speed on a laptop.
+          The agent is [Hermes Agent](https://github.com/NousResearch/hermes-agent), an open source agent from Nous Research that keeps its memory and skills in local files and can run jobs on a schedule. I picked it over OpenClaw because it improves its own skills as it goes, and it felt the safer of the two. I have only yesterday updated to using the new [Qwen 4 35B A3B](https://huggingface.co/Qwen) model after it performed better in some local benchmarking I ran overnight. For simplicity I run it in [LM Studio](https://lmstudio.ai) on the laptop's 12 GB RTX 4080 mobile graphics card at about 30 tokens a second. It's a mixture-of-experts model, so only about 3 billion of its 35 billion parameters work on each token, which is why it runs at a usable speed on a laptop.
       - type: "indexList"
         variant: "numbered"
         width: "narrow"
@@ -58,7 +58,7 @@ blocks:
         heading: "Every line has a source"
       - type: "prose"
         markdown: |-
-          A model summarising letters from NHS staff is only useful if I can trust it, so the wiki is built to be checked. Every page lists the files it came from. Every paragraph the model writes carries a marker pointing at the line of the email behind it, and a confidence rating. Where two sources disagree, the page is flagged rather than quietly picking one.
+          A model summarising letters from specialists is only useful if I can trust it, so the wiki is built to be checked. Every page lists the files it came from. Every paragraph the model writes carries a marker pointing at the line of the email behind it, and a confidence rating. Where two sources disagree, the page is flagged rather than quietly picking one.
 
           When I ask a question, Hermes searches a vector index of the wiki and the filtered emails, falling back to plain text search if the index is out of date. It reads the top few pages and answers with quotes and the files they came from. If it can't quote a source, it doesn't answer from memory. Checking a detail against the original email takes seconds.
 
@@ -67,17 +67,24 @@ blocks:
     surface: "default"
     blocks:
       - type: "intro"
-        heading: "What it doesn't do"
+        heading: "Where it falls short of a frontier model"
       - type: "prose"
         markdown: |-
-          Because Hermes only reads copies in a folder, it can't send or delete anything. That doesn't stop the text of an email acting as instructions to the model, because a language model can't reliably tell text it should follow from text it should only read. Rules written in the prompt don't count for much against that; the controls that do are the ones outside the agent. The read-only sync is one of those, because the mail server enforces it, not the model.
-      - type: "callout"
-        tone: "warning"
-        title: "The weak spot"
-        body: "This is the weak spot. Hermes has open access to the web, because looking things up is half of how it answers my questions. So in theory, an email written to trick it could get it to post the wiki's contents somewhere. Keeping the data on my laptop stops a company training on it. It doesn't stop a determined attacker, and sandboxing the agent's network without breaking its searches is the next problem to solve."
-      - type: "prose"
-        markdown: |-
-          Local models have their own limits. In my experience they're quite knowledgeable but not great at long chains of tool calls, so the model gets the narrow part of the job. A plain script does the filtering and the PDF text; the model reads an email and updates the matching pages.
+          After a lot of time with hosted frontier models, a local one takes some getting used to. Nothing here is broken. It's slower, louder, and needs more help to get the job done.
+      - type: "indexList"
+        variant: "ruled"
+        width: "narrow"
+        items:
+          - title: "Speed"
+            text: "Thirty tokens a second is fine for reading an answer, but an agent job reads, searches and writes over and over, and every step waits on the laptop. Hosted models have got me used to that feeling instant; here, it doesn't."
+          - title: "Noise"
+            text: "The graphics card works hard while the model runs, and the fans make sure everyone knows. I used to have the daily filing job scheduled for 3pm, and I could tell the time by the fan noise. It runs overnight now."
+          - title: "Context length"
+            text: "I run it with a 128k context window, which sounds like plenty until a job reads a long PDF, a few wiki pages and its own instructions in one go. Frontier models give you far more room, so I'd stopped thinking about it. Here, I have to."
+          - title: "Trust"
+            text: "I trust it less. I've had plenty of occasions where a 35B model just wasn't enough for the job, and that's part of why every line in the wiki carries a source. Qwen 4 seems better so far, but it's only been a day."
+          - title: "Lots of tool calls"
+            text: "It gets to an answer in many small steps: more searches, more file reads, and more retries than a frontier model needs for the same question, and a long chain is where it's most likely to wander off. So the model gets the narrow part of the job. A plain script does the filtering and the PDF text; the model reads an email and updates the matching pages."
   - type: "section"
     surface: "muted"
     blocks:
@@ -98,4 +105,6 @@ blocks:
       - type: "prose"
         markdown: |-
           Before pointing AI at your own family's data, work out where it will be stored. Karpathy's [LLM Wiki idea file](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) is a good place to start, because it's written to be handed straight to an agent. Then make it show its sources, so you can check it rather than trust it.
+
+          You'll be amazed just how deep you have to go to have a fully local stack. You can't even use the standard messaging platforms like WhatsApp or Discord; instead you have to host your own, and I use [Matrix](https://matrix.org). And if you want your agent to interact with the internet you then have an entirely different set of problems, trying to ensure the data you've diligently defended doesn't get distributed.
 ---
