@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Day 11 emblem: the cover's "Locally sourced" kraft label with its red stamp. -->
+  <defs>
+    <style>
+      @font-face { font-family: "Figtree"; src: url("../../../../public/fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+    <path id="ring" d="M0 0 m-92 0 a92 92 0 1 1 184 0 a92 92 0 1 1 -184 0"/>
+  </defs>
+  <g transform="translate(600 400) rotate(-2.5)">
+    <g filter="url(#shadow)"><rect x="-470" y="-200" width="940" height="400" rx="10" fill="#d4b07a"/></g>
+    <rect x="-450" y="-180" width="900" height="360" rx="4" fill="none" stroke="#3b2a1d" stroke-width="5" opacity=".85"/>
+    <g font-family="Figtree" font-weight="900" font-size="118" fill="#3b2a1d" text-anchor="middle" letter-spacing="2">
+      <text y="-20">LOCALLY</text><text y="100">SOURCED</text>
+    </g>
+  </g>
+  <g transform="translate(1060 175) rotate(14)" opacity=".92">
+    <g fill="none" stroke="#a3322a"><circle r="122" stroke-width="8"/><circle r="66" stroke-width="5"/></g>
+    <text font-family="Figtree" font-weight="800" font-size="27" letter-spacing="3" fill="#a3322a"><textPath href="#ring">NO SILICON VALLEY ADDITIVES · </textPath></text>
+    <text y="16" text-anchor="middle" font-family="Figtree" font-weight="900" font-size="46" fill="#a3322a">100%</text>
+  </g>
+</svg>
