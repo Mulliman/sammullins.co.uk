@@ -1,0 +1,54 @@
+<style>
+  /* xStatic brand: night #140223, plum #6c3673, coral #e58578, peach #faab7b, cream #fff8ef (src/styles/themes/xstatic.css). */
+  .cover {
+    position: relative;
+    width: var(--cover-w);
+    height: var(--cover-h);
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 42%, rgba(108, 54, 115, 0.55) 0%, rgba(108, 54, 115, 0) 70%),
+      #140223;
+    font-family: 'Figtree', sans-serif;
+  }
+  .stack {
+    position: absolute;
+    left: var(--safe-x);
+    top: var(--safe-y);
+    width: var(--safe-w);
+    height: var(--safe-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+    text-align: center;
+  }
+  .icon {
+    width: 300px;
+    height: 300px;
+    display: block;
+    filter: drop-shadow(0 18px 40px rgba(229, 133, 120, 0.35));
+  }
+  .title {
+    margin: 0;
+    font-size: 120px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #fff8ef;
+  }
+  .title .accent {
+    display: block;
+    margin-top: 28px;
+    font-size: 72px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: #faab7b;
+  }
+</style>
+<div class="cover">
+  <div class="stack">
+    <img class="icon" src="../../../../src/assets/media/xstatic/xstatic-icon.avif" alt="" data-safe />
+    <h1 class="title">xStatic for Umbraco 19<span class="accent">plus security updates<br>for 17 and 18</span></h1>
+  </div>
+</div>
