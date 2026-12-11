@@ -33,11 +33,19 @@ function items(name) {
     });
 }
 
-test('umbraco feed: current Umbraco or xStatic articles only, each with a cover', { skip: !built }, () => {
+/** The front matter tags of an article's source, lower-cased. */
+const sourceTags = (slug) => {
+  const md = readFileSync(join('src', 'content', 'articles', `${slug}.md`), 'utf8');
+  const line = md.match(/^tags:\s*\[(.*)\]\s*$/m)?.[1] ?? '';
+  return [...line.matchAll(/["']([^"']+)["']/g)].map((m) => m[1].toLowerCase());
+};
+
+test('umbraco feed: current Umbraco or xStatic articles tagged fyi only, each with a cover', { skip: !built }, () => {
   const list = items('umbraco');
   assert.ok(list.length > 0, 'the feed has items');
   for (const i of list) {
     assert.ok(i.tags.includes('umbraco') || i.tags.includes('xstatic'), `${i.title}: tagged umbraco or xstatic`);
+    assert.ok(sourceTags(i.slug).includes('fyi'), `${i.title}: opted in with the fyi tag`);
     assert.ok(i.cover, `${i.title}: has a cover image`);
     assert.doesNotMatch(i.html, /article-head__archived/, `${i.title}: not archived`);
   }
@@ -49,6 +57,7 @@ test('articles feed: every Umbraco item and more, newest first', { skip: !built 
   for (const i of items('umbraco')) assert.ok(slugs.has(i.slug), `${i.title}: in the articles feed`);
   assert.ok(all.length > items('umbraco').length, 'the articles feed has more than Umbraco');
   assert.ok(!slugs.has('page-structure-example-article'), 'hidden examples are left out');
+  for (const i of all) assert.ok(!i.tags.includes('fyi'), `${i.title}: the fyi tag is not a category`);
 });
 
 /** The RSS links in a page's footer, in order. */

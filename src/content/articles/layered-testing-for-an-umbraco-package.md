@@ -7,7 +7,7 @@ cover:
   alt: "AIdvent 2026, Day 10. Layered testing for an Umbraco package, set below stacked isometric slabs rising from indigo to an emerald pass check against a dark blueprint grid."
 authorship: "sam-ai"
 archived: false
-tags: ["aidvent-2026", "umbraco", "xstatic"]
+tags: ["aidvent-2026", "umbraco", "xstatic", "fyi"]
 advent:
   calendar: "aidvent-2026"
   day: 10

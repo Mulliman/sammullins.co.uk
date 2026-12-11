@@ -1,8 +1,10 @@
 /**
- * RSS feeds: one of every article, and one of only the current Umbraco and xStatic articles.
+ * RSS feeds: one of every article, and one of only the Umbraco and xStatic articles picked for it.
  *
  * The Umbraco feed is the one registered with the Umbraco Community blog directory (community.umbraco.com),
- * which feeds the Umbraco Discord bot and UMB.FYI, so it leaves out archived posts. Each item carries its
+ * which feeds the Umbraco Discord bot and UMB.FYI, so it is opt-in: an article needs the `fyi` tag as well as
+ * `umbraco` or `xstatic`, and archived posts are left out. `fyi` only picks the feed, so it is never written
+ * out as a <category>. Each item carries its
  * cover as a 1200px JPEG (`media:content` and `media:thumbnail`), the same image the page's `og:image` uses.
  * The endpoints are src/pages/rss/*.xml.ts; the footer links every page to its feeds (FeedLinks).
  */
@@ -14,10 +16,14 @@ type Article = CollectionEntry<'articles'>;
 
 const SITE = 'https://www.sammullins.co.uk';
 const UMBRACO_TAGS = ['umbraco', 'xstatic'];
+/** The opt-in tag for the Umbraco feed, and so for UMB.FYI and the Umbraco Discord bot. */
+const FEED_TAG = 'fyi';
 
 const listed = (a: Article) => !a.data.hidden && !a.data.noindex;
 const umbracoTags = (tags: string[]) => tags.some((t) => UMBRACO_TAGS.includes(t.toLowerCase()));
 const umbracoTagged = (a: Article) => umbracoTags(a.data.tags);
+const isFeedTag = (t: string) => t.toLowerCase() === FEED_TAG;
+const pickedForFeed = (a: Article) => a.data.tags.some(isFeedTag);
 
 export interface Feed {
   id: 'articles' | 'umbraco';
@@ -44,7 +50,7 @@ export const feeds: Feed[] = [
     title: 'Sam Mullins: Umbraco and xStatic',
     label: 'Umbraco and xStatic',
     description: 'Articles by Sam Mullins about Umbraco and xStatic, the static site generator for Umbraco.',
-    includes: (a) => listed(a) && !a.data.archived && umbracoTagged(a),
+    includes: (a) => listed(a) && !a.data.archived && umbracoTagged(a) && pickedForFeed(a),
   },
 ];
 
@@ -62,7 +68,7 @@ async function item(a: Article): Promise<string> {
     `<guid isPermaLink="true">${link}</guid>`,
     `<pubDate>${a.data.date.toUTCString()}</pubDate>`,
     `<description>${esc(a.data.description)}</description>`,
-    ...a.data.tags.map((t) => `<category>${esc(t)}</category>`),
+    ...a.data.tags.filter((t) => !isFeedTag(t)).map((t) => `<category>${esc(t)}</category>`),
   ];
   if (a.data.cover) {
     const img = await getImage({ src: a.data.cover.src, width: 1200, format: 'jpg', quality: 80 });
