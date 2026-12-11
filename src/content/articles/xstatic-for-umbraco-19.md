@@ -20,7 +20,7 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          Umbraco 19 came out on 10 December 2026, and [xStatic](/software/xstatic-for-umbraco/) 19.0.0 is out for it. All nine xStatic packages are released together, and they need Umbraco 19.0.0 or later on .NET 11.
+          Umbraco 19 is out, and so is [xStatic](/software/xstatic-for-umbraco/) 19.0.0. All nine xStatic packages are released together, and they need Umbraco 19.0.0 or later on .NET 11.
       - type: "code"
         lang: "powershell"
         code: "dotnet add package xStatic --version 19.0.0"
@@ -33,7 +33,7 @@ blocks:
         lead: "The betas tracked Umbraco's release candidate, so the hard part was done before 19.0.0 arrived."
       - type: "prose"
         markdown: |-
-          I started the 19 line on 23 November, against Umbraco 19's first release candidate, and kept the betas in step with the 18 releases as they went out. By the time Umbraco 19.0.0 landed, building against it was a version bump, a test run and some cleanup.
+          I started the 19 line in November, against Umbraco 19's first release candidate, and kept the betas in step with the 18 releases as they went out. By the time Umbraco 19.0.0 landed, building against it was a version bump, a test run and some cleanup.
 
           ### The one thing Umbraco 19 changed under me
 
@@ -98,7 +98,7 @@ blocks:
     blocks:
       - type: "intro"
         heading: "Security updates for 17 and 18"
-        lead: "Two .NET advisories came out on the same day, so 17 and 18 got patch releases too."
+        lead: "Two .NET advisories came out the same week, so 17 and 18 got patch releases too."
       - type: "prose"
         markdown: |-
           The advisories are CVE-2026-128145 and CVE-2026-136581. xStatic 18.2.1 and 17.5.1 move to the patched .NET packages without raising the minimum Umbraco version, so updating is a package bump and nothing else.
