@@ -91,7 +91,7 @@ blocks:
           - title: "Noise"
             text: "The graphics card works hard while the model runs, and the fans make sure everyone knows. I used to have the daily filing job scheduled for 3pm, and I could tell the time by the fan noise. It runs overnight now."
           - title: "Context length"
-            text: "I run it with a 128k context window, which sounds like plenty until a job reads a long PDF, a few wiki pages and its own instructions in one go. Frontier models give you far more room, so I'd stopped thinking about it. Here, I have to."
+            text: "I run it with a 128k context window, which sounds like plenty until a job reads a long PDF, a few wiki pages and its own instructions in one go. Frontier models give you far more room, so I'd stopped thinking about it. Here, I have to. This is where the vector index earns its place: rather than loading the whole wiki, a question only pulls in the few pages that match, which leaves room for the source emails behind them."
           - title: "Trust"
             text: "I trust it less. I've had plenty of occasions where a 35B model just wasn't enough for the job, and that's part of why every line in the wiki carries a source. Qwen 4 seems better so far, but it's only been a day."
           - title: "Lots of tool calls"
@@ -107,7 +107,7 @@ blocks:
 
           Most of what I ask it is mundane: when is the school disco? The bigger use is paperwork. When a form needs dates, names and what was said at which meeting, the wiki pulls it together with the source for each line.
 
-          Is it worth it? It's early, and honestly my wife has most of this under control already. But it was a very good technical exercise.
+          Is it worth it? It's early, and honestly my wife has most of this under control already. But it was a very good technical exercise, and the limits taught me more than a frontier model would have. The same problems turn up in large enterprise systems, where you can't just stuff everything into the context window of a capable model.
   - type: "section"
     surface: "default"
     blocks:
@@ -117,5 +117,5 @@ blocks:
         markdown: |-
           Before pointing AI at your own family's data, work out where it will be stored. Karpathy's [LLM Wiki idea file](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) is a good place to start, because it's written to be handed straight to an agent. Then make it show its sources, so you can check it rather than trust it.
 
-          You'll be amazed just how deep you have to go to have a fully local stack. You can't even use the standard messaging platforms like WhatsApp or Discord; instead you have to host your own, and I use [Matrix](https://matrix.org). And if you want your agent to interact with the internet you then have an entirely different set of problems, trying to ensure the data you've diligently defended doesn't get distributed.
+          You'll be amazed just how deep you have to go to have a fully local stack. You can't even use the standard messaging platforms like WhatsApp or Discord; instead you have to host your own, and I use [Matrix](https://matrix.org), running on the same laptop. To reach it and Hermes's web app from my phone, I use [Tailscale](https://tailscale.com), which connects my own devices into one private network, so the data never leaves my own network. And if you want your agent to interact with the internet you then have an entirely different set of problems, trying to ensure the data you've diligently defended doesn't get distributed.
 ---
