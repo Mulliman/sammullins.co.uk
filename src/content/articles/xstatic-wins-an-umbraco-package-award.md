@@ -2,7 +2,7 @@
 title: "xStatic wins an Umbraco Package Award"
 description: "At Codegarden 2021 the Umbraco Package Award for best newcomer was awarded to xStatic!"
 date: "2021-06-11"
-tags: ["umbraco", "xstatic"]
+tags: ["umbraco", "xstatic", "fyi"]
 cover:
   src: "../../assets/media/03yabpct/umbracoaward.avif"
   alt: "The Umbraco Package Award 2021 winner badge"

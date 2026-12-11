@@ -2,7 +2,7 @@
 title: "What's New in xStatic 2?"
 description: "Upgrading xStatic to work on Umbraco 9 wasn't just a case of updating some NuGet packages... here's what's new."
 date: "2021-10-26"
-tags: ["umbraco", "xstatic"]
+tags: ["umbraco", "xstatic", "fyi"]
 cover:
   src: "../../assets/media/xunjqeqi/xstatic2.avif"
   alt: "The xStatic logo above the words What's new in xStatic 2?"

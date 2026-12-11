@@ -2,7 +2,7 @@
 title: "What's New in xStatic 3?"
 description: "Umbraco is moving forward, and xStatic is following along too. Here's what's new in xStatic 3!"
 date: "2022-12-04"
-tags: ["umbraco", "xstatic"]
+tags: ["umbraco", "xstatic", "fyi"]
 cover:
   src: "../../assets/media/nsipcjdg/banner.avif"
   alt: "The xStatic logo above the words xStatic v3"

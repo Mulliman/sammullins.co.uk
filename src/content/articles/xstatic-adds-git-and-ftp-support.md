@@ -2,7 +2,7 @@
 title: "xStatic adds Git and FTP support"
 description: "By popular demand Git and FTP support has been added to xStatic. This latest beta release also makes it possible to add in a custom deployer, and adds a little bit of logging and better error…"
 date: "2021-02-01"
-tags: ["umbraco", "xstatic"]
+tags: ["umbraco", "xstatic", "fyi"]
 cover:
   src: "../../assets/media/nwbp04ek/xstaticwithgitandftp.avif"
   alt: "The xStatic logo above the words Now with Git and FTP!"

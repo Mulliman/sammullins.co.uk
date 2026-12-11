@@ -29,7 +29,7 @@ Turns source material into one article file, on its own branch, with a PR for Sa
 1. **Decide the slug.** Lowercase, hyphenated, from the title. It becomes the URL: `/articles/<slug>/`. Check that `src/content/articles/<slug>.md` does not already exist. If it does, stop.
 2. **Create the branch.** `git switch -c content/<slug>`.
 3. **Read the sources.** Follow `sam-voice` ("Before writing") and `sam-article-style`, then read two of the newest published articles in `src/content/articles/` (including recent Sam-edited AIdvent articles) for current tone and structure.
-4. **Write the front matter.** Required: `title`, `description` (1 to 200 characters), `date` (quoted, `"YYYY-MM-DD"`, today unless Sam gives one), `authorship`. Optional: `tags`, `cover`, `kind` (leave as `article`).
+4. **Write the front matter.** Required: `title`, `description` (1 to 200 characters), `date` (quoted, `"YYYY-MM-DD"`, today unless Sam gives one), `authorship`. Optional: `tags`, `cover`, `kind` (leave as `article`). For an Umbraco or xStatic piece, ask Sam whether it should go to UMB.FYI and the Umbraco Discord; if so, add `fyi` to its tags.
    - `authorship: sam-ai` if you drafted the words. `authorship: sam` only if Sam wrote the words verbatim, which is rare for this skill. When unsure, use `sam-ai`.
    - Set `archived: false` for new work.
 5. **Blocks.** Follow "The default article" and "Sections" in `sam-article-style` unless Sam asks otherwise:
