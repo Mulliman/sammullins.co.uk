@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 11 backdrop: the cover's dark crate wood, plank seams and grain fading towards the edges. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="80%">
+      <stop offset="0" stop-color="#3a281b"/><stop offset=".55" stop-color="#24190f"/><stop offset="1" stop-color="#140d08"/>
+    </radialGradient>
+  </defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+  <g stroke="#0e0905" stroke-width="6" opacity=".6">
+    <line x1="0" y1="192" x2="2400" y2="192"/><line x1="0" y1="384" x2="2400" y2="384"/><line x1="0" y1="576" x2="2400" y2="576"/><line x1="0" y1="768" x2="2400" y2="768"/>
+  </g>
+  <g fill="none" stroke="#5c4130" stroke-width="3" opacity=".28">
+    <path d="M0 95 C400 75 800 115 1200 90 S2000 80 2400 100"/><path d="M0 290 C500 310 900 270 1300 295 S2000 305 2400 280"/>
+    <path d="M0 480 C350 460 900 505 1400 475 S2100 465 2400 490"/><path d="M0 670 C450 690 1000 650 1500 675 S2100 685 2400 660"/>
+    <path d="M0 865 C400 845 850 885 1300 860 S2000 850 2400 875"/>
+  </g>
+  <g fill="#8a6a4a" opacity=".4"><circle cx="140" cy="96" r="11"/><circle cx="2260" cy="96" r="11"/><circle cx="140" cy="864" r="11"/><circle cx="2260" cy="864" r="11"/></g>
+</svg>

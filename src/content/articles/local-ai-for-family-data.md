@@ -2,6 +2,9 @@
 title: "Local AI data is for your family, not Silicon Valley"
 description: "How I built a source-checked wiki of our twins' school and specialist emails with Hermes Agent and models on my own laptop to see how realistic it is to control your own data."
 date: "2026-12-11"
+cover:
+  src: "../../assets/media/local-ai-for-family-data/cover.avif"
+  alt: "AIdvent 2026, Day 11. Local AI data is for your family, not Silicon Valley. Locally sourced. Ingredients: local storage, local models, local interfaces, local messaging. A kraft-paper crate label on dark wood, with a red stamp reading 100%, no Silicon Valley additives."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
@@ -13,6 +16,14 @@ blocks:
     variant: "plain"
     heading: "Local AI data is for your family, not Silicon Valley"
     subheading: "How I built a source-checked wiki of our twins' school and specialist emails with Hermes Agent and models on my own laptop to see how realistic it is to control your own data."
+    logo:
+      src: "../../assets/media/local-ai-for-family-data/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/local-ai-for-family-data/header-backdrop.avif"
+      alt: ""
+      decorative: true
   - type: "section"
     surface: "default"
     blocks:
