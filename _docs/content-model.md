@@ -42,7 +42,7 @@ Shared fields come from one base schema. Each collection adds its own.
 | `description` | string, 1 to 200 chars | yes | none | SEO description and card text |
 | `date` | date | articles: yes. Others: optional | none | Publication date. Write as `"2021-04-07"` (quoted). On articles and albums, a future date holds the entry out of production builds until that day (midnight UTC); previews still show it |
 | `updated` | date | no | none | Last substantive update, shown in the colophon |
-| `tags` | string list | no | `[]` | Used by `cards` and `listing` queries (`tags`). `umbraco` or `xstatic` plus `fyi` puts an article in the Umbraco RSS feed (UMB.FYI, the Umbraco Discord bot); `fyi` is never shown |
+| `tags` | string list | no | `[]` | Used by `cards` and `listing` queries (`tags`). `umbraco` or `xstatic` plus `fyi` puts an article in the Umbraco RSS feed (UMB.FYI, the Umbraco Discord bot, the community blog directory). Only add `fyi`, with Sam's say-so, to pieces the wider Umbraco community would be interested in, not release notes or product announcements. `fyi` is never shown |
 | `cover` | image reference (see below) | no | none | Social and card image |
 | `authorship` | `sam` or `sam-ai` | yes | none | Who wrote the words. `sam` only if Sam wrote them verbatim; otherwise `sam-ai` |
 | `archived` | boolean | no | `false` | `true` shows the archive banner, lists the page under `/archive/`, and hides it from default queries |
