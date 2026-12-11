@@ -7,7 +7,7 @@ cover:
   alt: "Video thumbnail for xStatic for Umbraco 14.1 - Speedrun"
 authorship: "sam-ai"
 archived: false
-tags: ["video", "umbraco", "xstatic", "netlify", "fyi"]
+tags: ["video", "umbraco", "xstatic", "netlify"]
 blocks:
   - type: "hero"
     variant: "plain"

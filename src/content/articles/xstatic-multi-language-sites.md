@@ -7,7 +7,7 @@ cover:
   alt: "Video thumbnail for xStatic for Umbraco - Create and host multi-language sites"
 authorship: "sam-ai"
 archived: false
-tags: ["video", "umbraco", "xstatic", "fyi"]
+tags: ["video", "umbraco", "xstatic"]
 blocks:
   - type: "hero"
     variant: "plain"

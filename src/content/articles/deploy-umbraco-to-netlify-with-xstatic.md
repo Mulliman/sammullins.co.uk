@@ -7,7 +7,7 @@ cover:
   alt: "Video thumbnail for Set up Umbraco to deploy to Netlify in less than 5 minutes using xStatic"
 authorship: "sam-ai"
 archived: false
-tags: ["video", "umbraco", "xstatic", "netlify", "fyi"]
+tags: ["video", "umbraco", "xstatic", "netlify"]
 blocks:
   - type: "hero"
     variant: "plain"
