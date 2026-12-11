@@ -4,7 +4,7 @@ description: "xStatic 19.0.0 is out for Umbraco 19, with security updates for 17
 date: "2026-12-10"
 cover:
   src: "../../assets/media/xstatic-for-umbraco-19/cover.avif"
-  alt: "Release, 10 December 2026. xStatic for Umbraco 19, plus security updates for 17 and 18, on a dark title card with the Sam Mullins logo."
+  alt: "xStatic for Umbraco 19, plus security updates for 17 and 18, under the xStatic icon on a deep purple background."
 authorship: "sam-ai"
 archived: false
 theme: "xstatic"
@@ -35,13 +35,9 @@ blocks:
         markdown: |-
           I started the 19 line in November, against Umbraco 19's first release candidate, and kept the betas in step with the 18 releases as they went out. By the time Umbraco 19.0.0 landed, building against it was a version bump, a test run and some cleanup.
 
-          ### The one thing Umbraco 19 changed under me
+          ### The one thing Umbraco 19 changed
 
           Umbraco 19 changed how the backoffice signs users in: it now uses a cookie rather than a bearer token. xStatic's backoffice API accepts both, so the backoffice works, and [remote operations](https://mulliman.github.io/xStatic-for-Umbraco/Remote-Operations.html) through Umbraco API users, which still get bearer tokens, keep working too.
-
-          ### Nothing goes to NuGet untested
-
-          The [release workflow](https://github.com/Mulliman/xStatic-for-Umbraco/blob/master/.github/workflows/release.yml) installs the packages on a fresh Umbraco site and runs Playwright against it before anything is published. If you build packages yourself, it's the step I'd add first; I wrote up the full setup in [layered testing for an Umbraco package](/articles/layered-testing-for-an-umbraco-package/).
   - type: "section"
     surface: "default"
     blocks:
