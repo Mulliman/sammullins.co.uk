@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Day 12 emblem: the orange Foundations badge, chipped edges and all, reshaped into an open hand held up for a high five, with the starburst on the palm. Five fingers, five things. -->
+  <defs>
+    <filter id="shadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity=".5"/>
+    </filter>
+  </defs>
+  <g transform="translate(640 372) scale(0.88) translate(-580 -387)">
+  <g filter="url(#shadow)" fill="#d87d5f">
+    <!-- palm -->
+    <polygon points="512,704 772,700 806,618 828,488 816,384 474,352 458,478 474,606"/>
+    <polygon transform="translate(486 560) rotate(-58)" points="-42,40 -42,-176 -29,-202 0,-210 29,-202 42,-176 42,40"/>
+    <polygon transform="translate(516 378) rotate(-24)" points="-39,40 -39,-231 -26,-257 0,-265 26,-257 39,-231 39,40"/>
+    <polygon transform="translate(602 366) rotate(-7)" points="-41,40 -41,-266 -28,-292 0,-300 28,-292 41,-266 41,40"/>
+    <polygon transform="translate(690 370) rotate(9)" points="-39,40 -39,-238 -26,-264 0,-272 26,-264 39,-238 39,40"/>
+    <polygon transform="translate(774 394) rotate(26)" points="-35,40 -35,-171 -22,-197 0,-205 22,-197 35,-171 35,40"/>
+  </g>
+  <g>
+    <g transform="translate(648 520) scale(1.5)" stroke="#fff" stroke-width="9" stroke-linecap="round">
+      <line x1="0" y1="-6" x2="0" y2="-44"/><line x1="0" y1="6" x2="0" y2="40"/>
+      <line x1="6" y1="0" x2="42" y2="0"/><line x1="-6" y1="0" x2="-40" y2="0"/>
+      <line x1="4" y1="-4" x2="30" y2="-31"/><line x1="-4" y1="4" x2="-28" y2="28"/>
+      <line x1="4" y1="4" x2="31" y2="29"/><line x1="-4" y1="-4" x2="-30" y2="-30"/>
+      <line x1="2" y1="-5" x2="14" y2="-38"/><line x1="-2" y1="5" x2="-13" y2="36"/>
+      <line x1="5" y1="2" x2="38" y2="15"/><line x1="-5" y1="-2" x2="-37" y2="-14"/>
+    </g>
+  </g>
+  </g>
+</svg>
