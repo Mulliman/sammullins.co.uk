@@ -16,6 +16,14 @@ blocks:
     variant: "plain"
     heading: "5 non-AI things I found because of AI"
     subheading: "Five bits of ordinary software I found while working with AI, and what each one does for me now."
+    logo:
+      src: "../../assets/media/five-non-ai-things-found-through-ai/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/five-non-ai-things-found-through-ai/header-backdrop.avif"
+      alt: ""
+      decorative: true
   - type: "section"
     surface: "default"
     blocks:
