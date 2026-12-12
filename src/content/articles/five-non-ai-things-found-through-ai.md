@@ -7,7 +7,7 @@ archived: false
 tags: ["aidvent-2026"]
 cover:
   src: "../../assets/media/five-non-ai-things-found-through-ai/cover.avif"
-  alt: "AIdvent 2026, Day 13. 5 non-AI things I found because of AI. Five numbered tiles below for Tailscale, Git worktrees, Matrix, Rust, and Durable Objects."
+  alt: "AIdvent 2026, Day 13. 5 non-AI things I found because of AI. Below, five icons for Tailscale, Git worktrees, Matrix, Rust, and Durable Objects."
 advent:
   calendar: "aidvent-2026"
   day: 13
