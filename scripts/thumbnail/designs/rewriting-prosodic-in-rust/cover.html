@@ -1,0 +1,35 @@
+<style>
+  .cover { position: relative; width: var(--cover-w); height: var(--cover-h); overflow: hidden; font-family: "Figtree", sans-serif; color: #fff;
+    background: radial-gradient(ellipse at 50% 30%, #2a1a14 0%, #160d0a 60%, #0a0605 100%); }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .words { position: absolute; left: var(--safe-x); width: var(--safe-w); top: var(--safe-y); height: var(--safe-h); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .kicker { font-size: 44px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #ffb38a; margin-bottom: 50px; }
+  .verse { display: flex; gap: 22px; font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 66px; color: #f3e6dc; margin-bottom: 70px; }
+  .syl { display: flex; flex-direction: column; align-items: center; }
+  .m { display: block; width: 60px; height: 60px; margin-bottom: 12px; }
+  .weak { fill: none; stroke: #b08e7c; stroke-width: 8; stroke-linecap: round; }
+  .strong { fill: none; stroke: #f2783c; stroke-width: 10; stroke-linecap: round; }
+  .stress { font-weight: 800; }
+  .title { font-size: 92px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+</style>
+<div class="cover">
+  <svg class="lines" viewBox="0 0 2400 1350" aria-hidden="true">
+    <g stroke="#3a2820" stroke-width="3">
+      <line x1="0" y1="300" x2="2400" y2="300"/><line x1="0" y1="420" x2="2400" y2="420"/>
+      <line x1="0" y1="940" x2="2400" y2="940"/><line x1="0" y1="1060" x2="2400" y2="1060"/>
+    </g>
+  </svg>
+  <div class="words">
+    <div class="kicker">AIdvent 2026 · Day 14</div>
+    <div class="verse">
+      <span class="syl"><svg class="m" viewBox="0 0 60 60" aria-hidden="true"><path class="weak" d="M12 20 Q30 50 48 20"/></svg>’Twas</span>
+      <span class="syl"><svg class="m" viewBox="0 0 60 60" aria-hidden="true"><path class="weak" d="M12 20 Q30 50 48 20"/></svg>the</span>
+      <span class="syl"><svg class="m" viewBox="0 0 60 60" aria-hidden="true"><path class="strong" d="M38 8 L22 52"/></svg><span class="stress">night</span></span>
+      <span class="syl"><svg class="m" viewBox="0 0 60 60" aria-hidden="true"><path class="weak" d="M12 20 Q30 50 48 20"/></svg>be</span>
+      <span class="syl"><svg class="m" viewBox="0 0 60 60" aria-hidden="true"><path class="weak" d="M12 20 Q30 50 48 20"/></svg>fore</span>
+      <span class="syl"><svg class="m" viewBox="0 0 60 60" aria-hidden="true"><path class="strong" d="M38 8 L22 52"/></svg><span class="stress">Christ</span></span>
+      <span class="syl"><svg class="m" viewBox="0 0 60 60" aria-hidden="true"><path class="weak" d="M12 20 Q30 50 48 20"/></svg>mas</span>
+    </div>
+    <div class="title">Rewriting a poetry<br>analyser in Rust</div>
+  </div>
+</div>
