@@ -1,0 +1,124 @@
+<style>
+  .cover {
+    position: relative;
+    width: var(--cover-w);
+    height: var(--cover-h);
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 42%, #173038 0%, #0d1c22 54%, #071014 100%);
+    font-family: 'Figtree', sans-serif;
+    color: #fff;
+  }
+  .art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .words {
+    position: absolute;
+    left: calc(var(--safe-x) + 16px);
+    width: calc(var(--safe-w) - 32px);
+    top: calc(var(--safe-y) + 54px);
+    text-align: center;
+  }
+  .kicker {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #6ee7b7;
+    margin-bottom: 22px;
+  }
+  .title {
+    font-size: 98px;
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    line-height: 1.08;
+    color: #f8fafc;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+</style>
+<div class="cover">
+  <svg class="art" viewBox="0 0 2400 1350" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="68%" r="42%">
+        <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
+        <stop offset="55%" stop-color="#0d9488" stop-opacity="0.09" />
+        <stop offset="100%" stop-color="#0d9488" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="pageFront" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#fbf7ef" />
+        <stop offset="100%" stop-color="#ebe1cf" />
+      </linearGradient>
+      <linearGradient id="pageBack" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" stop-color="#d8ccb6" />
+        <stop offset="100%" stop-color="#bfb199" />
+      </linearGradient>
+      <linearGradient id="badgeFill" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%" stop-color="#34d399" />
+        <stop offset="100%" stop-color="#059669" />
+      </linearGradient>
+      <filter id="cardShadow" x="-12%" y="-12%" width="124%" height="130%">
+        <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000000" flood-opacity="0.52" />
+      </filter>
+    </defs>
+
+    <!-- Subtle radial glow behind the wiki pages -->
+    <ellipse cx="1200" cy="870" rx="920" ry="420" fill="url(#glow)" />
+
+    <!-- Subtle faint doc cards in the outer bands (safe to crop in 1:1) -->
+    <g opacity="0.14" fill="none" stroke="#99f6e4" stroke-width="3">
+      <rect x="90" y="340" width="290" height="370" rx="18" transform="rotate(-7 235 525)" />
+      <line x1="130" y1="420" x2="290" y2="420" transform="rotate(-7 235 525)" />
+      <line x1="130" y1="470" x2="330" y2="470" transform="rotate(-7 235 525)" />
+      <line x1="130" y1="520" x2="310" y2="520" transform="rotate(-7 235 525)" />
+
+      <rect x="2020" y="360" width="290" height="370" rx="18" transform="rotate(7 2165 545)" />
+      <line x1="2060" y1="440" x2="2220" y2="440" transform="rotate(7 2165 545)" />
+      <line x1="2060" y1="490" x2="2260" y2="490" transform="rotate(7 2165 545)" />
+      <line x1="2060" y1="540" x2="2240" y2="540" transform="rotate(7 2165 545)" />
+    </g>
+
+    <!-- Stacked open wiki pages in the safe zone -->
+    <g data-safe="square" filter="url(#cardShadow)">
+      <!-- Back stacked pages -->
+      <rect x="760" y="610" width="880" height="475" rx="26" fill="url(#pageBack)" transform="rotate(-3 1200 845)" />
+      <rect x="760" y="600" width="880" height="475" rx="26" fill="#e6dcc9" transform="rotate(2 1200 835)" />
+
+      <!-- Front open wiki spread -->
+      <rect x="760" y="590" width="880" height="475" rx="26" fill="url(#pageFront)" />
+      <!-- Centre spine -->
+      <line x1="1200" y1="590" x2="1200" y2="1065" stroke="#d4c7b0" stroke-width="5" />
+
+      <!-- Left page: sidebar + doc outline -->
+      <rect x="815" y="655" width="120" height="22" rx="11" fill="#0f766e" opacity="0.85" />
+      <rect x="815" y="715" width="275" height="16" rx="8" fill="#64748b" opacity="0.55" />
+      <rect x="815" y="755" width="240" height="16" rx="8" fill="#64748b" opacity="0.4" />
+      <rect x="815" y="795" width="290" height="16" rx="8" fill="#64748b" opacity="0.4" />
+      <rect x="815" y="855" width="150" height="20" rx="10" fill="#0f766e" opacity="0.7" />
+      <rect x="815" y="905" width="265" height="16" rx="8" fill="#64748b" opacity="0.4" />
+      <rect x="815" y="945" width="220" height="16" rx="8" fill="#64748b" opacity="0.35" />
+
+      <!-- Right page: code block + PR checkbox -->
+      <rect x="1260" y="655" width="190" height="22" rx="11" fill="#0f766e" opacity="0.85" />
+      <rect x="1260" y="705" width="320" height="145" rx="16" fill="#13252c" />
+      <rect x="1290" y="738" width="145" height="14" rx="7" fill="#6ee7b7" opacity="0.9" />
+      <rect x="1290" y="772" width="240" height="14" rx="7" fill="#cbd5e1" opacity="0.75" />
+      <rect x="1290" y="806" width="190" height="14" rx="7" fill="#94a3b8" opacity="0.7" />
+
+      <!-- PR template checked box -->
+      <rect x="1260" y="895" width="52" height="52" rx="12" fill="url(#badgeFill)" />
+      <path d="M1275 921 L1284 931 L1301 910" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="1332" y="905" width="225" height="16" rx="8" fill="#334155" opacity="0.75" />
+      <rect x="1332" y="932" width="165" height="14" rx="7" fill="#64748b" opacity="0.5" />
+
+      <!-- Floating green CI check seal on top-right corner of spread -->
+      <circle cx="1610" cy="610" r="68" fill="url(#badgeFill)" />
+      <path d="M1580 612 L1601 633 L1643 587" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </svg>
+  <div class="words">
+    <div class="kicker">AIdvent 2026 · Day 15</div>
+    <div class="title">Docs are cheap now:<br>the xStatic wiki with LLMs</div>
+  </div>
+</div>
