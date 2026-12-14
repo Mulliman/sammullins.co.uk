@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Day 14 emblem: the cover's scansion marks, two anapests (weak, weak, strong). -->
+  <g fill="none" stroke-linecap="round" transform="translate(-15 35)">
+    <g stroke="#b08e7c" stroke-width="22">
+      <path d="M150 300 Q215 400 280 300"/>
+      <path d="M340 300 Q405 400 470 300"/>
+      <path d="M710 300 Q775 400 840 300"/>
+      <path d="M900 300 Q965 400 1030 300"/>
+    </g>
+    <g stroke="#f2783c" stroke-width="28">
+      <path d="M600 230 L550 420"/>
+      <path d="M1160 230 L1110 420"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 14 backdrop: the cover's warm dark gradient, kept plain. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#2a1a14"/><stop offset=".6" stop-color="#160d0a"/><stop offset="1" stop-color="#0a0605"/>
+    </radialGradient>
+  </defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+</svg>
