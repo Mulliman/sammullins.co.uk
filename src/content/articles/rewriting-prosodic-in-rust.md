@@ -1,16 +1,16 @@
 ---
 title: "Rewriting Prosodic in Rust, parity first"
 description: "Porting a Python poetry scansion library to Rust with agents: a poem in a fifth of a second, no Docker or Python, and a parity number that was wrong at first."
-date: "2026-12-15"
+date: "2026-12-14"
 cover:
   src: "../../assets/media/rewriting-prosodic-in-rust/cover.avif"
-  alt: "AIdvent 2026, Day 15. Rewriting Prosodic in Rust, parity first, under the line 'Twas the night before Christmas marked up for scansion, with night and Christ stressed."
+  alt: "AIdvent 2026, Day 14. Rewriting Prosodic in Rust, parity first, under the line 'Twas the night before Christmas marked up for scansion, with night and Christ stressed."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
 advent:
   calendar: "aidvent-2026"
-  day: 15
+  day: 14
 # Words from sammullins-content/articles/rewriting-prosodic-in-rust/draft.md, copied verbatim. Layout only.
 blocks:
   - type: "hero"
