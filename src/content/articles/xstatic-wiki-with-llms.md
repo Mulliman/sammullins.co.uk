@@ -30,7 +30,7 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          The weakest part of [xStatic](/software/xstatic-for-umbraco/), my static site generator for [Umbraco](https://umbraco.com/), was never the code. It was the docs. For years there was inaccurate advice scattered across 17 old pages on my website and a handful of short files in the repo, still telling you to register xStatic in `Startup.cs` long after Umbraco 14 dropped it, because docs are boring to write and take real effort to audit.
+          The weakest part of [xStatic](/software/xstatic-for-umbraco/), my static site generator for [Umbraco](https://umbraco.com/), was never the code. It was the docs. For years there was inaccurate advice scattered across 17 old pages on my website and a handful of short files in the repo, still telling you to register xStatic in `Startup.cs` long after Umbraco 14 dropped it. This is because docs are boring to write and take intentional effort to audit.
       - type: "prose"
         markdown: |-
           With LLMs, that excuse is gone. In November I had Claude Opus 5.5 build a 48-page wiki straight from the codebase and a content plan covering what already existed. It took barely any of my own time, and one set of Markdown files now builds both an HTML docs site on GitHub Pages and an offline copy inside the Umbraco backoffice, replacing the old external Netlify dashboard.
@@ -52,7 +52,7 @@ blocks:
         lead: "Writing docs once is easy now. Stopping them going stale is the real job."
       - type: "prose"
         markdown: |-
-          Docs rot the moment code moves on, and an agent will just as happily leave an old setting in place unless updates are wired into the workflow. To be fair, so did I, for years. So the wiki gets the same maintenance rules as the code.
+          Docs rot the moment code moves on, and an agent will just as happily leave an old setting in place unless updates are wired into the workflow. Maybe agents and developers aren't so different after all! To avoid this going forward the wiki gets some maintenance rules which are simple by default and can be expanded and formalised if I find that they are not getting honoured.
       - type: "indexList"
         variant: "ruled"
         width: "narrow"
@@ -125,7 +125,7 @@ blocks:
             text: "Compiling alone wouldn't have caught the Cloudflare bug, because the failure happened when Umbraco wired up dependency injection. As far as I can tell, moving setup samples into `XStatic.IntegrationTests` (the in-process Umbraco tests from [Day 10](/articles/layered-testing-for-an-umbraco-package/)) and pulling them into the wiki with Simon Cropp's [MarkdownSnippets](https://github.com/SimonCropp/MarkdownSnippets) would let the page show a short excerpt while CI actually runs the code."
           - title: "Lint the prose"
             text: "Joseph Kato's [Vale](https://vale.sh/) turns the word-level parts of `STYLE.md` (British spellings and banned filler words) into a deterministic CI check, catching style slips before a pull request even opens."
-          - title: "Make the second read routine"
+          - title: "Make the cross-check automatic"
             text: "What actually caught the Cloudflare crash was a second model reading for meaning. Running that kind of check automatically on every PR that touches `Wiki/` or the public builder API, for example with Anthropic's [Claude Code GitHub Action](https://github.com/anthropics/claude-code-action), applies the same cross-checking approach from [Day 8](/articles/delegate-and-cross-check-skills/) to the docs."
       - type: "prose"
         markdown: |-
