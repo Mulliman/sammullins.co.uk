@@ -129,7 +129,7 @@ blocks:
             text: "What actually caught the Cloudflare crash was a second model reading for meaning. Running that kind of check automatically on every PR that touches `Wiki/` or the public builder API, for example with Anthropic's [Claude Code GitHub Action](https://github.com/anthropics/claude-code-action), applies the same cross-checking approach from [Day 8](/articles/delegate-and-cross-check-skills/) to the docs."
       - type: "prose"
         markdown: |-
-          Docs being cheap to write means they're cheap to get wrong, too.
+          Improving the docs is easy enough now that it's worth doing on most projects, even private ones that aren't open source. Up-to-date docs aren't just for outside users; they give you, your teammates, and your coding agents a quick way to see how a codebase works and how the pieces fit together, instead of rediscovering it from scratch six months later.
   - type: "intro"
     surface: "default"
     lead: "Browse the live xStatic documentation, or copy the style guide, content plan, and checker from the repo."
