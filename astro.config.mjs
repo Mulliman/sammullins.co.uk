@@ -17,6 +17,12 @@ export default defineConfig({
   },
   prefetch: false,
   devToolbar: { enabled: false },
+  vite: {
+    server: {
+      // Allow Tailscale MagicDNS hosts (*.ts.net) for live dev previews over `tailscale serve`.
+      allowedHosts: ['.ts.net'],
+    },
+  },
   integrations: [
     siteFiles(),
     // Ticket 701: no indexing on *.netlify.app or deploy previews until the domain moves over (1204).
