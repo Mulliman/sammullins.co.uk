@@ -31,18 +31,6 @@ blocks:
         lead: true
         markdown: |-
           For most of [xStatic](/software/xstatic-for-umbraco/)'s life, documentation was the job I'd get round to later. My static site generator for [Umbraco](https://umbraco.com/) had 17 old pages on my website and a handful of short files in the repo, much of it pre-Umbraco 14 and still telling you to register xStatic in `Startup.cs`.
-      - type: "figures"
-        width: "narrow"
-        items:
-          - title: "Wiki pages"
-            value: "48"
-            text: "Built from the codebase, covering setup, every screen, deployers, and extensions."
-          - title: "Outputs"
-            value: "2"
-            text: "One Markdown source for GitHub Pages and the offline backoffice reader."
-          - title: "My time"
-            value: "Barely any"
-            text: "Claude Opus 5.5 wrote the pages from a content plan and the code."
       - type: "prose"
         markdown: |-
           In November I had Claude Opus 5.5 build a 48-page wiki straight from the code and a content plan covering what already existed. It took barely any of my own time.
