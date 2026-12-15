@@ -1,6 +1,6 @@
 ---
 title: "Docs are cheap now: the xStatic wiki with LLMs"
-description: "How Claude Opus 5.5 built a 48-page xStatic wiki from the codebase, the CI checks and PR rules that keep it honest, and what they missed."
+description: "Fixing the weakest part of xStatic, not the code, but the docs: a 48-page wiki built from the codebase, how I keep it current, and where I'm taking it next."
 date: "2026-12-15"
 cover:
   src: "../../assets/media/xstatic-wiki-with-llms/cover.avif"
@@ -15,7 +15,7 @@ blocks:
   - type: "hero"
     variant: "plain"
     heading: "Docs are cheap now: the xStatic wiki with LLMs"
-    subheading: "How Claude Opus 5.5 built a 48-page xStatic wiki from the codebase, the CI checks and PR rules that keep it honest, and what they missed."
+    subheading: "Fixing the weakest part of xStatic, not the code, but the docs: a 48-page wiki built from the codebase, how I keep it current, and where I'm taking it next."
     logo:
       src: "../../assets/media/xstatic-wiki-with-llms/header-emblem.avif"
       alt: ""
@@ -30,12 +30,10 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          For most of [xStatic](/software/xstatic-for-umbraco/)'s life, documentation was the job I'd get round to later. My static site generator for [Umbraco](https://umbraco.com/) had 17 old pages on my website and a handful of short files in the repo, much of it pre-Umbraco 14 and still telling you to register xStatic in `Startup.cs`.
+          The weakest part of [xStatic](/software/xstatic-for-umbraco/), my static site generator for [Umbraco](https://umbraco.com/), was never the code. It was the docs. For years there was inaccurate advice scattered across 17 old pages on my website and a handful of short files in the repo, still telling you to register xStatic in `Startup.cs` long after Umbraco 14 dropped it, because docs are boring to write and take real effort to audit.
       - type: "prose"
         markdown: |-
-          In November I had Claude Opus 5.5 build a 48-page wiki straight from the code and a content plan covering what already existed. It took barely any of my own time.
-
-          One set of Markdown files now builds both an HTML docs site on GitHub Pages and an offline copy inside the Umbraco backoffice, replacing the old external Netlify dashboard.
+          With LLMs, that excuse is gone. In November I had Claude Opus 5.5 build a 48-page wiki straight from the codebase and a content plan covering what already existed. It took barely any of my own time, and one set of Markdown files now builds both an HTML docs site on GitHub Pages and an offline copy inside the Umbraco backoffice, replacing the old external Netlify dashboard.
       - type: "diagram"
         width: "content"
         alt: "Markdown files in Wiki/, guided by STYLE.md and CONTENT-PLAN.md, pass through wiki.mjs check in CI and compile-client-docs.mjs to build both the GitHub Pages HTML docs site and the offline backoffice bundle."
