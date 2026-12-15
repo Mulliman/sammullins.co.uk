@@ -76,28 +76,62 @@ blocks:
     surface: "default"
     blocks:
       - type: "intro"
-        heading: "What the checks missed"
-        lead: "Automated checks catch broken links and missing fences, not a sample that crashes at start-up."
+        heading: "What the checks can't read"
+        lead: "Every check passed. The Cloudflare sample still crashed at start-up."
       - type: "prose"
         markdown: |-
-          None of those checks read for meaning. The style guide says every C# sample must compile against the current API, but nothing enforces it yet.
+          None of those checks read for meaning. The style guide says every C# sample must compile against the current API, yet the wiki has 60 C# blocks across 21 pages and none of them are run today.
 
-          On the [Cloudflare page](https://mulliman.github.io/xStatic-for-Umbraco/Deploying-to-Cloudflare.html) (for the [Cloudflare deployers](/articles/xstatic-cloudflare-deployers/)), a setup sample called `.Automatic()` and then `AddCloudflareDeployers()`, registering the same deployers twice and crashing at start-up. A cross-model audit caught it, along with five pages still telling you to register actions by hand.
+          On the [Cloudflare page](https://mulliman.github.io/xStatic-for-Umbraco/Deploying-to-Cloudflare.html) (for the [Cloudflare deployers](/articles/xstatic-cloudflare-deployers/)), the setup sample compiled fine, then crashed at start-up because calling `.Automatic()` followed by `AddCloudflareDeployers()` registered the same deployers twice. A cross-model audit caught it, along with five pages still telling you to register actions by hand.
+      - type: "split"
+        ratio: "1:1"
+        compare: true
+        columns:
+          - - type: "code"
+              lang: "csharp"
+              filename: "Original sample (crashed at start-up)"
+              code: |-
+                var xStatic = builder.Services.AddXStatic()
+                    .Automatic();
+                xStatic.DeployServiceBuilder.AddCloudflareDeployers();
+                xStatic.Build();
 
-          As for my part, I should probably go and scan through it now.
+                builder.Services.AddCloudflareActions();
+          - - type: "code"
+              lang: "csharp"
+              filename: "Fixed sample (still a fragment)"
+              code: |-
+                var xStatic = builder.Services.AddXStatic();
+                xStatic.DeployServiceBuilder.AddCloudflareDeployers();
+                // ...register the rest, then call xStatic.Build();
 
-          ### The GitHub wiki was switched off
-
-          The other failure was simpler. The first publish workflow pushed to the repo's GitHub wiki, which turned out to be switched off. Every `/wiki/` link in the backoffice, NuGet packages, and Umbraco Marketplace was a 404 until I pointed them at GitHub Pages instead.
+                builder.Services.AddCloudflareActions(); // optional
+      - type: "prose"
+        markdown: |-
+          Even the fixed version is still an incomplete fragment with a prose warning underneath it, so nothing stops the next change from breaking it again.
   - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
-        heading: "A box in the pull request template"
-        lead: "The cheapest win for a package maintainer is making sure agents are always asked."
+        heading: "Taking docs as code further"
+        lead: "Rules ask the agent to update the docs. The next step is docs that can fail the build."
       - type: "prose"
         markdown: |-
-          If you maintain a package, start with a docs checkbox in the pull request template and one rule in `AGENTS.md`. Just don't let the agent be the only thing reading the result.
+          xStatic runs only the link, fence, and PR rules above today. To push quality further and treat the wiki properly as code, there are three things I'm looking into next.
+      - type: "indexList"
+        variant: "numbered"
+        width: "narrow"
+        size: "small"
+        items:
+          - title: "Run the samples, don't just compile them"
+            text: "Compiling alone wouldn't have caught the Cloudflare bug, because the failure happened when Umbraco wired up dependency injection. As far as I can tell, moving setup samples into `XStatic.IntegrationTests` (the in-process Umbraco tests from [Day 10](/articles/layered-testing-for-an-umbraco-package/)) and pulling them into the wiki with Simon Cropp's [MarkdownSnippets](https://github.com/SimonCropp/MarkdownSnippets) would let the page show a short excerpt while CI actually runs the code."
+          - title: "Lint the prose"
+            text: "Joseph Kato's [Vale](https://vale.sh/) turns the word-level parts of `STYLE.md` (British spellings and banned filler words) into a deterministic CI check, catching style slips before a pull request even opens."
+          - title: "Make the second read routine"
+            text: "What actually caught the Cloudflare crash was a second model reading for meaning. Running that kind of check automatically on every PR that touches `Wiki/` or the public builder API, for example with Anthropic's [Claude Code GitHub Action](https://github.com/anthropics/claude-code-action), applies the same cross-checking approach from [Day 8](/articles/delegate-and-cross-check-skills/) to the docs."
+      - type: "prose"
+        markdown: |-
+          Docs being cheap to write means they're cheap to get wrong, too.
   - type: "intro"
     surface: "default"
     lead: "Browse the live xStatic documentation, or copy the style guide, content plan, and checker from the repo."
