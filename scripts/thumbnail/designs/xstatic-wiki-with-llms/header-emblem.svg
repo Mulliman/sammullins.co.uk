@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="620 470 1160 652" width="1280" height="720">
+  <!-- Day 15 emblem: open wiki spread with code block, PR checkbox, and green CI check seal. -->
+  <defs>
+    <linearGradient id="pageFront" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fbf7ef"/><stop offset="100%" stop-color="#ebe1cf"/>
+    </linearGradient>
+    <linearGradient id="pageBack" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#d8ccb6"/><stop offset="100%" stop-color="#bfb199"/>
+    </linearGradient>
+    <linearGradient id="badgeFill" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#000000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <g filter="url(#cardShadow)">
+    <rect x="760" y="610" width="880" height="475" rx="26" fill="url(#pageBack)" transform="rotate(-3 1200 845)"/>
+    <rect x="760" y="600" width="880" height="475" rx="26" fill="#e6dcc9" transform="rotate(2 1200 835)"/>
+    <rect x="760" y="590" width="880" height="475" rx="26" fill="url(#pageFront)"/>
+    <line x1="1200" y1="590" x2="1200" y2="1065" stroke="#d4c7b0" stroke-width="5"/>
+    <rect x="815" y="655" width="120" height="22" rx="11" fill="#0f766e" opacity="0.85"/>
+    <rect x="815" y="715" width="275" height="16" rx="8" fill="#64748b" opacity="0.55"/>
+    <rect x="815" y="755" width="240" height="16" rx="8" fill="#64748b" opacity="0.4"/>
+    <rect x="815" y="795" width="290" height="16" rx="8" fill="#64748b" opacity="0.4"/>
+    <rect x="815" y="855" width="150" height="20" rx="10" fill="#0f766e" opacity="0.7"/>
+    <rect x="815" y="905" width="265" height="16" rx="8" fill="#64748b" opacity="0.4"/>
+    <rect x="815" y="945" width="220" height="16" rx="8" fill="#64748b" opacity="0.35"/>
+    <rect x="1260" y="655" width="190" height="22" rx="11" fill="#0f766e" opacity="0.85"/>
+    <rect x="1260" y="705" width="320" height="145" rx="16" fill="#13252c"/>
+    <rect x="1290" y="738" width="145" height="14" rx="7" fill="#6ee7b7" opacity="0.9"/>
+    <rect x="1290" y="772" width="240" height="14" rx="7" fill="#cbd5e1" opacity="0.75"/>
+    <rect x="1290" y="806" width="190" height="14" rx="7" fill="#94a3b8" opacity="0.7"/>
+    <rect x="1260" y="895" width="52" height="52" rx="12" fill="url(#badgeFill)"/>
+    <path d="M1275 921 L1284 931 L1301 910" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1332" y="905" width="225" height="16" rx="8" fill="#334155" opacity="0.75"/>
+    <rect x="1332" y="932" width="165" height="14" rx="7" fill="#64748b" opacity="0.5"/>
+    <circle cx="1610" cy="610" r="68" fill="url(#badgeFill)"/>
+    <path d="M1580 612 L1601 633 L1643 587" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
