@@ -4,7 +4,7 @@ description: "How I turned a React polyrhythm app for 3 people into YouTube vide
 date: "2026-12-17"
 cover:
   src: "../../assets/media/polyrizzems-web-app-first/cover.avif"
-  alt: "AIdvent 2026 Day 17. Polyrizzems: turning a web app into a YouTube channel. A browser window with four neon polyrhythm lanes pointing to a TV screen playing the same lanes, labelled TV 49.9%."
+  alt: "AIdvent 2026 Day 17. POLYRIZZEMS. Turning a web app into a YouTube channel. The neon pink and white Polyrizzems logo above a browser window with four polyrhythm lanes pointing to a TV screen labelled TV 49.9%."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
@@ -50,7 +50,7 @@ blocks:
         heading: "Same engine, different medium"
       - type: "prose"
         markdown: |-
-          In August I thought it would be fun for the boys to watch Polyrizzems on the TV, so I created a YouTube channel. The plan was to created seven Shorts a week, plus a longer compilation of all seven. I knew myself well enough to know that if every video meant a screen recording and an edit, I'd get bored and stop.
+          In August I thought it would be fun for the boys to watch Polyrizzems on the TV, so I created a YouTube channel. The plan was to create seven Shorts a week, plus a longer compilation of all seven. I knew myself well enough to know that if every video meant a screen recording and an edit, I'd get bored and stop.
 
           So instead of recording the app, I gave it a render mode switched on by the URL. A video is just a JSON spec describing which lanes play, which notes, how many bars, and when each lane comes in and leaves. One command starts Vite, opens the app in headless Chrome through Puppeteer, and steps a fake clock forward one frame at a time at 60 fps. The audio is synthesised offline with the Web Audio API, and ffmpeg puts the frames and sound together in both portrait and landscape. Nothing runs in real time, so there are no dropped frames, and the same spec gives the same video on any machine.
       - type: "diagram"
@@ -83,16 +83,13 @@ blocks:
         heading: "When the content upgrades the app"
       - type: "prose"
         markdown: |-
-          The part I didn't expect was how much the YouTube audience would push the web app forward.
+          The part I didn't expect was how much making videos for that audience would push the web app forward, and how much of it still needed a human in charge.
 
-          Agents handle the weekly planning through two plain Markdown skills, so they aren't tied to one agent or model. Each week is a folder of plan files with titles, descriptions, and draft JSON specs. I preview each spec in the browser, and if something looks or sounds off, I get the model to tweak the spec rather than opening a video editor. Neither the render script nor the upload script calls a model; once the plan is ready, the build and YouTube Data API upload are plain scripts.
-      - type: "callout"
-        tone: "warning"
-        title: "The grey-balls guard"
-        body: "That boundary still needed a guard. One batch of generated specs came back with every ball grey and the beat numbers invisible, because the colour field had been left out and the renderer assumed it was there. Prompting harder wouldn't have fixed that for good, so a normalising script now fills in missing colours, frequencies, and mix levels before anything renders."
-      - type: "prose"
-        markdown: |-
-          Trying to keep a weekly channel interesting forced features I would never have bothered building for a standalone browser toy. Seasonal and musical themes led to 16 visual shapes beyond the default ball (autumn leaves, pumpkins, snowflakes, planets, a V Mask), chromatic scale support, swing timing with beat accents, and inverted chord detection for the live badges. Because the interactive app and the video renderer share one Board component and the same layout and animation code, a visual change can't land in one and miss the other. Every feature invented for a video upgraded the web app automatically.
+          AI handles the mechanics through two plain Markdown skills, turning my ideas into plan files and JSON specs so I'm not plotting rhythms bar by bar. Once a spec is ready, plain scripts handle the rendering and YouTube uploads without a model in the loop.
+
+          What AI couldn't do was direct the channel. I tried getting it to come up with video ideas, and I don't think I ever used a single suggestion. Even seemingly simple content needs a human touch to make it watchable. The weekly themes were mine: I was suggesting the days, previewing and testing each one in the browser, and changing them until they worked.
+
+          Trying to keep the channel interesting pushed me to add novel ideas I would never have bothered building for a standalone browser app: 16 visual shapes beyond the default ball (autumn leaves, pumpkins, snowflakes, planets, a V Mask), different stress patterns and beat accents, shuffle and swing timing, chromatic scale support, and inverted chord detection for the live badges. Because the interactive app and the video renderer share one Board component and the same layout and animation code, a change can't land in one and miss the other. Working on the content made the app much better automatically.
   - type: "section"
     surface: "default"
     blocks:
