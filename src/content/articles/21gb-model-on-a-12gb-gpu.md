@@ -32,7 +32,7 @@ blocks:
         markdown: |-
           When I set up local models on my laptop, I chose Gemma 4 12B because the 12 matched the 12 GB on the graphics card, and LM Studio said it could be fully offloaded. At the time it made intuitive sense: to be fast, everything had to fit on the GPU. So when I saw [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) was a 21 GB download, I assumed it was out of reach.
 
-          It isn't. After benchmarking on the laptop I use (a Core i9-14900HX, 64 GB of DDR5-5600 and an RTX 4080 with 12 GB, running LM Studio 0.4.30), all at 128k of context the 35B model ran 1.5x faster. Here's what I'd tell anyone choosing a model for their own machine.
+          It isn't. After benchmarking on the laptop I use (a Core i9-14900HX, 64 GB of DDR5-5600 and an RTX 4080 with 12 GB, running LM Studio 0.4.30), all at 128k of context, the 35B model ran 1.5x faster. Here's what I'd tell anyone choosing a model for their own machine.
       - type: "figures"
         width: "narrow"
         items:
@@ -48,7 +48,6 @@ blocks:
     surface: "muted"
     blocks:
       - type: "intro"
-        number: 1
         heading: "Count your RAM as well as your VRAM"
       - type: "prose"
         markdown: |-
@@ -61,7 +60,6 @@ blocks:
     surface: "default"
     blocks:
       - type: "intro"
-        number: 2
         heading: "Offload the experts, not whole layers"
       - type: "prose"
         markdown: |-
@@ -79,7 +77,6 @@ blocks:
     surface: "muted"
     blocks:
       - type: "intro"
-        number: 3
         heading: "Stop one layer short of the silent spill"
       - type: "prose"
         markdown: |-
@@ -91,12 +88,11 @@ blocks:
           | 24 | 71.1 tok/s | about 320 MB |
           | 23 | 25.5 tok/s | about 700 MB |
 
-          One layer past the limit cost almost two thirds of the speed, and the only sign was the "Shared GPU memory" line in Task Manager. Go back to the last setting with no spill and if you are using the laptop for things other than inference, I'd recommend leaving at least 10% of the VRAM clear, which may mean a couple of extra layers in system RAM.
+          One layer past the limit cost almost two thirds of the speed, and the only sign was the "Shared GPU memory" line in Task Manager. Go back to the last setting with no spill. If you are using the laptop for things other than inference, I'd recommend leaving at least 10% of the VRAM clear, which may mean a couple of extra layers in system RAM.
   - type: "section"
     surface: "default"
     blocks:
       - type: "intro"
-        number: 4
         heading: "Use a Q8 KV cache to buy back memory"
       - type: "prose"
         markdown: |-
@@ -107,7 +103,6 @@ blocks:
     surface: "muted"
     blocks:
       - type: "intro"
-        number: 5
         heading: "No free lunch: a bigger model reads prompts slower"
       - type: "prose"
         markdown: |-
@@ -115,7 +110,7 @@ blocks:
 
           In a normal chat that matters less than it sounds, because LM Studio's server keeps what it has already read and only reads each new message. Change anything near the start, such as the system prompt or an earlier message, and it reads the whole conversation again. So settle the system prompt before a long chat, and leave earlier messages alone.
 
-          Several long chats at once, such as a few agents sharing one model, can break it too. The server parks the conversations it isn't using in RAM, but only so many fit, and one it has dropped is read again from the start. A q8 KV cache helps here as well, since each parked conversation is about half the size.
+          Several long chats at once, such as a few agents sharing one model, can break it too. The server parks the conversations it isn't using in RAM, but only so many fit, and one it has dropped is read again from the start. A Q8 KV cache helps here as well, since each parked conversation is about half the size.
   - type: "section"
     surface: "default"
     blocks:
@@ -124,18 +119,11 @@ blocks:
         lead: "In LM Studio, open the advanced load settings for an MoE model. Names like 30B-A3B give it away: 30B in total, 3B active."
       - type: "steps"
         items:
-          - text: "Set Context Length to what you actually use, and the K and V cache quantisation to q8_0."
+          - text: "Set Context Length to what you actually use, and the K and V cache quantisation to Q8_0."
           - text: "Set GPU Offload to the maximum, so every layer's attention sits on the card."
           - text: "Set \"Number of layers for which to force MoE weights onto CPU\" to the maximum, so every expert starts in RAM. (Older versions have a single \"Force Model Expert Weights onto CPU\" switch instead; turn it on.)"
-          - text: "Measure tokens per second over a few runs of the same prompt, then lower the expert layers a few at a time with Task Manager's \"Shared GPU memory\" in view. When it starts to climb, go back one step. [link to the script, if I publish it]"
+          - text: "Measure tokens per second over a few runs of the same prompt, then lower the expert layers a few at a time with Task Manager's \"Shared GPU memory\" in view. When it starts to climb, go back one step."
           - text: "Run the same prompt on the dense model you'd normally pick, and time a long prompt on both."
-      - type: "prose"
-        markdown: |-
-          If you use llama.cpp directly, start from this, then swap `--cpu-moe` for `--n-cpu-moe 40` (the model's layer count) and lower it the same way.
-      - type: "code"
-        lang: "sh"
-        effect: "read-only"
-        code: "llama-server -m Qwen3.6-35B-A3B-Q4_K_M.gguf -ngl all --cpu-moe -c 131072 -ctk q8_0 -ctv q8_0"
       - type: "prose"
         markdown: |-
           These numbers are from one laptop, which was on Windows' power-saving mode the whole time, and the experts lean on the CPU and the speed of your RAM, so yours will differ. But before you pick the model whose number matches your graphics card, add up your VRAM and your RAM, and look at the MoE models that fit in both.
