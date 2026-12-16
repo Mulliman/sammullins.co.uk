@@ -156,46 +156,48 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
             </div>
           ))}
         </div>
-
-        <button
-          type="button"
-          class="slider__btn slider__btn--prev"
-          data-slider-prev
-          aria-label="Previous slide"
-          disabled
-        >
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-            <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          class="slider__btn slider__btn--next"
-          data-slider-next
-          aria-label="Next slide"
-        >
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
       </div>
     </div>
 
-    <div class:list={['slider__rail', { 'slider__rail--labelled': hasLabels }]} data-slider-rail role="tablist" aria-label="Choose a slide">
-      {block.items.map((item, idx) => (
-        <button
-          type="button"
-          class="slider__stop"
-          data-slider-stop={idx}
-          role="tab"
-          aria-selected={idx === 0 ? 'true' : 'false'}
-          aria-label={item.label ? `Show ${item.label}` : `Go to slide ${idx + 1}`}
-        >
-          <span class="slider__dot" aria-hidden="true"></span>
-          {hasLabels && <span class="slider__label">{item.label ?? `${idx + 1}`}</span>}
-        </button>
-      ))}
+    <div class="slider__controls">
+      <button
+        type="button"
+        class="slider__btn slider__btn--prev"
+        data-slider-prev
+        aria-label="Previous slide"
+        disabled
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <div class:list={['slider__rail', { 'slider__rail--labelled': hasLabels }]} data-slider-rail role="tablist" aria-label="Choose a slide">
+        {block.items.map((item, idx) => (
+          <button
+            type="button"
+            class="slider__stop"
+            data-slider-stop={idx}
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-label={item.label ? `Show ${item.label}` : `Go to slide ${idx + 1}`}
+          >
+            <span class="slider__dot" aria-hidden="true"></span>
+            {hasLabels && <span class="slider__label">{item.label ?? `${idx + 1}`}</span>}
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        class="slider__btn slider__btn--next"
+        data-slider-next
+        aria-label="Next slide"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
     </div>
   </div>
 </div>
@@ -448,16 +450,32 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
     opacity: 0.52;
   }
 
-  /* Floating circular navigation buttons */
+  /* Controls row below the slides: buttons flank the progress rail so they never cover video/content */
+  .slider__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    width: min(100% - 2 * var(--gutter, 1.5rem), var(--container, 1200px));
+    margin: var(--space-m) auto 0;
+  }
+
+  .slider-wrap--nested .slider__controls {
+    width: min(100% - 4rem, var(--container-wide, 960px));
+  }
+
+  @media (max-width: 639px) {
+    .slider-wrap--nested .slider__controls {
+      width: calc(100% - 2.5rem);
+    }
+  }
+
   .slider__btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 4;
+    flex: 0 0 auto;
     display: grid;
     place-items: center;
-    width: 3rem;
-    height: 3rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: 50%;
     border: 1px solid var(--color-border);
     background: var(--color-surface);
@@ -467,33 +485,73 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
     transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
   }
 
-  .slider__btn--prev {
-    left: max(0.5rem, calc(var(--gutter, 1.5rem) - 1.25rem));
-  }
-
-  .slider__btn--next {
-    right: max(0.5rem, calc(var(--gutter, 1.5rem) - 1.25rem));
-  }
-
   .slider__btn:hover:not(:disabled) {
-    transform: translateY(-50%) scale(1.06);
+    transform: scale(1.06);
   }
 
   .slider__btn:disabled {
-    opacity: 0;
-    pointer-events: none;
+    opacity: 0.28;
+    cursor: default;
+  }
+
+  /* On wide screens, float the buttons in the outer margin over the faded peeking slides */
+  @media (min-width: 1120px) {
+    .slider-wrap--nested .slider__btn {
+      position: absolute;
+      top: 44%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 3rem;
+      height: 3rem;
+    }
+    .slider-wrap--nested .slider__btn--prev {
+      left: calc(50% - 33.75rem);
+    }
+    .slider-wrap--nested .slider__btn--next {
+      right: calc(50% - 33.75rem);
+    }
+    .slider-wrap--nested .slider__btn:hover:not(:disabled) {
+      transform: translateY(-50%) scale(1.06);
+    }
+    .slider-wrap--nested .slider__btn:disabled {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  @media (min-width: 1360px) {
+    .slider-wrap:not(.slider-wrap--nested) .slider__btn {
+      position: absolute;
+      top: 44%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 3rem;
+      height: 3rem;
+    }
+    .slider-wrap:not(.slider-wrap--nested) .slider__btn--prev {
+      left: calc(50% - 41.25rem);
+    }
+    .slider-wrap:not(.slider-wrap--nested) .slider__btn--next {
+      right: calc(50% - 41.25rem);
+    }
+    .slider-wrap:not(.slider-wrap--nested) .slider__btn:hover:not(:disabled) {
+      transform: translateY(-50%) scale(1.06);
+    }
+    .slider-wrap:not(.slider-wrap--nested) .slider__btn:disabled {
+      opacity: 0;
+      pointer-events: none;
+    }
   }
 
   /* Bottom progress rail */
   .slider__rail {
     position: relative;
+    flex: 1 1 auto;
     display: flex;
     align-items: flex-start;
     justify-content: center;
     gap: 0.5rem;
-    max-width: var(--container, 72rem);
-    margin: var(--space-m, 1.5rem) auto 0;
-    padding-inline: var(--gutter, 1.5rem);
+    min-width: 0;
   }
 
   .slider__rail--labelled {
@@ -503,8 +561,8 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
   .slider__rail--labelled::before {
     content: '';
     position: absolute;
-    left: var(--gutter, 1.5rem);
-    right: var(--gutter, 1.5rem);
+    left: 0.5rem;
+    right: 0.5rem;
     top: 0.45rem;
     height: 2px;
     background: var(--color-border);
