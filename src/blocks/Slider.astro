@@ -83,11 +83,7 @@ const imgPreset = visible === 1 ? 'wide' : visible === 2 ? 'half' : 'card';
                 <article class:list={['slider__card', { 'slider__card--media': Boolean(item.image) }]}>
                   {item.image && (
                     <div class="slider__card-bg">
-                      <Pic
-                        src={item.image.src}
-                        alt={item.image.decorative ? '' : item.image.alt}
-                        preset={imgPreset}
-                      />
+                      <Pic src={item.image.src} alt={item.image.decorative ? '' : item.image.alt} preset={imgPreset} />
                     </div>
                   )}
                   <div class="slider__card-body">
@@ -161,19 +157,25 @@ const imgPreset = visible === 1 ? 'wide' : visible === 2 ? 'half' : 'card';
     </div>
 
     <div class="slider__controls">
-      <button
-        type="button"
-        class="slider__btn slider__btn--prev"
-        data-slider-prev
-        aria-label="Previous slide"
-        disabled
-      >
+      <button type="button" class="slider__btn slider__btn--prev" data-slider-prev aria-label="Previous slide" disabled>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-          <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path
+            d="M15 6l-6 6 6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
       </button>
 
-      <div class:list={['slider__rail', { 'slider__rail--labelled': hasLabels }]} data-slider-rail role="tablist" aria-label="Choose a slide">
+      <div
+        class:list={['slider__rail', { 'slider__rail--labelled': hasLabels }]}
+        data-slider-rail
+        role="tablist"
+        aria-label="Choose a slide"
+      >
         {block.items.map((item, idx) => (
           <button
             type="button"
@@ -189,14 +191,16 @@ const imgPreset = visible === 1 ? 'wide' : visible === 2 ? 'half' : 'card';
         ))}
       </div>
 
-      <button
-        type="button"
-        class="slider__btn slider__btn--next"
-        data-slider-next
-        aria-label="Next slide"
-      >
+      <button type="button" class="slider__btn slider__btn--next" data-slider-next aria-label="Next slide">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-          <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path
+            d="M9 6l6 6-6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
       </button>
     </div>
@@ -439,7 +443,9 @@ const imgPreset = visible === 1 ? 'wide' : visible === 2 ? 'half' : 'card';
   .slider__slide {
     flex: 0 0 calc((100% - (var(--slider-visible) - 1) * var(--slider-gap)) / var(--slider-visible));
     min-width: 0;
-    transition: opacity 0.35s ease, transform 0.35s ease;
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
   }
 
   .slider__slide[data-active='false'] {
@@ -498,7 +504,10 @@ const imgPreset = visible === 1 ? 'wide' : visible === 2 ? 'half' : 'card';
     background: var(--color-surface);
     color: var(--color-text);
     cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      background-color 0.2s ease;
   }
 
   .slider__btn:hover:not(:disabled) {
@@ -607,7 +616,9 @@ const imgPreset = visible === 1 ? 'wide' : visible === 2 ? 'half' : 'card';
     border-radius: 50%;
     background: var(--color-border);
     border: 2px solid var(--color-surface);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease;
   }
 
   .slider__stop[data-in-range='true'] .slider__dot {
