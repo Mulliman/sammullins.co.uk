@@ -20,6 +20,7 @@ interface Props {
 const { block, nested = false } = Astro.props;
 const visible = Math.min(Math.max(block.visible ?? 2, 1), 3);
 const hasLabels = block.items.some((item) => Boolean(item.label));
+const imgPreset = visible === 1 ? 'wide' : visible === 2 ? 'half' : 'card';
 ---
 
 <div class:list={[nested ? 'slider-wrap slider-wrap--nested' : `section surface-${block.surface} slider-wrap`]}>
@@ -70,7 +71,7 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
                     <Pic
                       src={item.image.src}
                       alt={item.image.decorative ? '' : item.image.alt}
-                      preset="card"
+                      preset={imgPreset}
                       class="slider__img"
                     />
                   </div>
@@ -85,7 +86,7 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
                       <Pic
                         src={item.image.src}
                         alt={item.image.decorative ? '' : item.image.alt}
-                        preset="card"
+                        preset={imgPreset}
                       />
                     </div>
                   )}
