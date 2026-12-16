@@ -351,6 +351,7 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
   .slider {
     --slider-visible: 2;
     --slider-gap: var(--space-m);
+    --slider-media-max-h: calc(100svh - var(--header-h) - 8rem);
     position: relative;
     width: 100%;
     overflow: clip;
@@ -448,6 +449,20 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
 
   .slider__slide[data-active='false']:hover {
     opacity: 0.52;
+  }
+
+  /* Keep embeds + pagination rail within one viewport below the sticky header */
+  .slider__slide :global(.embed) {
+    max-height: var(--slider-media-max-h);
+    margin-inline: auto;
+  }
+
+  .slider__slide :global(.embed--portrait) {
+    max-width: calc(var(--slider-media-max-h) * 9 / 16);
+  }
+
+  .slider__slide :global(.embed:not(.embed--portrait)) {
+    max-width: calc(var(--slider-media-max-h) * 16 / 9);
   }
 
   /* Controls row below the slides: buttons flank the progress rail so they never cover video/content */
