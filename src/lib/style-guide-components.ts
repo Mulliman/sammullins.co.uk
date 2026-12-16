@@ -44,6 +44,11 @@ export const BLOCK_GUIDE: Record<Block['type'], { title: string; summary: string
     summary: 'A dated list of roles, certificates, milestones or education.',
   },
   embed: { title: 'Embed', summary: 'A YouTube video that loads only after the reader clicks it.' },
+  slider: {
+    title: 'Slider',
+    summary:
+      'A horizontal carousel showing 1 to 3 active slides across the container, with neighbouring slides faded at the edges. Supports cards, images, embeds, quotes, prose, and callouts.',
+  },
   liveCompare: {
     title: 'Live compare',
     summary: 'One picture of several versions of a page, and a button that opens the real files in tabs.',

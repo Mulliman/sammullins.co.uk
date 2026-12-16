@@ -103,6 +103,28 @@ async function blockToMd(b: Block, entry: AnyEntry): Promise<string> {
         .join('\n');
     case 'embed':
       return `[Video: ${b.title}](https://www.youtube.com/watch?v=${b.id})`;
+    case 'slider':
+      return [
+        b.heading && `## ${b.heading}`,
+        ...b.items.map((item) => {
+          switch (item.kind) {
+            case 'embed':
+              return `- [Video: ${item.title}](https://www.youtube.com/watch?v=${item.id})`;
+            case 'image':
+              return `- ${img(item.image)}${item.caption ? ` — _${item.caption}_` : ''}`;
+            case 'card':
+              return `- ${item.href ? `[${item.title}](${abs(item.href)})` : `**${item.title}**`}${item.text ? `: ${item.text}` : ''}`;
+            case 'quote':
+              return `> ${item.text}${item.attribution ? ` — ${item.attribution}` : ''}`;
+            case 'prose':
+              return item.markdown;
+            case 'callout':
+              return `> ${item.title ? `**${item.title}**: ` : ''}${item.body}`;
+          }
+        }),
+      ]
+        .filter(Boolean)
+        .join('\n');
     case 'liveCompare':
       return [
         img(b.image),

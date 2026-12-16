@@ -60,6 +60,7 @@ const ORDER = [
   'nextPrev',
   'timeline',
   'embed',
+  'slider',
   'liveCompare',
   'diagram',
   'steps',

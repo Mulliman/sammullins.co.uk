@@ -69,13 +69,54 @@ blocks:
       - type: "prose"
         markdown: |-
           That put out 79 videos in the channel's first eleven weeks without me editing a single one by hand. More importantly, repackaging the app as video took it somewhere a React page was never going to go on its own: straight into people's living rooms, with TVs accounting for 49.9% of views.
-      - type: "embed"
-        provider: "youtube"
-        id: "fZ_NaS3zgC0"
-        title: "Polyrhythm basics (7 essential polyrhythms compilation) by Polyrizzems"
-        poster:
-          src: "../../assets/media/polyrizzems-web-app-first/video-poster.avif"
-          alt: "Still from Polyrizzems 4 against 5 video showing cyan, orange, and purple bouncing balls with faces, beat counters, and A Minor chord, 4:5 ratio, and 92 BPM badges."
+      - type: "slider"
+        visible: 3
+        items:
+          - kind: "embed"
+            provider: "youtube"
+            id: "CQ0deMUQThU"
+            title: "3 against 4 polyrhythm — Polyrizzems Short"
+            aspect: "9:16"
+            label: "3 vs 4"
+            poster:
+              src: "../../assets/media/polyrizzems-web-app-first/short-3-vs-4.avif"
+              alt: "Polyrizzems 3 against 4 Short showing neon balls bouncing along vertical lanes."
+          - kind: "embed"
+            provider: "youtube"
+            id: "pPfB5BWW7JA"
+            title: "The pendulum wave polyrhythm — Polyrizzems Short"
+            aspect: "9:16"
+            label: "Pendulum"
+            poster:
+              src: "../../assets/media/polyrizzems-web-app-first/short-pendulum.avif"
+              alt: "Polyrizzems Pendulum Wave Short showing glowing dots moving in a wave pattern."
+          - kind: "embed"
+            provider: "youtube"
+            id: "LbubP7ji888"
+            title: "Autumn Leaves in 4/4 — Polyrizzems Short"
+            aspect: "9:16"
+            label: "Autumn Leaves"
+            poster:
+              src: "../../assets/media/polyrizzems-web-app-first/short-autumn-leaves.avif"
+              alt: "Polyrizzems Autumn Leaves Short showing bouncing autumn leaf shapes with chord and tempo badges."
+          - kind: "embed"
+            provider: "youtube"
+            id: "l8eLGaYwsKg"
+            title: "The Devil's Tritone — Polyrizzems Short"
+            aspect: "9:16"
+            label: "Tritone"
+            poster:
+              src: "../../assets/media/polyrizzems-web-app-first/short-devils-tritone.avif"
+              alt: "Polyrizzems Halloween Devil's Tritone Short with themed shapes bouncing in lanes."
+          - kind: "embed"
+            provider: "youtube"
+            id: "0nsP_oPKN0w"
+            title: "Fast 3 against 7 polyrhythm — Polyrizzems Short"
+            aspect: "9:16"
+            label: "Fast 3 vs 7"
+            poster:
+              src: "../../assets/media/polyrizzems-web-app-first/short-fast-3-vs-7.avif"
+              alt: "Polyrizzems Fast 3 against 7 Short showing bouncing balls and beat counters."
   - type: "section"
     surface: "muted"
     blocks:
@@ -85,11 +126,11 @@ blocks:
         markdown: |-
           The part I didn't expect was how much making videos for that audience would push the web app forward, and how much of it still needed a human in charge.
 
-          AI handles the mechanics through two plain Markdown skills, turning my ideas into plan files and JSON specs so I'm not plotting rhythms bar by bar. Once a spec is ready, plain scripts handle the rendering and YouTube uploads without a model in the loop.
+          AI handles the mechanics through skills, turning my ideas into plan files and JSON specs so I'm not plotting rhythms bar by bar. Once a spec is ready, plain scripts handle the rendering and YouTube uploads without a model in the loop.
 
-          What AI couldn't do was direct the channel. I tried getting it to come up with video ideas, and I don't think I ever used a single suggestion. Even seemingly simple content needs a human touch to make it watchable. The weekly themes were mine: I was suggesting the days, previewing and testing each one in the browser, and changing them until they worked.
+          What AI couldn't do was direct the channel. I tried getting it to come up with video ideas, and I don't think I ever used a single suggestion. Even seemingly simple content needed a human touch to make it watchable. The weekly themes were mine: I was suggesting the days, previewing and testing each one in the browser, and changing them until they worked.
 
-          Trying to keep the channel interesting pushed me to add novel ideas I would never have bothered building for a standalone browser app: 16 visual shapes beyond the default ball (autumn leaves, pumpkins, snowflakes, planets, a V Mask), different stress patterns and beat accents, shuffle and swing timing, chromatic scale support, and inverted chord detection for the live badges. Because the interactive app and the video renderer share one Board component and the same layout and animation code, a change can't land in one and miss the other. Working on the content made the app much better automatically.
+          Trying to keep the channel interesting pushed me to add novel ideas I would never have bothered building for a standalone browser app: visual shapes beyond the default ball (autumn leaves, pumpkins, snowflakes, planets, etc.), different stress patterns and beat accents, shuffle and swing timing, chromatic scale support, and inverted chord detection for the live badges. Because the interactive app and the video renderer share one Board component and the same layout and animation code, a change can't land in one and miss the other. Working on the content made the app much better automatically.
   - type: "section"
     surface: "default"
     blocks:

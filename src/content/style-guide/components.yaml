@@ -890,9 +890,108 @@ embed-poster:
     provider: youtube
     id: dQw4w9WgXcQ
     title: Example video with a poster
+    aspect: "16:9"
     poster:
       src: ../../assets/demo/demo.jpg
       alt: Poster frame, a beach portrait
+
+embed-portrait:
+  title: Portrait video (9:16 Short)
+  block:
+    type: embed
+    provider: youtube
+    id: CQ0deMUQThU
+    title: Example portrait Short
+    aspect: "9:16"
+    poster:
+      src: ../../assets/demo/demo.jpg
+      alt: Portrait poster frame
+
+slider-cards:
+  title: Slider, 3 active cards with labels (default surface)
+  block:
+    type: slider
+    heading: Featured highlights
+    visible: 3
+    surface: default
+    items:
+      - kind: card
+        eyebrow: Part 1
+        title: First slide
+        text: Active cards fill the container width while neighbours fade at the edges.
+        image:
+          src: ../../assets/demo/demo.jpg
+          alt: Demo photo on first card
+        href: /
+        cta: Read more
+        label: First
+      - kind: image
+        image:
+          src: ../../assets/demo/demo.jpg
+          alt: Demo photo slide
+        caption: Standalone image slide inside the slider.
+        label: Photo
+      - kind: embed
+        provider: youtube
+        id: CQ0deMUQThU
+        title: Portrait Short inside a slider
+        aspect: "9:16"
+        poster:
+          src: ../../assets/demo/demo.jpg
+          alt: Video poster slide
+        label: Short
+      - kind: quote
+        variant: default
+        text: Quotes can sit alongside cards, images, and embeds.
+        attribution: Style guide
+        label: Quote
+      - kind: prose
+        markdown: "Plain **Markdown** prose works as a slide too."
+        label: Prose
+      - kind: callout
+        tone: tip
+        title: Callout slide
+        body: Click any faded slide to move it into view.
+        label: Tip
+
+slider-muted:
+  title: Slider, 2 active items (muted surface)
+  block:
+    type: slider
+    visible: 2
+    surface: muted
+    items:
+      - kind: embed
+        provider: youtube
+        id: dQw4w9WgXcQ
+        title: Landscape video slide
+        aspect: "16:9"
+      - kind: quote
+        variant: display
+        text: Display quote in a slider.
+      - kind: callout
+        tone: note
+        body: Note callout slide.
+      - kind: callout
+        tone: warning
+        body: Warning callout slide.
+      - kind: callout
+        tone: legacy
+        body: Legacy callout slide.
+
+slider-inverse:
+  title: Slider, 1 active item (inverse surface)
+  block:
+    type: slider
+    visible: 1
+    surface: inverse
+    items:
+      - kind: card
+        title: Single-focus slide
+        text: One active card at full container width with the next peeking at the edge.
+      - kind: card
+        title: Second slide
+        text: Tap a faded card, swipe, or use the arrows to move.
 
 live-compare:
   title: Four versions, one button
