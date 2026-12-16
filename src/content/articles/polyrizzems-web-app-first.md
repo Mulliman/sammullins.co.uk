@@ -30,14 +30,14 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          Nearly half of the people watching [Polyrizzems](https://www.youtube.com/@polyrizzems) are doing it on a TV. Nothing I have ever built before has had a TV audience, and I certainly didn't set out to build it for TV. I built a small React web app for PC, then repackaged the same core engine into automated YouTube videos. However, I've found that automated does not mean that human creativity is no longer needed.
+          Nearly half of the views on [Polyrizzems](https://www.youtube.com/@polyrizzems) come from a TV. Nothing I have ever built before has had a TV audience, and I certainly didn't set out to build it for TV. I built a small React web app for PC, then repackaged the same core engine into automated YouTube videos. However, I've found that automated does not mean that human creativity is no longer needed.
       - type: "slider"
         visible: 3
         items:
           - kind: "embed"
             provider: "youtube"
             id: "CQ0deMUQThU"
-            title: "3 against 4 polyrhythm — Polyrizzems Short"
+            title: "3 against 4 polyrhythm: Polyrizzems Short"
             aspect: "9:16"
             label: "3 vs 4"
             poster:
@@ -46,7 +46,7 @@ blocks:
           - kind: "embed"
             provider: "youtube"
             id: "pPfB5BWW7JA"
-            title: "The pendulum wave polyrhythm — Polyrizzems Short"
+            title: "The pendulum wave polyrhythm: Polyrizzems Short"
             aspect: "9:16"
             label: "Pendulum"
             poster:
@@ -55,7 +55,7 @@ blocks:
           - kind: "embed"
             provider: "youtube"
             id: "q2MdDMuNkXM"
-            title: "Autumn Leaves in 5/4 — Polyrizzems Short"
+            title: "Autumn Leaves in 5/4: Polyrizzems Short"
             aspect: "9:16"
             label: "Autumn Leaves"
             poster:
@@ -64,7 +64,7 @@ blocks:
           - kind: "embed"
             provider: "youtube"
             id: "l8eLGaYwsKg"
-            title: "The Devil's Tritone — Polyrizzems Short"
+            title: "The Devil's Tritone: Polyrizzems Short"
             aspect: "9:16"
             label: "Tritone"
             poster:
@@ -73,7 +73,7 @@ blocks:
           - kind: "embed"
             provider: "youtube"
             id: "0nsP_oPKN0w"
-            title: "Fast 3 against 7 polyrhythm — Polyrizzems Short"
+            title: "Fast 3 against 7 polyrhythm: Polyrizzems Short"
             aspect: "9:16"
             label: "Fast 3 vs 7"
             poster:
@@ -88,9 +88,9 @@ blocks:
         markdown: |-
           Polyrizzems is a polyrhythm you can watch. Each lane is a coloured ball bouncing a different number of times in the same bar, three against four, say, and the sound is synthesised in the browser as each one lands, so you can hear where the beats collide and see why.
 
-          It started in June as a rough prototype I'd vibe coded in Google AI Studio. We'd seen something similar on YouTube with balls bouncing up and down, and my twins really enjoyed watching it with the beeps. I'm also interested in music; I used to have a drum kit at home, and polyrhythms are something I'm interested in despite not being very good at them. The app lives in my mini-apps monorepo, a pnpm workspace of small React and Vite apps that I share with the boys. 
+          It started in June as a rough prototype I'd vibe coded in [Google AI Studio](https://aistudio.google.com/). We'd seen something similar on YouTube with balls bouncing up and down, and my twins really enjoyed watching it with the beeps. I like music; I used to have a drum kit at home, and polyrhythms are something I'm interested in despite not being very good at them. The app lives in my mini-apps monorepo, a [pnpm](https://pnpm.io/) workspace of small React and [Vite](https://vite.dev/) apps that I share with the boys.
 
-          At that point, the audience was pretty much just the twins and me. Even getting it onto our Kindle Fire Kids tablet was a detour: wrapping it as an APK didn't work, because as far as I could find, Amazon Kids only lets you share apps from Amazon's own store into a child's profile, so a sideloaded one never appears. Adding the URL to the child's approved web content worked instead. Because the app loads nothing from other sites (the sound is synthesised and there are no web fonts), it ended up as a clean, self-contained page.
+          At that point, the audience was pretty much just the twins and me. Even getting it onto our Fire Kids tablet was a detour: wrapping it as an APK didn't work, because as far as I could find, Amazon Kids only lets you share apps from Amazon's own store into a child's profile, so a sideloaded one never appears. Adding the URL to the child's approved web content worked instead.
       - type: "slider"
         visible: 1
         items:
@@ -115,7 +115,7 @@ blocks:
         markdown: |-
           In August I thought it would be fun for the boys to watch Polyrizzems on the TV, so I created a YouTube channel. The plan was to create seven Shorts a week, plus a longer compilation of all seven. I knew myself well enough to know that if every video meant a screen recording and an edit, I'd get bored and stop.
 
-          So instead of recording the app, I gave it a render mode switched on by the URL. A video is just a JSON spec describing which lanes play, which notes, how many bars, and when each lane comes in and leaves. One command starts Vite, opens the app in headless Chrome through Puppeteer, and steps a fake clock forward one frame at a time at 60 fps. The audio is synthesised offline with the Web Audio API, and ffmpeg puts the frames and sound together in both portrait and landscape. Nothing runs in real time, so there are no dropped frames, and the same spec gives the same video on any machine.
+          So instead of recording the app, I gave it a render mode switched on by the URL. A video is just a JSON spec describing which lanes play, which notes, how many bars, and when each lane comes in and leaves. One command starts Vite, opens the app in headless Chrome through [Puppeteer](https://pptr.dev/), and steps a fake clock forward one frame at a time at 60 fps. The audio is synthesised offline with the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), and [ffmpeg](https://ffmpeg.org/) puts the frames and sound together in both portrait and landscape. Nothing runs in real time, so there are no dropped frames, and the same spec gives the same video on any machine.
       - type: "diagram"
         width: "content"
         alt: "One shared Board component drives both the live Polyrizzems web app and the headless video renderer. A JSON spec feeds Vite with Puppeteer at 60 fps and offline Web Audio, then ffmpeg combines them into portrait Shorts and landscape compilations for YouTube."
@@ -141,11 +141,11 @@ blocks:
         markdown: |-
           The part I didn't expect was how much making videos for that audience would push the web app forward, and how much of it still needed a human in charge.
 
-          AI handles the mechanics through skills, turning my ideas into plan files and JSON specs so I'm not plotting rhythms bar by bar. Once a spec is ready, plain scripts handle the rendering and YouTube uploads without a model in the loop.
+          AI handles the mechanics through agent skills (Markdown instructions any coding agent can follow), turning my ideas into plan files and JSON specs so I'm not plotting rhythms bar by bar. Once a spec is ready, plain scripts handle the rendering and YouTube uploads without a model in the loop.
 
           What AI couldn't do was direct the channel. I tried getting it to come up with video ideas, and I don't think I ever used a single suggestion. Even seemingly simple content needed a human touch to make it watchable. The weekly themes were mine: I was suggesting the days, previewing and testing each one in the browser, and changing them until they worked.
 
-          Trying to keep the channel interesting pushed me to add novel ideas I would never have bothered building for a standalone browser app: visual shapes beyond the default ball (autumn leaves, pumpkins, snowflakes, planets, etc.), different stress patterns and beat accents, shuffle and swing timing, chromatic scale support, and inverted chord detection for the live badges. Because the interactive app and the video renderer share one Board component and the same layout and animation code, a change can't land in one and miss the other. Working on the content made the app much better automatically.
+          Trying to keep the channel interesting pushed me to add novel ideas I would never have bothered building for a standalone browser app: visual shapes beyond the default ball (autumn leaves, pumpkins, snowflakes, planets, etc.), beat accents, shuffle and swing timing, chromatic scale support, and inverted chord naming for the live badges. Because the interactive app and the video renderer share one Board component and the same layout and animation code, a visual change can't land in one and miss the other. Working on the content made the app much better, without a separate roadmap.
   - type: "section"
     surface: "default"
     blocks:
@@ -153,7 +153,7 @@ blocks:
         heading: "Don't trap your app in a browser tab"
       - type: "prose"
         markdown: |-
-          If you build something interactive, it doesn't have to stay stuck in a browser tab waiting for people to visit a URL. Give the core engine a mode a script can drive, repackage it into another medium, and you can reach an audience your web app never would, while letting the content push the product forward.
+          If you build something interactive, it doesn't have to stay stuck in a browser tab waiting for people to visit a URL. Give the core engine a mode a script can drive, repackage it into another medium, and you can reach an audience your web app never would, while letting the content push the product forward. Just don't expect the automation to have the ideas; that part is still yours.
   - type: "intro"
     surface: "muted"
     lead: "Play with Polyrizzems in your browser, watch what the same engine makes on YouTube, or read the code."
