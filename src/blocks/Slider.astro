@@ -51,105 +51,116 @@ const imgPreset = visible === 1 ? 'wide' : visible === 2 ? 'half' : 'card';
               aria-roledescription="slide"
               aria-label={`Slide ${idx + 1} of ${block.items.length}${item.label ? `: ${item.label}` : ''}`}
             >
-              {item.kind === 'embed' && (
-                <Embed
-                  block={{
-                    type: 'embed',
-                    provider: item.provider,
-                    id: item.id,
-                    title: item.title,
-                    aspect: item.aspect ?? '16:9',
-                    ...(item.poster ? { poster: item.poster } : {}),
-                  }}
-                  nested
-                />
-              )}
+              <div
+                class="slider__slide-inner"
+                data-slider-slide-inner
+                aria-hidden={idx < visible ? undefined : 'true'}
+                inert={idx < visible ? undefined : true}
+              >
+                {item.kind === 'embed' && (
+                  <Embed
+                    block={{
+                      type: 'embed',
+                      provider: item.provider,
+                      id: item.id,
+                      title: item.title,
+                      aspect: item.aspect ?? '16:9',
+                      ...(item.poster ? { poster: item.poster } : {}),
+                    }}
+                    nested
+                  />
+                )}
 
-              {item.kind === 'image' && (
-                <figure class="slider__figure">
-                  <div class="slider__frame">
-                    <Pic
-                      src={item.image.src}
-                      alt={item.image.decorative ? '' : item.image.alt}
-                      preset={imgPreset}
-                      class="slider__img"
+                {item.kind === 'image' && (
+                  <figure class="slider__figure">
+                    <div class="slider__frame">
+                      <Pic
+                        src={item.image.src}
+                        alt={item.image.decorative ? '' : item.image.alt}
+                        preset={imgPreset}
+                        class="slider__img"
+                      />
+                    </div>
+                    {item.caption && <figcaption class="slider__caption">{item.caption}</figcaption>}
+                  </figure>
+                )}
+
+                {item.kind === 'card' && (
+                  <article class:list={['slider__card', { 'slider__card--media': Boolean(item.image) }]}>
+                    {item.image && (
+                      <div class="slider__card-bg">
+                        <Pic
+                          src={item.image.src}
+                          alt={item.image.decorative ? '' : item.image.alt}
+                          preset={imgPreset}
+                        />
+                      </div>
+                    )}
+                    <div class="slider__card-body">
+                      {item.eyebrow && <p class="slider__card-eyebrow">{item.eyebrow}</p>}
+                      <h3 class="slider__card-title">
+                        {item.href ? (
+                          <a href={item.href} {...externalLinkAttrs(item.href)}>
+                            {item.title}
+                          </a>
+                        ) : (
+                          item.title
+                        )}
+                      </h3>
+                      {item.text && <p class="slider__card-text">{item.text}</p>}
+                      {item.href && item.cta && (
+                        <a class="slider__card-cta" href={item.href} {...externalLinkAttrs(item.href)}>
+                          {item.cta}
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                )}
+
+                {item.kind === 'quote' && (
+                  <div class="slider__panel">
+                    <Quote
+                      block={{
+                        type: 'quote',
+                        variant: item.variant ?? 'default',
+                        text: item.text,
+                        ...(item.attribution ? { attribution: item.attribution } : {}),
+                        ...(item.source ? { source: item.source } : {}),
+                      }}
+                      nested
                     />
                   </div>
-                  {item.caption && <figcaption class="slider__caption">{item.caption}</figcaption>}
-                </figure>
-              )}
+                )}
 
-              {item.kind === 'card' && (
-                <article class:list={['slider__card', { 'slider__card--media': Boolean(item.image) }]}>
-                  {item.image && (
-                    <div class="slider__card-bg">
-                      <Pic src={item.image.src} alt={item.image.decorative ? '' : item.image.alt} preset={imgPreset} />
-                    </div>
-                  )}
-                  <div class="slider__card-body">
-                    {item.eyebrow && <p class="slider__card-eyebrow">{item.eyebrow}</p>}
-                    <h3 class="slider__card-title">
-                      {item.href ? (
-                        <a href={item.href} {...externalLinkAttrs(item.href)}>
-                          {item.title}
-                        </a>
-                      ) : (
-                        item.title
-                      )}
-                    </h3>
-                    {item.text && <p class="slider__card-text">{item.text}</p>}
-                    {item.href && item.cta && (
-                      <a class="slider__card-cta" href={item.href} {...externalLinkAttrs(item.href)}>
-                        {item.cta}
-                      </a>
-                    )}
+                {item.kind === 'prose' && (
+                  <div class="slider__panel">
+                    <Prose
+                      block={{
+                        type: 'prose',
+                        markdown: item.markdown,
+                        lead: false,
+                        align: 'left',
+                        surface: 'default',
+                      }}
+                      nested
+                    />
                   </div>
-                </article>
-              )}
+                )}
 
-              {item.kind === 'quote' && (
-                <div class="slider__panel">
-                  <Quote
-                    block={{
-                      type: 'quote',
-                      variant: item.variant ?? 'default',
-                      text: item.text,
-                      ...(item.attribution ? { attribution: item.attribution } : {}),
-                      ...(item.source ? { source: item.source } : {}),
-                    }}
-                    nested
-                  />
-                </div>
-              )}
-
-              {item.kind === 'prose' && (
-                <div class="slider__panel">
-                  <Prose
-                    block={{
-                      type: 'prose',
-                      markdown: item.markdown,
-                      lead: false,
-                      align: 'left',
-                      surface: 'default',
-                    }}
-                    nested
-                  />
-                </div>
-              )}
-
-              {item.kind === 'callout' && (
-                <div class="slider__panel">
-                  <Callout
-                    block={{
-                      type: 'callout',
-                      tone: item.tone ?? 'note',
-                      ...(item.title ? { title: item.title } : {}),
-                      body: item.body,
-                    }}
-                    nested
-                  />
-                </div>
-              )}
+                {item.kind === 'callout' && (
+                  <div class="slider__panel">
+                    <Callout
+                      block={{
+                        type: 'callout',
+                        tone: item.tone ?? 'note',
+                        ...(item.title ? { title: item.title } : {}),
+                        body: item.body,
+                      }}
+                      nested
+                    />
+                  </div>
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -252,6 +263,16 @@ const imgPreset = visible === 1 ? 'wide' : visible === 2 ? 'half' : 'card';
       slides.forEach((slide, i) => {
         const active = i >= index && i < index + vis;
         slide.dataset.active = active ? 'true' : 'false';
+        const inner = slide.querySelector<HTMLElement>('[data-slider-slide-inner]');
+        if (inner) {
+          if (active) {
+            inner.removeAttribute('aria-hidden');
+            inner.removeAttribute('inert');
+          } else {
+            inner.setAttribute('aria-hidden', 'true');
+            inner.setAttribute('inert', '');
+          }
+        }
       });
 
       if (prevBtn) prevBtn.disabled = index <= 0;
@@ -448,10 +469,18 @@ const imgPreset = visible === 1 ? 'wide' : visible === 2 ? 'half' : 'card';
       transform 0.35s ease;
   }
 
+  .slider__slide-inner {
+    height: 100%;
+  }
+
   .slider__slide[data-active='false'] {
     opacity: 0.34;
     transform: scale(0.96);
     cursor: pointer;
+  }
+
+  .slider__slide[data-active='false'] .slider__slide-inner {
+    pointer-events: none;
   }
 
   .slider__slide[data-active='false']:hover {
