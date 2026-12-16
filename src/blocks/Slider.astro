@@ -398,7 +398,7 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
   .slider__stage {
     position: relative;
     width: 100%;
-    padding-block: 0.5rem;
+    padding-block: 1rem;
   }
 
   .slider__viewport {
@@ -458,6 +458,7 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
     gap: var(--space-s);
     width: min(100% - 2 * var(--gutter, 1.5rem), var(--container, 1200px));
     margin: var(--space-m) auto 0;
+    padding-bottom: 0.5rem;
   }
 
   .slider-wrap--nested .slider__controls {
@@ -494,8 +495,8 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
     cursor: default;
   }
 
-  /* On wide screens, float the buttons in the outer margin over the faded peeking slides */
-  @media (min-width: 1120px) {
+  /* On wide screens with guaranteed outer margin, float the buttons over the faded peeking slides */
+  @media (min-width: 1240px) {
     .slider-wrap--nested .slider__btn {
       position: absolute;
       top: 44%;
@@ -505,10 +506,10 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
       height: 3rem;
     }
     .slider-wrap--nested .slider__btn--prev {
-      left: calc(50% - 33.75rem);
+      left: max(0.75rem, calc(50% - 33.75rem));
     }
     .slider-wrap--nested .slider__btn--next {
-      right: calc(50% - 33.75rem);
+      right: max(0.75rem, calc(50% - 33.75rem));
     }
     .slider-wrap--nested .slider__btn:hover:not(:disabled) {
       transform: translateY(-50%) scale(1.06);
@@ -519,7 +520,7 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
     }
   }
 
-  @media (min-width: 1360px) {
+  @media (min-width: 1440px) {
     .slider-wrap:not(.slider-wrap--nested) .slider__btn {
       position: absolute;
       top: 44%;
@@ -529,10 +530,10 @@ const hasLabels = block.items.some((item) => Boolean(item.label));
       height: 3rem;
     }
     .slider-wrap:not(.slider-wrap--nested) .slider__btn--prev {
-      left: calc(50% - 41.25rem);
+      left: max(0.75rem, calc(50% - 41.25rem));
     }
     .slider-wrap:not(.slider-wrap--nested) .slider__btn--next {
-      right: calc(50% - 41.25rem);
+      right: max(0.75rem, calc(50% - 41.25rem));
     }
     .slider-wrap:not(.slider-wrap--nested) .slider__btn:hover:not(:disabled) {
       transform: translateY(-50%) scale(1.06);
