@@ -4,7 +4,7 @@ description: "I picked a 12B model because it matched my 12 GB card. A 21 GB MoE
 date: "2026-12-16"
 cover:
   src: "../../assets/media/21gb-model-on-a-12gb-gpu/cover.avif"
-  alt: "AIdvent 2026 Day 16. Don't cram into VRAM: improve model speed and quality with RAM. A graphics card labelled 12 GB VRAM holds one row of orange blocks and one of teal, with an arrow to a RAM stick labelled 64 GB RAM holding two more rows of teal blocks."
+  alt: "AIdvent 2026 Day 16. Don't cram into VRAM: improve model speed and quality with RAM. A graphics card labelled VRAM holds one row of orange blocks and one of teal, with an arrow to a RAM stick labelled RAM holding two more rows of teal blocks."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
