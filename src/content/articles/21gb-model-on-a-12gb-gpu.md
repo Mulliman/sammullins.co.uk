@@ -1,7 +1,10 @@
 ---
-title: "Your local model doesn't need to fit in VRAM"
+title: "Don't cram into VRAM: improve model speed and quality with RAM"
 description: "I picked a 12B model because it matched my 12 GB card. A 21 GB MoE model with its experts in RAM ran at 69 tok/s to its 45, at 128k context."
 date: "2026-12-16"
+cover:
+  src: "../../assets/media/21gb-model-on-a-12gb-gpu/cover.avif"
+  alt: "AIdvent 2026 Day 16. Don't cram into VRAM: improve model speed and quality with RAM. A graphics card labelled 12 GB VRAM holds one row of orange blocks and one of teal, with an arrow to a RAM stick labelled 64 GB RAM holding two more rows of teal blocks."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
@@ -11,7 +14,7 @@ advent:
 blocks:
   - type: "hero"
     variant: "plain"
-    heading: "Your local model doesn't need to fit in VRAM"
+    heading: "Don't cram into VRAM: improve model speed and quality with RAM"
     subheading: "I picked a 12B model because it matched my 12 GB card. A 21 GB MoE model with its experts in RAM ran at 69 tok/s to its 45, at 128k context."
   - type: "section"
     surface: "default"
@@ -37,7 +40,8 @@ blocks:
     surface: "muted"
     blocks:
       - type: "intro"
-        heading: "1. Count your RAM as well as your VRAM"
+        number: 1
+        heading: "Count your RAM as well as your VRAM"
       - type: "prose"
         markdown: |-
           A dense model like Gemma reads every weight for every token, so the usual advice is right for it: it has to fit on the card, or it crawls.
@@ -49,7 +53,8 @@ blocks:
     surface: "default"
     blocks:
       - type: "intro"
-        heading: "2. Offload the experts, not whole layers"
+        number: 2
+        heading: "Offload the experts, not whole layers"
       - type: "prose"
         markdown: |-
           LM Studio has two ways to split a model, and only one is fast. GPU Offload moves whole layers off the card. "Number of layers for which to force MoE weights onto CPU" keeps every layer's attention and context cache on the card and moves just the experts to RAM, where the CPU works through the few it needs. Short prompt, 400 tokens out, the average of five runs:
@@ -66,7 +71,8 @@ blocks:
     surface: "muted"
     blocks:
       - type: "intro"
-        heading: "3. Stop one layer short of the silent spill"
+        number: 3
+        heading: "Stop one layer short of the silent spill"
       - type: "prose"
         markdown: |-
           I'd tried this in June and given up: my first benchmark had the MoE models at 4 to 5 tokens a second. The likely reason is that neither LM Studio nor the NVIDIA driver refuses a model that doesn't fit. The driver quietly spills the overflow into shared system memory, and forcing the whole of Qwen3.6 onto the card ran at 7.5 tokens a second. The same cliff sits right next to the best setting:
@@ -82,17 +88,19 @@ blocks:
     surface: "default"
     blocks:
       - type: "intro"
-        heading: "4. Use a q8 KV cache to buy back memory"
+        number: 4
+        heading: "Use a q8 KV cache to buy back memory"
       - type: "prose"
         markdown: |-
-          Setting the K and V cache to q8_0 nearly halved it on Qwen3.6, from 2,560 to 1,360 MiB, and nearly halved the saved conversations the server keeps in RAM: 1,045 MiB for a 94k chat instead of 1,911. With 16 GB of RAM costing what it does now, a gigabyte back is worth having. On my card it made room for two more layers of experts.
+          Setting the K and V cache to q8_0 nearly halved the context cache on Qwen3.6, from 2,560 to 1,360 MiB, and nearly halved the saved conversations the server keeps in RAM: 1,045 MiB for a 94k chat instead of 1,911. When the cost of RAM is as high as it is, every gigabyte counts; 1 GB might just about load an empty Electron app. On my card it made room for two more layers of experts.
 
           It isn't free. Every passphrase was still found, but at 93k it wrote 12% slower, 44.9 tokens a second against 51.2. Qwen3.6 has only 10 attention layers, so its cache was small to start with; a model with attention in every layer has a bigger cache, and more to save.
   - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
-        heading: "5. Expect slow first reads, and don't break the prompt cache"
+        number: 5
+        heading: "Expect slow first reads, and don't break the prompt cache"
       - type: "prose"
         markdown: |-
           The MoE model reads prompts much more slowly, about 490 tokens a second against Gemma's 2,000, so a 93k prompt pasted in one go took more than three minutes. I never do that, though, and LM Studio's server only reads what's new. Built up over 14 turns to 94k, each later turn waited 12.5 to 14.5 seconds. Changing one character of the system prompt at 60k made it read everything again, which took 129 seconds. Switching to another chat and back took 1.7, because the server parks the old one in RAM. So settle the system prompt before a long chat, and don't edit earlier messages once it's long.
