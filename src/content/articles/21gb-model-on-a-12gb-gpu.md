@@ -16,6 +16,14 @@ blocks:
     variant: "plain"
     heading: "Don't cram into VRAM: improve model speed and quality with RAM"
     subheading: "I picked a 12B model because it matched my 12 GB card. A 21 GB MoE model with its experts in RAM ran at 69 tok/s to its 45, at 128k context."
+    logo:
+      src: "../../assets/media/21gb-model-on-a-12gb-gpu/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/21gb-model-on-a-12gb-gpu/header-backdrop.avif"
+      alt: ""
+      decorative: true
   - type: "section"
     surface: "default"
     blocks:
