@@ -91,13 +91,21 @@ blocks:
           It started in June as a rough prototype I'd vibe coded in Google AI Studio. We'd seen something similar on YouTube with balls bouncing up and down, and my twins really enjoyed watching it with the beeps. I'm also interested in music; I used to have a drum kit at home, and polyrhythms are something I'm interested in despite not being very good at them. The app lives in my mini-apps monorepo, a pnpm workspace of small React and Vite apps that I share with the boys. 
 
           At that point, the audience was pretty much just the twins and me. Even getting it onto our Kindle Fire Kids tablet was a detour: wrapping it as an APK didn't work, because as far as I could find, Amazon Kids only lets you share apps from Amazon's own store into a child's profile, so a sideloaded one never appears. Adding the URL to the child's approved web content worked instead. Because the app loads nothing from other sites (the sound is synthesised and there are no web fonts), it ended up as a clean, self-contained page.
-      - type: "image"
-        width: "content"
-        frame: "thick"
-        caption: "The live Polyrizzems web app: four lanes (3:4:5:6), live chord and groove badges, and controls to add lanes or change themes."
-        image:
-          src: "../../assets/media/polyrizzems-web-app-first/app-screenshot.avif"
-          alt: "The live Polyrizzems web app showing four neon bouncing balls with faces in vertical lanes (3 C4, 4 E4, 5 G4, 6 C5), live badges for C Major chord, 3:4:5:6 ratio, 60 BPM tempo, Ball theme, Straight groove, and bottom controls including Add a RIZZEM."
+      - type: "slider"
+        visible: 1
+        items:
+          - kind: "image"
+            label: "Live board"
+            caption: "The live Polyrizzems web app: four lanes (3:4:5:6), live chord and groove badges, and controls to add lanes or change themes."
+            image:
+              src: "../../assets/media/polyrizzems-web-app-first/app-screenshot.avif"
+              alt: "The live Polyrizzems web app showing four neon bouncing balls with faces in vertical lanes (3 C4, 4 E4, 5 G4, 6 C5), live badges for C Major chord, 3:4:5:6 ratio, 60 BPM tempo, Ball theme, Straight groove, and bottom controls including Add a RIZZEM."
+          - kind: "image"
+            label: "Add a lane"
+            caption: "The lane editor: set beats, chromatic note, volume, neon colour, shape theme, and face expression for each track."
+            image:
+              src: "../../assets/media/polyrizzems-web-app-first/app-add-lane.avif"
+              alt: "The Polyrizzems Add a RIZZEM lane editor modal open over the board, showing beat count, chromatic note picker, volume slider, colour swatches, shape themes including Autumn Leaf, Pumpkin, Snowflake, and Planet, and face expression icons."
   - type: "section"
     surface: "default"
     blocks:
