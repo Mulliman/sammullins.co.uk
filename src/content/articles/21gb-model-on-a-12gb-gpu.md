@@ -55,7 +55,7 @@ blocks:
 
           A mixture-of-experts (MoE) model doesn't read every weight. Qwen3.6-35B-A3B has 256 small expert networks in each of its 40 layers and uses 8 of them, plus a shared one, for each token, so only about 3 billion parameters work at once. That's the "A3B" in the name. The total has to fit in your VRAM and RAM together; the active parameters decide how fast it runs.
 
-          Qwen4 35B-A3B makes the point more clearly still. It's a 36 GB download, three times my card, because it carries a 13 GB lookup table that stays in RAM, and it still beat the 12B at 57.9 tokens a second and is far more capable.
+          Qwen4 35B-A3B makes the point more clearly still. It's a 36 GB download, three times my card, because it carries a 13 GB lookup table that stays in RAM, and it still beat the 12B at 57.9 tokens a second, and in my use it's far more capable.
   - type: "section"
     surface: "default"
     blocks:
