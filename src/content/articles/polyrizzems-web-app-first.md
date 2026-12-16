@@ -4,7 +4,7 @@ description: "How I turned a React polyrhythm app for 3 people into YouTube vide
 date: "2026-12-17"
 cover:
   src: "../../assets/media/polyrizzems-web-app-first/cover.avif"
-  alt: "AIdvent 2026 Day 17. POLYRIZZEMS. Turning a web app into a YouTube channel. The neon pink and white Polyrizzems logo above a browser window with four polyrhythm lanes pointing to a TV screen labelled TV 49.9%."
+  alt: "AIdvent 2026 Day 17. POLYRIZZEMS. Turning a web app into a YouTube channel. The neon pink and white Polyrizzems logo above six coloured glowing polyrhythm dots bouncing along vertical lanes."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
