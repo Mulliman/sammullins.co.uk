@@ -59,7 +59,7 @@ blocks:
             aspect: "9:16"
             label: "Autumn Leaves"
             poster:
-              src: "../../assets/media/polyrizzems-web-app-first/short-autumn-leaves.avif"
+              src: "../../assets/media/polyrizzems-web-app-first/short-autumn-leaves-5-4.avif"
               alt: "Polyrizzems Autumn Leaves in 5/4 Short showing bouncing autumn leaf shapes with chord and tempo badges."
           - kind: "embed"
             provider: "youtube"
