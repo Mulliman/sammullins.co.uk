@@ -1,6 +1,6 @@
 ---
 title: "Polyrizzems: turning a web app into a YouTube channel"
-description: "How turning a small React polyrhythm app into automated YouTube videos found a 49.9% TV audience, and how feeding that channel upgraded the web app."
+description: "How I turned a React polyrhythm app for 3 people into YouTube videos for a TV audience of tens of thousands."
 date: "2026-12-17"
 cover:
   src: "../../assets/media/polyrizzems-web-app-first/cover.avif"
@@ -15,7 +15,7 @@ blocks:
   - type: "hero"
     variant: "plain"
     heading: "Polyrizzems: turning a web app into a YouTube channel"
-    subheading: "How turning a small React polyrhythm app into automated YouTube videos found a 49.9% TV audience, and how feeding that channel upgraded the web app."
+    subheading: "How I turned a React polyrhythm app for 3 people into YouTube videos for a TV audience of tens of thousands."
     logo:
       src: "../../assets/media/polyrizzems-web-app-first/header-emblem.avif"
       alt: ""
@@ -30,32 +30,19 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          Nearly half of the people watching [Polyrizzems](https://www.youtube.com/@polyrizzems) are doing it on a TV: 49.9% of views, according to YouTube Studio. Nothing I have ever built before has had a TV audience, and I certainly didn't set out to build a TV app. I built a small React web app for laptops and tablets, then repackaged the same core engine into automated YouTube videos.
-      - type: "figures"
-        width: "narrow"
-        items:
-          - title: "TV views"
-            value: "49.9"
-            suffix: "%"
-            text: "Share of views watched on TV, according to YouTube Studio."
-          - title: "Videos"
-            value: "79"
-            text: "Published in the first eleven weeks without a single hand edit."
-          - title: "Extra shapes"
-            value: "16"
-            text: "Visual themes built for the channel that landed straight in the web app."
+          Nearly half of the people watching [Polyrizzems](https://www.youtube.com/@polyrizzems) are doing it on a TV. Nothing I have ever built before has had a TV audience, and I certainly didn't set out to build it for TV. I built a small React web app for PC, then repackaged the same core engine into automated YouTube videos. However, I've found that automated does not mean that human creativity is no longer needed. 
   - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
-        heading: "A browser toy for laptops and tablets"
+        heading: "A browser app for laptops and tablets"
       - type: "prose"
         markdown: |-
           Polyrizzems is a polyrhythm you can watch. Each lane is a coloured ball bouncing a different number of times in the same bar, three against four, say, and the sound is synthesised in the browser as each one lands, so you can hear where the beats collide and see why.
 
-          It started in June as a rough prototype I'd made in Google AI Studio. We'd seen something similar on YouTube with balls bouncing up and down, and my twins really enjoyed watching it with the beeps. I'm also interested in music; I used to play drum kit at home, and polyrhythms are something I'm interested in despite not being very good at them. The app lives in my mini-apps monorepo, a pnpm workspace of small React and Vite apps that share a header and sit on one subdomain.
+          It started in June as a rough prototype I'd vibe coded in Google AI Studio. We'd seen something similar on YouTube with balls bouncing up and down, and my twins really enjoyed watching it with the beeps. I'm also interested in music; I used to have a drum kit at home, and polyrhythms are something I'm interested in despite not being very good at them. The app lives in my mini-apps monorepo, a pnpm workspace of small React and Vite apps that I share with the boys. 
 
-          At that point, the audience was anyone with a browser or a tablet. Even getting it onto our Kindle Fire Kids tablet was a detour: wrapping it as an APK didn't work, because as far as I could find, Amazon Kids only lets you share apps from Amazon's own store into a child's profile, so a sideloaded one never appears. Adding the URL to the child's approved web content worked instead. Because the app loads nothing from other sites (the sound is synthesised and there are no web fonts), it ended up as a clean, self-contained page.
+          At that point, the audience was pretty much just the twins and me. Even getting it onto our Kindle Fire Kids tablet was a detour: wrapping it as an APK didn't work, because as far as I could find, Amazon Kids only lets you share apps from Amazon's own store into a child's profile, so a sideloaded one never appears. Adding the URL to the child's approved web content worked instead. Because the app loads nothing from other sites (the sound is synthesised and there are no web fonts), it ended up as a clean, self-contained page.
   - type: "section"
     surface: "default"
     blocks:
@@ -63,7 +50,7 @@ blocks:
         heading: "Same engine, different medium"
       - type: "prose"
         markdown: |-
-          In August I wanted a YouTube channel: seven Shorts a week, plus a longer compilation of all seven. I knew myself well enough to know that if every video meant a screen recording and an edit, I'd get bored and stop.
+          In August I thought it would be fun for the boys to watch Polyrizzems on the TV, so I created a YouTube channel. The plan was to created seven Shorts a week, plus a longer compilation of all seven. I knew myself well enough to know that if every video meant a screen recording and an edit, I'd get bored and stop.
 
           So instead of recording the app, I gave it a render mode switched on by the URL. A video is just a JSON spec describing which lanes play, which notes, how many bars, and when each lane comes in and leaves. One command starts Vite, opens the app in headless Chrome through Puppeteer, and steps a fake clock forward one frame at a time at 60 fps. The audio is synthesised offline with the Web Audio API, and ffmpeg puts the frames and sound together in both portrait and landscape. Nothing runs in real time, so there are no dropped frames, and the same spec gives the same video on any machine.
       - type: "diagram"
@@ -86,6 +73,9 @@ blocks:
         provider: "youtube"
         id: "fZ_NaS3zgC0"
         title: "Polyrhythm basics (7 essential polyrhythms compilation) by Polyrizzems"
+        poster:
+          src: "../../assets/media/polyrizzems-web-app-first/video-poster.avif"
+          alt: "Still from Polyrizzems 4 against 5 video showing cyan, orange, and purple bouncing balls with faces, beat counters, and A Minor chord, 4:5 ratio, and 92 BPM badges."
   - type: "section"
     surface: "muted"
     blocks:
@@ -95,7 +85,7 @@ blocks:
         markdown: |-
           The part I didn't expect was how much the YouTube audience would push the web app forward.
 
-          Agents handle the weekly planning through two plain Markdown skills in the repo (`polyrizzems-plan` and `polyrizzems-video`), so they aren't tied to one agent or model. Each week is a folder of plan files with titles, descriptions, and draft JSON specs. I preview each spec in the browser, and if something looks or sounds off, I get the model to tweak the spec rather than opening a video editor. Neither the render script nor the upload script calls a model; once the plan is ready, the build and YouTube Data API upload are plain scripts.
+          Agents handle the weekly planning through two plain Markdown skills, so they aren't tied to one agent or model. Each week is a folder of plan files with titles, descriptions, and draft JSON specs. I preview each spec in the browser, and if something looks or sounds off, I get the model to tweak the spec rather than opening a video editor. Neither the render script nor the upload script calls a model; once the plan is ready, the build and YouTube Data API upload are plain scripts.
       - type: "callout"
         tone: "warning"
         title: "The grey-balls guard"
