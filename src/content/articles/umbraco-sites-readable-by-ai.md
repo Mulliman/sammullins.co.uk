@@ -152,7 +152,7 @@ blocks:
         source: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
       - type: "prose"
         markdown: |-
-          It costs nothing to generate, so I'd leave it on, but I wouldn't plan anything around it. This site publishes one, while the [xStatic wiki](/articles/xstatic-wiki-with-llms/) from day 15 is 48 pages of Markdown and doesn't yet, and with numbers like those I'm in no hurry to change that.
+          It costs nothing to generate, so I'd leave it on, but I wouldn't plan anything around it. This site publishes one just in case.
   - type: "section"
     surface: "muted"
     blocks:
@@ -167,7 +167,7 @@ blocks:
 
           ### What xStatic checks
 
-          xStatic doesn't write a sitemap, so that still comes from the Umbraco site. Its optional `xStatic.AI` package checks the basics before a deploy. The audit runs plain checks over the built pages (titles, descriptions, `h1`s, alt text, broken internal links, thin pages, JSON-LD and OpenGraph) at no token cost, and adds a summary and a list of fixes if you connect a model. It's the same split as the test setup from [day 10](/articles/layered-testing-for-an-umbraco-package/): cheap checks every time, and the expensive part only when you ask for it.
+          xStatic doesn't write a sitemap, so that still comes from the Umbraco site. Its optional `xStatic.AI` package checks the basics before a deploy. The audit runs plain checks over the built pages (titles, descriptions, `h1`s, alt text, broken internal links, thin pages, JSON-LD and OpenGraph) at no token cost.
 
           It reports missing JSON-LD but doesn't write it, because structured data belongs in the site's templates, where the content types are known. It's a warning rather than a gate: `FailOnCritical` marks the generation as failed, but it doesn't stop a deploy. Most of what it finds is ordinary SEO hygiene, and I think that's the honest conclusion.
   - type: "section"
