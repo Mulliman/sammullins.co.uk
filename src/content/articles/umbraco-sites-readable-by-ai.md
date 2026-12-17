@@ -105,7 +105,7 @@ blocks:
         body: "Your CDN can turn a bot away before robots.txt is ever read. Cloudflare said that from mid-September, new domains would block training and agent bots by default on pages that show ads, and that sites blocking training also block Googlebot, Bingbot and Applebot, because those bots do more than one job ([Cloudflare's announcement](https://blog.cloudflare.com/content-independence-day-ai-options/)). A carefully written robots.txt doesn't help if the edge has already said no."
       - type: "prose"
         markdown: |-
-          xStatic doesn't write `robots.txt`. It copies whatever the site serves, which on most Umbraco sites is a content node or a file in the web root, so the decision stays with the site owner. If you deploy with the Cloudflare deployers from [day 7](/articles/xstatic-cloudflare-deployers/), the bot settings live in the Cloudflare dashboard, not in xStatic. If I add one more AI feature to xStatic, it'll be a starter `robots.txt` with these bots already named.
+          xStatic doesn't write `robots.txt`. It copies whatever the site serves, which on most Umbraco sites is a content node or a file in the web root, so the decision stays with the site owner. If you deploy with the Cloudflare deployers from [day 7](/articles/xstatic-cloudflare-deployers/), the bot settings live in the Cloudflare dashboard, not in xStatic.
   - type: "section"
     surface: "muted"
     blocks:
@@ -120,19 +120,13 @@ blocks:
 
           xStatic does this at build time. With the Markdown option on, every `about/index.html` gets an `about/index.md` next to it, converted from the page's `<main>` or `<article>` with the navigation, footer and scripts stripped out, and the discovery link added to the head. Listing pages were the awkward case: a page of `<article>` cards came out as only the first card, so the converter narrows to `<article>` only when there's exactly one.
 
-          A static host can't swap the response on the same URL by itself, so the Markdown sits at its own address. On a paid Cloudflare plan, [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/) can do that swap at the edge, and xStatic's Cloudflare Pages and Workers deployers can write a `_headers` file so the `.md` files go out as `text/markdown`:
-      - type: "code"
-        lang: "text"
-        filename: "_headers"
-        excerpt: true
-        source: "https://github.com/Mulliman/xStatic-for-Umbraco/blob/master/Source/XStaticCore/XStatic.Cloudflare/CloudflarePagesDeployer.cs?plain=1"
-        code: |-
-          /*
-            Vary: Accept
+          ### Serving it on the same URL
 
-          /*.md
-            Content-Type: text/markdown; charset=utf-8
-            X-Robots-Tag: index, follow
+          The `.md` copies sit at their own address, so an agent finds them through the link tag or by asking for the `.md` URL. An agent that asks for the normal page with `Accept: text/markdown` still gets the HTML. Because it's static, all the content is there; it just costs the agent more tokens.
+
+          Answering that request with the Markdown needs something that reads the `Accept` header on each request, and static files can't do that on their own. On most hosts it's only a few lines: a small worker or edge function that checks the header and returns the page's `index.md` instead, or a URL rewrite rule on IIS or nginx. Whichever you use should add a `Vary: Accept` header, so a cache doesn't hand the Markdown to the next browser.
+
+          On a paid Cloudflare plan, [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/) is another route, but it converts your HTML to Markdown at the edge itself, so it skips xStatic's copies rather than serving them. xStatic's Cloudflare Pages and Workers deployers can also write a `_headers` file so the `.md` files go out as `text/markdown`.
       - type: "prose"
         markdown: |-
           One thing I'd add: tell search engines the Markdown copy isn't a second page. A `Link` HTTP header with `rel="canonical"` on each `.md` file, pointing back at the HTML page, does that without hiding the copy from anything that wants it.
