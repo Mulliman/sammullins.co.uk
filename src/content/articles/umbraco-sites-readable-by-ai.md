@@ -19,7 +19,7 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          AI assistants read websites in three different ways now. Some crawlers collect pages to train models, some build an index for AI search, and some fetch a page because a person has just asked a question about it. In November I added a set of AI outputs to [xStatic](/software/xstatic-for-umbraco/), my package that turns an Umbraco site into static files, and to do that I had to work out which of the advice going round actually helps any of those readers. Most of it applies to any site, so here it is in the order I'd do it, with how xStatic handles each one and where it doesn't.
+          AI assistants read websites in three different ways now. Some crawlers collect pages to train models, some build an index for AI search, and some fetch a page because a person has just asked a question about it. In November I added a set of AI outputs to [xStatic](/software/xstatic-for-umbraco/), my package that turns an Umbraco site into static files. Most of it applies to any site, so here it is in the order I'd do it, with how xStatic handles each one and where it doesn't.
   - type: "section"
     surface: "muted"
     blocks:
@@ -58,24 +58,44 @@ blocks:
         items:
           - title: "OpenAI"
             icon: "bot"
-            meta: ["GPTBot", "OAI-SearchBot", "ChatGPT-User"]
-            text: "GPTBot for training, OAI-SearchBot for ChatGPT search and ChatGPT-User for fetches a person asks for ([OpenAI's crawler docs](https://developers.openai.com/api/docs/bots))."
+            text: |-
+              **GPTBot** for training
+
+              **OAI-SearchBot** for ChatGPT search
+
+              **ChatGPT-User** for fetches a person asks for
+
+              [OpenAI's crawler docs](https://developers.openai.com/api/docs/bots)
           - title: "Anthropic"
             icon: "bot"
-            meta: ["ClaudeBot", "Claude-SearchBot", "Claude-User"]
-            text: "The same three jobs, as ClaudeBot, Claude-SearchBot and Claude-User ([Anthropic's help centre](https://support.claude.com/en/articles/8896518))."
+            text: |-
+              **ClaudeBot** for training
+
+              **Claude-SearchBot** for Claude's search
+
+              **Claude-User** for fetches a person asks for
+
+              [Anthropic's help centre](https://support.claude.com/en/articles/8896518)
           - title: "Perplexity"
             icon: "bot"
-            meta: ["PerplexityBot", "Perplexity-User"]
-            text: "PerplexityBot for its search and Perplexity-User for fetches a person asks for ([Perplexity's docs](https://docs.perplexity.ai/docs/resources/perplexity-crawlers))."
+            text: |-
+              **PerplexityBot** for Perplexity's search
+
+              **Perplexity-User** for fetches a person asks for
+
+              [Perplexity's crawler docs](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)
           - title: "Google"
             icon: "secure"
-            meta: ["Google-Extended"]
-            text: "A token rather than a separate bot. [Google-Extended](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) limits training and grounding in Google's AI products, but not AI Overviews or AI Mode, which have their own setting in Search Console."
+            text: |-
+              **Google-Extended** for training and grounding in Google's AI products. It's a token, not a separate bot, and it doesn't cover AI Overviews or AI Mode, which have their own setting in Search Console
+
+              [Google's AI controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls)
           - title: "Apple"
             icon: "secure"
-            meta: ["Applebot-Extended"]
-            text: "Also a token. [Applebot-Extended](https://support.apple.com/en-us/119829) opts out of training Apple's models without affecting search."
+            text: |-
+              **Applebot-Extended** for training Apple's models. It's a token, not a separate bot, and it doesn't affect search
+
+              [Apple's Applebot docs](https://support.apple.com/en-us/119829)
       - type: "prose"
         markdown: |-
           So you can stay out of training and still be found in AI search, which is a decision most sites have never made on purpose. Two catches: OpenAI and Perplexity both say their user fetchers may ignore `robots.txt`, because a person asked for the page, and none of it is enforced. Cloudflare's [Content Signals](https://blog.cloudflare.com/content-signals-policy/) go a step further, letting `robots.txt` say what the content may be used for (search, AI input or training) rather than only which bot may fetch it.
