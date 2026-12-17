@@ -7,7 +7,7 @@
 
 # Block catalogue
 
-Every page body is a list of blocks in front matter under `blocks:`. Each block has a `type` and the fields below. 26 types. Field reference and gotchas: [`_docs/content-model.md`](../../../_docs/content-model.md).
+Every page body is a list of blocks in front matter under `blocks:`. Each block has a `type` and the fields below. 27 types. Field reference and gotchas: [`_docs/content-model.md`](../../../_docs/content-model.md).
 
 Field types are as written in the Zod schema. "optional" means the key may be left out. A "default" is what the site uses when the key is left out.
 
@@ -57,7 +57,8 @@ limit: positive integer (optional)
 | `code` | `lang`, `code`, `filename`, `excerpt`, `source`, `effect` |
 | `nextPrev` | `prev`, `next`, `hub` |
 | `timeline` | `heading`, `surface`, `items` |
-| `embed` | `provider`, `id`, `title`, `poster` |
+| `embed` | `provider`, `id`, `title`, `aspect`, `poster` |
+| `slider` | `heading`, `visible`, `surface`, `items` |
 | `liveCompare` | `image`, `caption`, `button`, `items` |
 | `diagram` | `code`, `alt`, `caption`, `width`, `surface` |
 | `steps` | `heading`, `items` |
@@ -213,7 +214,17 @@ limit: positive integer (optional)
 | `provider` | "youtube" | yes |  |
 | `id` | string.regex(/^[\\w-]{6,20}$/) | yes |  |
 | `title` | string (min 1) | yes |  |
+| `aspect` | 16:9 \| 9:16 | no | `'16:9'` |
 | `poster` | imageRef | no |  |
+
+## `slider`
+
+| field | type | required | default |
+|---|---|---|---|
+| `heading` | string | no |  |
+| `visible` | number (min 1) (max 3) | no | `2` |
+| `surface` | default \| muted \| inverse | no | `'default'` |
+| `items` | list of sliderItem.min(2) | yes |  |
 
 ## `liveCompare`
 

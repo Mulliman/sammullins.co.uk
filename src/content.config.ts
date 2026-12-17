@@ -270,7 +270,65 @@ const leafBlocks = (image: ImageFn) => {
     provider: z.literal('youtube'),
     id: z.string().regex(/^[\w-]{6,20}$/),
     title: z.string().min(1),
+    aspect: z.enum(['16:9', '9:16']).default('16:9'),
     poster: img.optional(),
+  });
+
+  const sliderItem = z.discriminatedUnion('kind', [
+    z.object({
+      kind: z.literal('card'),
+      eyebrow: z.string().optional(),
+      title: z.string().min(1),
+      text: z.string().optional(),
+      image: img.optional(),
+      href: z.string().optional(),
+      cta: z.string().optional(),
+      label: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('image'),
+      image: img,
+      caption: z.string().optional(),
+      label: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('embed'),
+      provider: z.literal('youtube'),
+      id: z.string().regex(/^[\w-]{6,20}$/),
+      title: z.string().min(1),
+      aspect: z.enum(['16:9', '9:16']).default('16:9'),
+      poster: img.optional(),
+      label: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('quote'),
+      variant: z.enum(['default', 'display']).default('default'),
+      text: z.string().min(1),
+      attribution: z.string().optional(),
+      source: z.url().optional(),
+      label: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('prose'),
+      markdown: z.string().min(1),
+      label: z.string().optional(),
+    }),
+    z.object({
+      kind: z.literal('callout'),
+      tone: z.enum(['note', 'tip', 'warning', 'legacy']).default('note'),
+      title: z.string().optional(),
+      body: z.string().min(1),
+      label: z.string().optional(),
+    }),
+  ]);
+
+  /** Horizontal carousel showing 1 to 3 active items across the container with neighbouring items faded at the edges. */
+  const slider = z.object({
+    type: z.literal('slider'),
+    heading: z.string().optional(),
+    visible: z.number().int().min(1).max(3).default(2),
+    surface: surface.default('default'),
+    items: z.array(sliderItem).min(2),
   });
 
   /**
@@ -439,6 +497,7 @@ const leafBlocks = (image: ImageFn) => {
     nextPrev,
     timeline,
     embed,
+    slider,
     liveCompare,
     diagram,
     steps,

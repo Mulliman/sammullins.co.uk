@@ -50,7 +50,7 @@ export const componentGroups: ComponentGroup[] = [
     title: 'Images, diagrams and video',
     summary:
       'Single images, galleries with a lightbox, build-time Mermaid diagrams and video that loads only when played.',
-    types: ['image', 'gallery', 'embed', 'liveCompare', 'diagram'],
+    types: ['image', 'gallery', 'embed', 'slider', 'liveCompare', 'diagram'],
   },
   {
     slug: 'layout',

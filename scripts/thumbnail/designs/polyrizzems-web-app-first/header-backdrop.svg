@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 17 backdrop: dark indigo studio gradient with faint neon polyrhythm lanes in the outer margins and a dark centre for the title. -->
+  <defs><radialGradient id="bg" cx="50%" cy="55%" r="75%"><stop offset="0" stop-color="#1b1542"/><stop offset=".55" stop-color="#0f0d24"/><stop offset="1" stop-color="#060611"/></radialGradient></defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+  <g opacity=".15" stroke-linecap="round">
+    <line x1="110" y1="70" x2="110" y2="890" stroke="#00f0ff" stroke-width="6"/>
+    <circle cx="110" cy="280" r="22" fill="#00f0ff"/>
+    <line x1="210" y1="70" x2="210" y2="890" stroke="#fffb00" stroke-width="6"/>
+    <circle cx="210" cy="590" r="22" fill="#fffb00"/>
+    <line x1="310" y1="70" x2="310" y2="890" stroke="#ff007f" stroke-width="6"/>
+    <circle cx="310" cy="390" r="22" fill="#ff007f"/>
+    <line x1="410" y1="70" x2="410" y2="890" stroke="#b026ff" stroke-width="6"/>
+    <circle cx="410" cy="720" r="22" fill="#b026ff"/>
+    <line x1="1990" y1="70" x2="1990" y2="890" stroke="#00f0ff" stroke-width="6"/>
+    <circle cx="1990" cy="640" r="22" fill="#00f0ff"/>
+    <line x1="2090" y1="70" x2="2090" y2="890" stroke="#fffb00" stroke-width="6"/>
+    <circle cx="2090" cy="340" r="22" fill="#fffb00"/>
+    <line x1="2190" y1="70" x2="2190" y2="890" stroke="#ff007f" stroke-width="6"/>
+    <circle cx="2190" cy="760" r="22" fill="#ff007f"/>
+    <line x1="2290" y1="70" x2="2290" y2="890" stroke="#b026ff" stroke-width="6"/>
+    <circle cx="2290" cy="460" r="22" fill="#b026ff"/>
+  </g>
+  <g opacity=".07" stroke-linecap="round">
+    <line x1="510" y1="70" x2="510" y2="890" stroke="#00f0ff" stroke-width="5"/>
+    <circle cx="510" cy="480" r="18" fill="#00f0ff"/>
+    <line x1="1890" y1="70" x2="1890" y2="890" stroke="#b026ff" stroke-width="5"/>
+    <circle cx="1890" cy="520" r="18" fill="#b026ff"/>
+  </g>
+</svg>
