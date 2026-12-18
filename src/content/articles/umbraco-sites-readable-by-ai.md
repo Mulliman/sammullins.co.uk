@@ -129,7 +129,7 @@ blocks:
     blocks:
       - type: "intro"
         number: 5
-        heading: "Let anyone ask the site"
+        heading: "Build a chatbot from your own pages"
         lead: "One chatbot built from your own pages can answer a customer's question and an editor's check, with the same sources."
       - type: "diagram"
         width: "content"
@@ -155,7 +155,7 @@ blocks:
     blocks:
       - type: "intro"
         number: 6
-        heading: "Let their AI use your site"
+        heading: "Give visitors' AI tools to use"
         lead: "WebMCP turns it round: the customer or editor brings their own AI agent, and the page gives it tools."
       - type: "prose"
         markdown: |-
