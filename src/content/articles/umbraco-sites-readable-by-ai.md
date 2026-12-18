@@ -83,7 +83,7 @@ blocks:
               **Applebot-Extended** for training Apple's models, without affecting search ([docs](https://support.apple.com/en-us/119829))
       - type: "prose"
         markdown: |-
-          So you can stay out of training and still turn up in AI search. Two catches: OpenAI and Perplexity say their user fetchers may ignore `robots.txt`, because a person asked for the page, and none of it is enforced. xStatic copies whatever `robots.txt` your Umbraco site serves, so the decision stays with you. If I add one more AI feature to xStatic, it'll be a starter `robots.txt` with these bots already named.
+          So you can stay out of training and still turn up in AI search. Two catches: OpenAI and Perplexity say their user fetchers may ignore `robots.txt`, because a person asked for the page, and none of it is enforced. xStatic copies whatever `robots.txt` your Umbraco site serves, so the decision stays with you.
       - type: "callout"
         tone: "warning"
         title: "Check your CDN too"
@@ -97,9 +97,9 @@ blocks:
         lead: "Agents read clean Markdown with fewer tokens than HTML full of navigation and scripts."
       - type: "prose"
         markdown: |-
-          [Cloudflare says](https://blog.cloudflare.com/markdown-for-agents/) Claude Code and OpenCode already ask for Markdown with an `Accept: text/markdown` header. It's the reverse of [day 4](/articles/dogfood-your-own-styles/): when agents report to me I want HTML, but when they read my pages I give them Markdown.
+          [Cloudflare says](https://blog.cloudflare.com/markdown-for-agents/) Claude Code and OpenCode already ask for Markdown with an `Accept: text/markdown` header. When agents report to me I want HTML, but when they read my pages I give them Markdown.
 
-          xStatic writes an `index.md` next to every `index.html` at build time, with the navigation and scripts stripped out and a `<link rel="alternate" type="text/markdown">` in the page's head pointing to it. Listing pages were the awkward case: a page of `<article>` cards came out as only the first card, until the converter learned to narrow to `<article>` only when there's exactly one.
+          xStatic can write an `index.md` next to every `index.html` at build time, with the navigation and scripts stripped out and a `<link rel="alternate" type="text/markdown">` in the page's head pointing to it.
 
           The copy sits at its own URL, so an agent asking for the normal page still gets the HTML. That works, it just costs more tokens. Serving the Markdown on the same URL takes a few lines on most hosts: a small worker, an edge function, or an IIS or nginx rewrite rule that checks the `Accept` header. Add `Vary: Accept` so a cache doesn't hand the Markdown to a browser, and a canonical `Link` header on the `.md` file so search engines don't treat it as a second page.
       - type: "intro"
@@ -133,7 +133,7 @@ blocks:
         lead: "Search engines now report AI citations themselves, and your logs show the rest."
       - type: "prose"
         markdown: |-
-          Bing Webmaster Tools has an [AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) showing citations in Copilot and Bing's AI summaries, and Search Console has a generative AI performance report for AI Overviews and AI Mode. Your CDN logs show the bots above, and your analytics shows referrals from `chatgpt.com`, `claude.ai` and `perplexity.ai`. On [day 16](/articles/21gb-model-on-a-12gb-gpu/) I nearly passed over the fastest model my laptop can run because I assumed it wouldn't fit, so measure before you build more. If you're on xStatic, start here:
+          Bing Webmaster Tools has an [AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) showing citations in Copilot and Bing's AI summaries, and Search Console has a generative AI performance report for AI Overviews and AI Mode. Your CDN logs show the bots above, and your analytics shows referrals from `chatgpt.com`, `claude.ai` and `perplexity.ai`. If you're on xStatic, start here:
       - type: "steps"
         items:
           - text: "Check a page with `curl` to see what a crawler gets. If the body is empty, fix that first."
