@@ -167,11 +167,18 @@ blocks:
     blocks:
       - type: "intro"
         number: 7
-        heading: "Measure before you build more"
-        lead: "Search engines now report AI citations themselves, and your logs show the rest."
+        heading: "Measure what the chatbots do"
+        lead: "Search engines now report AI citations themselves, and your logs and your own chatbot show the rest."
       - type: "prose"
         markdown: |-
-          Bing Webmaster Tools has an [AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) showing citations in Copilot and Bing's AI summaries, and Search Console has a generative AI performance report for AI Overviews and AI Mode. Your CDN logs show the bots above, and your analytics shows referrals from `chatgpt.com`, `claude.ai` and `perplexity.ai`. If you're on xStatic, start here:
+          Bing Webmaster Tools has an [AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) showing citations in Copilot and Bing's AI summaries, and Search Console has a generative AI performance report for AI Overviews and AI Mode. Your CDN logs show the bots above, and your analytics shows referrals from `chatgpt.com`, `claude.ai` and `perplexity.ai`.
+
+          If you run your own chatbot from section 5, keep the questions it couldn't answer. Each one is something a customer or editor looked for and the site doesn't say, which makes it the most useful list an editor will get from any of this.
+  - type: "section"
+    surface: "default"
+    blocks:
+      - type: "intro"
+        heading: "If you're on xStatic, start here"
       - type: "steps"
         items:
           - text: "Check a page with `curl` to see what a crawler gets. If the body is empty, fix that first."
@@ -192,16 +199,15 @@ blocks:
               effect: "changes"
           - text: "Switch on the Markdown copies by setting the generator to `StaticHtmlWithMarkdownSiteGenerator` and the transformer factory to `GeoHtmlTransformerListFactory`."
           - text: "For a site chatbot, create an xStatic action of type `RagExportPostGenerationAction`, and set `GenerateWebMcpIndex` to false unless you're experimenting."
-  - type: "intro"
-    surface: "default"
-    lead: "The setup for all of it is in the xStatic docs."
-    cta:
-      label: "Read the AI and GEO docs"
-      href: "https://mulliman.github.io/xStatic-for-Umbraco/AI-and-GEO.html"
-    secondaryCta:
-      label: "RAG and WebMCP guide"
-      href: "https://mulliman.github.io/xStatic-for-Umbraco/RAG-and-WebMCP.html"
-    moreCtas:
-      - label: "xStatic.AI guide"
-        href: "https://mulliman.github.io/xStatic-for-Umbraco/AI-Integration.html"
+      - type: "intro"
+        lead: "The setup for all of it is in the xStatic docs."
+        cta:
+          label: "Read the AI and GEO docs"
+          href: "https://mulliman.github.io/xStatic-for-Umbraco/AI-and-GEO.html"
+        secondaryCta:
+          label: "RAG and WebMCP guide"
+          href: "https://mulliman.github.io/xStatic-for-Umbraco/RAG-and-WebMCP.html"
+        moreCtas:
+          - label: "xStatic.AI guide"
+            href: "https://mulliman.github.io/xStatic-for-Umbraco/AI-Integration.html"
 ---
