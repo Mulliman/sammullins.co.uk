@@ -1,6 +1,6 @@
 ---
-title: "Five things that actually make a site readable by AI"
-description: "Most of making a site readable by AI is ordinary web work. The five things that matter, checked against my own apps and xStatic for Umbraco."
+title: "Six ways to make a site work well with AI chatbots"
+description: "Chatbots read your site for their users, and they can help your editors too. Six things that matter, checked against my own apps and xStatic for Umbraco."
 date: "2026-12-18"
 authorship: "sam-ai"
 archived: false
@@ -11,15 +11,15 @@ advent:
 blocks:
   - type: "hero"
     variant: "plain"
-    heading: "Five things that actually make a site readable by AI"
-    subheading: "Most of making a site readable by AI is ordinary web work. The five things that matter, checked against my own apps and xStatic for Umbraco."
+    heading: "Six ways to make a site work well with AI chatbots"
+    subheading: "Chatbots read your site for their users, and they can help your editors too. Six things that matter, checked against my own apps and xStatic for Umbraco."
   - type: "section"
     surface: "default"
     blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          In November I added a set of AI outputs to [xStatic](/software/xstatic-for-umbraco/), my package that turns an Umbraco site into static files. Building them made one thing obvious: most of what makes a site readable to AI crawlers, AI search and agents is ordinary web work, not new AI files. Here are the five things that matter, in the order I'd do them, with what xStatic handles and what it leaves to you.
+          In November I added a set of AI outputs to [xStatic](/software/xstatic-for-umbraco/), my package that turns an Umbraco site into static files. Building them made two things obvious. Most of what makes a site work well with AI chatbots, whether they're training on it, searching it or fetching a page for someone, is ordinary web work, not new AI files. And the most interesting use wasn't for outside chatbots at all, but for the site's own editors. Here are the six things I'd do, in order, with what xStatic handles and what it leaves to you.
   - type: "section"
     surface: "muted"
     blocks:
@@ -129,6 +129,33 @@ blocks:
     blocks:
       - type: "intro"
         number: 5
+        heading: "Let your editors ask the site"
+        lead: "The chunks that would feed a visitor chatbot also let an editor check the whole site from a chat window."
+      - type: "diagram"
+        width: "content"
+        alt: "xStatic builds the Umbraco site into static pages and RAG chunks, each with its URL, heading path and content hash. A vector store pusher sends them to a vector store after each build, and an editor's chat tool searches it and answers with links to the pages and headings it used."
+        caption: "Only changed chunks need embedding again, because each one carries a content hash."
+        code: |-
+          flowchart LR
+            U["Umbraco content"] --> X["xStatic build"]
+            X --> H["Static pages"]
+            X --> C["RAG chunks: URL, heading path, hash"]
+            C --> P["IVectorStorePusher"]
+            P --> V["Vector store"]
+            V --> E["Editor's chat tool"]
+            E --> A["Answer with page and heading links"]
+      - type: "prose"
+        markdown: |-
+          xStatic's RAG export splits every page into chunks at its headings, each with its URL, heading path and a content hash, and an `IVectorStorePusher` hook can push them into a vector store after each build. The obvious use is a chatbot for visitors. The one I find more interesting is for editors: point a chat tool at those chunks, and an editor can ask which pages still mention an old price, or what the site says about delivery, and get answers that link to the page and heading they came from.
+
+          I built the private version of this for [our twins' school emails](/articles/local-ai-for-family-data/), and the rule that made it trustworthy carries straight over: if it can't quote a source, it doesn't answer. The chunks are deployed with the site, so treat them as public.
+
+          [WebMCP](https://webmachinelearning.github.io/webmcp/) goes a step further, letting a page offer tools to an AI agent in the browser. xStatic writes a `webmcp-index.json` describing two, a site search and a page lookup, but WebMCP is a community group draft, and nothing uses the file until a script on the page registers those tools, which xStatic doesn't ship. It's on by default in the RAG export, so switch it off unless you're experimenting.
+  - type: "section"
+    surface: "default"
+    blocks:
+      - type: "intro"
+        number: 6
         heading: "Measure before you build more"
         lead: "Search engines now report AI citations themselves, and your logs show the rest."
       - type: "prose"
@@ -153,13 +180,17 @@ blocks:
                 Allow: /
               effect: "changes"
           - text: "Switch on the Markdown copies by setting the generator to `StaticHtmlWithMarkdownSiteGenerator` and the transformer factory to `GeoHtmlTransformerListFactory`."
+          - text: "For an editors' chat tool, create an xStatic action of type `RagExportPostGenerationAction`, and set `GenerateWebMcpIndex` to false unless you're experimenting."
   - type: "intro"
-    surface: "default"
-    lead: "xStatic can also export your pages as RAG chunks for your own assistant. The setup for all of it is in the docs."
+    surface: "muted"
+    lead: "The setup for all of it is in the xStatic docs."
     cta:
       label: "Read the AI and GEO docs"
       href: "https://mulliman.github.io/xStatic-for-Umbraco/AI-and-GEO.html"
     secondaryCta:
-      label: "xStatic.AI guide"
-      href: "https://mulliman.github.io/xStatic-for-Umbraco/AI-Integration.html"
+      label: "RAG and WebMCP guide"
+      href: "https://mulliman.github.io/xStatic-for-Umbraco/RAG-and-WebMCP.html"
+    moreCtas:
+      - label: "xStatic.AI guide"
+        href: "https://mulliman.github.io/xStatic-for-Umbraco/AI-Integration.html"
 ---
