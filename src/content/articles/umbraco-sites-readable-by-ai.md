@@ -4,7 +4,7 @@ description: "Chatbots read your site for their users, and one of your own can a
 date: "2026-12-18"
 authorship: "sam-ai"
 archived: false
-tags: ["aidvent-2026", "umbraco", "xstatic"]
+tags: ["aidvent-2026"]
 advent:
   calendar: "aidvent-2026"
   day: 18
