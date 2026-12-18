@@ -3,7 +3,7 @@ title: "Seven ways to make a site work well with AI chatbots"
 description: "Chatbots read your site for their users, and one of your own can answer your customers and editors alike. Seven things that matter, checked against what I've built this year."
 date: "2026-12-18"
 cover:
-  src: "../../assets/media/umbraco-sites-readable-by-ai/cover.avif"
+  src: "../../assets/media/sites-that-work-well-with-ai-chatbots/cover.avif"
   alt: "AIdvent 2026 Day 18. Seven ways to make a site work well with AI chatbots. A web page with one highlighted line, joined by a dotted line to a chat answer that carries a link back to it, below an orange question bubble."
 authorship: "sam-ai"
 archived: false
@@ -17,11 +17,11 @@ blocks:
     heading: "Seven ways to make a site work well with AI chatbots"
     subheading: "Chatbots read your site for their users, and one of your own can answer your customers and editors alike. Seven things that matter, checked against what I've built this year."
     logo:
-      src: "../../assets/media/umbraco-sites-readable-by-ai/header-emblem.avif"
+      src: "../../assets/media/sites-that-work-well-with-ai-chatbots/header-emblem.avif"
       alt: ""
       decorative: true
     image:
-      src: "../../assets/media/umbraco-sites-readable-by-ai/header-backdrop.avif"
+      src: "../../assets/media/sites-that-work-well-with-ai-chatbots/header-backdrop.avif"
       alt: ""
       decorative: true
   - type: "section"
@@ -107,7 +107,7 @@ blocks:
       - type: "callout"
         tone: "warning"
         title: "Check your CDN too"
-        body: "Your CDN can turn a bot away before robots.txt is even read. Cloudflare said that from mid-September, new domains would block training and agent bots by default on pages that show ads, and that sites blocking training also block Googlebot, Bingbot, and Applebot ([Cloudflare's announcement](https://blog.cloudflare.com/content-independence-day-ai-options/)). If you deploy to Cloudflare, as my [xStatic deployers](/articles/xstatic-cloudflare-deployers/) do, those settings live in its dashboard, not in your code."
+        body: "Your CDN can turn a bot away before robots.txt is even read. Cloudflare now offers new domains that show ads a preset that disallows AI training in robots.txt and blocks agent bots on pages with ads. Its Block setting for training also stops Googlebot, Bingbot, and Applebot, because they crawl for search and training at once, so to stay out of training but stay in search, Cloudflare says to use Disallow AI Training instead ([Cloudflare's September update](https://blog.cloudflare.com/accountable-mixed-use-ai-crawlers)). If you deploy to Cloudflare, as my [xStatic deployers](/articles/xstatic-cloudflare-deployers/) do, those settings live in its dashboard, not in your code."
   - type: "section"
     surface: "muted"
     blocks:
@@ -117,7 +117,7 @@ blocks:
         lead: "Agents read clean Markdown with fewer tokens than HTML full of navigation and scripts."
       - type: "prose"
         markdown: |-
-          [Cloudflare says](https://blog.cloudflare.com/markdown-for-agents/) Claude Code and OpenCode already ask for Markdown with an `Accept: text/markdown` header. When agents report to me I want HTML, but when they read my pages I give them Markdown.
+          [Cloudflare says](https://blog.cloudflare.com/markdown-for-agents/) Claude Code and OpenCode already ask for Markdown with an `Accept: text/markdown` header.
 
           The simplest way is to build an `index.md` next to every `index.html`, with the navigation and scripts stripped out and a `<link rel="alternate" type="text/markdown">` in the page's head pointing to it. xStatic and this site both do that.
 
@@ -190,7 +190,7 @@ blocks:
         lead: "Search engines now report AI traffic themselves, and your logs and your own chatbot show the rest."
       - type: "prose"
         markdown: |-
-          Bing Webmaster Tools has an [AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) showing citations in Copilot and Bing's AI summaries, and Search Console has a generative AI performance report for AI Overviews and AI Mode. Your CDN logs show the bots above, and your analytics shows referrals from `chatgpt.com`, `claude.ai`, and `perplexity.ai`.
+          Bing Webmaster Tools has an [AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) showing citations in Copilot and Bing's AI summaries, and Search Console has a [Generative AI performance report](https://support.google.com/webmasters/answer/16984139) showing impressions and clicks from AI Overviews and AI Mode. Your CDN logs show the bots above, and your analytics shows referrals from `chatgpt.com`, `claude.ai`, and `perplexity.ai`.
 
           If you run your own chatbot from section 5, keep the questions it couldn't answer. Each one is something a customer or editor looked for and the site doesn't say, which makes it the most useful list an editor will get from any of this.
   - type: "intro"
