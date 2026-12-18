@@ -125,6 +125,14 @@ Only ever **Nano Banana, through an Antigravity agent**. Antigravity has a built
 
    Pass `--with-title` when the cover art uses a thematic hook rather than the full article title (for example, Day 2's cassette cover); omit it when the cover already displays the full title. Output lands at `.thumbnails/<slug>/social.png` (git-ignored, ready for Sam to attach to the LinkedIn post).
 
+4. **Social video (for LinkedIn, when Sam asks for one).** A 1080 × 1080 MP4 of about 15 to 20 seconds: the title card with the header emblem, one quick card per numbered section heading, then `social.png` to finish, with a soft rising chime on each card. It needs ffmpeg on `PATH`:
+
+   ```bash
+   node scripts/thumbnail/social-video.mjs --slug <slug>
+   ```
+
+   The title, day and headings come from the article's front matter (the numbered `intro` blocks). For an article without them, pass `--heading "<text>"` once per card. It renders `social.png` first if it is missing. Output lands at `.thumbnails/<slug>/social.mp4`. `--card-secs`, `--title-secs` and `--outro-secs` change the pacing, `--accent` the colour, and `--no-audio` drops the chimes. Copy both files to `~/Pictures/AIdvent/day<N>-social.{png,mp4}` before the worktree goes.
+
 ## Not this skill
 
 - In-article images and diagrams: `sam-article-style` and `add-images`.
