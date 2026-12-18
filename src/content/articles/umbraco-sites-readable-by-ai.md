@@ -19,7 +19,7 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          In November I added a set of AI outputs to [xStatic](/software/xstatic-for-umbraco/), my package that turns an Umbraco site into static files. Building them made two things obvious. Most of what makes a site work well with AI chatbots, whether they're training on it, searching it or fetching a page for someone, is ordinary web work, not new AI files. And the most interesting use wasn't for outside chatbots at all, but a chatbot of the site's own, answering customers and editors from the same content. Here are the seven things I'd do, in order, with what xStatic handles and what it leaves to you.
+          In November I added a set of AI outputs to [xStatic](/software/xstatic-for-umbraco/), my package that turns an Umbraco site into static files. Building them made two things obvious. Most of what makes a site work well with AI chatbots, whether they're training on it, searching it, or fetching a page for someone, is ordinary web work but there are a few specific techniques and new opportunities. 
   - type: "section"
     surface: "muted"
     blocks:
@@ -45,7 +45,7 @@ blocks:
     blocks:
       - type: "intro"
         number: 2
-        heading: "Choose your bots by job"
+        heading: "Which bit of bot to block?"
         lead: "Training, AI search and fetches a person asks for are separate bots, so you can allow some and block others."
       - type: "indexList"
         variant: "ruled"
@@ -67,12 +67,6 @@ blocks:
               **Claude-SearchBot** for Claude's search
 
               **Claude-User** for fetches a person asks for ([docs](https://support.claude.com/en/articles/8896518))
-          - title: "Perplexity"
-            icon: "bot"
-            text: |-
-              **PerplexityBot** for Perplexity's search
-
-              **Perplexity-User** for fetches a person asks for ([docs](https://docs.perplexity.ai/docs/resources/perplexity-crawlers))
           - title: "Google"
             icon: "secure"
             text: |-
@@ -81,6 +75,12 @@ blocks:
             icon: "secure"
             text: |-
               **Applebot-Extended** for training Apple's models, without affecting search ([docs](https://support.apple.com/en-us/119829))
+          - title: "Perplexity"
+            icon: "bot"
+            text: |-
+              **PerplexityBot** for Perplexity's search
+
+              **Perplexity-User** for fetches a person asks for ([docs](https://docs.perplexity.ai/docs/resources/perplexity-crawlers))
       - type: "prose"
         markdown: |-
           So you can stay out of training and still turn up in AI search. Two catches: OpenAI and Perplexity say their user fetchers may ignore `robots.txt`, because a person asked for the page, and none of it is enforced. xStatic copies whatever `robots.txt` your Umbraco site serves, so the decision stays with you.
