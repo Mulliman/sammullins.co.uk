@@ -1,6 +1,6 @@
 ---
 title: "Six ways to make a site work well with AI chatbots"
-description: "Chatbots read your site for their users, and they can help your editors too. Six things that matter, checked against my own apps and xStatic for Umbraco."
+description: "Chatbots read your site for their users, and one of your own can answer your customers and editors alike. Six things that matter, checked against my own apps and xStatic for Umbraco."
 date: "2026-12-18"
 authorship: "sam-ai"
 archived: false
@@ -12,14 +12,14 @@ blocks:
   - type: "hero"
     variant: "plain"
     heading: "Six ways to make a site work well with AI chatbots"
-    subheading: "Chatbots read your site for their users, and they can help your editors too. Six things that matter, checked against my own apps and xStatic for Umbraco."
+    subheading: "Chatbots read your site for their users, and one of your own can answer your customers and editors alike. Six things that matter, checked against my own apps and xStatic for Umbraco."
   - type: "section"
     surface: "default"
     blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          In November I added a set of AI outputs to [xStatic](/software/xstatic-for-umbraco/), my package that turns an Umbraco site into static files. Building them made two things obvious. Most of what makes a site work well with AI chatbots, whether they're training on it, searching it or fetching a page for someone, is ordinary web work, not new AI files. And the most interesting use wasn't for outside chatbots at all, but for the site's own editors. Here are the six things I'd do, in order, with what xStatic handles and what it leaves to you.
+          In November I added a set of AI outputs to [xStatic](/software/xstatic-for-umbraco/), my package that turns an Umbraco site into static files. Building them made two things obvious. Most of what makes a site work well with AI chatbots, whether they're training on it, searching it or fetching a page for someone, is ordinary web work, not new AI files. And the most interesting use wasn't for outside chatbots at all, but a chatbot of the site's own, answering customers and editors from the same content. Here are the six things I'd do, in order, with what xStatic handles and what it leaves to you.
   - type: "section"
     surface: "muted"
     blocks:
@@ -129,11 +129,11 @@ blocks:
     blocks:
       - type: "intro"
         number: 5
-        heading: "Let your editors ask the site"
-        lead: "The chunks that would feed a visitor chatbot also let an editor check the whole site from a chat window."
+        heading: "Let anyone ask the site"
+        lead: "One chatbot built from your own pages can answer a customer's question and an editor's check, with the same sources."
       - type: "diagram"
         width: "content"
-        alt: "xStatic builds the Umbraco site into static pages and RAG chunks, each with its URL, heading path and content hash. A vector store pusher sends them to a vector store after each build, and an editor's chat tool searches it and answers with links to the pages and headings it used."
+        alt: "xStatic builds the Umbraco site into static pages and RAG chunks, each with its URL, heading path and content hash. A vector store pusher sends them to a vector store after each build, and one chatbot searches it for customers and editors alike, answering with links to the pages and headings it used."
         caption: "Only changed chunks need embedding again, because each one carries a content hash."
         code: |-
           flowchart LR
@@ -142,11 +142,12 @@ blocks:
             X --> C["RAG chunks: URL, heading path, hash"]
             C --> P["IVectorStorePusher"]
             P --> V["Vector store"]
-            V --> E["Editor's chat tool"]
-            E --> A["Answer with page and heading links"]
+            V --> E["Site chatbot"]
+            E --> K["Customers"]
+            E --> D["Editors"]
       - type: "prose"
         markdown: |-
-          xStatic's RAG export splits every page into chunks at its headings, each with its URL, heading path and a content hash, and an `IVectorStorePusher` hook can push them into a vector store after each build. The obvious use is a chatbot for visitors. The one I find more interesting is for editors: point a chat tool at those chunks, and an editor can ask which pages still mention an old price, or what the site says about delivery, and get answers that link to the page and heading they came from.
+          xStatic's RAG export splits every page into chunks at its headings, each with its URL, heading path and a content hash, and an `IVectorStorePusher` hook can push them into a vector store after each build. Point one chatbot at those chunks and treat everyone who uses it the same. A customer asks what the site says about delivery; an editor asks which pages still mention an old price. Both get answers from the same pages, with links to the page and heading they came from. When the editor fixes a page, the next build pushes only the changed chunks, and the customer's answer changes with it.
 
           I built the private version of this for [our twins' school emails](/articles/local-ai-for-family-data/), and the rule that made it trustworthy carries straight over: if it can't quote a source, it doesn't answer. The chunks are deployed with the site, so treat them as public.
 
@@ -180,7 +181,7 @@ blocks:
                 Allow: /
               effect: "changes"
           - text: "Switch on the Markdown copies by setting the generator to `StaticHtmlWithMarkdownSiteGenerator` and the transformer factory to `GeoHtmlTransformerListFactory`."
-          - text: "For an editors' chat tool, create an xStatic action of type `RagExportPostGenerationAction`, and set `GenerateWebMcpIndex` to false unless you're experimenting."
+          - text: "For a site chatbot, create an xStatic action of type `RagExportPostGenerationAction`, and set `GenerateWebMcpIndex` to false unless you're experimenting."
   - type: "intro"
     surface: "muted"
     lead: "The setup for all of it is in the xStatic docs."
