@@ -2,6 +2,9 @@
 title: "Seven ways to make a site work well with AI chatbots"
 description: "Chatbots read your site for their users, and one of your own can answer your customers and editors alike. Seven things that matter, checked against what I've built this year."
 date: "2026-12-18"
+cover:
+  src: "../../assets/media/umbraco-sites-readable-by-ai/cover.avif"
+  alt: "AIdvent 2026 Day 18. Seven ways to make a site work well with AI chatbots. A web page with one highlighted line, joined by a dotted line to a chat answer that carries a link back to it, below an orange question bubble."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]
@@ -13,6 +16,14 @@ blocks:
     variant: "plain"
     heading: "Seven ways to make a site work well with AI chatbots"
     subheading: "Chatbots read your site for their users, and one of your own can answer your customers and editors alike. Seven things that matter, checked against what I've built this year."
+    logo:
+      src: "../../assets/media/umbraco-sites-readable-by-ai/header-emblem.avif"
+      alt: ""
+      decorative: true
+    image:
+      src: "../../assets/media/umbraco-sites-readable-by-ai/header-backdrop.avif"
+      alt: ""
+      decorative: true
   - type: "section"
     surface: "default"
     blocks:
