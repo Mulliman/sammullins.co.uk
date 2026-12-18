@@ -30,14 +30,14 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          In November I added a set of AI outputs to [xStatic](/software/xstatic-for-umbraco/), my package that turns a CMS site into static files. Building them made two things obvious. Most of what makes a site work well with AI chatbots, whether they're training on it, searching it, or fetching a page for someone, is ordinary web work but there are a few specific techniques and new opportunities. 
+          In November I added a set of AI outputs to [xStatic](/software/xstatic-for-umbraco/), my package that turns a CMS site into static files. Building them made two things obvious. Most of what makes a site work well with AI chatbots, whether they're training on it, searching it, or fetching a page for someone, is ordinary web work, but there are a few specific techniques and new opportunities.
   - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
         number: 1
         heading: "Put the words in the HTML"
-        lead: "Most AI crawlers don't run JavaScript, so a page built in the browser looks empty to them."
+        lead: "Most AI crawlers read only what the server sends, so a page built in the browser can look empty to them."
       - type: "prose"
         markdown: |-
           When Vercel and MERJ tracked AI crawler traffic at the end of 2024, [none of the major AI crawlers ran JavaScript](https://vercel.com/blog/the-rise-of-the-ai-crawler), GPTBot and ClaudeBot included. Gemini borrows Googlebot's rendering, but most AI readers get exactly what the server sent. I tried it on two of my own React apps from this year, [The Imposter](/articles/curing-the-imposter-syndrome/) and [Polyrizzems](/articles/polyrizzems-web-app-first/), and this is all a crawler gets from either of them:
@@ -57,7 +57,7 @@ blocks:
       - type: "intro"
         number: 2
         heading: "Which bit of bot to block?"
-        lead: "Training, AI search and fetches a person asks for are separate bots, so you can allow some and block others."
+        lead: "Training, AI search, and fetches a person asks for are separate bots, so you can allow some and block others."
       - type: "indexList"
         variant: "ruled"
         width: "narrow"
@@ -107,7 +107,7 @@ blocks:
       - type: "callout"
         tone: "warning"
         title: "Check your CDN too"
-        body: "Your CDN can turn a bot away before robots.txt is even read. Cloudflare said that from mid-September, new domains would block training and agent bots by default on pages that show ads, and that sites blocking training also block Googlebot, Bingbot and Applebot ([Cloudflare's announcement](https://blog.cloudflare.com/content-independence-day-ai-options/)). If you deploy to Cloudflare, as my [xStatic deployers](/articles/xstatic-cloudflare-deployers/) do, those settings live in its dashboard, not in your code."
+        body: "Your CDN can turn a bot away before robots.txt is even read. Cloudflare said that from mid-September, new domains would block training and agent bots by default on pages that show ads, and that sites blocking training also block Googlebot, Bingbot, and Applebot ([Cloudflare's announcement](https://blog.cloudflare.com/content-independence-day-ai-options/)). If you deploy to Cloudflare, as my [xStatic deployers](/articles/xstatic-cloudflare-deployers/) do, those settings live in its dashboard, not in your code."
   - type: "section"
     surface: "muted"
     blocks:
@@ -143,7 +143,7 @@ blocks:
         source: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
       - type: "prose"
         markdown: |-
-          What counts is titles, descriptions, one `h1`, alt text and working links, plus, Bing says, an accurate `lastmod` in your sitemap and [IndexNow](https://www.indexnow.org/) pings, which are [especially important for AI search](https://blogs.bing.com/webmaster/2025/7/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search/). A plain check over the built pages before each deploy catches most problems at no token cost. xStatic's optional AI package does that, and most of what it finds is ordinary SEO hygiene.
+          What counts is titles, descriptions, one `h1`, alt text, and working links, plus, Bing says, an accurate `lastmod` in your sitemap and [IndexNow](https://www.indexnow.org/) pings, which are [especially important for AI search](https://blogs.bing.com/webmaster/2025/7/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search/). A plain check over the built pages before each deploy catches most problems at no token cost. xStatic's optional AI package does that, and most of what it finds is ordinary SEO hygiene.
   - type: "section"
     surface: "muted"
     blocks:
@@ -153,7 +153,7 @@ blocks:
         lead: "One chatbot built from your own pages can answer a customer's question and an editor's check, with the same sources."
       - type: "diagram"
         width: "content"
-        alt: "The site build writes pages and RAG chunks, each with its URL, heading path and content hash. The chunks go into a vector store after each build, and one chatbot searches it for customers and editors alike, answering with links to the pages and headings it used."
+        alt: "The site build writes pages and RAG chunks, each with its URL, heading path, and content hash. The chunks go into a vector store after each build, and one chatbot searches it for customers and editors alike, answering with links to the pages and headings it used."
         caption: "Only changed chunks need embedding again, because each one carries a content hash."
         code: |-
           flowchart LR
@@ -166,36 +166,36 @@ blocks:
             E --> D["Editors"]
       - type: "prose"
         markdown: |-
-          At build time, split every page into chunks at its headings, each with its URL, heading path and a content hash, and push them into a vector store. xStatic's RAG export does exactly this. Point one chatbot at those chunks and treat everyone who uses it the same. A customer asks what the site says about delivery; an editor asks which pages still mention an old price. Both get answers from the same pages, with links to the page and heading they came from. When the editor fixes a page, the next build pushes only the changed chunks, and the customer's answer changes with it.
+          At build time, split every page into chunks at its headings, each with its URL, heading path, and a content hash, and push them into a vector store. xStatic's RAG export does exactly this. Point one chatbot at those chunks and treat everyone who uses it the same. A customer asks what the site says about delivery; an editor asks which pages still mention an old price. Both get answers from the same pages, with links to the page and heading they came from. When the editor fixes a page, the next build pushes only the changed chunks, and the customer's answer changes with it.
 
-          I built the private version of this for [our twins' school emails](/articles/local-ai-for-family-data/), and the rule that made it trustworthy carries straight over: if it can't quote a source, it doesn't answer. The chunks are deployed with the site, so treat them as public.
+          I built the private version of this for [our twins' school emails](/articles/local-ai-for-family-data/), and the rule that made it trustworthy carries straight over: if it can't quote a source, it doesn't answer. If your build publishes the chunk files with the site, as xStatic does, treat them as public.
   - type: "section"
     surface: "default"
     blocks:
       - type: "intro"
         number: 6
-        heading: "Give visitors' AI tools to use"
+        heading: "Offer tools to your visitors' AI"
         lead: "WebMCP turns it round: the customer or editor brings their own AI agent, and the page gives it tools."
       - type: "prose"
         markdown: |-
-          [WebMCP](https://webmachinelearning.github.io/webmcp/) lets a page offer tools to an AI agent running in the visitor's browser. You don't run a model or a vector store; the site just tells their agent how to search it. xStatic writes a `webmcp-index.json` describing two read-only tools, a site search and a page lookup, over the same chunks as the chatbot above.
+          [WebMCP](https://webmachinelearning.github.io/webmcp/) lets a page offer tools to an AI agent running in the visitor's browser. You don't run a model or a vector store; the site just tells their agent how to search it. The page registers those tools with a script. xStatic writes a `webmcp-index.json` describing two read-only ones, a site search and a page lookup, over the same chunks as the chatbot above.
 
-          It's early. WebMCP is a community group draft, and nothing uses a file like that until a script on the page registers the tools, which xStatic doesn't ship. I'd treat it as an experiment for now.
+          It's early. WebMCP is a community group draft, and xStatic doesn't ship the script that registers them, so on its own the file does nothing. I'd treat it as an experiment for now.
   - type: "section"
     surface: "muted"
     blocks:
       - type: "intro"
         number: 7
         heading: "Measure what the chatbots do"
-        lead: "Search engines now report AI citations themselves, and your logs and your own chatbot show the rest."
+        lead: "Search engines now report AI traffic themselves, and your logs and your own chatbot show the rest."
       - type: "prose"
         markdown: |-
-          Bing Webmaster Tools has an [AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) showing citations in Copilot and Bing's AI summaries, and Search Console has a generative AI performance report for AI Overviews and AI Mode. Your CDN logs show the bots above, and your analytics shows referrals from `chatgpt.com`, `claude.ai` and `perplexity.ai`.
+          Bing Webmaster Tools has an [AI Performance report](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) showing citations in Copilot and Bing's AI summaries, and Search Console has a generative AI performance report for AI Overviews and AI Mode. Your CDN logs show the bots above, and your analytics shows referrals from `chatgpt.com`, `claude.ai`, and `perplexity.ai`.
 
           If you run your own chatbot from section 5, keep the questions it couldn't answer. Each one is something a customer or editor looked for and the site doesn't say, which makes it the most useful list an editor will get from any of this.
   - type: "intro"
     surface: "default"
-    lead: "If you want to see how xStatic does each of these, the docs are on GitHub."
+    lead: "If you want to see how xStatic handles the build-time pieces, the docs are on GitHub."
     cta:
       label: "Read the AI docs"
       href: "https://mulliman.github.io/xStatic-for-Umbraco/AI-and-GEO.html"
