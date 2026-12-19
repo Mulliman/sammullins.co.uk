@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 19 backdrop: deep plum/magenta gradient with faint trivia cards in the outer bands, kept dark in the centre for the title. -->
+  <defs><radialGradient id="bg" cx="50%" cy="55%" r="75%"><stop offset="0" stop-color="#3a0f2c"/><stop offset=".55" stop-color="#1d0818"/><stop offset="1" stop-color="#0c030a"/></radialGradient></defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+  <g transform="translate(0 -200)" fill="none" stroke="#ff7ab8" stroke-width="6" opacity=".14">
+    <rect x="90" y="250" width="260" height="340" rx="28" transform="rotate(-11 220 420)"/>
+    <rect x="170" y="740" width="240" height="320" rx="28" transform="rotate(8 290 900)"/>
+    <rect x="2040" y="240" width="260" height="340" rx="28" transform="rotate(10 2170 410)"/>
+    <rect x="1980" y="750" width="240" height="320" rx="28" transform="rotate(-9 2100 910)"/>
+  </g>
+</svg>

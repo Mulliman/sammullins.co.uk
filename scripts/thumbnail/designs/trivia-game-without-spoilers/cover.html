@@ -1,0 +1,69 @@
+<style>
+.cover{position:relative;width:var(--cover-w);height:var(--cover-h);overflow:hidden;font-family:'Figtree',sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 80%,#3a0f2c 0%,#1d0818 55%,#0c030a 100%)}
+.art{position:absolute;inset:0;width:100%;height:100%}
+.words{position:absolute;left:var(--safe-x);width:var(--safe-w);top:calc(var(--safe-y) + 12px);text-align:center}
+.kicker{font-size:46px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ffe14d;margin-bottom:10px}
+.title{font-size:164px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.sub{font-size:50px;font-weight:500;color:#f3d7e6;margin-top:20px;line-height:1.2}
+</style>
+<div class="cover">
+<svg class="art" viewBox="0 0 2400 1350" aria-hidden="true">
+  <!-- outer bands: faint trivia cards that can crop away in 1:1 -->
+  <g fill="none" stroke="#ff7ab8" stroke-width="6" opacity=".14">
+    <rect x="90" y="250" width="260" height="340" rx="28" transform="rotate(-11 220 420)"/>
+    <rect x="170" y="740" width="240" height="320" rx="28" transform="rotate(8 290 900)"/>
+    <rect x="2040" y="240" width="260" height="340" rx="28" transform="rotate(10 2170 410)"/>
+    <rect x="1980" y="750" width="240" height="320" rx="28" transform="rotate(-9 2100 910)"/>
+  </g>
+  <!-- centre illustration inside square safe zone -->
+  <g data-safe="square" transform="translate(1200 865) scale(0.88) translate(-1200 -885)">
+    <!-- left back bluff card -->
+    <g transform="rotate(-11 980 960)">
+      <rect x="650" y="655" width="460" height="500" rx="34" fill="#c41d66" stroke="#ff7ab8" stroke-width="6"/>
+      <rect x="705" y="715" width="160" height="36" rx="18" fill="#ffe14d" opacity=".9"/>
+      <rect x="705" y="790" width="340" height="24" rx="12" fill="#fff" opacity=".55"/>
+      <rect x="705" y="838" width="280" height="24" rx="12" fill="#fff" opacity=".4"/>
+      <rect x="705" y="920" width="340" height="68" rx="18" fill="#1d0818" opacity=".55"/>
+    </g>
+    <!-- right back bluff card -->
+    <g transform="rotate(11 1420 960)">
+      <rect x="1290" y="655" width="460" height="500" rx="34" fill="#2a153d" stroke="#a78bfa" stroke-width="6"/>
+      <rect x="1345" y="715" width="175" height="36" rx="18" fill="#38bdf8" opacity=".9"/>
+      <rect x="1345" y="790" width="330" height="24" rx="12" fill="#fff" opacity=".55"/>
+      <rect x="1345" y="838" width="260" height="24" rx="12" fill="#fff" opacity=".4"/>
+      <rect x="1345" y="920" width="330" height="68" rx="18" fill="#0f071c" opacity=".6"/>
+    </g>
+    <!-- front main trivia card -->
+    <rect x="880" y="610" width="640" height="550" rx="38" fill="#faf6ee" stroke="#ffe14d" stroke-width="8"/>
+    <!-- category pill -->
+    <rect x="938" y="666" width="220" height="46" rx="23" fill="#c41d66"/>
+    <rect x="974" y="681" width="148" height="16" rx="8" fill="#fff" opacity=".92"/>
+    <!-- prompt bars -->
+    <rect x="938" y="754" width="470" height="34" rx="12" fill="#1d0818"/>
+    <rect x="938" y="808" width="360" height="24" rx="10" fill="#7c6c78"/>
+    <!-- redacted / ROT13 answer bar -->
+    <rect x="938" y="876" width="524" height="104" rx="22" fill="#1d0818"/>
+    <!-- subtle scrambled blocks inside redacted bar -->
+    <rect x="1034" y="914" width="148" height="28" rx="10" fill="#ffe14d" opacity=".28"/>
+    <rect x="1200" y="914" width="112" height="28" rx="10" fill="#ffe14d" opacity=".22"/>
+    <rect x="1330" y="914" width="94" height="28" rx="10" fill="#ffe14d" opacity=".18"/>
+    <!-- eye-off icon inside redacted bar -->
+    <g fill="none" stroke="#ffe14d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(966 902)">
+      <path d="M4 26c8-12 18-18 28-18s20 6 28 18c-8 12-18 18-28 18S12 38 4 26z"/>
+      <circle cx="32" cy="26" r="8"/>
+      <path d="M8 46L56 6"/>
+    </g>
+    <!-- bottom review status dots (blind review buttons) -->
+    <rect x="938" y="1024" width="118" height="72" rx="18" fill="#78350f"/>
+    <rect x="1072" y="1024" width="118" height="72" rx="18" fill="#881337"/>
+    <rect x="1206" y="1024" width="118" height="72" rx="18" fill="#065f46" stroke="#34d399" stroke-width="5"/>
+    <rect x="1340" y="1024" width="122" height="72" rx="18" fill="#334155"/>
+    <!-- checkmark inside green fine button -->
+    <path d="M1246 1061l13 13 26-27" fill="none" stroke="#d1fae5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- verified seal badge -->
+    <circle cx="1512" cy="642" r="64" fill="#10b981" stroke="#faf6ee" stroke-width="10"/>
+    <path d="M1484 643l19 19 38-40" fill="none" stroke="#062e23" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+<div class="words"><div class="kicker">AIdvent 2026 · Day 19</div><div class="title">No spoilers</div><div class="sub">Building a trivia game without reading the answers</div></div>
+</div>
