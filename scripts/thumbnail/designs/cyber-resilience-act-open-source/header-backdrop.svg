@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 20 backdrop: deep navy gradient with faint parcels in the outer bands, kept dark in the centre for the title. -->
+  <defs><radialGradient id="bg" cx="50%" cy="55%" r="75%"><stop offset="0" stop-color="#163352"/><stop offset=".55" stop-color="#0c1d31"/><stop offset="1" stop-color="#050d17"/></radialGradient></defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+  <g fill="none" stroke="#7dd3fc" stroke-width="6" opacity=".12" stroke-linejoin="round" transform="translate(0 -180)">
+    <g transform="translate(120 300) rotate(-8)"><path d="M0 80h260v200H0zM0 80l60-60h260l-60 60M260 80l60-60v200l-60 60"/></g>
+    <g transform="translate(180 820) rotate(6)"><path d="M0 60h220v170H0zM0 60l50-50h220l-50 50M220 60l50-50v170l-50 50"/></g>
+    <g transform="translate(1980 280) rotate(9)"><path d="M0 80h260v200H0zM0 80l60-60h260l-60 60M260 80l60-60v200l-60 60"/></g>
+    <g transform="translate(1960 840) rotate(-7)"><path d="M0 60h220v170H0zM0 60l50-50h220l-50 50M220 60l50-50v170l-50 50"/></g>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Day 20 emblem: the package as a parcel with its packing list (the SBOM), a padlock seal and an inspected stamp. -->
+  <defs><filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity=".55"/></filter></defs>
+  <g transform="translate(640 372) scale(1.15) translate(-1285 -978)" filter="url(#shadow)">
+    <!-- faces -->
+    <path d="M930 820l100-100h540l-100 100z" fill="#e2b47b"/>
+    <path d="M1470 820l100-100v390l-100 100z" fill="#a8743f"/>
+    <rect x="930" y="820" width="540" height="390" fill="#c8955a"/>
+    <path d="M930 820h540" stroke="#8a5a2b" stroke-width="4"/>
+    <!-- tape over the top and down the front -->
+    <path d="M1165 820h70l100-100h-70z" fill="#f0d9a8" opacity=".9"/>
+    <rect x="1165" y="820" width="70" height="170" fill="#f0d9a8" opacity=".9"/>
+    <!-- padlock seal on the tape -->
+    <path d="M1172 1000v-38a28 28 0 0 1 56 0v38" fill="none" stroke="#d9dee5" stroke-width="14" stroke-linecap="round"/>
+    <rect x="1150" y="995" width="100" height="84" rx="14" fill="#f5c542" stroke="#8a6a12" stroke-width="4"/>
+    <circle cx="1200" cy="1030" r="11" fill="#5a4410"/>
+    <rect x="1195" y="1034" width="10" height="24" rx="4" fill="#5a4410"/>
+    <!-- this-way-up arrows -->
+    <g fill="none" stroke="#6b4320" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
+      <path d="M990 940v-70M965 895l25-25 25 25"/>
+      <path d="M1060 940v-70M1035 895l25-25 25 25"/>
+      <path d="M965 965h120"/>
+    </g>
+    <!-- barcode -->
+    <g fill="#3b2a18" opacity=".8">
+      <rect x="975" y="1110" width="8" height="64"/><rect x="991" y="1110" width="4" height="64"/><rect x="1003" y="1110" width="12" height="64"/>
+      <rect x="1023" y="1110" width="4" height="64"/><rect x="1035" y="1110" width="8" height="64"/><rect x="1051" y="1110" width="4" height="64"/>
+      <rect x="1063" y="1110" width="12" height="64"/><rect x="1083" y="1110" width="6" height="64"/><rect x="1097" y="1110" width="4" height="64"/>
+      <rect x="1109" y="1110" width="10" height="64"/>
+    </g>
+    <!-- packing list label: the SBOM -->
+    <g transform="rotate(-3 1355 1010)">
+      <rect x="1262" y="862" width="186" height="300" rx="10" fill="#fbf7ef" stroke="#d6cdb8" stroke-width="3"/>
+      <rect x="1282" y="884" width="146" height="26" rx="6" fill="#1e3a5f"/>
+      <g fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1286 942l7 7 13-14"/><path d="M1286 984l7 7 13-14"/><path d="M1286 1026l7 7 13-14"/>
+        <path d="M1286 1068l7 7 13-14"/><path d="M1286 1110l7 7 13-14"/>
+      </g>
+      <g fill="#64748b">
+        <rect x="1320" y="936" width="104" height="12" rx="6"/><rect x="1320" y="978" width="84" height="12" rx="6"/>
+        <rect x="1320" y="1020" width="96" height="12" rx="6"/><rect x="1320" y="1062" width="72" height="12" rx="6"/>
+        <rect x="1320" y="1104" width="90" height="12" rx="6"/>
+      </g>
+    </g>
+    <!-- inspected stamp -->
+    <g transform="rotate(-14 1545 790)" opacity=".95">
+      <circle cx="1545" cy="790" r="96" fill="#0c1d31" stroke="#4ade80" stroke-width="12"/>
+      <circle cx="1545" cy="790" r="74" fill="none" stroke="#4ade80" stroke-width="5" stroke-dasharray="14 10"/>
+      <path d="M1508 792l26 26 48-52" fill="none" stroke="#4ade80" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
