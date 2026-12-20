@@ -7,7 +7,7 @@ cover:
   alt: "AIdvent 2026 Day 20. Packed for the CRA. Making an open-source project ready for the EU Cyber Resilience Act. A cardboard parcel sealed with a padlock, a ticked packing list on its side, and a green inspected stamp."
 authorship: "sam-ai"
 archived: false
-tags: ["aidvent-2026", "xstatic"]
+tags: ["aidvent-2026", "umbraco", "xstatic", "fyi"]
 advent:
   calendar: "aidvent-2026"
   day: 20
