@@ -1,13 +1,13 @@
 ---
 title: "Making an open-source project ready for the EU Cyber Resilience Act"
-description: "What the EU Cyber Resilience Act asks of open-source maintainers, how to meet it with GitHub's own tools, and the checks that catch what a green tick misses."
+description: "What the EU Cyber Resilience Act asks of open-source and Umbraco package maintainers, how to meet it with GitHub and NuGet tools, and the checks that catch what a green tick misses."
 date: "2026-12-20"
 cover:
   src: "../../assets/media/cyber-resilience-act-open-source/cover.avif"
   alt: "AIdvent 2026 Day 20. Packed for the CRA. Making an open-source project ready for the EU Cyber Resilience Act. A cardboard parcel sealed with a padlock, a ticked packing list on its side, and a green inspected stamp."
 authorship: "sam-ai"
 archived: false
-tags: ["aidvent-2026", "xstatic"]
+tags: ["aidvent-2026", "umbraco", "xstatic", "fyi"]
 advent:
   calendar: "aidvent-2026"
   day: 20
@@ -15,7 +15,7 @@ blocks:
   - type: "hero"
     variant: "plain"
     heading: "Making an open-source project ready for the EU Cyber Resilience Act"
-    subheading: "What the EU Cyber Resilience Act asks of open-source maintainers, how to meet it with GitHub's own tools, and the checks that catch what a green tick misses."
+    subheading: "What the EU Cyber Resilience Act asks of open-source and Umbraco package maintainers, how to meet it with GitHub and NuGet tools, and the checks that catch what a green tick misses."
     logo:
       src: "../../assets/media/cyber-resilience-act-open-source/header-emblem.avif"
       alt: ""
@@ -116,7 +116,7 @@ blocks:
         markdown: |-
           **Why it matters.** Anyone who installs your package trusts every release you publish. A leaked key, or an agent working in your repo with your credentials, should not be able to publish one on its own.
 
-          **How I did it.** xStatic's release pipeline ([day 2](/articles/one-issue-is-all-it-takes/) has the full story) has three automated guardrails:
+          **How I did it.** xStatic's release pipeline (covered in [an earlier AIdvent post](/articles/one-issue-is-all-it-takes/)) has three automated guardrails:
 
           - [NuGet Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) swaps a GitHub identity token for a short-lived nuget.org key, so there is no long-lived API key to leak. npm and PyPI have their own versions.
           - Only minor and patch Dependabot updates merge themselves, and only once the tests pass.
