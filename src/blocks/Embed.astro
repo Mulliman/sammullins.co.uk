@@ -2,7 +2,9 @@
 /**
  * `embed` block (ticket 309): a click-to-load video facade. Nothing is requested from
  * YouTube until the reader clicks. Without JS the block is a plain link to the video.
- * With JS, the click swaps the facade for a youtube-nocookie.com iframe.
+ * With JS:
+ *  - landscape (16:9) swaps the facade inline for a youtube-nocookie.com iframe;
+ *  - portrait (9:16) keeps the card compact and opens the player in a modal dialog on click.
  */
 import Section from '../components/Section.astro';
 import Pic from '../components/Pic.astro';
@@ -19,10 +21,11 @@ const isPortrait = block.aspect === '9:16';
 
 <Section nested={nested}>
   <div
-    class:list={['embed', { 'embed--portrait': isPortrait, 'embed--nested': nested }]}
+    class:list={['embed', { 'embed--banner': isPortrait }]}
     data-embed
     data-embed-id={block.id}
     data-embed-title={block.title}
+    data-embed-modal={isPortrait ? '1' : undefined}
   >
     <a class="embed__link" href={watchUrl} target="_blank" rel="noopener" aria-label={`Play video: ${block.title}`}>
       {block.poster ? (
@@ -33,39 +36,126 @@ const isPortrait = block.aspect === '9:16';
           class="embed__poster"
         />
       ) : (
-        <span class="embed__fallback">{block.title}</span>
+        !isPortrait && <span class="embed__fallback">{block.title}</span>
       )}
-      <span class="embed__play" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
-          <path d="M8 5v14l11-7z" fill="currentColor" />
-        </svg>
-      </span>
+      {isPortrait ? (
+        <span class="embed__player-chrome">
+          <span class="embed__player-top">
+            <span class="embed__player-title">{block.title}</span>
+          </span>
+          <span class="embed__play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
+              <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="embed__player-bar" aria-hidden="true">
+            <span class="embed__player-rail" />
+            <span class="embed__player-expand">
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                focusable="false"
+              >
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+            </span>
+          </span>
+        </span>
+      ) : (
+        <span class="embed__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
+            <path d="M8 5v14l11-7z" fill="currentColor" />
+          </svg>
+        </span>
+      )}
     </a>
+    {isPortrait && (
+      <dialog class="embed-modal" closedby="any" aria-label={block.title} data-embed-dialog>
+        <div class="embed-modal__bar">
+          <form method="dialog">
+            <button type="submit" class="close-button">
+              <span class="visually-hidden">Close video</span>
+              <span aria-hidden="true">×</span>
+            </button>
+          </form>
+        </div>
+        <div class="embed-modal__stage" data-embed-stage></div>
+      </dialog>
+    )}
   </div>
 </Section>
 
 <script>
-  /** Replaces each facade with a youtube-nocookie iframe on click. Progressive. */
+  /**
+   * Loads youtube-nocookie iframes on click. Landscape embeds swap inline;
+   * portrait embeds (9:16 Shorts) open in a native modal dialog and clear on close.
+   */
   const EMBED_BASE = 'https://www.youtube-nocookie.com/embed/';
+
+  const makeIframe = (id: string, title: string) => {
+    const iframe = document.createElement('iframe');
+    iframe.src = `${EMBED_BASE}${encodeURIComponent(id)}?autoplay=1`;
+    iframe.title = title;
+    iframe.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
+    iframe.allowFullscreen = true;
+    iframe.loading = 'lazy';
+    return iframe;
+  };
+
+  // Fallback light-dismiss for browsers without <dialog closedby="any"> (e.g. Safari).
+  const pointerOutside = (e: PointerEvent, dialog: HTMLDialogElement) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
 
   document.querySelectorAll<HTMLElement>('[data-embed]').forEach((box) => {
     if (box.dataset.ready) return;
     const link = box.querySelector<HTMLAnchorElement>('a.embed__link');
     if (!link) return;
 
-    link.addEventListener('click', (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
+    const id = box.dataset.embedId ?? '';
+    const title = box.dataset.embedTitle ?? '';
+    const dialog = box.querySelector<HTMLDialogElement>('dialog[data-embed-dialog]');
+    const stage = dialog?.querySelector<HTMLElement>('[data-embed-stage]');
 
-      const iframe = document.createElement('iframe');
-      iframe.src = `${EMBED_BASE}${encodeURIComponent(box.dataset.embedId ?? '')}?autoplay=1`;
-      iframe.title = box.dataset.embedTitle ?? '';
-      iframe.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
-      iframe.allowFullscreen = true;
-      iframe.loading = 'lazy';
-      box.replaceChildren(iframe);
-      iframe.focus();
-    });
+    if (dialog && stage) {
+      link.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        stage.replaceChildren(makeIframe(id, title));
+        dialog.showModal();
+      });
+
+      // Stop playback immediately when dismissed via close button, Esc, back gesture, or backdrop.
+      dialog.addEventListener('close', () => {
+        stage.replaceChildren();
+        dialog.returnValue = '';
+      });
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = pointerOutside(e, dialog);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && pointerOutside(e, dialog)) dialog.close();
+        });
+      }
+    } else {
+      link.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const iframe = makeIframe(id, title);
+        box.replaceChildren(iframe);
+        iframe.focus();
+      });
+    }
 
     box.dataset.ready = '1';
   });
@@ -80,20 +170,89 @@ const isPortrait = block.aspect === '9:16';
     background: var(--color-embed-bg);
     color: var(--color-on-media-soft);
   }
-  .embed--portrait {
-    aspect-ratio: 9 / 16;
-  }
-  .embed--portrait:not(.embed--nested) {
-    max-width: 22rem;
+  .embed--banner {
+    aspect-ratio: auto;
+    max-width: var(--container-narrow);
     margin-inline: auto;
+    border-radius: var(--radius-l);
+    background: var(--color-bg-inverse);
+    color: var(--color-on-media);
+    box-shadow: var(--shadow-soft);
+  }
+  .embed--banner .embed__link {
+    position: relative;
+    inset: auto;
+    display: block;
+    min-height: 15rem;
+  }
+  @media (max-width: 34rem) {
+    .embed--banner .embed__link {
+      min-height: 13rem;
+    }
+  }
+  .embed--banner .embed__link :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .embed__player-chrome {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    align-items: center;
+    justify-items: center;
+    padding: var(--space-s) var(--space-m);
+    background: linear-gradient(
+      to bottom,
+      var(--color-media-scrim-soft) 0%,
+      transparent 38%,
+      transparent 68%,
+      var(--color-media-scrim-soft) 100%
+    );
+  }
+  .embed__player-top {
+    align-self: start;
+    justify-self: start;
+    max-width: 100%;
+  }
+  .embed__player-title {
+    font-size: var(--step-0);
+    font-weight: 500;
+    line-height: var(--leading-small);
+    color: var(--color-on-media-soft);
+    text-shadow: var(--text-shadow-media);
+  }
+  .embed__player-bar {
+    align-self: end;
+    justify-self: stretch;
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+  .embed__player-rail {
+    flex: 1;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background: var(--color-media-control-border);
+  }
+  .embed__player-expand {
+    display: grid;
+    place-items: center;
+    color: var(--color-on-media-soft);
   }
 
   .embed__link {
     position: absolute;
     inset: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: var(--space-s);
     color: inherit;
     text-decoration: none;
   }
@@ -118,6 +277,7 @@ const isPortrait = block.aspect === '9:16';
   .embed__play {
     position: relative;
     display: grid;
+    flex-shrink: 0;
     place-items: center;
     width: 4.5rem;
     height: 4.5rem;
@@ -130,7 +290,58 @@ const isPortrait = block.aspect === '9:16';
     background: var(--color-play-hover);
   }
 
-  .embed :global(iframe) {
+  .embed > :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* Portrait video modal: compact inline card opens a tall centred player in the top layer. */
+  .embed-modal {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    max-width: calc(100vw - 2 * var(--gutter));
+    max-height: calc(100dvh - 2 * var(--space-s));
+    background: transparent;
+    color: var(--color-on-media-soft);
+    overflow: auto;
+  }
+  .embed-modal[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--space-2xs);
+    justify-items: center;
+  }
+  .embed-modal:modal {
+    overscroll-behavior: contain;
+  }
+  .embed-modal::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: var(--color-media-backdrop);
+  }
+  .embed-modal__bar {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+  }
+  .embed-modal :focus-visible {
+    outline-color: var(--color-media-focus);
+  }
+  .embed-modal__stage {
+    position: relative;
+    height: min(82dvh, 48rem);
+    max-width: calc(100vw - 2 * var(--gutter));
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: var(--radius-l);
+    background: var(--color-embed-bg);
+    box-shadow: var(--shadow-soft);
+  }
+  .embed-modal__stage :global(iframe) {
     position: absolute;
     inset: 0;
     width: 100%;
