@@ -1,0 +1,94 @@
+<style>
+.cover{position:relative;width:var(--cover-w);height:var(--cover-h);overflow:hidden;font-family:'Figtree',sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 72%,#134e4a 0%,#0b262c 52%,#051216 100%)}
+.art{position:absolute;inset:0;width:100%;height:100%}
+.words{position:absolute;left:var(--safe-x);width:var(--safe-w);top:calc(var(--safe-y) + 14px);text-align:center}
+.kicker{font-size:46px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fbbf24;margin-bottom:10px}
+.title{font-size:158px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.sub{font-size:48px;font-weight:500;color:#ccfbf1;margin-top:18px;line-height:1.2}
+</style>
+<div class="cover">
+<svg class="art" viewBox="0 0 2400 1350" aria-hidden="true">
+  <defs>
+    <linearGradient id="scanGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="scanLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#5eead4" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- outer bands: faint shelf silhouettes that can crop away in 1:1 -->
+  <g fill="none" stroke="#5eead4" stroke-width="5" opacity=".13">
+    <rect x="70" y="340" width="76" height="470" rx="12"/>
+    <rect x="164" y="390" width="90" height="420" rx="12"/>
+    <rect x="272" y="320" width="68" height="490" rx="12" transform="rotate(6 306 565)"/>
+    <rect x="2060" y="360" width="84" height="450" rx="12" transform="rotate(-5 2102 585)"/>
+    <rect x="2162" y="310" width="74" height="500" rx="12"/>
+    <rect x="2254" y="400" width="80" height="410" rx="12"/>
+    <line x1="40" y1="825" x2="430" y2="825" stroke-width="8"/>
+    <line x1="1970" y1="825" x2="2360" y2="825" stroke-width="8"/>
+  </g>
+  <!-- centre illustration inside square safe zone -->
+  <g data-safe="square" transform="translate(1200 840) scale(0.84) translate(-1200 -885)">
+    <!-- warm wooden shelf ledge -->
+    <rect x="740" y="1086" width="920" height="32" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="4"/>
+    <!-- book spines sitting on shelf -->
+    <!-- book 1 -->
+    <rect x="812" y="704" width="94" height="382" rx="14" fill="#c2410c" stroke="#fdba74" stroke-width="4"/>
+    <rect x="832" y="760" width="54" height="14" rx="7" fill="#ffedd5" opacity=".85"/>
+    <rect x="832" y="794" width="54" height="10" rx="5" fill="#ffedd5" opacity=".45"/>
+    <rect x="836" y="1008" width="46" height="42" rx="8" fill="#7c2d12" opacity=".7"/>
+    <!-- book 2 (slightly taller teal book) -->
+    <rect x="920" y="656" width="112" height="430" rx="16" fill="#0f766e" stroke="#5eead4" stroke-width="5"/>
+    <rect x="944" y="716" width="64" height="18" rx="9" fill="#f0fdfa" opacity=".92"/>
+    <rect x="944" y="756" width="64" height="12" rx="6" fill="#99f6e4" opacity=".6"/>
+    <circle cx="976" cy="942" r="24" fill="#fbbf24" opacity=".9"/>
+    <!-- book 3 (leaning cream hardcover) -->
+    <g transform="rotate(-4 1110 880)">
+      <rect x="1046" y="692" width="128" height="394" rx="16" fill="#faf6ee" stroke="#cbd5e1" stroke-width="5"/>
+      <rect x="1070" y="742" width="80" height="16" rx="8" fill="#0f766e"/>
+      <rect x="1070" y="776" width="80" height="10" rx="5" fill="#64748b" opacity=".55"/>
+      <rect x="1068" y="846" width="84" height="130" rx="12" fill="#e2e8f0"/>
+      <circle cx="1110" cy="898" r="22" fill="#0f766e" opacity=".85"/>
+    </g>
+    <!-- book 4 (deep plum picture book) -->
+    <rect x="1192" y="672" width="102" height="414" rx="14" fill="#7e22ce" stroke="#d8b4fe" stroke-width="4"/>
+    <rect x="1216" y="730" width="54" height="14" rx="7" fill="#f3e8ff" opacity=".9"/>
+    <rect x="1216" y="762" width="54" height="10" rx="5" fill="#e9d5ff" opacity=".5"/>
+    <rect x="1218" y="998" width="50" height="44" rx="10" fill="#581c87" opacity=".7"/>
+    <!-- book 5 (navy paperback) -->
+    <rect x="1308" y="720" width="86" height="366" rx="12" fill="#1d4ed8" stroke="#93c5fd" stroke-width="4"/>
+    <rect x="1328" y="774" width="46" height="14" rx="7" fill="#dbeafe" opacity=".9"/>
+    <rect x="1328" y="806" width="46" height="10" rx="5" fill="#bfdbfe" opacity=".5"/>
+    <!-- book 6 (amber board book) -->
+    <rect x="1408" y="688" width="120" height="398" rx="16" fill="#d97706" stroke="#fde68a" stroke-width="5"/>
+    <rect x="1434" y="746" width="68" height="16" rx="8" fill="#fffbeb" opacity=".92"/>
+    <rect x="1434" y="780" width="68" height="10" rx="5" fill="#fef3c7" opacity=".55"/>
+    <rect x="1438" y="950" width="60" height="80" rx="12" fill="#92400e" opacity=".45"/>
+    <!-- book 7 (slate thin spine) -->
+    <rect x="1542" y="736" width="54" height="350" rx="10" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+    <rect x="1556" y="788" width="26" height="12" rx="6" fill="#e2e8f0" opacity=".8"/>
+
+    <!-- camera scan beam -->
+    <rect x="760" y="742" width="880" height="128" fill="url(#scanGlow)"/>
+    <rect x="748" y="866" width="904" height="8" rx="4" fill="url(#scanLine)"/>
+
+    <!-- viewfinder corner brackets -->
+    <g fill="none" stroke="#5eead4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M744 696v-64a22 22 0 0 1 22-22h64"/>
+      <path d="M1656 696v-64a22 22 0 0 0-22-22h-64"/>
+      <path d="M744 1034v64a22 22 0 0 0 22 22h64"/>
+      <path d="M1656 1034v64a22 22 0 0 1-22 22h-64"/>
+    </g>
+
+    <!-- match pill + cost badge -->
+    <rect x="972" y="1138" width="456" height="72" rx="36" fill="#062e23" stroke="#34d399" stroke-width="5"/>
+    <circle cx="1018" cy="1174" r="16" fill="#10b981"/>
+    <path d="M1010 1174l5 5 11-12" fill="none" stroke="#062e23" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1220" y="1186" text-anchor="middle" font-family="Figtree,sans-serif" font-size="34" font-weight="700" fill="#d1fae5">$0.00018 per cover</text>
+  </g>
+</svg>
+<div class="words"><div class="kicker">AIdvent 2026 · Day 21</div><div class="title">Shelf scanner</div><div class="sub">Reading books off a shelf with a cheap vision model</div></div>
+</div>
