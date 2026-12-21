@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="62%" r="72%">
+      <stop offset="0%" stop-color="#134e4a"/>
+      <stop offset="56%" stop-color="#0b262c"/>
+      <stop offset="100%" stop-color="#051216"/>
+    </radialGradient>
+    <radialGradient id="scrim" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#051216" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#051216" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+  <g fill="none" stroke="#5eead4" stroke-width="4" opacity="0.16">
+    <rect x="90" y="180" width="70" height="580" rx="12"/>
+    <rect x="180" y="240" width="82" height="520" rx="12"/>
+    <rect x="282" y="160" width="64" height="600" rx="12" transform="rotate(5 314 460)"/>
+    <rect x="2060" y="220" width="78" height="540" rx="12" transform="rotate(-5 2099 490)"/>
+    <rect x="2160" y="170" width="68" height="590" rx="12"/>
+    <rect x="2248" y="250" width="74" height="510" rx="12"/>
+    <line x1="60" y1="774" x2="430" y2="774" stroke-width="6"/>
+    <line x1="1970" y1="774" x2="2340" y2="774" stroke-width="6"/>
+  </g>
+  <rect width="2400" height="960" fill="url(#scrim)"/>
+</svg>
