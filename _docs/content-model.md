@@ -520,13 +520,14 @@ Timeline item:
 
 ### `embed`
 
-A YouTube video behind a click-to-load facade. Nothing loads from YouTube until the reader clicks.
+A YouTube video behind a click-to-load facade. Nothing loads from YouTube until the reader clicks. Without JS, the block is a plain link to YouTube. With JS, landscape (`16:9`) embeds swap inline, while portrait (`9:16`) embeds render as a compact horizontal video-player facade that opens the player inside a native `<dialog closedby="any">` modal (with a Safari light-dismiss fallback, scroll containment, and iframe teardown on close).
 
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `provider` | `youtube` | yes | none | Only YouTube is supported |
 | `id` | string, 6 to 20 characters of letters, digits, `_` or `-` | yes | none | The video id from the URL |
 | `title` | string, min 1 char | yes | none | Accessible title of the video |
+| `aspect` | `16:9` or `9:16` | no | `16:9` | `16:9` swaps inline; `9:16` renders a compact horizontal facade opening a portrait modal |
 | `poster` | image reference | no | none | Replaces the default thumbnail |
 
 ```yaml
@@ -534,6 +535,7 @@ A YouTube video behind a click-to-load facade. Nothing loads from YouTube until 
   provider: youtube
   id: dQw4w9WgXcQ
   title: "Example video"
+  aspect: "16:9"
 ```
 
 ### `split`
