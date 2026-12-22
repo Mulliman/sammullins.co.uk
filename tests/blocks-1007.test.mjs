@@ -21,7 +21,11 @@ test('one-line code is compact and keeps its Copy button and language; longer co
   for (const f of compact) {
     assert.equal(lines(f), 1, 'compact figures hold exactly one line');
     assert.doesNotMatch(f.body, /code__filename/, 'a figure with a filename is never compact');
-    assert.match(f.body, /data-copy[^>]*>Copy</, 'the Copy button stays');
+    assert.match(
+      f.body,
+      /<button [^>]*data-copy>(?:(?!<\/button>).)*<span class="code__copy-idle">Copy<\/span>/,
+      'the Copy button stays',
+    );
     assert.match(f.body, /class="code__lang"/, 'the language stays, for screen readers');
   }
   for (const f of full) {

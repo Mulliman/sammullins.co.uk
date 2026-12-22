@@ -24,9 +24,12 @@ export const BLOCK_GUIDE: Record<Block['type'], { title: string; summary: string
   },
   image: {
     title: 'Image',
-    summary: 'One photo with an optional caption, at a set width, with an optional frame or blurred backdrop.',
+    summary: 'One photo with an optional caption, at a set width, with a soft frame or a blurred backdrop.',
   },
-  gallery: { title: 'Gallery', summary: 'A grid of photos that open in a lightbox.' },
+  gallery: {
+    title: 'Gallery',
+    summary: 'Rows of photos that share a height and read left to right. Each one opens in a lightbox.',
+  },
   cards: {
     title: 'Cards',
     summary: 'Cards from items written by hand, from a collection query, or both.',
@@ -83,7 +86,7 @@ export const BLOCK_GUIDE: Record<Block['type'], { title: string; summary: string
   },
   indexList: {
     title: 'Index list',
-    summary: 'A hairline-ruled editorial list with either two-column titled rows or a numbered tabular index rail.',
+    summary: 'A list of points: centred icon columns, two-column titled rows, or a numbered index rail.',
   },
   statement: {
     title: 'Statement',

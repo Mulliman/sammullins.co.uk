@@ -37,7 +37,7 @@
     --color-button-ghost-border: #858585; /* 3:1 or more on white and on the muted band (WCAG 1.4.11) */
     --color-border-strong: #a3a3a3; /* a hovered card's edge, the hairline grid's outer rule */
     --color-focus: #0b57d0;
-    --color-frame: #ffffff; /* the thick white photo frame */
+    --color-frame: #ffffff; /* the page behind a framed demo (liveCompare) */
     --color-code-bg: #f6f6f6;
 
     /* Inverse surfaces (footer, dark sections) */
@@ -66,7 +66,7 @@
     --color-on-media: #ffffff;
     --color-on-media-soft: #f5f5f5;
     --color-on-media-muted: #c8c8c8;
-    --color-media-scrim: rgb(0 0 0 / 0.85); /* the blurred hero's text panel */
+    --color-media-scrim: rgb(0 0 0 / 0.85); /* behind the words on a slider's picture */
     --color-media-scrim-soft: rgb(0 0 0 / 0.72); /* image card caption bar */
     --color-backdrop: rgb(0 0 0 / 0.35); /* behind a popover on a phone (509-symmetry) */
     --color-media-backdrop: rgb(0 0 0 / 0.92); /* the lightbox */

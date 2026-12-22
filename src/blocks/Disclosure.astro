@@ -139,6 +139,10 @@ const done = status === 'done';
   .disclosure :global(.badge--neutral) {
     background: var(--color-bg-muted);
   }
+  /* On a dark band the muted fill stays light, so light text would vanish on it. */
+  :global(.surface-inverse) .disclosure :global(.badge--neutral) {
+    background: var(--color-bg-inverse);
+  }
 
   .disclosure--done .disclosure__title {
     color: var(--color-text-muted);

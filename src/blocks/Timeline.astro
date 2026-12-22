@@ -5,6 +5,7 @@
  * Ticket 210: the title leads; organisation, dates and kind follow on one line beneath it (nothing
  * stacked above the title).
  */
+import Badge from '../components/Badge.astro';
 import Section from '../components/Section.astro';
 import { md } from '../lib/markdown';
 import type { BlockOf } from '../lib/content';
@@ -32,7 +33,7 @@ const kindLabel = {
         <p class="timeline__meta">
           {item.org && <span class="timeline__org">{item.org}</span>}
           <span class="timeline__when">{item.when}</span>
-          <span class="timeline__badge">{kindLabel[item.kind]}</span>
+          <Badge label={kindLabel[item.kind]} />
         </p>
         {item.body && <div class="timeline__body" set:html={md(item.body)} />}
       </li>
@@ -120,19 +121,6 @@ const kindLabel = {
   }
   .timeline__when {
     font-variant-numeric: tabular-nums;
-  }
-  /* 509-symmetry: a tonal pill, not an outlined one. */
-  .timeline__badge {
-    padding: 0 0.5em;
-    background: var(--color-bg-muted);
-    border-radius: var(--radius-pill);
-  }
-  :global(.surface-muted) .timeline__badge {
-    background: var(--color-surface);
-  }
-  /* On a dark band the inverse surface keeps the light text readable. */
-  :global(.surface-inverse) .timeline__badge {
-    background: var(--color-surface-inverse);
   }
   .timeline__title {
     font-size: var(--step-1);

@@ -30,7 +30,7 @@ Generated from `src/styles/themes/default.css`, the only place colours are defin
 | `--color-link-inverse` | `#f2a43c` | same | 8.4:1 on inverse |
 | `--color-border` | `#d6d6d6` | `#333333` |  |
 | `--color-focus` | `#0b57d0` | `#8ab4ff` |  |
-| `--color-frame` | `#ffffff` | `#f0f0f0` | the thick white photo frame |
+| `--color-frame` | `#ffffff` | `#f0f0f0` | the page behind a framed demo (`liveCompare`) |
 | `--color-code-bg` | `#f6f6f6` | `#1a1a1a` |  |
 
 ## Inverse surfaces (footer, dark sections)
@@ -63,7 +63,7 @@ Generated from `src/styles/themes/default.css`, the only place colours are defin
 | `--color-on-media` | `#ffffff` | same |  |
 | `--color-on-media-soft` | `#f5f5f5` | same |  |
 | `--color-on-media-muted` | `#c8c8c8` | same |  |
-| `--color-media-scrim` | `rgb(0 0 0 / 0.85)` | same | the blurred hero's text panel |
+| `--color-media-scrim` | `rgb(0 0 0 / 0.85)` | same | behind the words on a slider's picture |
 | `--color-media-scrim-soft` | `rgb(0 0 0 / 0.72)` | same | image card caption bar |
 | `--color-media-backdrop` | `rgb(0 0 0 / 0.92)` | same | the lightbox |
 | `--color-media-control` | `rgb(255 255 255 / 0.1)` | same |  |

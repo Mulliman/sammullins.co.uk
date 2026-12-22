@@ -15,7 +15,7 @@ hero-blurred-center:
     type: hero
     variant: blurred
     heading: Blurred hero
-    subheading: The same photo, blurred behind a framed sharp copy.
+    subheading: The photo in full, with its title underneath.
     image:
       src: ../../assets/demo/demo.jpg
       alt: A portrait of a person on a beach
@@ -28,30 +28,6 @@ hero-blurred-left:
     variant: blurred
     heading: Blurred hero, left aligned
     subheading: Developer
-    image:
-      src: ../../assets/demo/demo.jpg
-      alt: A portrait of a person on a beach
-    align: left
-
-hero-image-center:
-  title: Image hero, centred
-  block:
-    type: hero
-    variant: image
-    heading: Image hero
-    subheading: Framed photo with the heading below it.
-    image:
-      src: ../../assets/demo/demo.jpg
-      alt: A portrait of a person on a beach
-    align: center
-
-hero-image-left:
-  title: Image hero, left aligned
-  block:
-    type: hero
-    variant: image
-    heading: Image hero, left aligned
-    subheading: Framed photo with the heading below it.
     image:
       src: ../../assets/demo/demo.jpg
       alt: A portrait of a person on a beach
@@ -75,14 +51,13 @@ hero-plain-left:
     subheading: Text only, with no photo.
     align: left
 
-hero-plain-mark:
-  title: Plain hero with the mark and actions (the home page)
+hero-plain-actions:
+  title: Plain hero with a lead and actions
   block:
     type: hero
     variant: plain
     heading: Sam Mullins
     subheading: A lead sentence of more than sixty characters is set as a paragraph rather than a subtitle.
-    mark: true
     ctas:
       - label: See what I've built
         href: /software/
@@ -93,19 +68,8 @@ intro-default-left:
   title: Default surface, left aligned
   block:
     type: intro
-    variant: default
     heading: Left aligned on the default surface
     lead: "A **lead paragraph** that is larger than body text, with a [link](https://example.com/)."
-    align: left
-    surface: default
-
-intro-editorial-left:
-  title: Editorial variant, pull-quote deck
-  block:
-    type: intro
-    variant: editorial
-    heading: Editorial chapter heading
-    lead: A short, punchy lead set in the display face beside a vertical rule.
     align: left
     surface: default
 
@@ -228,8 +192,8 @@ callout-legacy:
     title: From the archive
     body: This page is from an earlier chapter of my work and may be out of date.
 
-image-content-thick:
-  title: Content width, thick frame, caption
+image-content-soft:
+  title: Content width, soft frame, caption
   block:
     type: image
     image:
@@ -237,7 +201,7 @@ image-content-thick:
       alt: Demo photo, a beach portrait
     caption: Content width with a *caption*.
     width: content
-    frame: thick
+    frame: soft
     backdrop: none
     surface: default
 
@@ -254,21 +218,8 @@ image-wide-none-muted:
     backdrop: none
     surface: muted
 
-image-full-none:
-  title: Full width, no frame
-  block:
-    type: image
-    image:
-      src: ../../assets/demo/demo.jpg
-      alt: Demo photo, a beach portrait
-    caption: Full bleed, breaking out of the container.
-    width: full
-    frame: none
-    backdrop: none
-    surface: default
-
 image-blurred-backdrop:
-  title: Blurred backdrop, thick frame
+  title: Blurred backdrop, soft frame
   block:
     type: image
     image:
@@ -276,7 +227,7 @@ image-blurred-backdrop:
       alt: Demo photo, a beach portrait
     caption: The photo sits over a blurred copy of itself.
     width: content
-    frame: thick
+    frame: soft
     backdrop: blurred
     surface: default
 
@@ -679,23 +630,6 @@ logo-wall-inverse:
       - name: Client One
         logo: ../../assets/demo/logo.jpg
       - name: Client Two
-        logo: ../../assets/demo/logo.jpg
-
-logo-wall-grid:
-  title: Logos, hairline specimen grid
-  block:
-    type: logoWall
-    variant: grid
-    heading: Client grid
-    surface: default
-    logos:
-      - name: Client One
-        logo: ../../assets/demo/logo.jpg
-      - name: Client Two
-        logo: ../../assets/demo/logo.jpg
-      - name: Client Three
-        logo: ../../assets/demo/logo.jpg
-      - name: Client Four
         logo: ../../assets/demo/logo.jpg
 
 logo-wall-badges:

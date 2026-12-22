@@ -6,6 +6,7 @@
  * Raw HTML in block strings is escaped, not rendered (ticket 302).
  */
 import { Marked, type Tokens } from 'marked';
+import { icons } from './icons.ts';
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -53,9 +54,9 @@ export function safeHref(href: string | null | undefined): string | null {
 }
 
 /**
- * The code figure (tickets 307, 1005): optional filename, a bar with the language and a Copy button,
- * and the code. The `code` block, `steps` and fenced code in block Markdown all render this one
- * markup; its styles are in global.css and the Copy script is CopyCode.astro, loaded on every page.
+ * The code figure (tickets 307, 1005): one header row (filename, language, Copy button), then the
+ * code. The `code` block, `steps` and fenced code in block Markdown all render this one markup; its
+ * styles are in global.css and the Copy script is CopyCode.astro, loaded on every page.
  */
 export function codeFigure({
   lang = 'text',
@@ -147,6 +148,16 @@ const hostLabel = (url: string) => {
   }
 };
 
+const copyIcon = (name: 'copy' | 'check') =>
+  `<svg class="code__copy-icon code__copy-icon--${name}" viewBox="0 0 24 24" width="16" height="16" fill="none" ` +
+  `stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+
+// Both icons and all the words are in the markup; the button's data-state picks which show (CopyCode.astro).
+const copyButton =
+  `<button type="button" class="code__copy js-only" data-copy>${copyIcon('copy')}${copyIcon('check')}` +
+  `<span class="code__copy-labels"><span class="code__copy-idle">Copy</span>` +
+  `<span class="code__copy-done">Copied</span><span class="code__copy-failed">Copy failed</span></span></button>`;
+
 /**
  * The figure around a <pre>. `codeHtml` is the pre's inner HTML (escaped text, or Prism's token spans
  * for the page body); `code` is the plain text, used for the region's name.
@@ -165,9 +176,9 @@ function figureShell(
   const first = code.trim().split('\n')[0]!.trim();
   const gist = first.length > 48 ? `${first.slice(0, 47)}…` : first;
   const label = `${filename ? `Code: ${filename}` : `Code (${lang})`}${effect ? `, ${codeEffects[effect].label.toLowerCase()}` : ''}${gist ? `, ${gist}` : ''}`;
-  // Ticket 1007: a single line with no filename or foot (a command, a URL) drops the header bar and
-  // keeps only its Copy button, inside the box. A bar labelled "text" over one line was all frame.
-  // A command marked with its effect keeps the bar, because the bar is where the effect shows.
+  // Ticket 1007: a single line with no filename or foot (a command, a URL) drops the header row and
+  // keeps only its Copy button, inside the box. A header labelled "text" over one line was all frame.
+  // A command marked with its effect keeps the header, because that is where the effect shows.
   const compact = !filename && !foot && !effect && !code.trimEnd().includes('\n');
   const cls = ['code', foot && 'code--foot', compact && 'code--compact', effect && `code--${effect}`]
     .filter(Boolean)
@@ -176,7 +187,7 @@ function figureShell(
     `<figure class="${cls}" data-code>` +
     (filename ? `<figcaption class="code__filename">${escapeHtml(filename)}</figcaption>` : '') +
     `<div class="code__bar">${effect ? effectLabel(effect) : ''}<span class="code__lang">${lang}</span>` +
-    `<button type="button" class="code__copy js-only" data-copy>Copy</button></div>` +
+    `${copyButton}</div>` +
     `<pre ${preAttrs} tabindex="0" role="region" aria-label="${escapeHtml(label)}">${codeHtml}</pre>` +
     foot +
     `<p class="visually-hidden" aria-live="polite" data-copy-status></p>` +

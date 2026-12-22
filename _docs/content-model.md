@@ -144,9 +144,9 @@ Big heading at the top of a page.
 
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
-| `variant` | `image`, `blurred` or `plain` | no | `blurred` | `blurred` puts a blurred copy behind a framed image. `image` frames the photo with the heading below. `plain` is text only |
+| `variant` | `blurred` or `plain` | no | `blurred` | `blurred` shows the whole photo with the heading under it, over a blurred copy of itself. `plain` is text only |
 | `heading` | string | yes | none | The heading text |
-| `image` | image reference | no | none | Required in practice for `image` and `blurred` variants. On a `plain` hero (and an article's header) it is a decorative full-bleed backdrop behind the text: 2400 × 960, dark where the text sits, `decorative: true` |
+| `image` | image reference | no | none | Required in practice for the `blurred` variant. On a `plain` hero (and an article's header) it is a decorative full-bleed backdrop behind the text: 2400 × 960, dark where the text sits, `decorative: true` |
 | `logo` | image reference | no | none | A product logo or emblem shown small above the heading, with a transparent background. Square in a page hero; an article header shows it about 3.6rem tall, so a 16:9 emblem works there. Header art sources and their renderer: `scripts/thumbnail/designs/<slug>/header-*.svg`, `scripts/thumbnail/header-art.mjs` |
 | `logo` | image reference | no | none | A product logo shown small above the heading. Use a square image with a transparent background |
 | `align` | `center` or `left` | no | `center` | Text alignment |
@@ -237,7 +237,9 @@ One image, with an optional caption.
 |---|---|---|---|---|
 | `image` | image reference | yes | none | The picture. Alt text rules apply |
 | `caption` | Markdown string | no | none | Shown under the image |
-| `width` | `content`, `wide` or `full` | no | `content` | `full` breaks out of the container (not inside `split`) |
+| `width` | `content` or `wide` | no | `content` | `content` is the text column, `wide` the whole container |
+| `frame` | `soft` or `none` | no | `soft` | `soft` rounds the corners and adds the card shadow; `none` is a bare image |
+| `backdrop` | `none` or `blurred` | no | `none` | `blurred` puts the photo over a blurred, darkened copy of itself |
 
 ```yaml
 - type: image
@@ -250,11 +252,12 @@ One image, with an optional caption.
 
 ### `gallery`
 
-A grid of images that open in a dialog lightbox.
+Rows of images that open in a dialog lightbox. The photos in a row share one height and keep their own shape, and they read left to right.
 
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `heading` | string | no | none | Section heading |
+| `columns` | integer 1 to 4 | no | `3` | Photos per row (a last photo on its own joins the row above) |
 | `images` | list, at least 1 | yes | none | Each item is an image reference plus `caption` (optional) |
 
 ```yaml
@@ -383,7 +386,7 @@ Client or partner logos in a row, grey until hover, full-colour badges, or line 
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `heading` | string | no | none | Section heading |
-| `variant` | `logos \| badges \| grid \| icons` | no | `logos` | Layout and visual style |
+| `variant` | `logos \| badges \| icons` | no | `logos` | Layout and visual style |
 | `hint` | string | no | none | Quiet line under the wall, e.g. telling readers the tiles open |
 | `note` | string | no | none | Quiet footnote under the block, e.g. a non-endorsement notice |
 | `logos` | list, at least 1 | yes | none | Each item below |
