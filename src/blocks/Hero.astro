@@ -1,30 +1,29 @@
 ---
 /**
  * Hero (tickets 301, 210). Full-bleed, so it is not wrapped in Section.
- * variant: plain (text on the dark band) | image (framed photo, heading below) | blurred (the photo over a
- * blurred copy of itself). A variant without an image falls back to plain.
+ * variant: plain (text on the dark band) | blurred (the whole photo, like a print on a gallery wall, with
+ * the title as its label underneath, over a blurred copy of itself). A blurred hero without an image
+ * falls back to plain.
  *
- * Ticket 210: optional calls to action (`ctas`, the first one solid) and, on a plain hero, `mark`: the
- * logo's bars drawn large and quiet beside the text, building in bar by bar like the header signature.
- * The text settles in on load with transform only (never opacity on the heading), so the LCP element
- * paints straight away.
+ * Ticket 210: optional calls to action (`ctas`, the first one solid). The text settles in on load with
+ * transform only (never opacity on the heading), and so does the photo, so the LCP element paints
+ * straight away.
  *
  * A plain hero with an `image` shows it as a decorative, full-bleed backdrop behind the text, as an article
  * header does since AIdvent Day 8 (the home page uses it with a small `logo` emblem).
  */
 import Pic from '../components/Pic.astro';
-import Logo from '../components/Logo.astro';
 import { getSite, type BlockOf } from '../lib/content';
 import { externalLinkAttrs } from '../lib/markdown';
+import { ratioClass } from '../lib/ratio';
 
 interface Props {
   block: BlockOf<'hero'>;
   nested?: boolean;
 }
 const { block } = Astro.props;
-const { heading, subheading, image, logo, align, ctas, mark } = block;
+const { heading, subheading, image, logo, align, ctas } = block;
 const variant = image && block.variant !== 'plain' ? block.variant : 'plain';
-const marked = variant === 'plain' && mark;
 // Ticket 905 prototype B: the blurred backdrop comes into focus as you scroll (flag in site.yaml).
 const sharpen = (await getSite()).features.blurToSharpHero;
 const framedAlt = image?.decorative ? '' : (image?.alt ?? '');
@@ -39,8 +38,9 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
   class:list={[
     'hero',
     `hero--${variant}`,
-    `hero--${marked ? 'left' : align}`,
-    { 'hero--sharpen': sharpen, 'hero--marked': marked },
+    `hero--${align}`,
+    { 'hero--sharpen': sharpen },
+    variant === 'blurred' && image && ratioClass(image.src),
   ]}
 >
   {variant === 'blurred' && image && (
@@ -56,7 +56,7 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
     </div>
   )}
   <div class="container hero__inner">
-    {variant !== 'plain' && image && (
+    {variant === 'blurred' && image && (
       <div class="hero__frame">
         <Pic src={image.src} alt={framedAlt} preset="wide" priority />
       </div>
@@ -90,11 +90,6 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
         </p>
       )}
     </div>
-    {marked && (
-      <div class="hero__mark" aria-hidden="true">
-        <Logo lockup="mark" />
-      </div>
-    )}
   </div>
 </section>
 
@@ -112,10 +107,6 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
   .hero--blurred {
     background: var(--color-media-bg);
     color: var(--color-on-media);
-  }
-  .hero--image {
-    background: var(--color-bg-muted);
-    color: var(--color-text);
   }
   .hero--plain {
     background: var(--color-bg-inverse);
@@ -161,9 +152,6 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
   .hero--center .hero__struck {
     margin-inline: auto;
   }
-  .hero--image .hero__struck {
-    color: var(--color-text-muted);
-  }
   .hero__struck-text {
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;
@@ -193,23 +181,6 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
   .hero--center .hero__sub--lead {
     margin-inline: auto;
     text-wrap: balance;
-  }
-  /* Phones (ticket 210): a hero with a paragraph lead reads left-aligned; centred lines that long are
-     hard to follow. */
-  /* 509-symmetry: a centred hero stays centred on phones; subheadings are kept short (ticket 1401). */
-  @media (max-width: 39.99rem) {
-    .hero--center .hero__text {
-      padding-inline: var(--space-s);
-    }
-  }
-  .hero--blurred .hero__sub {
-    color: var(--color-on-media-soft);
-  }
-  .hero--image .hero__heading {
-    color: var(--color-text-strong);
-  }
-  .hero--image .hero__sub {
-    color: var(--color-text-muted);
   }
   .hero--plain .hero__sub {
     color: var(--color-text-inverse-muted);
@@ -245,78 +216,14 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
     color: var(--color-button-inverse-fg);
   }
 
-  .hero__text {
-    padding: var(--space-m-l);
-  }
   .hero--plain .hero__text {
-    padding-inline: 0;
-  }
-  .hero--blurred .hero__text,
-  .hero--blurred .hero__heading {
-    text-shadow: var(--text-shadow-media);
+    padding-block: var(--space-m-l);
   }
   .hero--center .hero__text {
     text-align: center;
   }
   .hero--left .hero__text {
     text-align: left;
-  }
-  .hero--image .hero__text {
-    margin-top: var(--space-m);
-    padding-bottom: 0;
-  }
-
-  /* The marked plain hero (the home page): a big display name, the lead, the actions, and the logo's
-     bars on the right. */
-  .hero--marked {
-    padding-block: var(--space-section);
-  }
-  .hero--marked .hero__inner {
-    display: grid;
-    align-items: center;
-    gap: var(--space-l);
-  }
-  .hero--marked .hero__heading {
-    font-size: var(--step-7);
-    font-weight: 700;
-    line-height: var(--leading-hero);
-    letter-spacing: -0.035em;
-  }
-  /* 509-symmetry: no rule above the lead; the space that held it is kept as margin. */
-  .hero--marked .hero__sub--lead {
-    max-width: 36em;
-    margin-top: calc(var(--space-m-l) + var(--space-m));
-    color: var(--color-text-inverse-muted);
-  }
-  .hero__mark {
-    --logo-primary: var(--color-hero-mark);
-    --logo-secondary: var(--color-hero-mark-soft);
-    justify-self: end;
-    width: min(100%, 30rem);
-  }
-  .hero__mark :global(svg) {
-    width: 100%;
-    height: auto;
-  }
-  @media (min-width: 48rem) {
-    .hero--marked .hero__inner {
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    }
-  }
-  @media (max-width: 39.99rem) {
-    .hero__mark {
-      display: none;
-    }
-  }
-  @media (min-width: 40rem) and (max-width: 47.99rem) {
-    /* Small tablets: tucked into the bottom corner, clear of the heading and lead. */
-    .hero__mark {
-      position: absolute;
-      inset: auto calc(-1.5 * var(--gutter)) calc(-1 * var(--space-m)) auto;
-      z-index: -1;
-      width: 11rem;
-      opacity: 0.45;
-    }
   }
 
   /* Plain hero backdrop: decorative art behind the text, as on an article header. */
@@ -334,10 +241,12 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
     object-fit: cover;
   }
 
-  /* Blurred backdrop: the same image, heavily blurred and darkened, behind everything. */
+  /* Blurred backdrop: the same image, heavily blurred and darkened, behind everything. It overhangs the
+     band so the blur's soft edges are clipped away, even mid-drift on a short phone band. Do not
+     brighten it: the text sits straight on it. */
   .hero__backdrop {
     position: absolute;
-    inset: -5%;
+    inset: min(-10%, -4rem);
     z-index: -1;
     pointer-events: none;
   }
@@ -350,13 +259,18 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: blur(5px) brightness(0.25);
+    filter: blur(28px) brightness(0.35);
     transform: scale(1.05);
   }
 
-  /* Framed image (ticket 210): the thick white 2021 frame is gone; a soft radius and shadow instead. */
+  /* The print: capped so that the photo and its title fit a laptop window. The frame's width comes from the
+     photo's shape, not from the loaded file, so its space is kept while it loads. */
+  .hero--blurred {
+    --print: calc(min(66svh, 46rem) * var(--r));
+  }
   .hero__frame {
-    margin: 0 auto;
+    width: min(100%, var(--print));
+    margin-inline: auto;
     border-radius: var(--radius-m);
     overflow: hidden;
     box-shadow: var(--shadow-card);
@@ -365,48 +279,42 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
     display: block;
   }
   .hero__frame :global(img) {
+    display: block;
     width: 100%;
     height: auto;
   }
 
-  /* Blurred: the text sits on a dark translucent panel. */
+  /* Its label. */
   .hero--blurred .hero__text {
-    background: var(--color-media-scrim);
-    border-radius: var(--radius-m);
+    margin-top: var(--space-m-l);
   }
   .hero--blurred .hero__heading {
-    color: var(--color-on-media);
+    font-size: var(--step-5);
   }
-
-  /* Below 640px: no framed image; the text panel sits on the blurred background. */
-  @media (max-width: 639.98px) {
-    .hero--blurred .hero__frame {
-      display: none;
+  .hero--blurred .hero__sub {
+    margin-top: var(--space-xs);
+    font-size: var(--step-1);
+    color: var(--color-on-media-soft);
+  }
+  /* Left-aligned: the container is the photo's width, so the label starts at the photo's edge. */
+  .hero--blurred.hero--left .hero__inner {
+    width: min(100% - 2 * var(--gutter), var(--container), var(--print));
+  }
+  @media (max-width: 39.99rem) {
+    .hero--blurred {
+      padding-block: var(--space-m);
     }
   }
 
-  /* From 640px: the text panel is centred over the framed image. */
-  @media (min-width: 640px) {
-    .hero--blurred .hero__inner {
-      position: relative;
-    }
-    .hero--blurred .hero__text {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: max-content;
-      max-width: 90%;
-      margin: 0;
-    }
-  }
-
-  /* Entrance (ticket 210). The heading moves but never fades, so it paints at once; the rest follows it
-     in, then the bars of the mark build one after another. The cross-out strike draws across on load
-     only when JS and motion are active; without JS or with reduced motion it sits already crossed out. */
+  /* Entrance (ticket 210). The plain heading and the blurred photo move but never fade, so they paint at
+     once; the rest follows them in. The cross-out strike draws across on load only when JS and motion are
+     active; without JS or with reduced motion it sits already crossed out. */
   @media (prefers-reduced-motion: no-preference) {
     .hero--plain .hero__heading {
       animation: hero-rise var(--dur-reveal) var(--ease-out) backwards;
+    }
+    .hero__frame {
+      animation: hero-settle var(--dur-reveal) var(--ease-out) backwards;
     }
     :global(html.js) .hero__struck {
       animation: hero-struck-fade 540ms var(--ease-out) 380ms backwards;
@@ -414,15 +322,11 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
     :global(html.js) .hero__struck-text {
       animation: hero-strike-draw 580ms var(--ease-out) 320ms backwards;
     }
-    .hero--plain .hero__sub {
+    .hero__sub {
       animation: hero-fade-rise var(--dur-reveal) var(--ease-out) 120ms backwards;
     }
     .hero__ctas {
       animation: hero-fade-rise var(--dur-reveal) var(--ease-out) 220ms backwards;
-    }
-    .hero__mark :global(.logo-bar) {
-      animation: hero-bar-in 1000ms var(--ease-out) backwards;
-      animation-delay: calc(150ms + var(--i) * 75ms);
     }
   }
   @keyframes hero-strike-draw {
@@ -446,20 +350,19 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
       translate: 0 0.35em;
     }
   }
+  @keyframes hero-settle {
+    from {
+      translate: 0 var(--space-2xs);
+    }
+  }
   @keyframes hero-fade-rise {
     from {
       opacity: 0;
       translate: 0 var(--rise);
     }
   }
-  @keyframes hero-bar-in {
-    from {
-      opacity: 0;
-      transform: translate(-28%, 28%);
-    }
-  }
 
-  /* Scroll-linked: the mark drifts up a little faster than the page, and the blurred backdrop drifts.
+  /* Scroll-linked: the blurred backdrop drifts.
      Longhands only, never the `animation` shorthand: the build's CSS minifier (Lightning CSS) folds the
      shorthand and `animation-timeline` into one shorthand that Chrome rejects (ticket 906). */
   @supports (animation-timeline: scroll()) {
@@ -470,13 +373,6 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
         animation-fill-mode: both;
         animation-timeline: scroll();
       }
-      .hero--marked .hero__mark {
-        animation-name: hero-mark-drift;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: exit 0% exit 100%;
-      }
     }
   }
   @keyframes hero-drift {
@@ -485,12 +381,6 @@ const headingParts = heading.split(/~~(.+?)~~/).map((text, i) => ({ text, struck
     }
     to {
       transform: translate3d(0, 3%, 0);
-    }
-  }
-  @keyframes hero-mark-drift {
-    to {
-      translate: 0 -18%;
-      opacity: 0.2;
     }
   }
 

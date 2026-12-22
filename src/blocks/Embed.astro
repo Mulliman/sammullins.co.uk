@@ -3,7 +3,9 @@
  * `embed` block (ticket 309): a click-to-load video facade. Nothing is requested from
  * YouTube until the reader clicks. Without JS the block is a plain link to the video.
  * With JS:
- *  - landscape (16:9) swaps the facade inline for a youtube-nocookie.com iframe;
+ *  - landscape (16:9) is a figure with the title as a caption under the player (when there is a
+ *    poster; without one the title is on the face). A click lays a youtube-nocookie.com iframe
+ *    over the poster, which stays so the box never flashes empty while it loads;
  *  - portrait (9:16) keeps the card compact and opens the player in a modal dialog on click.
  */
 import Section from '../components/Section.astro';
@@ -17,83 +19,87 @@ interface Props {
 const { block, nested = false } = Astro.props;
 const watchUrl = `https://www.youtube.com/watch?v=${block.id}`;
 const isPortrait = block.aspect === '9:16';
+const Wrapper = isPortrait ? 'div' : 'figure';
 ---
 
 <Section nested={nested}>
-  <div
-    class:list={['embed', { 'embed--banner': isPortrait }]}
-    data-embed
-    data-embed-id={block.id}
-    data-embed-title={block.title}
-    data-embed-modal={isPortrait ? '1' : undefined}
-  >
-    <a class="embed__link" href={watchUrl} target="_blank" rel="noopener" aria-label={`Play video: ${block.title}`}>
-      {block.poster ? (
-        <Pic
-          src={block.poster.src}
-          alt={block.poster.decorative ? '' : block.poster.alt}
-          preset="card"
-          class="embed__poster"
-        />
-      ) : (
-        !isPortrait && <span class="embed__fallback">{block.title}</span>
-      )}
-      {isPortrait ? (
-        <span class="embed__player-chrome">
-          <span class="embed__player-top">
-            <span class="embed__player-title">{block.title}</span>
+  <Wrapper class:list={[{ 'embed-figure': !isPortrait }]}>
+    <div
+      class:list={['embed', { 'embed--banner': isPortrait }]}
+      data-embed
+      data-embed-id={block.id}
+      data-embed-title={block.title}
+      data-embed-modal={isPortrait ? '1' : undefined}
+    >
+      <a class="embed__link" href={watchUrl} target="_blank" rel="noopener" aria-label={`Play video: ${block.title}`}>
+        {block.poster ? (
+          <Pic
+            src={block.poster.src}
+            alt={block.poster.decorative ? '' : block.poster.alt}
+            preset={isPortrait ? 'content' : 'wide'}
+            class="embed__poster"
+          />
+        ) : (
+          !isPortrait && <span class="embed__fallback">{block.title}</span>
+        )}
+        {isPortrait ? (
+          <span class="embed__player-chrome">
+            <span class="embed__player-top">
+              <span class="embed__player-title">{block.title}</span>
+            </span>
+            <span class="embed__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
+                <path d="M8 5v14l11-7z" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="embed__player-bar" aria-hidden="true">
+              <span class="embed__player-rail" />
+              <span class="embed__player-expand">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+              </span>
+            </span>
           </span>
+        ) : (
           <span class="embed__play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
               <path d="M8 5v14l11-7z" fill="currentColor" />
             </svg>
           </span>
-          <span class="embed__player-bar" aria-hidden="true">
-            <span class="embed__player-rail" />
-            <span class="embed__player-expand">
-              <svg
-                viewBox="0 0 24 24"
-                width="16"
-                height="16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                focusable="false"
-              >
-                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-              </svg>
-            </span>
-          </span>
-        </span>
-      ) : (
-        <span class="embed__play" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
-            <path d="M8 5v14l11-7z" fill="currentColor" />
-          </svg>
-        </span>
+        )}
+      </a>
+      {isPortrait && (
+        <dialog class="embed-modal" closedby="any" aria-label={block.title} data-embed-dialog>
+          <div class="embed-modal__bar">
+            <form method="dialog">
+              <button type="submit" class="close-button">
+                <span class="visually-hidden">Close video</span>
+                <span aria-hidden="true">×</span>
+              </button>
+            </form>
+          </div>
+          <div class="embed-modal__stage" data-embed-stage></div>
+        </dialog>
       )}
-    </a>
-    {isPortrait && (
-      <dialog class="embed-modal" closedby="any" aria-label={block.title} data-embed-dialog>
-        <div class="embed-modal__bar">
-          <form method="dialog">
-            <button type="submit" class="close-button">
-              <span class="visually-hidden">Close video</span>
-              <span aria-hidden="true">×</span>
-            </button>
-          </form>
-        </div>
-        <div class="embed-modal__stage" data-embed-stage></div>
-      </dialog>
-    )}
-  </div>
+    </div>
+    {!isPortrait && block.poster && <figcaption class="embed__caption">{block.title}</figcaption>}
+  </Wrapper>
 </Section>
 
 <script>
   /**
-   * Loads youtube-nocookie iframes on click. Landscape embeds swap inline;
+   * Loads youtube-nocookie iframes on click. Landscape embeds play inline over the poster;
    * portrait embeds (9:16 Shorts) open in a native modal dialog and clear on close.
    */
   const EMBED_BASE = 'https://www.youtube-nocookie.com/embed/';
@@ -152,7 +158,10 @@ const isPortrait = block.aspect === '9:16';
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         const iframe = makeIframe(id, title);
-        box.replaceChildren(iframe);
+        // The poster stays underneath, out of reach of keyboard and screen readers.
+        link.inert = true;
+        link.querySelector('.embed__play')?.remove();
+        box.append(iframe);
         iframe.focus();
       });
     }
@@ -162,13 +171,23 @@ const isPortrait = block.aspect === '9:16';
 </script>
 
 <style>
+  .embed-figure {
+    margin: 0;
+  }
+  .embed__caption {
+    margin-top: var(--space-xs);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
   .embed {
     position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: var(--radius);
+    border-radius: var(--radius-m);
     background: var(--color-embed-bg);
     color: var(--color-on-media-soft);
+    box-shadow: var(--shadow-card);
   }
   .embed--banner {
     aspect-ratio: auto;
@@ -260,6 +279,12 @@ const isPortrait = block.aspect === '9:16';
     outline-offset: -4px;
   }
 
+  /* The poster paints over an inset ring, so the landscape player wears it on the outside. */
+  .embed:not(.embed--banner):has(> .embed__link:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
   .embed__link :global(img) {
     position: absolute;
     inset: 0;
@@ -288,6 +313,20 @@ const isPortrait = block.aspect === '9:16';
   }
   .embed__link:hover .embed__play {
     background: var(--color-play-hover);
+  }
+
+  /* Landscape only: the poster and the play button lift a little on hover and focus. */
+  @media (prefers-reduced-motion: no-preference) {
+    .embed:not(.embed--banner) :global(img),
+    .embed:not(.embed--banner) .embed__play {
+      transition: transform var(--dur) var(--ease-out);
+    }
+    .embed:not(.embed--banner) .embed__link:is(:hover, :focus-visible) :global(img) {
+      transform: scale(1.02);
+    }
+    .embed:not(.embed--banner) .embed__link:is(:hover, :focus-visible) .embed__play {
+      transform: scale(1.06);
+    }
   }
 
   .embed > :global(iframe) {

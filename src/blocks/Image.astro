@@ -1,13 +1,14 @@
 ---
 /**
  * `image` block (ticket 303): one picture with an optional caption.
- * `width` picks the Pic preset; `full` breaks out of the container to full bleed.
- * `frame` adds the site's thick white photo frame; `backdrop: blurred` puts the photo over a
- * blurred, darkened copy of itself on a dark band, as the original photo albums did.
+ * `width` picks the Pic preset. `frame: soft` rounds the photo and lifts it on a soft shadow;
+ * `backdrop: blurred` puts it over a blurred, darkened copy of itself on a dark band, capped so
+ * the whole photo and its caption fit in the window.
  */
 import Section from '../components/Section.astro';
 import Pic from '../components/Pic.astro';
 import { mdInline } from '../lib/markdown';
+import { ratioClass } from '../lib/ratio';
 import type { BlockOf } from '../lib/content';
 
 interface Props {
@@ -16,21 +17,18 @@ interface Props {
 }
 const { block, nested = false } = Astro.props;
 const { image, width, frame, backdrop } = block;
-// Full bleed only makes sense at page level; inside a split column it stays in the column.
-const bleed = width === 'full' && !nested;
 const blurred = backdrop === 'blurred' && !nested;
 const surface = blurred ? 'inverse' : block.surface;
-const framed = frame === 'thick' && width !== 'full';
 ---
 
 <Section nested={nested} surface={surface} class={blurred ? 'image-backdrop' : ''}>
   {blurred && (
     <div class="image-backdrop__bg" aria-hidden="true">
-      <Pic src={image.src} alt="" preset="wide" />
+      <Pic src={image.src} alt="" preset="backdrop" />
     </div>
   )}
-  <figure class:list={['image', `image--${width}`, { 'image--bleed': bleed }]}>
-    <div class:list={['image__frame', { 'image__frame--thick': framed, 'image__frame--shadow': framed && blurred }]}>
+  <figure class:list={['image', `image--${width}`, { 'image--over-backdrop': blurred }]}>
+    <div class:list={['image__frame', { 'image__frame--soft': frame === 'soft' }, blurred && ratioClass(image.src)]}>
       <Pic src={image.src} alt={image.decorative ? '' : image.alt} preset={width} />
     </div>
     {block.caption && <figcaption class="image__caption" set:html={mdInline(block.caption)} />}
@@ -53,17 +51,20 @@ const framed = frame === 'thick' && width !== 'full';
     width: 100%;
     height: auto;
   }
-  :global(.split__col) .image__frame:not(.image__frame--thick) {
+  .image__frame--soft,
+  :global(.split__col) .image__frame {
     border-radius: var(--radius-m);
     overflow: hidden;
   }
-
-  .image__frame--thick {
-    border: 10px solid var(--color-frame);
-    background: var(--color-frame);
+  .image__frame--soft {
+    box-shadow: var(--shadow-card);
   }
-  .image__frame--shadow {
-    box-shadow: var(--shadow);
+
+  /* Over the backdrop the photo is capped by the window's height. The frame's width comes from the photo's
+     shape, not from the loaded file, so its space is kept while it loads. */
+  .image--over-backdrop .image__frame {
+    width: min(100%, 80svh * var(--r));
+    margin-inline: auto;
   }
 
   /* Blurred backdrop band (the original "uf-blurred-background-image" section). */
@@ -71,11 +72,11 @@ const framed = frame === 'thick' && width !== 'full';
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    box-shadow: var(--shadow-inset);
   }
+  /* Oversized so the blur's soft edges fall outside the band. */
   .image-backdrop__bg {
     position: absolute;
-    inset: -5%;
+    inset: -10%;
     z-index: -1;
     pointer-events: none;
   }
@@ -88,15 +89,7 @@ const framed = frame === 'thick' && width !== 'full';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: blur(5px) brightness(0.5);
-  }
-
-  /* Full bleed: centre the figure on the viewport, not the container. */
-  .image--bleed {
-    position: relative;
-    left: 50%;
-    width: 100vw;
-    transform: translateX(-50%);
+    filter: blur(24px) brightness(0.45);
   }
 
   .image__caption {
@@ -104,10 +97,5 @@ const framed = frame === 'thick' && width !== 'full';
     font-size: var(--step--1);
     color: var(--color-text-muted);
     text-align: center;
-  }
-
-  /* Stop the full-bleed figure causing sideways scroll on narrow screens. */
-  :global(section:has(> .container > .image--bleed)) {
-    overflow-x: clip;
   }
 </style>

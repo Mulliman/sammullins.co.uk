@@ -5,6 +5,8 @@
  * rather than replacing it, so an article can offer it too: any link to `#agent-view` (an intro's `cta`,
  * or a Markdown link in prose) opens the same dialog. The Markdown renderer is loaded only when it opens.
  * Without JS the footer shows a plain link to index.md, and `#agent-view` links jump to it.
+ * Copy answers on the button itself for two seconds ("Copied" with a tick, or "Copy failed") as well
+ * as to screen readers.
  */
 import Icon from './Icon.astro';
 
@@ -48,9 +50,26 @@ const { href } = Astro.props;
           Markdown
         </button>
       </div>
-      <button type="button" class="agent-panel__action" data-agent-copy title="Copy the Markdown">
-        <span class="agent-panel__action-label">Copy</span>
-        <Icon name="copy" />
+      {/* All three states share one grid cell, so the button keeps the width of the longest. */}
+      <button
+        type="button"
+        class="agent-panel__action agent-panel__copy"
+        data-agent-copy
+        data-state="idle"
+        title="Copy the Markdown"
+      >
+        <span class="agent-panel__copy-state" data-when="idle">
+          <span class="agent-panel__action-label">Copy</span>
+          <Icon name="copy" />
+        </span>
+        <span class="agent-panel__copy-state" data-when="copied">
+          <span class="agent-panel__action-label">Copied</span>
+          <Icon name="check" />
+        </span>
+        <span class="agent-panel__copy-state" data-when="failed">
+          <span class="agent-panel__action-label">Copy failed</span>
+          <Icon name="copy" />
+        </span>
       </button>
       <a class="agent-panel__action" data-agent-raw href={href} title="Open the raw Markdown">
         <span class="agent-panel__action-label">Open raw</span>
@@ -195,13 +214,25 @@ const { href } = Astro.props;
     panel
       .querySelectorAll<HTMLButtonElement>('[data-agent-mode]')
       .forEach((b) => b.addEventListener('click', () => setMode(b.dataset.agentMode === 'raw' ? 'raw' : 'rendered')));
-    panel.querySelector('[data-agent-copy]')!.addEventListener('click', async () => {
+    const copy = panel.querySelector<HTMLButtonElement>('[data-agent-copy]')!;
+    const status = panel.querySelector('.agent-panel__status')!;
+    let reset = 0;
+    copy.addEventListener('click', async () => {
+      let state = 'copied';
+      let message = 'Markdown copied to clipboard';
       try {
         await navigator.clipboard.writeText(text);
-        panel.querySelector('.agent-panel__status')!.textContent = 'Markdown copied to clipboard';
       } catch {
         // Clipboard blocked: the Markdown view is still there to copy by hand.
+        state = 'failed';
+        message = 'Copy failed: select the Markdown instead';
       }
+      copy.dataset.state = state;
+      // Cleared, then set on the next frame, so repeated copies are announced again.
+      status.textContent = '';
+      requestAnimationFrame(() => (status.textContent = message));
+      clearTimeout(reset);
+      reset = window.setTimeout(() => (copy.dataset.state = 'idle'), 2000);
     });
     // Light dismiss where <dialog closedby> is missing (Safari): close on a press and release outside the box.
     if (!('closedBy' in HTMLDialogElement.prototype)) {
@@ -354,6 +385,26 @@ const { href } = Astro.props;
     width: 1.125rem;
     height: 1.125rem;
   }
+  .agent-panel__actions .agent-panel__copy {
+    display: inline-grid;
+    place-items: center;
+  }
+  /* On a phone only the icon shows, so a failure is told by its colour (and to screen readers). */
+  .agent-panel__actions .agent-panel__copy[data-state='failed'] {
+    color: var(--color-warning);
+  }
+  .agent-panel__copy-state {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    visibility: hidden;
+  }
+  .agent-panel__copy[data-state='idle'] [data-when='idle'],
+  .agent-panel__copy[data-state='copied'] [data-when='copied'],
+  .agent-panel__copy[data-state='failed'] [data-when='failed'] {
+    visibility: visible;
+  }
   @media (max-width: 39.99rem) {
     .agent-panel__actions {
       flex-wrap: nowrap;
@@ -384,6 +435,7 @@ const { href } = Astro.props;
   /* The document: a plain, left-aligned reading view, deliberately unlike the designed page. A card that
      scrolls inside the dialog, under the header. */
   .agent-panel__doc {
+    container-type: inline-size;
     flex: 1;
     min-height: 0;
     overflow: auto;
@@ -410,11 +462,15 @@ const { href } = Astro.props;
     grid-template-columns: max-content 1fr;
     gap: var(--space-3xs) var(--space-s);
     margin: 0 0 var(--space-m);
-    padding-bottom: var(--space-s);
-    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-s);
+    border-radius: var(--radius-m);
+    background: var(--color-bg-muted);
     font-family: var(--font-mono);
     font-size: var(--step--1);
     color: var(--color-text-muted);
+  }
+  .agent-panel__meta[hidden] {
+    display: none;
   }
   .agent-panel__meta :global(dt) {
     font-weight: 700;
@@ -422,6 +478,16 @@ const { href } = Astro.props;
   .agent-panel__meta :global(dd) {
     margin: 0;
     overflow-wrap: anywhere;
+  }
+  /* Narrow (a phone): each key sits above its value rather than squeezing it. */
+  @container (max-width: 22rem) {
+    .agent-panel__meta {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .agent-panel__meta :global(dd + dt) {
+      margin-top: var(--space-2xs);
+    }
   }
   .agent-panel__rendered {
     overflow-wrap: anywhere;
@@ -444,8 +510,6 @@ const { href } = Astro.props;
   }
   .agent-panel__rendered :global(h2) {
     font-size: var(--step-2);
-    padding-bottom: 0.2em;
-    border-bottom: 1px solid var(--color-border);
   }
   .agent-panel__rendered :global(h3) {
     font-size: var(--step-1);
@@ -460,7 +524,7 @@ const { href } = Astro.props;
     white-space: pre-wrap;
   }
   .agent-panel__rendered :global(blockquote) {
-    border-left: 4px solid var(--color-border);
+    border-left: 2px solid var(--color-border-strong);
     padding-left: var(--space-s);
     color: var(--color-text-muted);
   }
@@ -469,8 +533,8 @@ const { href } = Astro.props;
     font-family: var(--font-mono);
     font-size: var(--step--1);
     padding: var(--space-3xs) var(--space-2xs);
-    border: 1px dashed var(--color-border);
-    border-radius: var(--radius);
+    background: var(--color-bg-muted);
+    border-radius: var(--radius-m);
     text-decoration: none;
   }
   .agent-panel__md {

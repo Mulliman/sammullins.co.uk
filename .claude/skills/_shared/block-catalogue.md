@@ -43,8 +43,8 @@ limit: positive integer (optional)
 
 | type | fields |
 |---|---|
-| `hero` | `variant`, `heading`, `subheading`, `image`, `logo`, `align`, `ctas`, `mark` |
-| `intro` | `heading`, `lead`, `cta`, `secondaryCta`, `moreCtas`, `align`, `variant`, `number`, `surface` |
+| `hero` | `variant`, `heading`, `subheading`, `image`, `logo`, `align`, `ctas` |
+| `intro` | `heading`, `lead`, `cta`, `secondaryCta`, `moreCtas`, `align`, `number`, `surface` |
 | `prose` | `markdown`, `lead`, `align`, `surface` |
 | `body` | `surface` |
 | `callout` | `tone`, `title`, `body` |
@@ -75,14 +75,13 @@ limit: positive integer (optional)
 
 | field | type | required | default |
 |---|---|---|---|
-| `variant` | image \| blurred \| plain | no | `'blurred'` |
+| `variant` | blurred \| plain | no | `'blurred'` |
 | `heading` | string | yes |  |
 | `subheading` | string | no |  |
 | `image` | imageRef | no |  |
 | `logo` | imageRef | no |  |
 | `align` | center \| left | no | `'center'` |
 | `ctas` | list of cta (max 2) | no |  |
-| `mark` | boolean | no | `false` |
 
 ## `intro`
 
@@ -94,7 +93,6 @@ limit: positive integer (optional)
 | `secondaryCta` | cta | no |  |
 | `moreCtas` | list of cta (max 2) | no |  |
 | `align` | center \| left | no | `'center'` |
-| `variant` | default \| editorial | no | `'default'` |
 | `number` | number (min 1) (max 99) | no |  |
 | `surface` | default \| muted \| inverse | no | `'muted'` |
 
@@ -127,8 +125,8 @@ limit: positive integer (optional)
 |---|---|---|---|
 | `image` | imageRef | yes |  |
 | `caption` | string | no |  |
-| `width` | content \| wide \| full | no | `'content'` |
-| `frame` | thick \| none | no | `'thick'` |
+| `width` | content \| wide | no | `'content'` |
+| `frame` | soft \| none | no | `'soft'` |
 | `backdrop` | none \| blurred | no | `'none'` |
 | `surface` | default \| muted \| inverse | no | `'default'` |
 
@@ -165,7 +163,7 @@ limit: positive integer (optional)
 | field | type | required | default |
 |---|---|---|---|
 | `heading` | string | no |  |
-| `variant` | logos \| badges \| grid \| icons | no | `'logos'` |
+| `variant` | logos \| badges \| icons | no | `'logos'` |
 | `hint` | string | no |  |
 | `note` | string | no |  |
 | `surface` | default \| muted \| inverse | no | `'default'` |

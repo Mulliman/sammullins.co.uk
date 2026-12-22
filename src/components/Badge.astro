@@ -16,7 +16,7 @@ const { label, tone = 'neutral' } = Astro.props;
 <style>
   /* 509-symmetry: no outline. Ticket 1007: the tone fills the badge as a faint wash (the callout's recipe,
      a little stronger), because a 4px edge on one badge in a row was too quiet to scan. Neutral stays
-     the muted fill. */
+     the muted fill, or the band's surface where the band is itself muted or inverse. */
   .badge {
     --accent: var(--color-text-muted);
     display: inline-flex;
@@ -33,7 +33,8 @@ const { label, tone = 'neutral' } = Astro.props;
     background: var(--color-bg-muted);
     border-radius: var(--radius-pill);
   }
-  :global(.surface-muted) .badge--neutral {
+  :global(.surface-muted) .badge--neutral,
+  :global(.surface-inverse) .badge--neutral {
     background: var(--color-surface);
   }
   .badge--note,

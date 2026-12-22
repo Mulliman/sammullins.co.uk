@@ -1,8 +1,8 @@
 ---
 /**
- * `indexList` block: an editorial ruled list.
+ * `indexList` block: an editorial list.
  * `variant: numbered` pairs each row with a tabular 01/02/03 index rail;
- * `variant: ruled` lays out titled rows across a hairline two-column editorial grid.
+ * `variant: ruled` lays out titled rows in a two-column editorial grid.
  * An item's `icon` (ticket 509) sits in the rail instead of a number.
  * `variant: columns` (ticket 509) sets the items side by side, centred, with the icon on top.
  * `width: narrow` keeps the list to the text column, level with the intro and prose around it, and
@@ -73,7 +73,7 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
     color: var(--color-text-strong);
   }
 
-  /* 509-symmetry: no rules. Rows are separated by space, and a hovered row takes a tonal band. */
+  /* 509-symmetry: rows are separated by space. They aren't links, so nothing reacts to the pointer. */
   .index-list {
     list-style: none;
     margin: 0;
@@ -95,17 +95,6 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2xs) var(--space-m);
     padding-block: var(--space-m);
-    padding-inline: var(--space-s);
-    /* The band bleeds into the margin, so the text stays on the heading's left edge. */
-    margin-inline: calc(-1 * var(--space-s));
-    border-radius: var(--radius-m);
-    transition: background-color var(--dur) var(--ease);
-  }
-  .index-list__item:hover {
-    background-color: var(--color-bg-muted);
-  }
-  :global(.surface-muted) .index-list__item:hover {
-    background-color: var(--color-surface);
   }
 
   /* Numbered variant: quiet tabular index rail on the left. */
@@ -125,16 +114,9 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
     line-height: var(--leading-heading);
     font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
-    transition:
-      color var(--dur) var(--ease),
-      translate var(--dur) var(--ease);
-  }
-  .index-list__item:hover .index-list__num {
-    color: var(--color-text-strong);
-    translate: 0.15em 0;
   }
 
-  /* Icon rail (ticket 509): a line icon in a soft disc, which fills on hover. */
+  /* Icon rail (ticket 509): a line icon in a soft disc. */
   .index-list__item--icon {
     grid-template-columns: 2.75rem minmax(0, 1fr);
     align-items: start;
@@ -151,9 +133,6 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
     border-radius: 50%;
     background: var(--color-bg-muted);
     color: var(--color-text-strong);
-    transition:
-      background-color var(--dur) var(--ease),
-      color var(--dur) var(--ease);
   }
   :global(.surface-muted) .index-list__icon {
     background: var(--color-surface);
@@ -161,10 +140,6 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
   .index-list__icon :global(.icon) {
     width: 1.3rem;
     height: 1.3rem;
-  }
-  .index-list__item:hover .index-list__icon {
-    background: var(--color-text-strong);
-    color: var(--color-bg);
   }
   @media (min-width: 40rem) {
     .index-list__item--icon {
@@ -175,7 +150,7 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
     }
   }
 
-  /* Columns (ticket 509): up to three across, centred, icon above title above text, no rules. */
+  /* Columns (ticket 509): up to three across, centred, icon above title above text. */
   /* Three to a row; a shorter last row is centred under the others (five items sit three over two). */
   .index-list--columns {
     display: flex;
@@ -204,13 +179,9 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
       column-gap: var(--space-l);
     }
   }
-  .index-list--columns .index-list__item,
-  .index-list--columns .index-list__item:hover {
+  .index-list--columns .index-list__item {
     align-content: start;
     padding: 0;
-    margin-inline: 0;
-    border-radius: 0;
-    background: none;
   }
   /* Phones: rows with the icon beside the text, left-aligned like the heading above them. */
   @media (max-width: 47.99rem) {
@@ -245,9 +216,6 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
       width: 1.6rem;
       height: 1.6rem;
     }
-  }
-  .index-list--columns .index-list__item:hover .index-list__title {
-    translate: none;
   }
   .index-list--columns .index-list__text {
     max-width: 22rem;
@@ -329,10 +297,6 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
     line-height: var(--leading-heading);
     letter-spacing: var(--tracking-heading);
     color: var(--color-text-strong);
-    transition: translate var(--dur) var(--ease);
-  }
-  .index-list__item:hover .index-list__title {
-    translate: 0.15em 0;
   }
 
   .index-list__text {

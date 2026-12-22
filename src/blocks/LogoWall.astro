@@ -6,7 +6,8 @@
  *
  * Ticket 509: a logo with `details` is a button that opens a popover (the HTML popover API, so it needs
  * no script: Esc and clicking outside close it). It sits under the logo where CSS anchor positioning is
- * supported, and in the middle of the screen where it isn't.
+ * supported, and in the middle of the screen over a dimmed page where it isn't. A logo that opens
+ * carries a small plus mark, which turns into a cross while its popover is open.
  */
 import Section from '../components/Section.astro';
 import Pic from '../components/Pic.astro';
@@ -29,10 +30,16 @@ const idBase = nextId('logo');
   <ul class:list={['logos', `logos--${block.variant}`]}>
     {block.logos.map((item, i) => {
       const fullName = item.sub ? `${item.name} (${item.sub})` : item.name;
+      const mark = item.details && (
+        <span class="logos__mark" aria-hidden="true">
+          <Icon name="plus" />
+        </span>
+      );
       const content = item.icon ? (
         <>
           <span class="logos__icon-wrap" aria-hidden="true">
             <Icon name={item.icon} />
+            {mark}
           </span>
           <span class="logos__name">
             {item.name}
@@ -49,6 +56,7 @@ const idBase = nextId('logo');
             <>
               <button class="logos__link logos__button" type="button" popovertarget={popId} aria-haspopup="dialog">
                 {content}
+                {!item.icon && mark}
               </button>
               <div class="logos__pop" id={popId} popover role="dialog" aria-label={fullName}>
                 <p class="logos__pop-title">{fullName}</p>
@@ -198,12 +206,52 @@ const idBase = nextId('logo');
     border-radius: var(--radius);
   }
 
+  /* The plus that says a logo opens: top right of a tile or badge, bottom right of an icon disc. It is
+     an SVG, so the filters on the logo images leave it alone. */
+  .logos__item:has(> .logos__button) {
+    position: relative;
+  }
+  .logos__mark {
+    position: absolute;
+    top: var(--space-3xs);
+    right: var(--space-3xs);
+    display: grid;
+    place-items: center;
+    width: var(--mark-size, 1.125rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-text-strong);
+    color: var(--color-bg);
+    box-shadow: 0 0 0 2px var(--mark-ring, var(--color-bg));
+  }
+  :global(.surface-muted) .logos__mark {
+    --mark-ring: var(--color-bg-muted);
+  }
+  :global(.surface-inverse) .logos__mark {
+    --mark-ring: var(--color-bg-inverse);
+    color: var(--color-bg-inverse);
+  }
+  .logos__mark :global(.icon) {
+    width: calc(var(--mark-size, 1.125rem) * 2 / 3);
+    height: calc(var(--mark-size, 1.125rem) * 2 / 3);
+    stroke-width: 2.75;
+  }
+  .logos__button:has(+ .logos__pop:popover-open) .logos__mark :global(.icon) {
+    rotate: 45deg;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .logos__mark :global(.icon) {
+      transition: rotate var(--dur) var(--ease-out);
+    }
+  }
+
   /* The popover: a small card under its logo. */
   .logos__pop {
     width: min(22rem, calc(100vw - 2 * var(--gutter)));
     margin: auto;
     padding: var(--space-s) calc(2.75rem + var(--space-s)) var(--space-s) var(--space-s);
-    border: 1px solid var(--color-border-strong);
+    /* No line, only the shadow; the transparent border still outlines it in forced colours. */
+    border: 1px solid transparent;
     border-radius: var(--radius-m);
     background: var(--color-surface);
     color: var(--color-text);
@@ -222,6 +270,12 @@ const idBase = nextId('logo');
         bottom span-right,
         bottom span-left,
         flip-block;
+    }
+  }
+  /* Without anchor positioning the card lands mid-screen, so dim the page to make it read as a dialog. */
+  @supports not (position-area: bottom) {
+    .logos__pop::backdrop {
+      background: var(--color-backdrop);
     }
   }
   /* Phones: in the middle of the screen over a soft backdrop, clear of the edges (Sam: a sheet at
@@ -301,57 +355,6 @@ const idBase = nextId('logo');
     opacity: 0.8;
   }
 
-  /* Hairline-ruled specimen grid (editorial): 2x6 on phones, 3x4 on small tablets, 4x3 on wider layouts
-     (zero orphans for 12 clients), monochrome at rest and responsive on hover. */
-  .logos.logos--grid {
-    --cols: 2;
-    gap: 0;
-    border-top: 1px solid var(--color-border);
-    border-left: 1px solid var(--color-border);
-  }
-  @media (min-width: 36rem) {
-    .logos.logos--grid {
-      --cols: 3;
-    }
-  }
-  @media (min-width: 56rem) {
-    .logos.logos--grid {
-      --cols: 4;
-    }
-  }
-  .logos--grid .logos__item {
-    padding: var(--space-s);
-    border-right: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-    transition: background-color var(--dur) var(--ease);
-  }
-  .logos--grid .logos__item :global(img) {
-    opacity: 0.78;
-    transition:
-      opacity var(--dur) var(--ease),
-      filter var(--dur) var(--ease),
-      transform var(--dur) var(--ease-out);
-  }
-  .logos--grid .logos__item:hover {
-    background: var(--color-bg-muted);
-  }
-  .logos--grid .logos__item:hover :global(img) {
-    opacity: 1;
-    filter: none;
-    transform: scale(1.04);
-  }
-  :global(:root[data-theme='dark']) .logos--grid .logos__item :global(img) {
-    opacity: 0.85;
-  }
-  :global(:root[data-theme='dark']) .logos--grid .logos__item:hover {
-    background: var(--color-bg-muted);
-  }
-  :global(:root[data-theme='dark']) .logos--grid .logos__item:hover :global(img) {
-    opacity: 1;
-    filter: invert(1) grayscale(1);
-    mix-blend-mode: screen;
-  }
-
   /* Badges (ticket 509): certificates and awards in their own colours, side by side at a fixed size,
      with no tile and no grey. Declared after the dark rules so they win in both themes. */
   .logos.logos--badges {
@@ -392,6 +395,7 @@ const idBase = nextId('logo');
     :global(.split__col) .logos--badges .logos__item:not(:only-child),
     :global(:root[data-theme]) :global(.split__col) .logos--badges .logos__item:not(:only-child) {
       width: 5.5rem;
+      --mark-size: 0.9375rem;
     }
   }
   /* Phones: badges small, so they don't take a screen of their own. */
@@ -401,6 +405,7 @@ const idBase = nextId('logo');
     :global(:root[data-theme]) .logos--badges .logos__item,
     :global(:root[data-theme]) .logos--badges .logos__item:only-child {
       width: 5rem;
+      --mark-size: 0.9375rem;
     }
   }
   /* In a compare split: a small badge, centred in its column, the same size on every screen. */
@@ -413,6 +418,7 @@ const idBase = nextId('logo');
   :global(:root[data-theme]) :global(.split--compare) .logos--badges .logos__item,
   :global(:root[data-theme]) :global(.split--compare) .logos--badges .logos__item:only-child {
     width: 4rem;
+    --mark-size: 0.9375rem;
   }
   /* A badge label (2 December 2026): small and quiet, centred under the badge. The badge keeps its square
      box, so the label hangs below it; the alt text already names the badge, so the label is hidden from
@@ -488,6 +494,7 @@ const idBase = nextId('logo');
     transition: background-color var(--dur) var(--ease);
   }
   .logos__icon-wrap {
+    position: relative;
     display: grid;
     place-items: center;
     width: 3rem;
@@ -506,9 +513,12 @@ const idBase = nextId('logo');
   :global(.surface-inverse) .logos__icon-wrap {
     background: var(--color-surface-inverse);
   }
-  .logos__icon-wrap :global(.icon) {
+  .logos__icon-wrap > :global(.icon) {
     width: 1.35rem;
     height: 1.35rem;
+  }
+  .logos__icon-wrap .logos__mark {
+    inset: auto -0.125rem -0.125rem auto;
   }
   .logos--icons .logos__link:hover .logos__icon-wrap,
   .logos--icons .logos__link:focus-visible .logos__icon-wrap,

@@ -1,8 +1,9 @@
 ---
 /**
  * Copy buttons for every code figure on the page (tickets 307, 1005): `code` blocks, `steps` and
- * fenced code in block Markdown. Progressive enhancement: the buttons are .js-only, and "Copied"
- * is announced through the figure's aria-live region. Loaded once, by BaseLayout.
+ * fenced code in block Markdown. Progressive enhancement: the buttons are .js-only. The result shows
+ * on the button (its data-state, styled in global.css) and is announced through the figure's
+ * aria-live region. Loaded once, by BaseLayout.
  */
 ---
 
@@ -21,18 +22,19 @@
     const button = figure.querySelector<HTMLButtonElement>('[data-copy]');
     const text = figure.querySelector('pre code')?.textContent ?? '';
     if (!button) return;
+    let reset: number | undefined;
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(text);
         announce(figure, 'Copied');
-        button.textContent = 'Copied';
+        button.dataset.state = 'copied';
       } catch {
         announce(figure, 'Copy failed: select the code instead');
-        button.textContent = 'Copy failed';
+        button.dataset.state = 'failed';
       }
-      setTimeout(() => {
-        button.textContent = 'Copy';
-      }, 2000);
+      // A second press restarts the two seconds.
+      clearTimeout(reset);
+      reset = window.setTimeout(() => delete button.dataset.state, 2000);
     });
   });
 </script>

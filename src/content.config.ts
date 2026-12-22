@@ -67,7 +67,7 @@ const leafBlocks = (image: ImageFn) => {
 
   const hero = z.object({
     type: z.literal('hero'),
-    variant: z.enum(['image', 'blurred', 'plain']).default('blurred'),
+    variant: z.enum(['blurred', 'plain']).default('blurred'),
     heading: z.string(),
     subheading: z.string().optional(),
     image: img.optional(),
@@ -76,8 +76,6 @@ const leafBlocks = (image: ImageFn) => {
     align: align.default('center'),
     /** Up to two links under the heading (ticket 210); the first is the solid button. */
     ctas: z.array(cta).max(2).optional(),
-    /** plain only (ticket 210): the logo's bars drawn large and quiet beside the text. */
-    mark: z.boolean().default(false),
   });
 
   const intro = z.object({
@@ -90,8 +88,6 @@ const leafBlocks = (image: ImageFn) => {
     /** More quiet buttons after `secondaryCta` (ticket 1412), such as a third place to get a package. */
     moreCtas: z.array(cta).max(2).optional(),
     align: align.default('center'),
-    /** editorial: magazine-scale heading and display-face pull-quote lead. */
-    variant: z.enum(['default', 'editorial']).default('default'),
     /** A section number, drawn in a disc above the heading (like an indexList icon) instead of a "1." prefix. */
     number: z.number().int().min(1).max(99).optional(),
     surface: surface.default('muted'),
@@ -117,9 +113,9 @@ const leafBlocks = (image: ImageFn) => {
     type: z.literal('image'),
     image: img,
     caption: z.string().optional(),
-    width: z.enum(['content', 'wide', 'full']).default('content'),
-    /** thick: 10px white frame with shadow (the site photo look); none: bare image. */
-    frame: z.enum(['thick', 'none']).default('thick'),
+    width: z.enum(['content', 'wide']).default('content'),
+    /** soft: rounded corners and the soft card shadow (the site photo look); none: a bare image. */
+    frame: z.enum(['soft', 'none']).default('soft'),
     /** blurred: the photo sits over a blurred, darkened copy of itself (as the home hero). */
     backdrop: z.enum(['none', 'blurred']).default('none'),
     surface: surface.default('default'),
@@ -171,10 +167,10 @@ const leafBlocks = (image: ImageFn) => {
   const logoWall = z.object({
     type: z.literal('logoWall'),
     heading: z.string().optional(),
-    /** logos: open logo grid in grey until hovered. grid: architectural hairline-ruled specimen grid.
+    /** logos: open logo grid in grey until hovered.
         badges: certificates and awards, in full colour with no tile, at a fixed size (ticket 509).
         icons: line icons in soft discs with the organisation name underneath, in place of third-party logos. */
-    variant: z.enum(['logos', 'badges', 'grid', 'icons']).default('logos'),
+    variant: z.enum(['logos', 'badges', 'icons']).default('logos'),
     /** A quiet line under the logos, e.g. telling people the logos open (509-symmetry). */
     hint: z.string().optional(),
     /** A quiet footnote under the block, e.g. a non-endorsement notice. */

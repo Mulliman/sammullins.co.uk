@@ -43,7 +43,7 @@ test('steps: an ordered list, and a step with code gets the code figure and its 
   assert.match(steps, /<ol class="steps__list/);
   assert.equal((steps.match(/<li class="steps__item/g) ?? []).length, 3);
   assert.equal((steps.match(/data-code/g) ?? []).length, 2, 'two of the three steps have code');
-  assert.match(steps, /data-copy[^>]*>Copy</);
+  assert.match(steps, /<button [^>]*data-copy>(?:(?!<\/button>).)*<span class="code__copy-idle">Copy<\/span>/);
   assert.match(steps, /code__filename[^>]*>terminal</, 'the filename is kept');
 });
 
@@ -75,7 +75,7 @@ test('article body code gets the shared figure, keeping its Prism tokens (ticket
   const figures = [...article.matchAll(/<figure class="code" data-code>([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
   assert.ok(figures.length >= 2, 'the csharp samples are figures');
   for (const f of figures) {
-    assert.match(f, /data-copy[^>]*>Copy</);
+    assert.match(f, /<button [^>]*data-copy>(?:(?!<\/button>).)*<span class="code__copy-idle">Copy<\/span>/);
     assert.match(f, /<pre class="language-\w+" tabindex="0" role="region" aria-label="Code \(\w+\), /);
     assert.match(f, /<span class="token /, 'Prism highlighting survives');
   }

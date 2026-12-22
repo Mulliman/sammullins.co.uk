@@ -1,12 +1,15 @@
 ---
 /**
- * `gallery` block (ticket 304): a masonry grid of links to full-size images.
+ * `gallery` block (ticket 304): justified rows of links to full-size images. Rows are worked out at
+ * build time: `columns` images each, sharing one height, read left to right.
  * Without JS each thumbnail simply opens the full image. The script in this file
- * enhances the grid into a native <dialog> lightbox (keyboard, swipe, focus return).
+ * enhances the rows into a native <dialog> lightbox (keyboard, swipe, focus return).
  */
 import { getImage } from 'astro:assets';
 import Section from '../components/Section.astro';
 import Pic from '../components/Pic.astro';
+import Icon from '../components/Icon.astro';
+import { nearestRatio, ratioClass } from '../lib/ratio';
 import type { BlockOf } from '../lib/content';
 
 interface Props {
@@ -16,15 +19,35 @@ interface Props {
 const { block, nested = false } = Astro.props;
 
 const items = await Promise.all(
-  block.images.map(async (img) => {
-    const full = await getImage({
-      src: img.src,
-      width: Math.min(2000, img.src.width),
-      format: 'webp',
-    });
-    return { img, href: full.src };
+  block.images.map(async (img, index) => {
+    const width = Math.min(2000, img.src.width);
+    const height = Math.round((width * img.src.height) / img.src.width);
+    const full = await getImage({ src: img.src, width, format: 'webp' });
+    const ratio = img.src.width / img.src.height;
+    return { img, index, href: full.src, width, height, ratio, snapped: nearestRatio(ratio) };
   }),
 );
+
+// One column, or a single picture, keeps each image at its natural shape.
+const natural = block.columns === 1 || items.length === 1;
+const rows: (typeof items)[] = [];
+for (let i = 0; i < items.length; i += block.columns) rows.push(items.slice(i, i + block.columns));
+// No lone picture on the last row: it joins the row above.
+if (block.columns > 1 && rows.length > 1 && rows.at(-1)!.length === 1) rows.at(-2)!.push(...rows.pop()!);
+
+const layout = rows.map((row) => {
+  // A few portraits stay side by side on phones; other rows stack.
+  const portrait = !natural && row.length <= 3 && row.every((item) => item.ratio < 1);
+  const total = row.reduce((sum, item) => sum + item.snapped, 0);
+  const tiles = row.map((item) => {
+    // The tile's share of the widest container picks the preset, so wide tiles stay sharp. `card` assumes
+    // tiles stay side by side on phones, so stacked rows never use it.
+    const px = natural ? 1152 : (item.snapped / total) * 1152;
+    const preset = px > 850 ? 'wide' : px > 620 ? 'content' : px > 400 || !portrait ? 'half' : 'card';
+    return { ...item, preset: preset as 'wide' | 'content' | 'half' | 'card' };
+  });
+  return { portrait, tiles };
+});
 const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image viewer';
 ---
 
@@ -32,15 +55,27 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
   <div class="gallery" data-gallery>
     {block.heading && <h2 class="gallery__heading">{block.heading}</h2>}
 
-    <ul class:list={['gallery__grid', `gallery--cols-${block.columns}`]}>
-      {items.map(({ img, href }, i) => (
-        <li class="gallery__item">
-          <a class="gallery__link" href={href} data-caption={img.caption} data-index={i}>
-            <Pic src={img.src} alt={img.decorative ? '' : img.alt} preset={block.columns <= 2 ? 'half' : 'card'} />
-          </a>
-        </li>
+    <div class:list={['gallery__rows', { 'gallery__rows--natural': natural }]}>
+      {layout.map(({ portrait, tiles }) => (
+        <div class:list={['gallery__row', { 'gallery__row--portrait': portrait }]}>
+          {tiles.map(({ img, index, href, width, height, preset }) => (
+            <a
+              class:list={['gallery__link', !natural && ratioClass(img.src)]}
+              href={href}
+              data-caption={img.caption}
+              data-index={index}
+              data-w={width}
+              data-h={height}
+            >
+              <Pic src={img.src} alt={img.decorative ? '' : img.alt} preset={preset} />
+              <span class="gallery__zoom" aria-hidden="true">
+                <Icon name="expand" />
+              </span>
+            </a>
+          ))}
+        </div>
       ))}
-    </ul>
+    </div>
 
     <dialog class="lightbox" data-lightbox aria-label={viewerLabel}>
       <div class="lightbox__bar">
@@ -56,7 +91,6 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
           class="lightbox__img"
           src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
           alt=""
-          decoding="async"
         />
         <figcaption class="lightbox__caption" hidden></figcaption>
       </figure>
@@ -75,6 +109,7 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
 <script>
   /** Enhances every `[data-gallery]` on the page. Progressive: links work without this. */
   const SWIPE_PX = 50;
+  const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
   function enhance(root: HTMLElement) {
     if (root.dataset.ready) return;
@@ -82,7 +117,7 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('a.gallery__link'));
     if (!dialog || links.length === 0) return;
 
-    const img = dialog.querySelector<HTMLImageElement>('.lightbox__img')!;
+    let img = dialog.querySelector<HTMLImageElement>('.lightbox__img')!;
     const caption = dialog.querySelector<HTMLElement>('.lightbox__caption')!;
     const count = dialog.querySelector<HTMLElement>('.lightbox__count')!;
     const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-close]')!;
@@ -100,23 +135,73 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
       new Image().src = links[wrap(i)]!.href;
     };
 
+    // The caption's height comes out of the room for the picture.
+    const fit = () => {
+      const cap = caption.hidden ? '0px' : `calc(${caption.offsetHeight}px + var(--space-2xs))`;
+      img.style.setProperty('--cap', cap);
+    };
+    new ResizeObserver(fit).observe(caption);
+
+    // The thumbnail is already downloaded, so it paints at once, at the full picture's size; the sharp
+    // file replaces it when decoded. The last slide's picture is never left under the new caption.
     const show = (i: number) => {
       current = wrap(i);
-      const link = links[current]!;
-      img.src = link.href;
-      img.alt = link.querySelector('img')?.alt ?? '';
+      const index = current;
+      const link = links[index]!;
+      const thumb = link.querySelector('img');
+      const w = Number(link.dataset.w);
+      const h = Number(link.dataset.h);
+      // A fresh element: an img goes on painting its old picture until a new src is ready.
+      const next = img.cloneNode() as HTMLImageElement;
+      next.removeAttribute('src');
+      img.replaceWith(next);
+      img = next;
+      img.width = w;
+      img.height = h;
+      img.style.setProperty('--w', String(w));
+      img.style.setProperty('--ratio', String(w / h));
+      img.src = thumb?.currentSrc || BLANK;
+      img.alt = thumb?.alt ?? '';
       caption.textContent = link.dataset.caption ?? '';
       caption.hidden = !link.dataset.caption;
-      count.textContent = `${current + 1} of ${n}`;
+      count.textContent = `${index + 1} of ${n}`;
+      fit();
+      const full = new Image();
+      full.src = link.href;
+      full
+        .decode()
+        .catch(() => {})
+        .then(() => {
+          if (current === index) img.src = link.href;
+        });
       // Only the neighbours: the image on screen is already loading.
       preload(current + 1);
       preload(current - 1);
     };
 
+    // The photo grows out of its thumbnail.
+    const grow = (thumb: HTMLElement) => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const from = thumb.getBoundingClientRect();
+      const to = img.getBoundingClientRect();
+      if (!from.width || !from.height || !to.width || !to.height) return;
+      const move = `translate(${from.left - to.left}px, ${from.top - to.top}px)`;
+      const scale = `scale(${from.width / to.width}, ${from.height / to.height})`;
+      img.animate(
+        [
+          { transformOrigin: '0 0', transform: `${move} ${scale}` },
+          { transformOrigin: '0 0', transform: 'none' },
+        ],
+        { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      );
+    };
+
     const open = (i: number, trigger: HTMLElement) => {
       opener = trigger;
-      show(i);
+      // Open first: the caption can only be measured once it is on screen.
       if (!dialog.open) dialog.showModal();
+      show(i);
+      grow(trigger);
     };
 
     // Our own close paths return focus at once. Escape goes through the native close
@@ -189,46 +274,106 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
 <style>
   .gallery__heading {
     margin-bottom: var(--space-m);
+    text-align: center;
   }
 
-  /* Masonry columns: 1, 2 from 640px, then the block's column count from 960px. */
-  .gallery__grid {
-    --cols: 3;
-    columns: 1;
-    column-gap: var(--space-s);
-    list-style: none;
-    padding: 0;
+  .gallery__rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
   }
-  .gallery--cols-1 {
-    --cols: 1;
+  .gallery__row {
+    display: flex;
+    gap: var(--space-s);
   }
-  .gallery--cols-2 {
-    --cols: 2;
-  }
-  .gallery--cols-4 {
-    --cols: 4;
-  }
-  @media (min-width: 640px) {
-    .gallery__grid:not(.gallery--cols-1) {
-      columns: 2;
-    }
-  }
-  @media (min-width: 960px) {
-    .gallery__grid {
-      columns: var(--cols);
-    }
-  }
-  .gallery__item {
-    break-inside: avoid;
-    margin-bottom: var(--space-s);
-  }
+  /* Widths in proportion to shape, so every tile in a row is the same height. */
   .gallery__link {
     display: block;
+    position: relative;
+    flex: var(--r) 1 0;
+    aspect-ratio: var(--r);
+    min-width: 0;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius-m);
+    cursor: zoom-in;
   }
-  /* The original's 5px white photo border. */
+  /* A grow factor under 1 would leave a lone portrait short of the row. */
+  .gallery__link:only-child {
+    flex-grow: 1;
+  }
+  .gallery__link :global(picture) {
+    position: absolute;
+    inset: 0;
+  }
   .gallery__link :global(img) {
     width: 100%;
-    border: 5px solid var(--color-frame);
+    height: 100%;
+    object-fit: cover;
+  }
+  .gallery__rows--natural .gallery__link {
+    flex: 1 1 0;
+    aspect-ratio: auto;
+  }
+  .gallery__rows--natural .gallery__link :global(picture) {
+    position: static;
+  }
+  .gallery__rows--natural .gallery__link :global(img) {
+    height: auto;
+  }
+  @media (max-width: 639.98px) {
+    .gallery__row:not(.gallery__row--portrait) {
+      flex-direction: column;
+    }
+    .gallery__row:not(.gallery__row--portrait) > .gallery__link {
+      flex: none;
+    }
+  }
+
+  /* The expand disc: says the tile opens, on hover and focus, or always where there is no hover. */
+  .gallery__zoom {
+    position: absolute;
+    right: var(--space-2xs);
+    bottom: var(--space-2xs);
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--color-media-scrim-soft);
+    color: var(--color-on-media);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .gallery__zoom :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .gallery__link:is(:hover, :focus-visible) .gallery__zoom {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery__link :global(img) {
+      transition: scale var(--dur) var(--ease-out);
+    }
+    .gallery__link:is(:hover, :focus-visible) :global(img) {
+      scale: 1.03;
+    }
+    .gallery__zoom {
+      translate: 0 var(--space-3xs);
+      transition:
+        opacity var(--dur) var(--ease-out),
+        translate var(--dur) var(--ease-out);
+    }
+    .gallery__link:is(:hover, :focus-visible) .gallery__zoom {
+      translate: none;
+    }
+  }
+  @media (hover: none) {
+    .gallery__link .gallery__zoom {
+      opacity: 0.85;
+      translate: none;
+    }
   }
 
   /* Lightbox: the whole screen, in three rows. The bar and the buttons take what they need and the
@@ -242,6 +387,8 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     margin: 0;
     padding: var(--space-s) var(--gutter);
     border: 0;
+    /* The growing photo can start partly off screen; that must not add scrollbars. */
+    overflow: hidden;
     /* The dark colour sits on the dialog, which fills the screen, not on ::backdrop: it looks the same, and
        axe can't see a backdrop, so it otherwise checks contrast against whatever page lies behind. */
     background: var(--color-media-backdrop);
@@ -254,6 +401,16 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
   }
   .lightbox::backdrop {
     background: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox[open] {
+      transition: background-color var(--dur) var(--ease-out);
+    }
+    @starting-style {
+      .lightbox[open] {
+        background-color: transparent;
+      }
+    }
   }
   :global(html:has(.lightbox[open])) {
     overflow: hidden;
@@ -273,23 +430,24 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     font-size: var(--step--1);
     margin: 0;
   }
+  /* A size container, so the picture's box comes from the room left, whatever file is in it: the thumbnail
+     and the full image paint in exactly the same place. */
   .lightbox__figure {
     min-height: 0;
     margin: 0;
-    display: grid;
-    /* The picture's row grows to its natural height or the space left, whichever is less, and the
-       picture and its caption sit together in the middle. */
-    grid-template-rows: minmax(0, max-content) auto;
-    align-content: center;
+    container-type: size;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: var(--space-2xs);
-    justify-items: center;
   }
   .lightbox__img {
     display: block;
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
+    flex: none;
+    width: min(var(--w, 1) * 1px, 100cqw, (100cqh - var(--cap, 0px)) * var(--ratio, 1));
     height: auto;
+    aspect-ratio: var(--ratio, 1);
     object-fit: contain;
   }
   .lightbox__caption {
@@ -304,8 +462,8 @@ const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image vi
     padding: var(--space-2xs) var(--space-s);
     background: var(--color-media-control);
     color: var(--color-on-media-soft);
-    border: 1px solid var(--color-media-control-border);
-    border-radius: var(--radius);
+    border: 0;
+    border-radius: var(--radius-pill);
     cursor: pointer;
   }
   .lightbox__btn:hover {
