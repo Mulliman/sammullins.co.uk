@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
+  <!-- Day 23 backdrop: dark red gradient with faint proofreading marks in the outer bands. -->
+  <defs><radialGradient id="bg" cx="50%" cy="55%" r="75%"><stop offset="0" stop-color="#3b1620"/><stop offset=".55" stop-color="#210d14"/><stop offset="1" stop-color="#100609"/></radialGradient></defs>
+  <rect width="2400" height="960" fill="url(#bg)"/>
+  <g transform="translate(0 -80)"><g fill="none" stroke="#fca5a5" stroke-width="10" opacity=".13" stroke-linecap="round" stroke-linejoin="round"><path d="M110 330 q30 -38 60 0 t60 0 t60 0 t60 0"/><path d="M180 760 L230 810 L330 680"/><path d="M2010 330 L2060 250 L2110 330"/><path d="M1990 390 H2260"/><path d="M2050 860 q30 -38 60 0 t60 0 t60 0"/></g></g>
+</svg>
