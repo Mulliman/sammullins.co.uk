@@ -86,13 +86,13 @@ blocks:
         heading: "It's not a free lunch"
       - type: "prose"
         markdown: |-
-          I choose the topics and give the model the structure from the start. It does a very good job of writing the way I do, because I have a skill that it uses, but I still do a lot of checking and a lot of changing. Even creating this content writing skill requires effort, and is only useful if you continually improve and update it.
+          I choose the topics and give the model the structure from the start. It does a very good job of writing the way I do, because I have [a writing skill](/articles/constraints-stop-slop/) that it uses, but I still do a lot of checking and a lot of changing. Even creating this content writing skill requires effort, and it's only useful if you continually improve and update it.
 
-          [Day 20](/articles/cyber-resilience-act-open-source/) is a good example. I turned down three drafts in a row. They weren't badly written; they told the story of what I'd done, when I wanted a guide that other package maintainers could follow. The model couldn't have known that was wrong until I'd worked out what I wanted.
+          [Day 20](/articles/cyber-resilience-act-open-source/) is a good example. I turned down three drafts in a row. They weren't badly written, but they kept slipping into a timeline of what I'd done, when I wanted a guide that other package maintainers could follow. The model couldn't have known that was wrong until I'd worked out what I wanted.
 
           It's really easy to write slop now, and just as easy to pretend you wrote it.
 
-          The model will happily hand you a finished article on a subject you've barely thought about. I've found over the course of this month that I am not able to do that yet, at least not for articles that are being written from my point of view; when it comes to documentation I am quite content to let the model take over.
+          The model will happily hand you a finished article on a subject you've barely thought about. I've found over the course of this month that I can't hand my writing over like that, at least not for articles written from my point of view; when it comes to documentation, I'm quite content to let the model take over.
 
           I've spent an hour or two each day reading every line, checking the sources, and looking at the real page on a real screen.
   - type: "section"
@@ -102,12 +102,36 @@ blocks:
         heading: "Keep the process, drop the pace"
       - type: "prose"
         markdown: |-
-          I won't be writing 24 articles a month again. The LinkedIn numbers alone say it isn't a productive way to find readers, and the checking doesn't get any quicker because the writing did.
+          I won't be writing 24 articles a month again. The LinkedIn numbers alone say daily link posts aren't a productive way to find readers, and the checking doesn't get any quicker just because the writing did.
 
           I'll be keeping the rest of it. Putting something on the internet is considerably easier than it was a year ago, so the next time I have something worth writing about, I'm much more likely to finish it.
-  - type: "intro"
+  - type: "section"
     surface: "default"
-    lead: "If you want to try the same approach, start with the style guide. Take a few things you wrote before AI, have a model describe how you write, then correct it until you recognise yourself."
+    blocks:
+      - type: "intro"
+        heading: "My non-negotiables"
+        lead: "What makes it acceptable, and efficient, to write articles with AI."
+      - type: "indexList"
+        variant: "numbered"
+        width: "narrow"
+        items:
+          - title: "Never let AI write something you wouldn't"
+            text: "That includes opinions you don't hold, and anything you couldn't explain yourself."
+          - title: "Always give it your tone of voice"
+            text: "Have a document that the agent must use, ideally generated from things you wrote by hand. When you correct a draft, update the document too."
+          - title: "The idea or the outline can be AI's, never both"
+            text: "If AI suggested the idea, you define the narrative. If you've dictated a word salad of everything you know on the subject, AI can propose a good outline. If it does both without your input, that's not your article."
+          - title: "Proofread it twice"
+            text: "If it doesn't sound like you, change it."
+          - title: "Every stat or fact from the AI needs a reference"
+            text: "If the AI can't show you where it came from, cut it. LLMs hallucinate."
+          - title: "Get a second opinion from a different model family"
+            text: "Have it check the accuracy, the narrative, and the tone of voice."
+          - title: "Say that AI was involved"
+            text: "Every article on this site is labelled with who wrote it: me, or me and AI."
+  - type: "intro"
+    surface: "muted"
+    lead: "If you want to try the same approach, start with a voice guide. Take a few things you wrote before AI, have a model describe how you write, then correct it until you recognise yourself."
     cta:
       label: "See my voice guide"
       href: "https://github.com/Mulliman/sammullins.co.uk/blob/main/_docs/voice.md"
