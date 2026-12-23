@@ -19,3 +19,6 @@ overrides:
   # Lockfile maintenance resolved @emnapi/runtime 2.0.0-beta, which crashes @astrojs/ts-content-mapper
   # (TS18099 in `pnpm check`, Renovate PR #38). Hold it on 1.x until the mapper supports 2.x.
   '@emnapi/runtime': 1.11.3
+  # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr: css-select (svgo in Astro, node-html-parser) pulls in domutils 3.x
+  # at build time. Remove once both depend on >= 4.1.0.
+  'domutils@>=1.3.0 <4.1.0': 4.1.2
