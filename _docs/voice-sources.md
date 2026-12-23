@@ -85,3 +85,4 @@ Read for tone only. Photo captions were not treated as prose.
   - https://www.youtube.com/watch?v=uSQ823rxnVc: "XPEDITE for Umbraco - Create headless sites FAST! How to install and get started." (embedded in `software/xpedite-for-umbraco.md`)
 - Tone notes from those titles: plain, product-first titles with a hyphen separator, and the occasional capitalised "FAST!" that matches the XPEDITE page copy.
 - No video files, captions or transcripts were downloaded or stored.
+- Until someone does a transcript pass, articles should say the guide comes from Sam's old articles and software pages, not his videos.
