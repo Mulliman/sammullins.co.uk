@@ -146,11 +146,9 @@ blocks:
         heading: "Who wants to dev forever?"
       - type: "prose"
         markdown: |-
-          I've often wondered whether I truly loved software development, or whether it was just the most effective way to be creative with the skills I had. I still feel attached to web development, and after 15 years that's hard to transition out of.
+          I've often wondered what it was about software development that I truly loved. It surely couldn't be typing line after line of code, and I think it is quite simply the creative and problem solving discipline that best uses my skills. I still feel attached to web development, and after 15 years that's hard to transition out of, but there is no reason that those same creative and problem solving skills can't be exercised in a different way.
 
-          But outside of work, I've been more productive in the last six months than ever before. I no longer have to be in deep focus to make progress, which is just as well, because deep focus is impossible with some rather demanding four-year-old twins.
-
-          So maybe it was the making that I loved, and I've got more of that now, not less.
+          Outside of work, I've been more productive in the last six months than ever before. I no longer have to be in deep focus to make progress, which is just as well, because deep focus is impossible with some rather demanding four-year-old twins. That said, you still need periods of deep focus, especially as the flow state is no longer constrained to one task; even as I write this I have five other threads asking for my attention.
   - type: "intro"
     surface: "muted"
     lead: "If there's an idea you gave up on because you never had the time, or never had the skills, Christmas is a good time to dig it out and see how far you get. Merry Christmas!"
