@@ -75,6 +75,7 @@ blocks:
           - "~~Harness engineering~~"
           - "~~Choosing the right model~~"
           - "~~Coming up with ideas~~"
+          - "~~Deciding what to build~~"
           - "~~Security and defence~~"
   - type: "section"
     surface: "muted"
@@ -84,6 +85,8 @@ blocks:
       - type: "prose"
         markdown: |-
           The things I'm seeing people do with the latest models are crazy. Ethan Mollick, a professor who writes about AI, asked Opus 5.6 for [a film of The Call of Cthulhu](https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep) made only with code, and got 49 minutes of it. GPT-6.3 Astra can work out what you typed from the sound of your keyboard, and [got a 307-character paragraph exactly right](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) after learning from a labelled five-minute recording of the same person typing. In November, an Anthropic mathematician used an internal version of Claude to [prove the Riemann hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), which had been open since 1859.
+
+          You don't even have to be specific any more. Ask an agent to find improvements, or just to surprise and delight you, and it'll come up with the features and build them.
 
           It isn't slowing down either. METR, a research group that tests AI models, measures the length of coding and research task they can finish half the time, based on how long it would take a person. That's [doubling roughly every 3.6 months](https://metr.org/blog/2026-11-20-q4-2026-capability-update/). If you just carry the line on, which METR itself calls naive, it reaches 200 hours by July 2027. That's five working weeks.
       - type: "image"
@@ -138,8 +141,6 @@ blocks:
         items:
           - title: "Judgement"
             text: "METR found that models usually match or beat skilled people at coding, but appear to have worse judgement when there's no clear way to score the result."
-          - title: "Deciding what to build"
-            text: "The How I AI podcast's [write-up of GPT-6.3 Astra](https://www.lennysnewsletter.com/p/how-i-ai-gpt-63-astra-review-how) calls it \"an exceptional engineer and a poor product strategist\"."
           - title: "Taste"
             text: "I rejected 21 home pages for this site before [a sketch of some boxes](/articles/communicating-with-agents-through-a-sketch-pad/) sorted it out."
           - title: "Being answerable for it"
