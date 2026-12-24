@@ -37,6 +37,12 @@ blocks:
   - type: "section"
     surface: "muted"
     blocks:
+      - type: "image"
+        width: "content"
+        frame: "soft"
+        image:
+          src: "../../assets/media/nothing-really-matters/section-champions.avif"
+          alt: "A podium: a robot wears the crown in first place, with two people in second and third."
       - type: "statement"
         lines: ["We ~~are~~ were the champions"]
       - type: "intro"
@@ -49,6 +55,12 @@ blocks:
   - type: "section"
     surface: "default"
     blocks:
+      - type: "image"
+        width: "content"
+        frame: "soft"
+        image:
+          src: "../../assets/media/nothing-really-matters/section-dust.avif"
+          alt: "A row of dominoes falling: code, a tick for testing, a mouse pointer and connected agents, with a light bulb still standing at the end."
       - type: "intro"
         heading: "Another one bites the dust: a skill a month"
       - type: "indexList"
@@ -66,6 +78,12 @@ blocks:
   - type: "section"
     surface: "muted"
     blocks:
+      - type: "image"
+        width: "content"
+        frame: "soft"
+        image:
+          src: "../../assets/media/nothing-really-matters/section-magic.avif"
+          alt: "A robot with curly hair rising out of a top hat, next to a magic wand and stars."
       - type: "intro"
         heading: "A kind of magic: what the latest models can do"
       - type: "prose"
@@ -90,6 +108,12 @@ blocks:
   - type: "section"
     surface: "default"
     blocks:
+      - type: "image"
+        width: "content"
+        frame: "soft"
+        image:
+          src: "../../assets/media/nothing-really-matters/section-pressure.avif"
+          alt: "A pressure gauge marked with a code symbol, its needle in the red and steam escaping from both sides."
       - type: "intro"
         heading: "Under pressure: what it's doing to our jobs"
       - type: "prose"
@@ -102,6 +126,12 @@ blocks:
   - type: "section"
     surface: "muted"
     blocks:
+      - type: "image"
+        width: "content"
+        frame: "soft"
+        image:
+          src: "../../assets/media/nothing-really-matters/section-show.avif"
+          alt: "A person at a microphone in a spotlight, on a stage framed by red curtains."
       - type: "intro"
         heading: "The show must go on: where we go from here"
       - type: "prose"
@@ -131,6 +161,12 @@ blocks:
   - type: "section"
     surface: "default"
     blocks:
+      - type: "image"
+        width: "content"
+        frame: "soft"
+        image:
+          src: "../../assets/media/nothing-really-matters/section-forever.avif"
+          alt: "An hourglass filled with golden sand and a code symbol, between a person and a robot."
       - type: "intro"
         heading: "Who wants to dev forever?"
       - type: "prose"
