@@ -4,7 +4,7 @@ description: "My AI skills are out of date already. What the latest models can d
 date: "2026-12-24"
 cover:
   src: "../../assets/media/nothing-really-matters/cover.avif"
-  alt: "AIdvent 2026 Day 24. Nothing really matters. A lone microphone on a spotlit stage, with its gold cable lying flat along the floor and then climbing steeply like a growth curve."
+  alt: "AIdvent 2026 Day 24. Nothing really matters. Four robot heads in a diamond, lit from above against black, with a gold line behind them climbing steeply like a growth curve."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]

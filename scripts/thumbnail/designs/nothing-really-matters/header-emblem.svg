@@ -1,4 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
-<!-- Day 24 emblem: a lone microphone in a spotlight. -->
-<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a" stop-opacity=".5"/><stop offset="1" stop-color="#fde68a" stop-opacity=".04"/></linearGradient></defs>
-<path d="M600 10 L340 650 H940 L680 10 Z" fill="url(#b)"/><ellipse cx="640" cy="650" rx="300" ry="36" fill="#fde68a" opacity=".22"/><g transform="translate(640 226) scale(.88)"><path d="M0 0 V470" stroke="#d6d3e6" stroke-width="16" stroke-linecap="round"/><path d="M-4 0 V470" stroke="#fff" stroke-width="4" opacity=".6"/><ellipse cx="0" cy="478" rx="120" ry="20" fill="#8d86ad"/><ellipse cx="0" cy="470" rx="120" ry="20" fill="#c9c4dd"/><g transform="rotate(-24)"><rect x="-26" y="-60" width="52" height="150" rx="18" fill="#2b2540" stroke="#cfc9e6" stroke-width="5"/><circle cx="0" cy="-92" r="54" fill="#b9b2d3"/><g stroke="#6f678f" stroke-width="5" fill="none"><path d="M-50 -110 H50 M-54 -90 H54 M-48 -68 H48"/><path d="M-24 -138 V-46 M0 -146 V-40 M24 -138 V-46"/></g><rect x="-44" y="-50" width="88" height="18" rx="9" fill="#f5c451"/></g></g></svg>
+<!-- Day 24 emblem: four robot heads in a diamond, lit from above. A nod to the famous video shot, with no likeness of the band. -->
+<defs><linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1cf"/><stop offset=".5" stop-color="#c79a5a"/><stop offset="1" stop-color="#1b1526"/></linearGradient><linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcff"/><stop offset=".5" stop-color="#8f6fb8"/><stop offset="1" stop-color="#1b1526"/></linearGradient><linearGradient id="f3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f4ff"/><stop offset=".5" stop-color="#5f8fae"/><stop offset="1" stop-color="#1b1526"/></linearGradient><linearGradient id="f4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0dc"/><stop offset=".5" stop-color="#b86f6c"/><stop offset="1" stop-color="#1b1526"/></linearGradient></defs><g transform="translate(640 372) scale(1.02)"><g transform="translate(0 -178) scale(0.94)">
+<path d="M-74 150 Q-70 112 -34 104 H34 Q70 112 74 150 L90 210 H-90 Z" fill="#07050c" opacity=".55"/>
+<path d="M0 -122 V-160" stroke="#cdb4e8" stroke-width="10"/><circle cx="0" cy="-168" r="15" fill="#f3dcff"/>
+<rect x="-118" y="-30" width="30" height="72" rx="13" fill="#6d5490"/><rect x="88" y="-30" width="30" height="72" rx="13" fill="#6d5490"/>
+<path d="M-92 -30 Q-92 -124 0 -124 Q92 -124 92 -30 V50 Q86 126 0 128 Q-86 126 -92 50 Z" fill="url(#f2)" stroke="#07050c" stroke-width="7"/>
+<path d="M-82 -36 Q0 -62 82 -36 L78 22 Q0 40 -78 22 Z" fill="#0b0812"/>
+<circle cx="-38" cy="-8" r="15" fill="#e9d5ff"/><circle cx="38" cy="-8" r="15" fill="#e9d5ff"/>
+<path d="M0 34 L-11 62 H11 Z" fill="#07050c" opacity=".5"/>
+<path d="M-30 88 H30" stroke="#07050c" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g transform="translate(-186 -14) scale(0.94)">
+<path d="M-74 150 Q-70 112 -34 104 H34 Q70 112 74 150 L90 210 H-90 Z" fill="#07050c" opacity=".55"/>
+<path d="M-50 -116 L-66 -156 M50 -116 L66 -156" stroke="#a9d3e8" stroke-width="10" stroke-linecap="round"/>
+<rect x="-118" y="-30" width="30" height="72" rx="13" fill="#456f8c"/><rect x="88" y="-30" width="30" height="72" rx="13" fill="#456f8c"/>
+<path d="M-94 -96 Q-90 -118 -62 -118 H62 Q90 -118 94 -96 L84 66 L48 126 H-48 L-84 66 Z" fill="url(#f3)" stroke="#07050c" stroke-width="7"/>
+<path d="M-82 -36 Q0 -62 82 -36 L78 22 Q0 40 -78 22 Z" fill="#0b0812"/>
+<rect x="-60" y="-16" width="42" height="15" rx="7" fill="#bae6fd"/><rect x="18" y="-16" width="42" height="15" rx="7" fill="#bae6fd"/>
+<path d="M0 34 L-11 62 H11 Z" fill="#07050c" opacity=".5"/>
+<path d="M-36 80 H36 M-36 98 H36 M-18 74 V104 M0 74 V104 M18 74 V104" stroke="#07050c" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g transform="translate(186 -14) scale(0.94)">
+<path d="M-74 150 Q-70 112 -34 104 H34 Q70 112 74 150 L90 210 H-90 Z" fill="#07050c" opacity=".55"/>
+<rect x="-44" y="-140" width="88" height="26" rx="10" fill="#e6b0ab"/>
+<rect x="-118" y="-30" width="30" height="72" rx="13" fill="#8f504e"/><rect x="88" y="-30" width="30" height="72" rx="13" fill="#8f504e"/>
+<path d="M-92 -84 Q-92 -122 -54 -122 H54 Q92 -122 92 -84 V62 Q92 122 40 126 H-40 Q-92 122 -92 62 Z" fill="url(#f4)" stroke="#07050c" stroke-width="7"/>
+<path d="M-82 -36 Q0 -62 82 -36 L78 22 Q0 40 -78 22 Z" fill="#0b0812"/>
+<circle cx="-38" cy="-8" r="13" fill="#fecaca"/><circle cx="38" cy="-8" r="13" fill="#fecaca"/>
+<path d="M0 34 L-11 62 H11 Z" fill="#07050c" opacity=".5"/>
+<path d="M-30 88 H30" stroke="#07050c" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g transform="translate(0 122) scale(1.08)">
+<path d="M-74 150 Q-70 112 -34 104 H34 Q70 112 74 150 L90 210 H-90 Z" fill="#07050c" opacity=".55"/>
+<path d="M-64 -96 Q0 -150 64 -96" fill="none" stroke="#fff1cf" stroke-width="12"/>
+<rect x="-118" y="-30" width="30" height="72" rx="13" fill="#96703c"/><rect x="88" y="-30" width="30" height="72" rx="13" fill="#96703c"/>
+<path d="M-92 -30 Q-92 -124 0 -124 Q92 -124 92 -30 V50 Q86 126 0 128 Q-86 126 -92 50 Z" fill="url(#f1)" stroke="#07050c" stroke-width="7"/>
+<path d="M-82 -36 Q0 -62 82 -36 L78 22 Q0 40 -78 22 Z" fill="#0b0812"/>
+<circle cx="-38" cy="-8" r="17" fill="#fde68a"/><circle cx="38" cy="-8" r="17" fill="#fde68a"/>
+<path d="M0 34 L-11 62 H11 Z" fill="#07050c" opacity=".5"/>
+<ellipse cx="0" cy="90" rx="24" ry="17" fill="#07050c"/>
+</g></g></svg>
