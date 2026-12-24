@@ -30,7 +30,7 @@ blocks:
       - type: "prose"
         lead: true
         markdown: |-
-          I've been working on my AI skills pretty much every night. I've built side projects, watched the videos, researched the latest models, run models locally, passed multiple industry certifications, and written an article nearly every day this month. Even so, my skills are already irrelevant or out of date.
+          I've been working on my AI skills pretty much every night. I've built side projects, watched the videos, researched the latest models, run models locally, passed multiple industry certifications, and written an article nearly every day this month. Even so, my skills are already irrelevant or out of date and when it comes to what I wrote in the articles, I'm thinking that none of it really matters.
       - type: "prose"
         markdown: |-
           At the same time, beginners seem to be able to do more and more, even Serena Williams was on X this week saying ["I’m building a ai agent, stay tuned. I never thought I would be a builder…. But with new tech, even I can build, lol"](https://x.com/serenawilliams/status/2135786915664404675). xQc, a streamer, has spent December [building a game live](https://dominikgronkiewicz.com/blog/xqc-vibe-coded-roblox-game/) without any previous engineering experience. He describes what he wants in a style purely of his own, a swarm of agents writes it, and over 80,000 people were watching at its peak.
@@ -51,7 +51,7 @@ blocks:
     blocks:
       - type: "intro"
         heading: "Another one bites the dust"
-        lead: "Even six months ago, all of these seemed to need a skilled human."
+        lead: "Even six months ago, all of these seemed to need a skilled human. These can now be performed as well, if not better, by a state of the art model."
       - type: "statement"
         variant: "acrostic"
         lines:
@@ -118,7 +118,7 @@ blocks:
 
           You can see the lag in the numbers. Goldman Sachs [reported this month](https://fortune.com/2026/12/16/goldman-sachs-ai-jobs-substitution-clerical-workers-adoption-gap/) that only about 25% of US admin and clerical work has picked up AI, even though those are some of the jobs it could replace most easily. It says the damage could get worse as more of them adopt it. So far, it's shown up as slower hiring more than layoffs.
 
-          Developers got there early, so we might be the preview. On [Indeed's index](https://fred.stlouisfed.org/series/IHLIDXGBTPSOFTDEVE), UK adverts for software developers were at 62 in mid-December, where 100 is February 2020. That's about a third of the 2022 peak. What the adverts ask for is changing quickly too. The share of UK and US ones that mention agentic AI [went from roughly 5% to 12.5%](https://dealroom.co/news/183478-agentic-ai-now-in-one-in-eight-us-uk-software-job-ads-indeed/) between January and November.
+          Developers got there early, so we might be the preview. On [Indeed's index](https://fred.stlouisfed.org/series/IHLIDXGBTPSOFTDEVE), UK adverts for software developers were at 62 in mid-December, where 100 is February 2020. At the 2022 peak they were at about 182, so there are roughly a third as many now. What the adverts ask for is changing quickly too. The share of UK and US ones that mention agentic AI [went from roughly 5% to 12.5%](https://dealroom.co/news/183478-agentic-ai-now-in-one-in-eight-us-uk-software-job-ads-indeed/) between January and November.
 
           It could be hardest on people starting out. Mollick makes the point that you become an expert by doing exactly the kind of work we're now handing to AI. If companies stop paying juniors to do it, they'll run out of experts later.
 
@@ -134,20 +134,11 @@ blocks:
 
           There are some early signs, although they're mixed. In the US, [developer adverts](https://fred.stlouisfed.org/series/IHLIDXUSTPSOFTDEVE) are up about 30% since Claude Code launched in February 2025, while [job adverts overall](https://fred.stlouisfed.org/series/IHLIDXUS) are slightly down. UK developer adverts are up about 11% over the same time, but all of that came before this year. None of it proves AI is the cause, but the US government still expects [10% more jobs for developers and testers](https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm) by 2035.
 
-          The gaps in what agents can do are a good clue about what to work on:
-      - type: "indexList"
-        variant: "ruled"
-        width: "narrow"
-        items:
-          - title: "Judgement"
-            text: "METR found that models usually match or beat skilled people at coding, but appear to have worse judgement when there's no clear way to score the result."
-          - title: "Taste"
-            text: "I rejected 21 home pages for this site before [a sketch of some boxes](/articles/communicating-with-agents-through-a-sketch-pad/) sorted it out."
-          - title: "Being answerable for it"
-            text: "Someone still has to understand how it all fits together, and answer for it when it breaks."
-      - type: "prose"
-        markdown: |-
-          I think the new markets are the ideas that were never worth a developer's time. [A wiki of our twins' school emails](/articles/local-ai-for-family-data/) has an audience of two parents. [Our book scanner](/articles/scanning-books-from-a-photo/) is for adding picture books to one website while you're stood in a shop. One step up from those, there must be a lot of small groups of people with a problem nobody has ever built software for. I'm planning a project of my own, called Surrounded by Stories, that isn't just a website.
+          What's left for us, at least for now, is qualitative judgement, taste, and accountability.
+
+          The time of developers being fed requirements is over, or we at least need to assume that's the case. We need to proactively find the gaps, problems, and audiences that could use our skills. This might mean thinking outside of the PC screen, and experimenting with tangible assets and personal experiences in the real world.
+
+          This is what I plan to do in the first quarter of next year, so watch this space.
   - type: "section"
     surface: "default"
     blocks:
