@@ -4,7 +4,7 @@ description: "My AI skills are out of date already. What the latest models can d
 date: "2026-12-24"
 cover:
   src: "../../assets/media/nothing-really-matters/cover.avif"
-  alt: "AIdvent 2026 Day 24. Nothing really matters. Four friendly robots with long 1970s hair, arranged in a diamond against black, the front one singing."
+  alt: "AIdvent 2026 Day 24. Nothing really matters. Four robots with 1970s hair and glowing visors for eyes, arranged in a diamond against black."
 authorship: "sam-ai"
 archived: false
 tags: ["aidvent-2026"]

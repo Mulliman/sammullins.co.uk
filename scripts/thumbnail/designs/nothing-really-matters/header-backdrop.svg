@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960">
-<!-- Day 24 backdrop: darkness with a faint cool glow, as in the emblem. -->
-<defs><radialGradient id="bg" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#1c2230"/><stop offset=".55" stop-color="#0c0f16"/><stop offset="1" stop-color="#040507"/></radialGradient></defs>
+<!-- Day 24 backdrop: darkness with a faint warm glow behind the emblem. -->
+<defs><radialGradient id="bg" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="#231e1a"/><stop offset=".55" stop-color="#100e0d"/><stop offset="1" stop-color="#050505"/></radialGradient></defs>
 <rect width="2400" height="960" fill="url(#bg)"/></svg>
