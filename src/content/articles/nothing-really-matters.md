@@ -56,7 +56,7 @@ blocks:
         width: "narrow"
         items:
           - title: "Coding went first"
-            text: "I'd never written any Rust, and I still [ported Prosodic to it](/articles/rewriting-prosodic-in-rust/), a poetry library written in Python."
+            text: "I'd never written any Rust, and I still [ported Prosodic](/articles/rewriting-prosodic-in-rust/), a poetry library written in Python, to it."
           - title: "Then testing"
             text: "My first 11 [browser tests for xStatic](/articles/layered-testing-for-an-umbraco-package/) took most of a weekend. This month Claire Vo, who hosts the How I AI podcast, [left Opus 5.6 running overnight](https://www.lennysnewsletter.com/p/how-i-ai-opus-56-and-sonnet-56-review). It took her platform from 967 passing tests to 1,235, although it also rewrote 27 courses without asking."
           - title: "Then the manual checks"
@@ -72,7 +72,7 @@ blocks:
         markdown: |-
           The things I'm seeing people do with the latest models are crazy. Ethan Mollick, a professor who writes about AI, asked Opus 5.6 for [a film of The Call of Cthulhu](https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep) made only with code, and got 49 minutes of it. He also asked for a game that mixes history and genre, and about three and a half hours later he was playing one where changing the year changes the rules. He says they're toys with flaws, and the film would have cost about $4,000 at API prices, but he never had to touch the code.
 
-          GPT-6.3 Astra can work out what you typed from the sound of your keyboard. In [one set of tests](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) it got a 307-character paragraph exactly right, after five minutes of practice on the same person's typing. The lip reading you may have seen didn't hold up; it failed that test and made most of the words up.
+          GPT-6.3 Astra can work out what you typed from the sound of your keyboard. In [one set of tests](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) it got a 307-character paragraph exactly right, after learning from a labelled five-minute recording of the same person typing. The lip reading you may have seen didn't hold up; it failed that test and made most of the words up.
 
           Then there's the maths. In November, an Anthropic mathematician used an internal version of Claude to prove the Riemann hypothesis, which had been open since 1859. The people who maintain the proof-checking software have [full confidence in it](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/). Quanta has reported [several more big results](https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/) in December, although some of those proofs hadn't been shared yet.
 
@@ -82,8 +82,8 @@ blocks:
         frame: "soft"
         image:
           src: "../../assets/media/nothing-really-matters/growth-chart.avif"
-          alt: "Chart of the length of task the best AI model could finish from 2023 to 2026, with a straight line, a quadratic curve and an exponential curve fitted up to April 2026. GPT-6 Astra and Opus 5.5 land at about 40 hours in September, above all three."
-        caption: "Drawn from [METR's published data](https://metr.org/assets/benchmark_results_1_1.yaml)."
+          alt: "Chart of the length of task the best AI model could finish from 2023 to 2026, with a straight line, a quadratic curve, and an exponential curve fitted up to April 2026. GPT-6 Astra and Opus 5.5 land at about 40 hours in September, above all three."
+        caption: "Drawn from [METR's published data](https://metr.org/assets/benchmark_results_1_1.yaml) and its November update."
       - type: "prose"
         markdown: |-
           The scary thing is that the labs have better models than the ones we can use. METR spent 11 weeks [inside Anthropic](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) this autumn, and its report covers models that hadn't been released. It thinks they were improving at around twice the old rate, and guesses that about 80% of the speed-up was down to AI. It's not certain about either number, and Anthropic redacted a lot of the evidence. For now, the report says AI is mostly assisting the researchers rather than working on its own, but it saw signs that could change soon.
@@ -94,9 +94,9 @@ blocks:
         heading: "Under pressure: what it's doing to our jobs"
       - type: "prose"
         markdown: |-
-          On [Indeed's index](https://fred.stlouisfed.org/series/IHLIDXGBTPSOFTDEVE), UK adverts for software developers were at 62 on 11 December, where 100 is February 2020. That's only slightly down on last Christmas, but it's about a third of the 2022 peak.
+          On [Indeed's index](https://fred.stlouisfed.org/series/IHLIDXGBTPSOFTDEVE), UK adverts for software developers were at 62 in mid-December, where 100 is February 2020. That's only slightly down on last Christmas, but it's about a third of the 2022 peak.
 
-          What the adverts ask for is changing much faster. The share of UK and US ones that mention agentic AI [went from 5% to 12.5%](https://dealroom.co/news/183478-agentic-ai-now-in-one-in-eight-us-uk-software-job-ads-indeed/) between January and November, and senior UK roles that mention it are reported to pay a lot more.
+          What the adverts ask for is changing much faster. The share of UK and US ones that mention agentic AI [went from roughly 5% to 12.5%](https://dealroom.co/news/183478-agentic-ai-now-in-one-in-eight-us-uk-software-job-ads-indeed/) between January and November, and senior UK roles that mention it are reported to pay a lot more.
 
           It could be hardest on people starting out. Mollick makes the point that you become an expert by doing exactly the kind of work we're now handing to AI. If companies stop paying juniors to do it, they'll run out of experts later.
   - type: "section"
