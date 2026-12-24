@@ -6,23 +6,46 @@ import { execFileSync } from 'node:child_process';
 
 let cache: Map<string, Date> | undefined;
 
-function load(): Map<string, Date> {
+const fileName = (path: string) => path.slice(path.lastIndexOf('/') + 1);
+
+/**
+ * Newest commit date per current path, from `git log --format=@@%cI --name-status -M` (newest first).
+ * Moving a file to another folder is not a change to the page, so that commit is skipped and the date
+ * comes from the file's history at its old path.
+ */
+export function datesFromLog(log: string): Map<string, Date> {
   const map = new Map<string, Date>();
-  try {
-    // One git call for the whole repo: newest commit date per file under src/content.
-    const out = execFileSync('git', ['log', '--format=@@%cI', '--name-only', '--no-renames', '--', 'src/content'], {
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
-    });
-    let current: Date | undefined;
-    for (const line of out.split('\n')) {
-      if (line.startsWith('@@')) current = new Date(line.slice(2));
-      else if (line.trim() && current && !map.has(line.trim())) map.set(line.trim().replace(/\\/g, '/'), current);
+  /** Older path of a moved file → the path it has now. */
+  const movedTo = new Map<string, string>();
+  let current: Date | undefined;
+  for (const line of log.split(/\r?\n/)) {
+    if (line.startsWith('@@')) {
+      current = new Date(line.slice(2));
+      continue;
     }
-  } catch {
-    // No git available: colophon falls back to front matter dates.
+    const [status, from, to] = line.split('\t');
+    if (!status || !from || !current) continue;
+    const path = to ?? from;
+    const now = movedTo.get(path) ?? path;
+    if (to && status.startsWith('R') && fileName(from) === fileName(to)) movedTo.set(from, now);
+    else if (!map.has(now)) map.set(now, current);
   }
   return map;
+}
+
+function load(): Map<string, Date> {
+  try {
+    // One git call for the whole repo: newest commit date per file under src/content.
+    return datesFromLog(
+      execFileSync('git', ['log', '--format=@@%cI', '--name-status', '-M', '--', 'src/content'], {
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+      }),
+    );
+  } catch {
+    // No git available: colophon falls back to front matter dates.
+    return new Map();
+  }
 }
 
 export function lastChanged(filePath: string | undefined): Date | undefined {

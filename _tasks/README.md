@@ -140,6 +140,7 @@ The whole rebuild of sammullins.co.uk, specified as tickets. Decisions behind th
 | [1504](1504-advent-door-shapes.md) | Advent doors without a cover show varied Christmas shapes | p1 | S | agent | 1501 |
 | [1503](1503-article-chrome.md) | Article chrome: a dark header, AIdvent day links with the calendar between them, honest reading time | p0 | S | agent | 1501 |
 | [1505](1505-code-excerpts.md) | Code excerpts: say when a snippet is part of a bigger file, and link to the whole file | p1 | XS | agent | |
+| [1508](1508-content-folders-load-more.md) | Content folders, a Load more button on listings, and a closed archive on /articles/ | p1 | S | agent | |
 
 ## Suggested order
 

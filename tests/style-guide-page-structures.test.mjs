@@ -16,9 +16,12 @@ const SECTIONS = ['article', 'note', 'software-product', 'docs-page', 'album', '
 const EXAMPLES = [
   {
     url: '/articles/page-structure-example-article/',
-    source: 'src/content/articles/page-structure-example-article.md',
+    source: 'src/content/articles/examples/page-structure-example-article.md',
   },
-  { url: '/articles/page-structure-example-note/', source: 'src/content/articles/page-structure-example-note.md' },
+  {
+    url: '/articles/page-structure-example-note/',
+    source: 'src/content/articles/examples/page-structure-example-note.md',
+  },
   {
     url: '/software/page-structure-example-product/',
     source: 'src/content/software/page-structure-example-product.md',
@@ -35,9 +38,12 @@ const EXAMPLES = [
     url: '/photography/photoshare21/page-structure-example-album/',
     source: 'src/content/albums/page-structure-example-album.md',
   },
-  { url: '/page-structure-example-cv/', source: 'src/content/pages/page-structure-example-cv.md' },
-  { url: '/page-structure-example-index/', source: 'src/content/pages/page-structure-example-index.md' },
-  { url: '/page-structure-example-advent-day/', source: 'src/content/pages/page-structure-example-advent-day.md' },
+  { url: '/page-structure-example-cv/', source: 'src/content/pages/(examples)/page-structure-example-cv.md' },
+  { url: '/page-structure-example-index/', source: 'src/content/pages/(examples)/page-structure-example-index.md' },
+  {
+    url: '/page-structure-example-advent-day/',
+    source: 'src/content/pages/(examples)/page-structure-example-advent-day.md',
+  },
 ];
 
 /** Reverses Astro's HTML escaping in a code block's text. */

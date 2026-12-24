@@ -13,7 +13,12 @@ Field reference for every collection and block. The source of truth is `src/cont
 | `redirects` | `src/data/redirects.json` | none (becomes `_redirects`) | See "Redirects" below |
 | `settings` | `src/data/site.yaml`, entry `site` | none | Nav, socials, footer |
 
-Every content collection is a glob over `.md` files. The entry `id` is the file path without `.md`, so the URL follows the path.
+Every content collection is a glob over `.md` files, in any depth of folders. The entry `id` comes from the file path, and the URL from the `id` (`src/lib/folders.ts`):
+
+- **`articles` and `albums`:** the file name alone. Folders are only for tidiness, so moving a file never changes its URL.
+- **`pages` and `software`:** the whole path, because their URLs are nested. A folder in brackets is left out, for grouping files without changing the URL.
+
+Two files that would share a URL fail the build. A move to another folder doesn't count as a change to the page's "last changed" date (`src/lib/git.ts`).
 
 ## URL mapping
 
@@ -21,7 +26,9 @@ Every content collection is a glob over `.md` files. The entry `id` is the file 
 |---|---|
 | `src/content/pages/home.md` | `/` |
 | `src/content/pages/cv.md` | `/cv/` |
-| `src/content/articles/5-cool-things-i-used-to-build-the-imposter.md` | `/articles/5-cool-things-i-used-to-build-the-imposter/` |
+| `src/content/articles/archive/5-cool-things-i-used-to-build-the-imposter.md` | `/articles/5-cool-things-i-used-to-build-the-imposter/` |
+| `src/content/pages/party-games/spoof.md` | `/party-games/spoof/` |
+| `src/content/pages/(examples)/page-structure-example-cv.md` | `/page-structure-example-cv/` |
 | `src/content/software/xstatic-for-umbraco.md` | `/software/xstatic-for-umbraco/` |
 | `src/content/software/xstatic-for-umbraco/deploying-to-netlify.md` | `/software/xstatic-for-umbraco/deploying-to-netlify/` |
 | `src/content/albums/<slug>.md` | `/photography/photoshare21/<slug>/` |
@@ -69,14 +76,14 @@ Used by `cover`, block images, gallery items, card items, logo wall logos (as a 
 
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
-| `src` | path | yes | none | Image path, **relative to the .md file**. Must point at a file in `src/assets/` |
+| `src` | path | yes | none | Image path, as `~/assets/media/<folder>/<name>.avif`. Must point at a file in `src/assets/` |
 | `alt` | string | yes, unless decorative | none | Describes the image for screen readers. Empty only when `decorative: true` |
 | `decorative` | boolean | no | `false` | `true` means the image adds no meaning. Then `alt` may be `""` |
 
 Gotchas:
 
 - `alt` is required unless `decorative: true`. A missing or blank `alt` fails the build.
-- Image paths are relative to the .md file, not to the repo. From `src/content/articles/x.md` use `../../assets/media/<folder>/<name>.avif`. From `src/content/pages/a/b.md` use `../../../assets/...`.
+- `~/` is `src/` (a path alias in `tsconfig.json`), so `~/assets/...` works from any folder. Paths relative to the .md file (`../../assets/...`) also work, but need editing when the file moves.
 - Use AVIF masters from `src/assets/media/<folder>/`, added with the `add-images` skill.
 
 ### Query (used by `cards` and `listing`)
@@ -368,6 +375,7 @@ A full list or grid of items from a query. Use it for feeds and archives.
 |---|---|---|---|---|
 | `heading` | string | no | none | Section heading |
 | `variant` | `grid`, `list` or `notes` | no | `grid` | Layout. `notes` is a compact feed for notes |
+| `pageSize` | positive integer | no | none | Show this many items, then a "Load more" button that adds the same number again. Every item is in the HTML, and without JS they all show. Use a multiple of 6 with `grid`, so rows stay full at two and three columns. `query.limit` still caps the total |
 | `query` | query | yes | none | Which items to list |
 
 ```yaml

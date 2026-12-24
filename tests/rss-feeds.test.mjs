@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
-import { DIST } from './helpers.mjs';
+import { DIST, ROOT } from './helpers.mjs';
+import { articlePath } from '../scripts/article-path.mjs';
 
 const feedFile = (name) => join(DIST, 'rss', `${name}.xml`);
 const built = existsSync(feedFile('umbraco')) && existsSync(feedFile('articles'));
@@ -35,7 +36,7 @@ function items(name) {
 
 /** The front matter tags of an article's source, lower-cased. */
 const sourceTags = (slug) => {
-  const md = readFileSync(join('src', 'content', 'articles', `${slug}.md`), 'utf8');
+  const md = readFileSync(articlePath(ROOT, slug), 'utf8');
   const line = md.match(/^tags:\s*\[(.*)\]\s*$/m)?.[1] ?? '';
   return [...line.matchAll(/["']([^"']+)["']/g)].map((m) => m[1].toLowerCase());
 };

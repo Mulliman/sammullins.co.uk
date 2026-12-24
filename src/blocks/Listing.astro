@@ -3,6 +3,9 @@
  * `listing` block (ticket 305): a collection query shown as a card grid, a list with
  * thumbnails, or a compact notes feed. Hidden and (by default) archived items are excluded
  * by `runQuery`. An empty listing renders nothing, so a page can hold sections that fill up later.
+ *
+ * `pageSize` shows that many items and a "Load more" button. Every item is in the HTML, so crawlers and
+ * readers without JS get the whole list; the rest are hidden by CSS only when JS is on (html.js).
  */
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
@@ -17,6 +20,9 @@ interface Props {
 const { block, nested = false } = Astro.props;
 
 const entries = await runQuery(block.query);
+const pageSize = block.pageSize && block.pageSize < entries.length ? block.pageSize : undefined;
+/** Marks an item past the first page. The script removes it to show the item. */
+const later = (i: number) => (pageSize && i >= pageSize ? '' : undefined);
 const hasAnyCover = entries.some((e) => Boolean(e.data.cover));
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -29,8 +35,8 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 
     {entries.length > 0 && block.variant === 'grid' && (
       <ul class="listing__grid">
-        {entries.map((e) => (
-          <li class="listing__cell">
+        {entries.map((e, i) => (
+          <li class="listing__cell" data-later={later(i)}>
             <Card
               headingLevel={block.heading || nested ? 3 : 2}
               title={e.data.title}
@@ -48,8 +54,8 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 
     {entries.length > 0 && block.variant === 'list' && (
       <ul class="listing__list">
-        {entries.map((e) => (
-          <li class="listing__row">
+        {entries.map((e, i) => (
+          <li class="listing__row" data-later={later(i)}>
             {(e.data.cover || hasAnyCover) && (
               <div class="listing__thumb">
                 {e.data.cover ? (
@@ -84,8 +90,8 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 
     {entries.length > 0 && block.variant === 'notes' && (
       <ul class="notes">
-        {entries.map((e) => (
-          <li class="note">
+        {entries.map((e, i) => (
+          <li class="note" data-later={later(i)}>
             <p class="note__head">
               {e.data.date && (
                 <time class="note__date" datetime={iso(e.data.date)}>
@@ -101,8 +107,51 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
         ))}
       </ul>
     )}
+
+    {pageSize && (
+      <div class="listing__more js-only" data-load-more={pageSize}>
+        <button type="button" class="button button--ghost">
+          Load more
+        </button>
+        <p class="listing__count" role="status">
+          Showing {pageSize} of {entries.length}
+        </p>
+      </div>
+    )}
   </Section>
 )}
+
+<script>
+  // "Load more": each press shows the next page of items and moves focus to the first of them. How far a
+  // reader got is kept in the history entry, so Back from an article returns to the same list.
+  document.querySelectorAll<HTMLElement>('[data-load-more]').forEach((more, index) => {
+    const pageSize = Number(more.dataset['loadMore']);
+    const list = more.parentElement?.querySelector(':scope > ul');
+    const button = more.querySelector('button');
+    const count = more.querySelector('[role="status"]');
+    if (!list || !button || !count) return;
+
+    const key = `listing-${index}`;
+    const total = list.children.length;
+    const showNext = () => {
+      const next = [...list.querySelectorAll<HTMLElement>(':scope > [data-later]')].slice(0, pageSize);
+      next.forEach((item) => item.removeAttribute('data-later'));
+      const left = list.querySelectorAll(':scope > [data-later]').length;
+      count.textContent = `Showing ${total - left} of ${total}`;
+      button.hidden = left === 0;
+      return { first: next[0], shown: total - left };
+    };
+
+    const seen = Math.min(Number(history.state?.[key]) || 0, total);
+    for (let shown = pageSize; shown < seen;) shown = showNext().shown;
+
+    button.addEventListener('click', () => {
+      const { first, shown } = showNext();
+      first?.querySelector('a')?.focus({ preventScroll: true });
+      history.replaceState({ ...history.state, [key]: shown }, '');
+    });
+  });
+</script>
 
 <style>
   .listing__heading {
@@ -144,6 +193,26 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
     .listing__grid {
       --cols: 3;
     }
+  }
+
+  /* Items after the first page, until "Load more" shows them. Without JS there is no html.js, so all show. */
+  :global(html.js) [data-later] {
+    display: none;
+  }
+  :global(html.js) .listing__more {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2xs);
+    margin-top: var(--space-m-l);
+  }
+  .listing__more [hidden] {
+    display: none;
+  }
+  .listing__count {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
   }
 
   /* List */
