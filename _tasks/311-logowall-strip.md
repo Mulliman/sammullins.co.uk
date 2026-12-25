@@ -2,7 +2,7 @@
 id: "311"
 title: "Logo wall: compact strip with transparent logos"
 epic: Blocks
-status: ready
+status: done
 priority: p1
 size: S
 owner: agent
@@ -20,9 +20,9 @@ The logo wall shows 12 logos on white tiles, four to a row, and fills a whole sc
 
 ## Acceptance criteria
 
-- [ ] Every logo's alt text is the client's full name, with no abbreviations.
-- [ ] Logos are readable in light and dark themes without white tiles.
-- [ ] The strip is at most 160px tall at 1280px wide.
+- [x] Every logo's alt text is the client's full name, with no abbreviations.
+- [x] Logos are readable in light and dark themes without white tiles.
+- [x] The strip is at most 160px tall at 1280px wide.
 
 ## Notes
 

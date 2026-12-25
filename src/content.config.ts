@@ -172,8 +172,9 @@ const leafBlocks = (image: ImageFn) => {
     heading: z.string().optional(),
     /** logos: open logo grid in grey until hovered.
         badges: certificates and awards, in full colour with no tile, at a fixed size (ticket 509).
-        icons: line icons in soft discs with the organisation name underneath, in place of third-party logos. */
-    variant: z.enum(['logos', 'badges', 'icons']).default('logos'),
+        icons: line icons in soft discs with the organisation name underneath, in place of third-party logos.
+        strip: compact single row of single-colour transparent logos that wraps on narrow screens (ticket 311). */
+    variant: z.enum(['logos', 'badges', 'icons', 'strip']).default('logos'),
     /** A quiet line under the logos, e.g. telling people the logos open (509-symmetry). */
     hint: z.string().optional(),
     /** A quiet footnote under the block, e.g. a non-endorsement notice. */

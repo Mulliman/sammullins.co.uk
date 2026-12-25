@@ -164,7 +164,7 @@ limit: positive integer (optional)
 | field | type | required | default |
 |---|---|---|---|
 | `heading` | string | no |  |
-| `variant` | logos \| badges \| icons | no | `'logos'` |
+| `variant` | logos \| badges \| icons \| strip | no | `'logos'` |
 | `hint` | string | no |  |
 | `note` | string | no |  |
 | `surface` | default \| muted \| inverse | no | `'default'` |
