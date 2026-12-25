@@ -230,3 +230,40 @@ test('articles page: the archive is closed until opened', async () => {
   await rows.first().waitFor({ state: 'visible' });
   await ctx.close();
 });
+
+test('articles and software index pages work without JS, filter articles/notes, and link to archive (ticket 315)', async () => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const articlesPage = await ctx.newPage();
+    await articlesPage.goto(srv.origin + '/articles/', { waitUntil: 'load' });
+    const total = await articlesPage.locator(cells).count();
+    assert.ok(total > 0, 'expected articles on /articles/');
+    assert.equal(await articlesPage.locator(cells).filter({ visible: true }).count(), total);
+
+    // Zero-JS radio filter switches cleanly to Notes and back to Articles.
+    await articlesPage.locator('.listing__option', { hasText: 'Notes' }).click();
+    assert.equal(await articlesPage.locator(`${cells}[data-kind="article"]`).filter({ visible: true }).count(), 0);
+    await articlesPage.locator('.listing__option', { hasText: 'Articles' }).click();
+    assert.equal(
+      await articlesPage.locator(`${cells}[data-kind="article"]`).filter({ visible: true }).count(),
+      await articlesPage.locator(`${cells}[data-kind="article"]`).count(),
+    );
+
+    // Explicit link to /archive/ at the end of /articles/.
+    const archiveLink = articlesPage.locator('a[href="/archive/"]');
+    assert.ok((await archiveLink.count()) > 0, 'expected link to /archive/ on /articles/');
+
+    // Software index page shows active project cards and earlier projects compact list without JS.
+    const softwarePage = await ctx.newPage();
+    await softwarePage.goto(srv.origin + '/software/', { waitUntil: 'load' });
+    assert.ok((await softwarePage.locator('.card').count()) >= 5, 'expected active software cards');
+    const earlierHeading = softwarePage.getByRole('heading', { name: 'Earlier projects' });
+    await earlierHeading.waitFor({ state: 'visible' });
+    assert.ok(
+      (await softwarePage.locator('.listing__list a[href="/software/sage-of-empires/"]').count()) > 0,
+      'expected Sage of Empires in the Earlier projects compact list',
+    );
+  } finally {
+    await ctx.close();
+  }
+});

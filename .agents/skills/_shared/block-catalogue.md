@@ -50,7 +50,7 @@ limit: positive integer (optional)
 | `image` | `image`, `caption`, `width`, `frame`, `backdrop`, `surface` |
 | `gallery` | `heading`, `columns`, `surface`, `images` |
 | `cards` | `heading`, `variant`, `columns`, `surface`, `items`, `query` |
-| `listing` | `heading`, `variant`, `surface`, `pageSize` |
+| `listing` | `heading`, `variant`, `surface`, `pageSize`, `filterKind` |
 | `logoWall` | `heading`, `variant`, `hint`, `note`, `surface`, `logos` |
 | `quote` | `variant`, `text`, `attribution`, `source` |
 | `code` | `lang`, `code`, `filename`, `excerpt`, `source`, `effect` |
@@ -157,6 +157,7 @@ limit: positive integer (optional)
 | `variant` | grid \| list \| notes | no | `'grid'` |
 | `surface` | default \| muted \| inverse | no | `'default'` |
 | `pageSize` | number (min 1) | no |  |
+| `filterKind` | boolean | no | `false` |
 
 ## `logoWall`
 
