@@ -5,7 +5,7 @@
  */
 import Section from '../components/Section.astro';
 import Code from './Code.astro';
-import { md } from '../lib/markdown';
+import { md, mdInline } from '../lib/markdown';
 import type { BlockOf } from '../lib/content';
 
 interface Props {
@@ -17,7 +17,7 @@ const { block, nested = false } = Astro.props;
 
 <Section nested={nested} width="narrow">
   <div class="steps">
-    {block.heading && <h2 class="steps__heading">{block.heading}</h2>}
+    {block.heading && <h2 class="steps__heading" set:html={mdInline(block.heading)} />}
     <ol class="steps__list">
       {block.items.map((item) => (
         <li class="steps__item">

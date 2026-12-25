@@ -325,8 +325,16 @@ export function md(source: string | undefined): string {
   return marked.parse(source, { async: false });
 }
 
-/** Render a single line of Markdown (no wrapping <p>). */
+/** Render a single line of Markdown (no wrapping <p>). Struck text carries a screen-reader cue. */
 export function mdInline(source: string | undefined): string {
   if (!source) return '';
-  return marked.parseInline(source, { async: false });
+  return marked
+    .parseInline(source, { async: false })
+    .replace(/<del>/g, '<del><span class="visually-hidden">crossed out: </span>');
+}
+
+/** Plain text of inline Markdown, for accessible names (`aria-label`) and visually-hidden labels. */
+export function mdPlain(source: string | undefined): string {
+  if (!source) return '';
+  return textOf(marked.parseInline(source, { async: false }));
 }

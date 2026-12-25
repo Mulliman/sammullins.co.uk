@@ -17,17 +17,14 @@ interface Props {
   nested?: boolean;
 }
 const { block, nested = false } = Astro.props;
-// Screen readers hear "crossed out" before struck words, as in the hero.
-const render = (line: string) =>
-  mdInline(line).replace(/<del>/g, '<del><span class="visually-hidden">crossed out: </span>');
 ---
 
 <Section nested={nested} surface={block.surface} width="narrow">
-  {block.heading && <h2 class="statement__heading">{block.heading}</h2>}
+  {block.heading && <h2 class="statement__heading" set:html={mdInline(block.heading)} />}
   <div class:list={['statement__wrap', `statement__wrap--${block.align}`]}>
     {block.variant === 'acrostic' ? (
       <ul class="statement statement--acrostic">
-        {block.lines.map(render).map((html) => (
+        {block.lines.map(mdInline).map((html) => (
           <li class="statement__row">
             <p class="statement__line" set:html={html} />
           </li>
@@ -35,7 +32,7 @@ const render = (line: string) =>
       </ul>
     ) : (
       <div class:list={['statement', 'statement--display', `statement--${block.variant}`]}>
-        {block.lines.map(render).map((html) => (
+        {block.lines.map(mdInline).map((html) => (
           <p class="statement__line" set:html={html} />
         ))}
       </div>

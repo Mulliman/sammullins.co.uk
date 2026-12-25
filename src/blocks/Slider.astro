@@ -9,7 +9,7 @@ import Embed from './Embed.astro';
 import Quote from './Quote.astro';
 import Prose from './Prose.astro';
 import Callout from './Callout.astro';
-import { externalLinkAttrs } from '../lib/markdown';
+import { externalLinkAttrs, mdInline, mdPlain } from '../lib/markdown';
 import type { BlockOf } from '../lib/content';
 
 interface Props {
@@ -30,11 +30,11 @@ const imgPreset = visible === 1 ? 'wide' : visible === 2 ? 'half' : 'card';
     data-visible={visible}
     role="group"
     aria-roledescription="carousel"
-    aria-label={block.heading ?? 'Carousel'}
+    aria-label={block.heading ? mdPlain(block.heading) : 'Carousel'}
   >
     {block.heading && (
       <div class="slider__head">
-        <h2 class="slider__heading">{block.heading}</h2>
+        <h2 class="slider__heading" set:html={mdInline(block.heading)} />
       </div>
     )}
 

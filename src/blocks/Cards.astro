@@ -6,6 +6,7 @@
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
 import { runQuery, urlFor, type BlockOf } from '../lib/content';
+import { mdInline } from '../lib/markdown';
 
 interface Props {
   block: BlockOf<'cards'>;
@@ -41,7 +42,7 @@ const hasAnyImage = block.variant !== 'text' && items.some((item) => Boolean(ite
 
 {items.length > 0 && (
   <Section surface={block.surface} nested={nested}>
-    {block.heading && <h2 class="cards__heading">{block.heading}</h2>}
+    {block.heading && <h2 class="cards__heading" set:html={mdInline(block.heading)} />}
     <ul class:list={['cards__grid', `cards--cols-${block.columns}`, `cards--variant-${block.variant}`]}>
       {items.map((item) => (
         <li class="cards__item">

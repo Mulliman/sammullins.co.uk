@@ -12,6 +12,7 @@ import Card from '../components/Card.astro';
 import FallbackMedia from '../components/FallbackMedia.astro';
 import Pic from '../components/Pic.astro';
 import { runQuery, urlFor, type BlockOf } from '../lib/content';
+import { mdInline } from '../lib/markdown';
 
 interface Props {
   block: BlockOf<'listing'>;
@@ -31,7 +32,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 {entries.length > 0 && (
   <Section nested={nested} surface={block.surface}>
-    {block.heading && <h2 class="listing__heading">{block.heading}</h2>}
+    {block.heading && <h2 class="listing__heading" set:html={mdInline(block.heading)} />}
 
     {entries.length > 0 && block.variant === 'grid' && (
       <ul class="listing__grid">

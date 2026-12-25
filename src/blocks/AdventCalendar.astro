@@ -19,6 +19,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Pic from '../components/Pic.astro';
 import { urlFor, entryReadingMinutes, blockOutline, type BlockOf } from '../lib/content';
 import { nextId } from '../lib/ids';
+import { mdInline, mdPlain } from '../lib/markdown';
 import Wordmark from '../components/Wordmark.astro';
 import { seeded, pines, forest as sceneForest, FOREST_W as W, FOREST_H as H } from '../lib/advent-scene';
 
@@ -171,11 +172,11 @@ const glade = pines(
           <Heading class="advent-scene__title">
             {block.wordmark ? (
               <>
-                <span class="visually-hidden">{block.heading}</span>
+                <span class="visually-hidden">{mdPlain(block.heading)}</span>
                 <Wordmark src={block.wordmark} class="advent-scene__wordmark" />
               </>
             ) : (
-              block.heading
+              <Fragment set:html={mdInline(block.heading)} />
             )}
           </Heading>
         )}
@@ -274,7 +275,7 @@ const glade = pines(
                 <h3 class="advent-pop__subhead">Inside</h3>
                 <ol class="advent-pop__outline">
                   {d.outline.map((h) => (
-                    <li>{h}</li>
+                    <li set:html={mdInline(h)} />
                   ))}
                 </ol>
               </>

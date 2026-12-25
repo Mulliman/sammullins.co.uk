@@ -12,7 +12,7 @@
 import Section from '../components/Section.astro';
 import Pic from '../components/Pic.astro';
 import Icon from '../components/Icon.astro';
-import { externalLinkAttrs, md } from '../lib/markdown';
+import { externalLinkAttrs, md, mdInline } from '../lib/markdown';
 import { nextId } from '../lib/ids';
 import type { BlockOf } from '../lib/content';
 
@@ -26,7 +26,7 @@ const idBase = nextId('logo');
 ---
 
 <Section nested={nested} surface={block.surface}>
-  {block.heading && <h2 class="logos__heading">{block.heading}</h2>}
+  {block.heading && <h2 class="logos__heading" set:html={mdInline(block.heading)} />}
   <ul class:list={['logos', `logos--${block.variant}`]}>
     {block.logos.map((item, i) => {
       const fullName = item.sub ? `${item.name} (${item.sub})` : item.name;

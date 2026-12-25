@@ -7,7 +7,7 @@
  */
 import Badge from '../components/Badge.astro';
 import Section from '../components/Section.astro';
-import { md } from '../lib/markdown';
+import { md, mdInline } from '../lib/markdown';
 import type { BlockOf } from '../lib/content';
 
 interface Props {
@@ -25,7 +25,7 @@ const kindLabel = {
 ---
 
 <Section nested={nested} surface={block.surface}>
-  {block.heading && <h2 class="timeline__heading">{block.heading}</h2>}
+  {block.heading && <h2 class="timeline__heading" set:html={mdInline(block.heading)} />}
   <ol class="timeline">
     {block.items.map((item) => (
       <li class:list={['timeline__item', `timeline__item--${item.kind}`]}>

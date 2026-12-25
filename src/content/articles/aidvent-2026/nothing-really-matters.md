@@ -39,9 +39,8 @@ blocks:
   - type: "section"
     surface: "muted"
     blocks:
-      - type: "statement"
-        variant: "manifesto"
-        lines: ["We ~~are~~ were the champions"]
+      - type: "intro"
+        heading: "We ~~are~~ were the champions"
       - type: "prose"
         markdown: |-
           For most of my 15 years in web development, a skilled developer was a prerequisite. You could have the idea, the design, and the budget, but it all queued up behind the people who could write the code. It took years to get good at, and that made it a safe, well-respected job.

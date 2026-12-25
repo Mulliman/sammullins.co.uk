@@ -9,6 +9,7 @@ import { getImage } from 'astro:assets';
 import Section from '../components/Section.astro';
 import Pic from '../components/Pic.astro';
 import Icon from '../components/Icon.astro';
+import { mdInline, mdPlain } from '../lib/markdown';
 import { nearestRatio, ratioClass } from '../lib/ratio';
 import type { BlockOf } from '../lib/content';
 
@@ -48,12 +49,12 @@ const layout = rows.map((row) => {
   });
   return { portrait, tiles };
 });
-const viewerLabel = block.heading ? `${block.heading}: image viewer` : 'Image viewer';
+const viewerLabel = block.heading ? `${mdPlain(block.heading)}: image viewer` : 'Image viewer';
 ---
 
 <Section nested={nested} surface={block.surface}>
   <div class="gallery" data-gallery>
-    {block.heading && <h2 class="gallery__heading">{block.heading}</h2>}
+    {block.heading && <h2 class="gallery__heading" set:html={mdInline(block.heading)} />}
 
     <div class:list={['gallery__rows', { 'gallery__rows--natural': natural }]}>
       {layout.map(({ portrait, tiles }) => (

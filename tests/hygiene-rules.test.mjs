@@ -94,6 +94,15 @@ test('markdown renderer rejects unsafe link and image URL schemes', async () => 
   assert.ok(imgOut.includes('pic'), imgOut);
 });
 
+test('mdInline adds screen-reader text to struck words and mdPlain strips formatting', async () => {
+  const { mdInline, mdPlain } = await import('../src/lib/markdown.ts');
+  assert.equal(
+    mdInline('We ~~are~~ were the champions'),
+    'We <del><span class="visually-hidden">crossed out: </span>are</del> were the champions',
+  );
+  assert.equal(mdPlain('We ~~are~~ *were* `the` champions'), 'We are were the champions');
+});
+
 test('external links open in a new tab with rel="noopener"', async () => {
   const { md, mdInline, enhanceBodyHtml, isExternalHref, externalLinkAttrs } = await import('../src/lib/markdown.ts');
   assert.equal(isExternalHref('https://example.com'), true);
