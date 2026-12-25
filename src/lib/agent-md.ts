@@ -9,15 +9,17 @@ import { codeEffects } from './markdown';
 
 const SITE = 'https://www.sammullins.co.uk';
 
-// Every image asset, keyed by repo path, so relative image links in Markdown bodies can be resolved.
+// Every image asset, keyed by repo path, so `~/assets/` and relative image links in Markdown bodies can be resolved.
 const assets = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{avif,svg,jpg,jpeg,png,webp}', {
   eager: true,
 });
 
 function resolveBodyImage(entry: AnyEntry, rel: string): string {
   if (/^https?:/.test(rel) || rel.startsWith('/')) return rel;
-  const base = (entry.filePath ?? '').replace(/\\/g, '/').split('/').slice(0, -1);
-  for (const seg of rel.split('/')) {
+  // `~/` is src/, as in tsconfig.json; anything else is relative to the entry's file.
+  const aliased = rel.startsWith('~/');
+  const base = aliased ? ['src'] : (entry.filePath ?? '').replace(/\\/g, '/').split('/').slice(0, -1);
+  for (const seg of (aliased ? rel.slice(2) : rel).split('/')) {
     if (seg === '..') base.pop();
     else if (seg !== '.') base.push(seg);
   }

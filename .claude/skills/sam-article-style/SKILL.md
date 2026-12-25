@@ -19,11 +19,11 @@ The shape of a Sam article. Voice is [`sam-voice`](../sam-voice/SKILL.md), the c
 - Live examples of every component: `/style-guide/components/`.
 - Design rules: "Symmetry design rules" in `_docs/decisions.md`.
 - Worked examples from AIdvent 2026 Week 1 (pick the closest shape):
-  - Numbered constraints with code excerpts and icon lists: `src/content/articles/constraints-stop-slop.md` (Day 1).
-  - Themed narrative (`Hook: plain gloss` headings) with figures and diagrams: `src/content/articles/one-issue-is-all-it-takes.md` (Day 2) and `src/content/articles/curing-the-imposter-syndrome.md` (Day 5).
-  - Side-by-side comparison with question headings and verdict lines: `src/content/articles/claude-architect-foundations-vs-professional.md` (Day 3).
-  - Interactive visual comparison (`liveCompare`): `src/content/articles/dogfood-your-own-styles.md` (Day 4).
-  - Procedural how-to (`steps` with `effect`, ruled `indexList` with `meta` pills): `src/content/articles/quiet-local-ai-gpu.md` (Day 6) and `src/content/articles/xstatic-cloudflare-deployers.md` (Day 7).
+  - Numbered constraints with code excerpts and icon lists: `src/content/articles/aidvent-2026/constraints-stop-slop.md` (Day 1).
+  - Themed narrative (`Hook: plain gloss` headings) with figures and diagrams: `src/content/articles/aidvent-2026/one-issue-is-all-it-takes.md` (Day 2) and `src/content/articles/aidvent-2026/curing-the-imposter-syndrome.md` (Day 5).
+  - Side-by-side comparison with question headings and verdict lines: `src/content/articles/aidvent-2026/claude-architect-foundations-vs-professional.md` (Day 3).
+  - Interactive visual comparison (`liveCompare`): `src/content/articles/aidvent-2026/dogfood-your-own-styles.md` (Day 4).
+  - Procedural how-to (`steps` with `effect`, ruled `indexList` with `meta` pills): `src/content/articles/aidvent-2026/quiet-local-ai-gpu.md` (Day 6) and `src/content/articles/aidvent-2026/xstatic-cloudflare-deployers.md` (Day 7).
 
 ## Two ways in
 

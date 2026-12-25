@@ -7,7 +7,7 @@
 //   node scripts/thumbnail/social-frame.mjs --slug <slug> [--day <1-24>]
 //     [--title "<text>" | --with-title] [--thumbnail <path>] [--ratio square|portrait] [--out .thumbnails]
 //
-// If --day is omitted, it is read from `advent.day` in src/content/articles/<slug>.md.
+// If --day is omitted, it is read from `advent.day` in the article's front matter.
 // Pass --title "<text>" (or --with-title to read `title` from front matter) to show the article title below the frame.
 // If --thumbnail is omitted, it resolves src/assets/media/<slug>/cover.{avif,png,jpg,jpeg,webp}.
 // Writes .thumbnails/<slug>/social.png (1080x1080 for square, 1080x1350 for portrait).
@@ -18,6 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { articlePath } from '../article-path.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -46,9 +47,9 @@ if (!['square', 'portrait'].includes(args.ratio)) {
 }
 
 // Resolve day number (and optional title) from article front matter when needed.
-const articlePath = join(REPO, 'src', 'content', 'articles', `${args.slug}.md`);
-const frontMatter = existsSync(articlePath)
-  ? (readFileSync(articlePath, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '')
+const articleFile = articlePath(REPO, args.slug);
+const frontMatter = articleFile
+  ? (readFileSync(articleFile, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '')
   : '';
 
 let dayNum = args.day !== undefined ? Number(args.day) : undefined;

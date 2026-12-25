@@ -25,7 +25,7 @@ const SHARED = [
   [
     'imageRef',
     'Image with mandatory alt text',
-    `src: image path (relative to the .md file), processed by Astro
+    `src: image path, as ~/assets/media/<folder>/<name>.avif (or relative to the .md file), processed by Astro
 alt: string. Required and non-empty unless decorative is true
 decorative: boolean, default false`,
   ],

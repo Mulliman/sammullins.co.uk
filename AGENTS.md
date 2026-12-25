@@ -67,7 +67,7 @@ kind: note # articles only: article | note
 archived: false # true = dated; shows the archive banner, listed on /archive/
 hidden: false # true = never listed anywhere (still reachable by URL)
 theme: default # page theme from src/styles/themes/ (default | christmas | xstatic)
-cover: { src: ../../assets/media/x/y.avif, alt: 'Describe the image' }
+cover: { src: ~/assets/media/x/y.avif, alt: 'Describe the image' }
 blocks:
   - type: hero
     variant: plain # blurred | plain
@@ -83,10 +83,11 @@ Block types: `hero`, `intro`, `prose`, `body`, `callout`, `image`, `gallery`, `c
 
 Where things go:
 
-- An article lives at `src/content/articles/<slug>.md` and is served at `/articles/<slug>/`.
+- An article lives at `src/content/articles/[<folder>/]<slug>.md` and is served at `/articles/<slug>/`. Folders there (and in `albums/`) are only for tidiness and never change the URL, so an article can move between them without a redirect. Two articles with the same file name fail the build.
+- In `pages/` and `software/`, folders are part of the URL, except one in brackets: `pages/(landing)/offer.md` is `/offer/`.
 - A note is the same, with `kind: note`.
 - A software page or docs lives at `src/content/software/<product>[/<doc>].md`. Docs set `series` and `order` to get prev/next automatically.
-- Images: put masters in `src/assets/media/<folder>/` (use the `add-images` skill) and reference them **relative to the .md file**.
+- Images: put masters in `src/assets/media/<folder>/` (use the `add-images` skill) and reference them as `~/assets/media/<folder>/<name>.avif` (`~/` is `src/`). Paths relative to the .md file also work, but break when the file moves.
 
 ## Design
 

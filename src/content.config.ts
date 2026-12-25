@@ -11,6 +11,7 @@ import { z } from 'astro/zod';
 import { pageThemes } from './styles/themes';
 import { iconNames } from './lib/icons';
 import { scheduled } from './lib/scheduled';
+import { anyFolder, bracketedFolder, idsFrom } from './lib/folders';
 
 type ImageFn = SchemaContext['image'];
 
@@ -161,6 +162,8 @@ const leafBlocks = (image: ImageFn) => {
     heading: z.string().optional(),
     variant: z.enum(['grid', 'list', 'notes']).default('grid'),
     surface: surface.default('default'),
+    /** Show this many items, then a "Load more" button that adds the same number again. Without JS, all show. */
+    pageSize: z.number().int().min(1).optional(),
     query,
   });
 
@@ -578,13 +581,13 @@ const base = (image: ImageFn) =>
 /* ------------------------------------------------------------------ */
 
 const pages = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages', generateId: idsFrom(bracketedFolder) }),
   schema: ({ image }) => base(image),
 });
 
 const articles = defineCollection({
   // Future-dated entries are left out of production builds (src/lib/scheduled.ts).
-  loader: scheduled(glob({ pattern: '**/*.md', base: './src/content/articles' })),
+  loader: scheduled(glob({ pattern: '**/*.md', base: './src/content/articles', generateId: idsFrom(anyFolder) })),
   schema: ({ image }) =>
     base(image).extend({
       date: z.coerce.date(),
@@ -598,7 +601,7 @@ const articles = defineCollection({
 });
 
 const software = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/software' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/software', generateId: idsFrom(bracketedFolder) }),
   schema: ({ image }) =>
     base(image).extend({
       status: z.enum(['active', 'legacy']).default('active'),
@@ -609,7 +612,7 @@ const software = defineCollection({
 });
 
 const albums = defineCollection({
-  loader: scheduled(glob({ pattern: '**/*.md', base: './src/content/albums' })),
+  loader: scheduled(glob({ pattern: '**/*.md', base: './src/content/albums', generateId: idsFrom(anyFolder) })),
   schema: ({ image }) => base(image).extend({ date: z.coerce.date().optional() }),
 });
 

@@ -9,7 +9,7 @@
 //     [--accent <css colour>] [--title-secs 3.2] [--card-secs 1.8] [--outro-secs 4.2]
 //     [--no-audio] [--keep-frames] [--out .thumbnails]
 //
-// Defaults come from src/content/articles/<slug>.md: `title`, `advent.day`, and the headings of the
+// Defaults come from the article's front matter: `title`, `advent.day`, and the headings of the
 // numbered `intro` blocks (number: N, heading: "..."). Pass --heading once per card to override them.
 // The emblem defaults to .thumbnails/<slug>/<slug>-emblem.png, then src/assets/media/<slug>/header-emblem.*.
 // The outro is .thumbnails/<slug>/social.png; if it is missing, social-frame.mjs renders it first.
@@ -25,6 +25,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { articlePath } from '../article-path.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SIZE = 1080;
@@ -67,9 +68,9 @@ const outroSecs = seconds('outro-secs');
 if (spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status !== 0) fail('ffmpeg is not on PATH');
 
 // Front matter: title, advent day, numbered intro headings.
-const articlePath = join(REPO, 'src', 'content', 'articles', `${args.slug}.md`);
-const frontMatter = existsSync(articlePath)
-  ? (readFileSync(articlePath, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '')
+const articleFile = articlePath(REPO, args.slug);
+const frontMatter = articleFile
+  ? (readFileSync(articleFile, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '')
   : '';
 const unquote = (m) => (m?.[1] ?? m?.[2] ?? m?.[3] ?? '').trim();
 

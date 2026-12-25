@@ -15,6 +15,8 @@ blocks:
     heading: "Articles"
     variant: "grid"
     surface: "default"
+    # 12 fills whole rows at two and three columns.
+    pageSize: 12
     query:
       from: "articles"
       kind: "article"
@@ -29,11 +31,17 @@ blocks:
   # Sam (30 November 2026): the AIdvent calendar, before the archive, until its promoteUntil day.
   - type: "adventHub"
     calendar: "aidvent-2026"
-  - type: "listing"
-    heading: "From the archive"
-    variant: "list"
+  # Sam (24 December 2026): closed by default now that there are enough new articles to lead with.
+  - type: "section"
     surface: "default"
-    query:
-      from: "articles"
-      archived: "only"
+    blocks:
+      - type: "disclosure"
+        summary: "From the archive"
+        width: "wide"
+        blocks:
+          - type: "listing"
+            variant: "list"
+            query:
+              from: "articles"
+              archived: "only"
 ---

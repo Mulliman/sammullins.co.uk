@@ -78,6 +78,13 @@ test('every page has a CSP meta tag and a Markdown twin', () => {
   assert.deepEqual(missing, []);
 });
 
+test('images in Markdown twins are full URLs, not source paths', () => {
+  const offenders = walk(join(ROOT, 'dist'), (p) => p.endsWith('index.md')).flatMap((f) =>
+    [...read(f).matchAll(/!\[[^\]]*\]\(((?:~|\.\.?)\/[^)]*)\)/g)].map((m) => `${rel(f)}: ${m[1]}`),
+  );
+  assert.deepEqual(offenders, []);
+});
+
 test('every <img> has an alt attribute', () => {
   const offenders = html().flatMap((f) => imgsWithoutAlt(read(f)).map((tag) => `${rel(f)}: ${tag.slice(0, 100)}`));
   assert.deepEqual(offenders, []);

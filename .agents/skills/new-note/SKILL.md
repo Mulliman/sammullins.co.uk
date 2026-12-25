@@ -1,6 +1,6 @@
 ---
 name: new-note
-description: Draft a short note (300 to 800 words) for sammullins.co.uk as src/content/articles/<slug>.md with kind: note, in Sam's voice, then open a PR. Use when Sam asks for a note, a short post or a quick write-up. No hero block is required. Never merges.
+description: Draft a short note (300 to 800 words) for sammullins.co.uk as src/content/articles/<folder>/<slug>.md with kind: note, in Sam's voice, then open a PR. Use when Sam asks for a note, a short post or a quick write-up. No hero block is required. Never merges.
 ---
 
 # new-note
@@ -13,7 +13,7 @@ A note is an article with `kind: note`. It lives in the same collection and URL 
 - Block fields and examples, generated from the schema: `../_shared/block-catalogue.md`.
 - Voice: the `sam-voice` skill, which reads `_docs/voice.md` (if the guide is missing, say so in the PR body and use the Voice section of `AGENTS.md`).
 - Shape and figures: the `sam-article-style` skill (its note length). The cover, if the note has one: `sam-thumbnail`.
-- Example structure: `/style-guide/page-structures/#note` (block order and front matter), with the example file `src/content/articles/page-structure-example-note.md`.
+- Example structure: `/style-guide/page-structures/#note` (block order and front matter), with the example file `src/content/articles/examples/page-structure-example-note.md`.
 
 ## Preconditions
 
@@ -30,7 +30,7 @@ A note is an article with `kind: note`. It lives in the same collection and URL 
 
 ## Procedure
 
-1. Slug from the title, lowercase and hyphenated. Check that `src/content/articles/<slug>.md` does not exist.
+1. Slug from the title, lowercase and hyphenated. Check that no `<slug>.md` exists in any folder under `src/content/articles/`. The folder is only for tidiness and never changes the URL.
 2. `git switch -c content/<slug>`.
 3. Write the file with `kind: note`, `title`, `description` (1 to 200 characters), quoted `date`, `authorship` (`sam-ai` if you drafted the words).
 4. Write the body, 300 to 800 words. Count the words and record the count in the PR body.
@@ -41,5 +41,5 @@ A note is an article with `kind: note`. It lives in the same collection and URL 
 
 ## Outputs
 
-- `src/content/articles/<slug>.md` with `kind: note`.
+- `src/content/articles/<folder>/<slug>.md` with `kind: note`.
 - Branch `content/<slug>` pushed, and an open, unmerged PR.

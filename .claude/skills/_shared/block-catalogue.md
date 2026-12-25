@@ -18,7 +18,7 @@ Field types are as written in the Zod schema. "optional" means the key may be le
 Image with mandatory alt text.
 
 ```text
-src: image path (relative to the .md file), processed by Astro
+src: image path, as ~/assets/media/<folder>/<name>.avif (or relative to the .md file), processed by Astro
 alt: string. Required and non-empty unless decorative is true
 decorative: boolean, default false
 ```
@@ -51,7 +51,7 @@ limit: positive integer (optional)
 | `image` | `image`, `caption`, `width`, `frame`, `backdrop`, `surface` |
 | `gallery` | `heading`, `columns`, `surface`, `images` |
 | `cards` | `heading`, `variant`, `columns`, `surface`, `items`, `query` |
-| `listing` | `heading`, `variant`, `surface` |
+| `listing` | `heading`, `variant`, `surface`, `pageSize` |
 | `logoWall` | `heading`, `variant`, `hint`, `note`, `surface`, `logos` |
 | `quote` | `variant`, `text`, `attribution`, `source` |
 | `code` | `lang`, `code`, `filename`, `excerpt`, `source`, `effect` |
@@ -157,6 +157,7 @@ limit: positive integer (optional)
 | `heading` | string | no |  |
 | `variant` | grid \| list \| notes | no | `'grid'` |
 | `surface` | default \| muted \| inverse | no | `'default'` |
+| `pageSize` | number (min 1) | no |  |
 
 ## `logoWall`
 

@@ -527,6 +527,19 @@ listing-grid-articles:
       archived: include
       sort: date-asc
 
+listing-grid-paged:
+  title: Grid with a "Load more" button
+  block:
+    type: listing
+    heading: Grid, a page at a time
+    variant: grid
+    surface: default
+    pageSize: 3
+    query:
+      from: articles
+      archived: only
+      limit: 8
+
 listing-list-software:
   title: List of active software, muted surface
   block:

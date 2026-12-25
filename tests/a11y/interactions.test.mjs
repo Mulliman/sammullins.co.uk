@@ -172,3 +172,61 @@ test('style guide switcher: URL query params apply dark mode and page theme with
     await ctx.close();
   }
 });
+
+// Ticket 1508: "Load more" on a listing with a pageSize.
+const cells = '.listing__grid > li';
+const shownCells = (page) => page.locator(cells).evaluateAll((els) => els.filter((e) => e.checkVisibility()).length);
+
+test('load more: shows a page at a time, moves focus, and Back keeps the list as it was', async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(srv.origin + '/articles/', { waitUntil: 'load' });
+  const total = await page.locator(cells).count();
+  assert.ok(total > 24, 'expected at least three pages of articles');
+  assert.equal(await shownCells(page), 12);
+
+  const button = page.getByRole('button', { name: 'Load more' });
+  await button.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await shownCells(page), 24);
+  assert.equal(await page.locator('.listing__count').textContent(), `Showing 24 of ${total}`);
+  assert.ok(
+    await page
+      .locator(cells)
+      .nth(12)
+      .evaluate((li) => li.contains(document.activeElement)),
+    'focus is on the first new article',
+  );
+
+  await page.keyboard.press('Enter');
+  await page.waitForURL(/\/articles\/.+/);
+  await page.goBack({ waitUntil: 'load' });
+  assert.equal(await shownCells(page), 24, 'Back keeps the loaded articles');
+
+  while (await button.isVisible()) await button.click();
+  assert.equal(await shownCells(page), total);
+  await ctx.close();
+});
+
+test('load more: without JS every article shows and there is no button', async () => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto(srv.origin + '/articles/', { waitUntil: 'load' });
+  assert.equal(await page.locator(cells).filter({ visible: true }).count(), await page.locator(cells).count());
+  assert.equal(await page.getByRole('button', { name: 'Load more' }).count(), 0);
+  await ctx.close();
+});
+
+test('articles page: the archive is closed until opened', async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(srv.origin + '/articles/', { waitUntil: 'load' });
+  const archive = page.locator('details', { hasText: 'From the archive' });
+  const rows = archive.locator('.listing__row');
+  assert.ok((await rows.count()) > 0);
+  assert.equal(await rows.first().isVisible(), false);
+  await archive.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await rows.first().waitFor({ state: 'visible' });
+  await ctx.close();
+});
