@@ -55,7 +55,7 @@ Offer Sam two or three title ideas, one with a number and one with a theme, in t
 title: '…' # a number or a theme, Sam's call; see "Title and theme"
 description: '…' # 1–200 characters, plain: card text and social description
 date: 'YYYY-MM-DD'
-cover: { src: ../../assets/media/<slug>/cover.avif, alt: '…' } # from sam-thumbnail
+cover: { src: ~/assets/media/<slug>/cover.avif, alt: '…' } # from sam-thumbnail
 authorship: sam-ai
 archived: false
 tags: ['…']

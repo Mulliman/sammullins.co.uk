@@ -138,7 +138,7 @@ Gotchas that apply to every block:
 - **Quote numbers and dates that YAML would turn into numbers.** Write `when: "2021"`, not `when: 2021`. Timeline `when` is coerced to a string, but an unquoted `2015 to 2018` is fine while `2021` is read as a number, so always quote it.
 - **Image paths are relative to the .md file.** See above.
 - **`alt` is required** unless `decorative: true`. Logo wall logos have no `alt` field; the client `name` is used as the alt text.
-- **Strings inside blocks are Markdown** (escaped, not rendered as HTML) for `intro.lead`, `prose.markdown`, `callout.body`, card `text`, timeline `body`, step `text`, disclosure `summary` (one line). Raw HTML is escaped. Fenced code in block Markdown renders as the same figure as the `code` block, with a Copy button. Tables in block Markdown stack into label and value pairs on a phone. No `<script>`, no `style` attributes.
+- **Strings inside blocks are Markdown** (escaped, not rendered as HTML) for `intro.lead`, `prose.markdown`, `callout.body`, card `text`, timeline `body`, step `text`, disclosure `summary` (one line), and block `heading` fields (one line; `~~struck~~` words draw through with a screen-reader cue). Raw HTML is escaped. Fenced code in block Markdown renders as the same figure as the `code` block, with a Copy button. Tables in block Markdown stack into label and value pairs on a phone. No `<script>`, no `style` attributes.
 - **The `body` block positions the file's Markdown body.** Put it where the long text should go. If a page has a Markdown body but no `body` block, the body is appended after the blocks. If the body is empty, no body block is needed.
 - **Archived pages** show their first `hero` block at the top, above the archive banner.
 - **`split` cannot nest `split`.** Its columns hold only leaf blocks.
@@ -251,7 +251,7 @@ One image, with an optional caption.
 ```yaml
 - type: image
   image:
-    src: ../../assets/media/abc123/photo.avif
+    src: ~/assets/media/abc123/photo.avif
     alt: "A portrait on a beach at dusk"
   caption: "Taken on the Dorset coast."
   width: content
@@ -271,10 +271,10 @@ Rows of images that open in a dialog lightbox. The photos in a row share one hei
 - type: gallery
   heading: "Gallery"
   images:
-    - src: ../../assets/media/abc123/one.avif
+    - src: ~/assets/media/abc123/one.avif
       alt: "The first photo"
       caption: "First."
-    - src: ../../assets/media/abc123/two.avif
+    - src: ~/assets/media/abc123/two.avif
       alt: "The second photo"
 ```
 
@@ -292,7 +292,7 @@ One picture of several versions of a page, and one button that opens the real fi
 ```yaml
 - type: liveCompare
   image:
-    src: ../../assets/media/abc123/versions.avif
+    src: ~/assets/media/abc123/versions.avif
     alt: "The same page in two styles, side by side"
   button: "Compare the two pages"
   items:
@@ -416,7 +416,7 @@ Logo item (needs either `logo` or `icon`):
   heading: "People I have worked with"
   logos:
     - name: "Client One"
-      logo: ../../assets/media/abc123/client-one.avif
+      logo: ~/assets/media/abc123/client-one.avif
       href: https://example.com/
 ```
 
