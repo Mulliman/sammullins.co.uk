@@ -528,13 +528,14 @@ listing-grid-articles:
       sort: date-asc
 
 listing-grid-paged:
-  title: Grid with a "Load more" button
+  title: Grid with a "Load more" button and kind filter
   block:
     type: listing
     heading: Grid, a page at a time
     variant: grid
     surface: default
     pageSize: 3
+    filterKind: true
     query:
       from: articles
       archived: only

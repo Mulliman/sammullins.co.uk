@@ -376,6 +376,7 @@ A full list or grid of items from a query. Use it for feeds and archives.
 | `heading` | string | no | none | Section heading |
 | `variant` | `grid`, `list` or `notes` | no | `grid` | Layout. `notes` is a compact feed for notes |
 | `pageSize` | positive integer | no | none | Show this many items, then a "Load more" button that adds the same number again. Every item is in the HTML, and without JS they all show. Use a multiple of 6 with `grid`, so rows stay full at two and three columns. `query.limit` still caps the total |
+| `filterKind` | boolean | no | `false` | Show a zero-JS All / Articles / Notes filter above an articles listing (ticket 315) |
 | `query` | query | yes | none | Which items to list |
 
 ```yaml

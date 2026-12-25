@@ -13,6 +13,7 @@ import FallbackMedia from '../components/FallbackMedia.astro';
 import Pic from '../components/Pic.astro';
 import { runQuery, urlFor, type BlockOf } from '../lib/content';
 import { mdInline } from '../lib/markdown';
+import { nextId } from '../lib/ids';
 
 interface Props {
   block: BlockOf<'listing'>;
@@ -24,6 +25,11 @@ const entries = await runQuery(block.query);
 const pageSize = block.pageSize && block.pageSize < entries.length ? block.pageSize : undefined;
 /** Marks an item past the first page. The script removes it to show the item. */
 const later = (i: number) => (pageSize && i >= pageSize ? '' : undefined);
+const kindOf = (e: (typeof entries)[number]) => (e.collection === 'articles' ? e.data.kind : undefined);
+const showFilter = Boolean(block.filterKind && block.query.from === 'articles');
+const filterName = showFilter ? nextId('listing-filter') : '';
+const articleCount = showFilter ? entries.filter((e) => kindOf(e) === 'article').length : 0;
+const noteCount = showFilter ? entries.filter((e) => kindOf(e) === 'note').length : 0;
 const hasAnyCover = entries.some((e) => Boolean(e.data.cover));
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -34,91 +40,130 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
   <Section nested={nested} surface={block.surface}>
     {block.heading && <h2 class="listing__heading" set:html={mdInline(block.heading)} />}
 
-    {entries.length > 0 && block.variant === 'grid' && (
-      <ul class="listing__grid">
-        {entries.map((e, i) => (
-          <li class="listing__cell" data-later={later(i)}>
-            <Card
-              headingLevel={block.heading || nested ? 3 : 2}
-              title={e.data.title}
-              text={e.data.description}
-              image={e.data.cover}
-              fallbackImage={hasAnyCover}
-              href={urlFor(e)}
-              date={e.data.date}
-              variant="full"
-            />
-          </li>
-        ))}
-      </ul>
-    )}
+    <div
+      class:list={['listing__wrap', showFilter && 'listing__wrap--filterable']}
+      data-filter-kind={showFilter ? '' : undefined}
+    >
+      {showFilter && (
+        <fieldset class="listing__filter">
+          <legend class="visually-hidden">Filter by kind</legend>
+          <div class="listing__options">
+            <label class="listing__option">
+              <input type="radio" class="visually-hidden" name={filterName} value="all" checked />
+              <span>All</span>
+              <span class="listing__pill-count">{entries.length}</span>
+            </label>
+            <label class="listing__option">
+              <input type="radio" class="visually-hidden" name={filterName} value="article" />
+              <span>Articles</span>
+              <span class="listing__pill-count">{articleCount}</span>
+            </label>
+            <label class="listing__option">
+              <input type="radio" class="visually-hidden" name={filterName} value="note" />
+              <span>Notes</span>
+              <span class="listing__pill-count">{noteCount}</span>
+            </label>
+          </div>
+        </fieldset>
+      )}
 
-    {entries.length > 0 && block.variant === 'list' && (
-      <ul class="listing__list">
-        {entries.map((e, i) => (
-          <li class="listing__row" data-later={later(i)}>
-            {(e.data.cover || hasAnyCover) && (
-              <div class="listing__thumb">
-                {e.data.cover ? (
-                  <Pic
-                    src={e.data.cover.src}
-                    alt={e.data.cover.decorative ? '' : e.data.cover.alt}
-                    preset="thumb"
-                    class="listing__img"
-                  />
-                ) : (
-                  <FallbackMedia class="listing__img" />
-                )}
+      {entries.length > 0 && block.variant === 'grid' && (
+        <ul class="listing__grid">
+          {entries.map((e, i) => (
+            <li class="listing__cell" data-later={later(i)} data-kind={kindOf(e)}>
+              <Card
+                headingLevel={block.heading || nested ? 3 : 2}
+                title={e.data.title}
+                text={e.data.description}
+                image={e.data.cover}
+                fallbackImage={hasAnyCover}
+                href={urlFor(e)}
+                date={e.data.date}
+                variant="full"
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {entries.length > 0 && block.variant === 'list' && (
+        <ul class="listing__list">
+          {entries.map((e, i) => (
+            <li class="listing__row" data-later={later(i)} data-kind={kindOf(e)}>
+              {(e.data.cover || hasAnyCover) && (
+                <div class="listing__thumb">
+                  {e.data.cover ? (
+                    <Pic
+                      src={e.data.cover.src}
+                      alt={e.data.cover.decorative ? '' : e.data.cover.alt}
+                      preset="thumb"
+                      class="listing__img"
+                    />
+                  ) : (
+                    <FallbackMedia class="listing__img" />
+                  )}
+                </div>
+              )}
+              <div class="listing__info">
+                <h3 class="listing__title">
+                  <a class="listing__link" href={urlFor(e)}>
+                    {e.data.title}
+                  </a>
+                </h3>
+                <p class="listing__desc">{e.data.description}</p>
               </div>
-            )}
-            <div class="listing__info">
-              <h3 class="listing__title">
-                <a class="listing__link" href={urlFor(e)}>
+              {e.data.date && (
+                <p class="listing__meta">
+                  <time datetime={iso(e.data.date)}>{fmt(e.data.date)}</time>
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {entries.length > 0 && block.variant === 'notes' && (
+        <ul class="notes">
+          {entries.map((e, i) => (
+            <li class="note" data-later={later(i)} data-kind={kindOf(e)}>
+              <p class="note__head">
+                {e.data.date && (
+                  <time class="note__date" datetime={iso(e.data.date)}>
+                    {fmt(e.data.date)}
+                  </time>
+                )}
+                <a class="note__link" href={urlFor(e)}>
                   {e.data.title}
                 </a>
-              </h3>
-              <p class="listing__desc">{e.data.description}</p>
-            </div>
-            {e.data.date && (
-              <p class="listing__meta">
-                <time datetime={iso(e.data.date)}>{fmt(e.data.date)}</time>
               </p>
-            )}
-          </li>
-        ))}
-      </ul>
-    )}
+              <p class="note__desc">{e.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      )}
 
-    {entries.length > 0 && block.variant === 'notes' && (
-      <ul class="notes">
-        {entries.map((e, i) => (
-          <li class="note" data-later={later(i)}>
-            <p class="note__head">
-              {e.data.date && (
-                <time class="note__date" datetime={iso(e.data.date)}>
-                  {fmt(e.data.date)}
-                </time>
-              )}
-              <a class="note__link" href={urlFor(e)}>
-                {e.data.title}
-              </a>
-            </p>
-            <p class="note__desc">{e.data.description}</p>
-          </li>
-        ))}
-      </ul>
-    )}
-
-    {pageSize && (
-      <div class="listing__more js-only" data-load-more={pageSize}>
-        <button type="button" class="button button--ghost">
-          Load more
-        </button>
-        <p class="listing__count" role="status">
-          Showing {pageSize} of {entries.length}
+      {showFilter && articleCount === 0 && (
+        <p class="listing__empty" data-empty-for="article" role="status">
+          No articles published yet.
         </p>
-      </div>
-    )}
+      )}
+      {showFilter && noteCount === 0 && (
+        <p class="listing__empty" data-empty-for="note" role="status">
+          No notes published yet.
+        </p>
+      )}
+
+      {pageSize && (
+        <div class="listing__more js-only" data-load-more={pageSize}>
+          <button type="button" class="button button--ghost">
+            Load more
+          </button>
+          <p class="listing__count" role="status">
+            Showing {pageSize} of {entries.length}
+          </p>
+        </div>
+      )}
+    </div>
   </Section>
 )}
 
@@ -152,12 +197,134 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
       history.replaceState({ ...history.state, [key]: shown }, '');
     });
   });
+
+  // Fallback for browsers without CSS :has() on the zero-JS kind filter (ticket 315).
+  if (!CSS.supports('selector(:has(*))')) {
+    document.querySelectorAll<HTMLElement>('[data-filter-kind]').forEach((wrap) => {
+      const radios = wrap.querySelectorAll<HTMLInputElement>('.listing__filter input[type="radio"]');
+      const sync = () => {
+        const active = [...radios].find((r) => r.checked)?.value ?? 'all';
+        wrap.dataset['activeKind'] = active;
+        radios.forEach((r) => r.closest('.listing__option')?.classList.toggle('is-checked', r.checked));
+      };
+      radios.forEach((r) => r.addEventListener('change', sync));
+      sync();
+    });
+  }
 </script>
 
 <style>
   .listing__heading {
     text-align: center;
     margin-bottom: var(--space-m-l);
+  }
+
+  /* Filter pills (ticket 315): pure HTML radio inputs styled with CSS :has(), so filtering works
+     without JS. A compact segmented bar centred above the list. */
+  .listing__filter {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 var(--space-m);
+    padding: 0;
+    border: 0;
+  }
+  .listing__options {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3xs);
+    max-width: 100%;
+    padding: var(--space-3xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card-rest);
+  }
+  .listing__option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    min-height: 2.75rem;
+    padding: 0 var(--space-s);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: var(--weight-heading);
+    cursor: pointer;
+    transition:
+      background-color var(--dur) var(--ease),
+      color var(--dur) var(--ease);
+  }
+  .listing__option:hover {
+    background: var(--color-bg-muted);
+    color: var(--color-text-strong);
+  }
+  .listing__option:has(input:checked) {
+    background: var(--color-text-strong);
+    color: var(--color-bg);
+  }
+  .listing__option:has(input:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .listing__pill-count {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.78;
+  }
+  .listing__empty {
+    display: none;
+    margin: var(--space-m) 0 0;
+    text-align: center;
+    font-size: var(--step-0);
+    color: var(--color-text-muted);
+  }
+
+  /* Zero-JS filtering via :has(). When narrowed to a specific kind, hide the "Load more" control
+     and let matching items keep their native display regardless of pagination. */
+  .listing__wrap--filterable:has(input[value='article']:checked) [data-kind='note'],
+  .listing__wrap--filterable:has(input[value='note']:checked) [data-kind='article'] {
+    display: none;
+  }
+  :global(html.js) .listing__wrap--filterable:has(input[value='article']:checked) .listing__more,
+  :global(html.js) .listing__wrap--filterable:has(input[value='note']:checked) .listing__more {
+    display: none;
+  }
+  .listing__wrap--filterable:has(input[value='article']:checked) [data-empty-for='article'],
+  .listing__wrap--filterable:has(input[value='note']:checked) [data-empty-for='note'] {
+    display: block;
+  }
+
+  /* Fallback for browsers without CSS :has(). */
+  @supports not selector(:has(*)) {
+    .listing__option.is-checked {
+      background: var(--color-text-strong);
+      color: var(--color-bg);
+    }
+    .listing__wrap--filterable[data-active-kind='article'] [data-kind='note'],
+    .listing__wrap--filterable[data-active-kind='note'] [data-kind='article'] {
+      display: none;
+    }
+    :global(html.js) .listing__wrap--filterable[data-active-kind='article'] .listing__more,
+    :global(html.js) .listing__wrap--filterable[data-active-kind='note'] .listing__more {
+      display: none;
+    }
+    .listing__wrap--filterable[data-active-kind='article'] [data-empty-for='article'],
+    .listing__wrap--filterable[data-active-kind='note'] [data-empty-for='note'] {
+      display: block;
+    }
+  }
+  @media (forced-colors: active) {
+    .listing__options {
+      border-color: ButtonBorder;
+    }
+    .listing__option:has(input:checked),
+    .listing__option.is-checked {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
   }
 
   /* Grid: as the original articles page. 1 column, 2 from 640px, 3 from 960px, rows centred. */
@@ -196,8 +363,13 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
     }
   }
 
-  /* Items after the first page, until "Load more" shows them. Without JS there is no html.js, so all show. */
-  :global(html.js) [data-later] {
+  /* Items after the first page, until "Load more" shows them. Without JS there is no html.js, so all show.
+     When narrowed by the kind filter, every matching item shows regardless of pageSize. */
+  :global(html.js)
+    .listing__wrap:not(:has(input[value='article']:checked)):not(:has(input[value='note']:checked)):not(
+      [data-active-kind='article']
+    ):not([data-active-kind='note'])
+    [data-later] {
     display: none;
   }
   :global(html.js) .listing__more {

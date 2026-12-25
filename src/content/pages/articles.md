@@ -9,25 +9,16 @@ blocks:
     align: "center"
     heading: "Articles"
     subheading: "Write-ups, notes and the occasional deep dive."
-  # A listing with no entries renders nothing, heading included, so the Articles and Notes bands only
-  # appear once there is something in them (every article is archived until the launch articles land).
+  # Ticket 315: newest-first listing with a zero-JS filter for articles and notes, plus a link to the archive.
   - type: "listing"
-    heading: "Articles"
+    heading: "Articles and notes"
     variant: "grid"
     surface: "default"
     # 12 fills whole rows at two and three columns.
     pageSize: 12
+    filterKind: true
     query:
       from: "articles"
-      kind: "article"
-  - type: "listing"
-    heading: "Notes"
-    variant: "notes"
-    surface: "muted"
-    query:
-      from: "articles"
-      kind: "note"
-      limit: 20
   # Sam (30 November 2026): the AIdvent calendar, before the archive, until its promoteUntil day.
   - type: "adventHub"
     calendar: "aidvent-2026"
@@ -44,4 +35,8 @@ blocks:
             query:
               from: "articles"
               archived: "only"
+      - type: "intro"
+        cta:
+          label: "Browse the full archive"
+          href: "/archive/"
 ---

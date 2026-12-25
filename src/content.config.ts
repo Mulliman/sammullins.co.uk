@@ -164,6 +164,8 @@ const leafBlocks = (image: ImageFn) => {
     surface: surface.default('default'),
     /** Show this many items, then a "Load more" button that adds the same number again. Without JS, all show. */
     pageSize: z.number().int().min(1).optional(),
+    /** Show a zero-JS All / Articles / Notes filter above an articles listing (ticket 315). */
+    filterKind: z.boolean().default(false),
     query,
   });
 
