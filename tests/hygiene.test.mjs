@@ -85,6 +85,27 @@ test('images in Markdown twins are full URLs, not source paths', () => {
   assert.deepEqual(offenders, []);
 });
 
+test('skill and content-model examples use ~/assets/ instead of relative ../../assets/ paths', () => {
+  const files = [
+    ...walk(join(ROOT, '.agents', 'skills'), (p) => p.endsWith('.md')),
+    join(ROOT, '_docs', 'content-model.md'),
+  ];
+  const offenders = files.flatMap((f) =>
+    read(f)
+      .split(/\r?\n/)
+      .flatMap((line, i) =>
+        /(?:src|logo|poster):\s*['"]?\.\.(?:\/\.\.)*\/assets\//.test(line)
+          ? [`${rel(f)}:${i + 1}: ${line.trim()}`]
+          : [],
+      ),
+  );
+  assert.deepEqual(
+    offenders,
+    [],
+    'Use ~/assets/media/... in skill and doc examples so paths stay valid inside folders.',
+  );
+});
+
 test('every <img> has an alt attribute', () => {
   const offenders = html().flatMap((f) => imgsWithoutAlt(read(f)).map((tag) => `${rel(f)}: ${tag.slice(0, 100)}`));
   assert.deepEqual(offenders, []);

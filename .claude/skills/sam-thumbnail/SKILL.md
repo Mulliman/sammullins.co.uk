@@ -111,7 +111,7 @@ Only ever **Nano Banana, through an Antigravity agent**. Antigravity has a built
 
    ```yaml
    cover:
-     src: ../../assets/media/<slug>/cover.avif
+     src: ~/assets/media/<slug>/cover.avif
      alt: '<every word on the cover, in reading order>. <one clause on the picture, if it carries meaning>'
    ```
 
