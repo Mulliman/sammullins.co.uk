@@ -558,4 +558,66 @@ const idBase = nextId('logo');
     line-height: var(--leading-small);
     color: var(--color-text-muted);
   }
+
+  /* Strip (ticket 311): compact single row of single-colour transparent logos on wide screens,
+     wrapping cleanly on narrow screens. No white tiles and no autoplaying marquee. Declared after
+     the dark theme tile rules so background: none and invert(1) win in every theme. */
+  .logos.logos--strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs) var(--space-s);
+  }
+  .logos--strip .logos__item,
+  :global(:root[data-theme='dark']) .logos--strip .logos__item {
+    flex: 0 1 auto;
+    aspect-ratio: auto;
+    padding: var(--space-3xs) var(--space-2xs);
+    background: none;
+  }
+  .logos--strip .logos__link {
+    width: auto;
+    height: auto;
+  }
+  .logos--strip .logos__item :global(img) {
+    display: block;
+    width: auto;
+    max-width: 4.75rem;
+    height: 2rem;
+    object-fit: contain;
+    filter: brightness(0);
+    mix-blend-mode: normal;
+    opacity: 0.72;
+  }
+  .logos--strip .logos__item:hover :global(img),
+  .logos--strip .logos__link:focus-visible :global(img),
+  .logos--strip .logos__button:has(+ .logos__pop:popover-open) :global(img) {
+    filter: brightness(0);
+    opacity: 1;
+  }
+  :global(:root[data-theme='dark']) .logos--strip .logos__item :global(img),
+  :global(.surface-inverse) .logos--strip .logos__item :global(img) {
+    filter: brightness(0) invert(1);
+    mix-blend-mode: normal;
+    opacity: 0.82;
+  }
+  :global(:root[data-theme='dark']) .logos--strip .logos__item:hover :global(img),
+  :global(:root[data-theme='dark']) .logos--strip .logos__link:focus-visible :global(img),
+  :global(:root[data-theme='dark']) .logos--strip .logos__button:has(+ .logos__pop:popover-open) :global(img),
+  :global(.surface-inverse) .logos--strip .logos__item:hover :global(img),
+  :global(.surface-inverse) .logos--strip .logos__link:focus-visible :global(img),
+  :global(.surface-inverse) .logos--strip .logos__button:has(+ .logos__pop:popover-open) :global(img) {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+  }
+  @media (forced-colors: active) {
+    .logos--strip .logos__item :global(img) {
+      opacity: 1;
+    }
+    .logos--strip .logos__link:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
 </style>
