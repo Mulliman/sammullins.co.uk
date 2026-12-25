@@ -2,7 +2,7 @@
 id: "1507"
 title: "Add --clip mode to social-video.mjs for wrapping phone screen recordings"
 epic: Campaigns
-status: ready
+status: done
 priority: p2
 size: S
 owner: agent
@@ -21,6 +21,6 @@ For AIdvent Day 21 (`scanning-books-from-a-photo`), wrapping trimmed segments of
 
 ## Acceptance criteria
 
-- [ ] Existing `social-video.mjs` slideshow behaviour is unchanged.
-- [ ] `--clip` mode renders a clean `1080 × 1080` MP4 under a target duration with rounded video framing and the `social.png` outro.
-- [ ] Documented in the script header comment and `sam-thumbnail` skill notes.
+- [x] Existing `social-video.mjs` slideshow behaviour is unchanged.
+- [x] `--clip` mode renders a clean `1080 × 1080` MP4 under a target duration with rounded video framing and the `social.png` outro.
+- [x] Documented in the script header comment and `sam-thumbnail` skill notes.
