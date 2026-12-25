@@ -10,7 +10,7 @@
  */
 import Icon from '../components/Icon.astro';
 import Section from '../components/Section.astro';
-import { md } from '../lib/markdown';
+import { md, mdInline } from '../lib/markdown';
 import type { BlockOf } from '../lib/content';
 
 interface Props {
@@ -23,7 +23,7 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
 ---
 
 <Section nested={nested} surface={block.surface} width={block.width}>
-  {block.heading && <h2 class="index-list__heading">{block.heading}</h2>}
+  {block.heading && <h2 class="index-list__heading" set:html={mdInline(block.heading)} />}
   <ListTag class:list={['index-list', `index-list--${block.variant}`, `index-list--${block.size}`]}>
     {block.items.map((item, i) => (
       <li

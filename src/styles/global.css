@@ -248,6 +248,35 @@
   h3 {
     font-size: var(--step-2);
   }
+  /* Struck words in block headings: drawn line (matches `statement`) rather than text-decoration.
+     Static default is already crossed out (no support, reduced motion, screenshots). */
+  :where(h2, h3, h4, h5, h6) del {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 55%;
+    background-size: 100% 0.08em;
+    color: var(--color-text-muted);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      :where(h2, h3, h4, h5, h6) del {
+        animation-name: heading-strike;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 100% cover 45%;
+      }
+    }
+  }
+  @keyframes heading-strike {
+    from {
+      background-size: 0% 0.08em;
+    }
+    to {
+      background-size: 100% 0.08em;
+    }
+  }
   h4 {
     font-size: var(--step-1);
   }

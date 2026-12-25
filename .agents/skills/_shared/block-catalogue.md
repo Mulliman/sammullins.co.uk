@@ -278,7 +278,7 @@ limit: positive integer (optional)
 | field | type | required | default |
 |---|---|---|---|
 | `heading` | string | no |  |
-| `variant` | manifesto \| acrostic | no | `'manifesto'` |
+| `variant` | plain \| manifesto \| acrostic | no | `'plain'` |
 | `align` | center \| left | no | `'center'` |
 | `surface` | default \| muted \| inverse | no | `'default'` |
 | `lines` | z.array(string (min 1)) (min 1) | yes |  |

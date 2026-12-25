@@ -7,7 +7,7 @@
  */
 import Section from '../components/Section.astro';
 import Pic from '../components/Pic.astro';
-import { md } from '../lib/markdown';
+import { md, mdInline } from '../lib/markdown';
 import type { BlockOf } from '../lib/content';
 
 interface Props {
@@ -19,7 +19,7 @@ const Heading = block.heading || nested ? 'h3' : 'h2';
 ---
 
 <Section nested={nested} surface={block.surface} width={block.width}>
-  {block.heading && <h2 class="figures__heading">{block.heading}</h2>}
+  {block.heading && <h2 class="figures__heading" set:html={mdInline(block.heading)} />}
   <ol
     class:list={[
       'figures',

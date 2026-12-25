@@ -6,7 +6,7 @@
  * "1." prefix (Sam, 30 November 2026). The heading text keeps the number for screen readers and the twin.
  */
 import Section from '../components/Section.astro';
-import { externalLinkAttrs, md } from '../lib/markdown';
+import { externalLinkAttrs, md, mdInline } from '../lib/markdown';
 import type { BlockOf } from '../lib/content';
 
 interface Props {
@@ -27,7 +27,7 @@ const { heading, lead, cta, secondaryCta, moreCtas = [], align, surface, number 
             <span class="visually-hidden">.</span>
           </span>
         )}
-        {heading}
+        <Fragment set:html={mdInline(heading)} />
       </h2>
     )}
     {lead && <div class="intro__lead" set:html={md(lead)} />}
