@@ -51,3 +51,25 @@ test('a page without authorship fails, naming the field', () => {
   assert.match(r.out, /zz-schema-test\.md/);
   assert.match(r.out, /authorship/);
 });
+
+test('an unknown key on cardItem fails, naming the offending field (ticket 1506)', () => {
+  const r = sync(
+    page({
+      block: "  - type: cards\n    items:\n      - title: 'Card'\n        description: 'Wrong key name'",
+    }),
+  );
+  assert.ok(!r.ok, 'expected the sync to fail');
+  assert.match(r.out, /zz-schema-test\.md/);
+  assert.match(r.out, /description/);
+});
+
+test('an unknown key on a content block fails, naming the offending field (ticket 1506)', () => {
+  const r = sync(
+    page({
+      block: "  - type: intro\n    heading: 'Hello'\n    subtitle: 'Wrong key name'",
+    }),
+  );
+  assert.ok(!r.ok, 'expected the sync to fail');
+  assert.match(r.out, /zz-schema-test\.md/);
+  assert.match(r.out, /subtitle/);
+});

@@ -2,7 +2,7 @@
 id: "1506"
 title: "Reject unknown keys in cardItem (and block) Zod schemas"
 epic: Tooling
-status: ready
+status: done
 priority: p2
 size: XS
 owner: agent
@@ -20,6 +20,6 @@ While drafting AIdvent Day 21 (`scanning-books-from-a-photo`), a `cards` item us
 
 ## Acceptance criteria
 
-- [ ] `cardItem` rejects unknown keys (e.g. `description:`) during `pnpm check`.
-- [ ] All existing content under `src/content/` passes `pnpm check` and `pnpm test`.
-- [ ] A unit test in `tests/` verifies an unknown key on `cardItem` fails schema validation.
+- [x] `cardItem` rejects unknown keys (e.g. `description:`) during `pnpm check`.
+- [x] All existing content under `src/content/` passes `pnpm check` and `pnpm test`.
+- [x] A unit test in `tests/` verifies an unknown key on `cardItem` fails schema validation.
