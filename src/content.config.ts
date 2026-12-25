@@ -433,11 +433,12 @@ const leafBlocks = (image: ImageFn) => {
   });
 
   /** Magazine-scale display statements, or an acrostic: lines whose bold first letters spell a word.
-      `~~words~~` are struck through as the line scrolls into view (ticket 509). */
+      `plain` (the default) gives every line the same weight; `manifesto` must be set explicitly to make
+      the last line land in bold. `~~words~~` are struck through as the line scrolls into view (ticket 509). */
   const statement = z.object({
     type: z.literal('statement'),
     heading: z.string().optional(),
-    variant: z.enum(['manifesto', 'acrostic']).default('manifesto'),
+    variant: z.enum(['plain', 'manifesto', 'acrostic']).default('plain'),
     align: align.default('center'),
     surface: surface.default('default'),
     lines: z.array(z.string().min(1)).min(1),

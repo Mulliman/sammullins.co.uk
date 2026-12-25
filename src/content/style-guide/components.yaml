@@ -1490,6 +1490,17 @@ index-list-ruled-inverse:
       - title: Monochrome
         text: Hairlines and typography carry hierarchy on dark surfaces too.
 
+statement-plain-default:
+  title: Plain (the default), every line the same weight
+  block:
+    type: statement
+    variant: plain
+    surface: default
+    lines:
+      - Ask for ideas, not just code.
+      - Check the advice against current practice.
+      - Test the finished thing before it ships.
+
 statement-manifesto-default:
   title: Manifesto, default surface
   block:

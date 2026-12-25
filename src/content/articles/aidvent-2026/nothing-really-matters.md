@@ -40,6 +40,7 @@ blocks:
     surface: "muted"
     blocks:
       - type: "statement"
+        variant: "manifesto"
         lines: ["We ~~are~~ were the champions"]
       - type: "prose"
         markdown: |-

@@ -91,7 +91,7 @@ export const BLOCK_GUIDE: Record<Block['type'], { title: string; summary: string
   statement: {
     title: 'Statement',
     summary:
-      'Display-scale editorial sentences, either framed between rules or paired with vertical acrostic initials.',
+      'Display-scale editorial sentences at one even weight (plain, the default), with a bold final line (manifesto), or as a short acrostic verse.',
   },
   adventCalendar: {
     title: 'Advent calendar',

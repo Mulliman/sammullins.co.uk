@@ -1,7 +1,8 @@
 ---
 /**
  * `statement` block: magazine-scale editorial statements.
- * `variant: manifesto` frames high-impact display sentences between hairline rules.
+ * `variant: plain` (the default) sets display sentences at one even weight, no line louder than another.
+ * `variant: manifesto` (only when set explicitly) quietens the lead-up lines so the last one lands in bold.
  * `variant: acrostic` sets lines whose first letters spell a word (the closing S, A, M lines on the
  * home page) as a short verse, with nothing pointing at the letters: readers are trusted to notice
  * (Sam, 27 November 2026: "I don't want to telegraph the pun").
@@ -33,7 +34,7 @@ const render = (line: string) =>
         ))}
       </ul>
     ) : (
-      <div class="statement statement--manifesto">
+      <div class:list={['statement', 'statement--display', `statement--${block.variant}`]}>
         {block.lines.map(render).map((html) => (
           <p class="statement__line" set:html={html} />
         ))}
@@ -70,24 +71,26 @@ const render = (line: string) =>
     text-wrap: balance;
   }
 
-  /* Manifesto: display statements between hairlines. */
-  .statement--manifesto {
+  /* Plain and manifesto: display-scale statements. Plain keeps every line at one even weight. */
+  .statement--display {
     display: grid;
     gap: var(--space-3xs);
   }
-  .statement--manifesto .statement__line {
+  .statement--display .statement__line {
     margin: 0;
     font-family: var(--font-display);
     font-size: var(--step-3);
-    font-weight: 600;
+    font-weight: 400;
     line-height: var(--leading-title);
     letter-spacing: var(--tracking-display);
     color: var(--color-text-strong);
     text-wrap: balance;
   }
-  /* The last line lands the point; the lines before it lead up to it, quieter. */
+  /* Manifesto only: the last line lands the point in bold; the lines before it lead up to it, quieter. */
+  .statement--manifesto .statement__line:last-child {
+    font-weight: 600;
+  }
   .statement--manifesto .statement__line:not(:last-child) {
-    font-weight: 400;
     color: var(--color-text-muted);
   }
 
