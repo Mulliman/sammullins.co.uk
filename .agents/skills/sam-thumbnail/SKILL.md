@@ -131,7 +131,16 @@ Only ever **Nano Banana, through an Antigravity agent**. Antigravity has a built
    node scripts/thumbnail/social-video.mjs --slug <slug>
    ```
 
-   The title, day and headings come from the article's front matter (the numbered `intro` blocks). For an article without them, pass `--heading "<text>"` once per card. It renders `social.png` first if it is missing. Output lands at `.thumbnails/<slug>/social.mp4`. `--card-secs`, `--title-secs` and `--outro-secs` change the pacing, `--accent` the colour, and `--no-audio` drops the chimes. Copy both files to `~/Pictures/AIdvent/day<N>-social.{png,mp4}` before the worktree goes.
+   The title, day and headings come from the article's front matter (the numbered `intro` blocks). For an article without them, pass `--heading "<text>"` once per card. It renders `social.png` first if it is missing. Output lands at `.thumbnails/<slug>/social.mp4`. `--card-secs`, `--title-secs` and `--outro-secs` change the pacing, `--accent` the colour, and `--no-audio` drops the chimes.
+
+   **Phone screen recording demos (`--clip` mode):** pass `--clip <recording.mp4>` (with repeatable `--segment "<start>-<end>[@<speed>][:<label>]"` or `--segments <file.json>`) or `--clip <config.json>` to composite trimmed video segments beside the step-label panel inside a rounded phone bezel, between the title card and `social.png` outro:
+
+   ```bash
+   node scripts/thumbnail/social-video.mjs --slug <slug> --clip demo.mp4 \
+     --segment "0-6@2:Snap the shelf" --segment "7-15@2.5:Review matches" --max-secs 18
+   ```
+
+   `--max-secs` speeds segments up proportionally when needed to stay under a target duration. Crossfades run in `gbrp` before the final `yuv420p` H.264 `+faststart` encode so sliding edges stay clean. Copy both files to `~/Pictures/AIdvent/day<N>-social.{png,mp4}` before the worktree goes.
 
 ## Not this skill
 
