@@ -683,6 +683,39 @@ logo-wall-icons:
         icon: decorating
         details: Part of a team that built a custom web application.
 
+logo-wall-strip:
+  title: Strip (compact row of transparent single-colour logos)
+  block:
+    type: logoWall
+    variant: strip
+    heading: Client strip
+    surface: default
+    logos:
+      - name: Action on Hearing Loss
+        logo: ../../assets/media/logos-transparent/action-on-hearing-loss.avif
+      - name: Royal College of Surgeons
+        logo: ../../assets/media/logos-transparent/royal-college-of-surgeons.avif
+      - name: Royal National Lifeboat Institution
+        logo: ../../assets/media/logos-transparent/royal-national-lifeboat-institution.avif
+      - name: Walk Your Socks Off for Guide Dogs
+        logo: ../../assets/media/logos-transparent/walk-your-socks-off.avif
+      - name: Mace
+        logo: ../../assets/media/logos-transparent/mace.avif
+      - name: Channel 4
+        logo: ../../assets/media/logos-transparent/channel-4.avif
+      - name: Clarion Housing
+        logo: ../../assets/media/logos-transparent/clarion-housing.avif
+      - name: City & Guilds
+        logo: ../../assets/media/logos-transparent/city-and-guilds.avif
+      - name: haart
+        logo: ../../assets/media/logos-transparent/haart.avif
+      - name: Farrow & Ball
+        logo: ../../assets/media/logos-transparent/farrow-and-ball.avif
+      - name: Healthspan
+        logo: ../../assets/media/logos-transparent/healthspan.avif
+      - name: Insight Vacations
+        logo: ../../assets/media/logos-transparent/insight-vacations.avif
+
 section-with-split:
   title: Section holding a split (text beside badges)
   block:

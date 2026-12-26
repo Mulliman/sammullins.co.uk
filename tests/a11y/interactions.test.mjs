@@ -230,3 +230,37 @@ test('articles page: the archive is closed until opened', async () => {
   await rows.first().waitFor({ state: 'visible' });
   await ctx.close();
 });
+
+test('logoWall strip: <= 160px tall at 1280px, transparent in light and dark themes (ticket 311)', async () => {
+  for (const mode of ['light', 'dark']) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    try {
+      await page.goto(`${srv.origin}/style-guide/components/figures-and-logos/?mode=${mode}`, { waitUntil: 'load' });
+      await settlePage(page, { mode, pageTheme: 'default', expectSwitcher: true });
+      const stripTab = page.getByRole('tab', { name: /Strip/i });
+      if (await stripTab.count()) await stripTab.click();
+      const strip = page.locator('ul.logos--strip');
+      await strip.waitFor({ state: 'visible' });
+      const box = await strip.boundingBox();
+      assert.ok(
+        box && box.height > 0 && box.height <= 160,
+        `${mode}: expected strip height <= 160px, got ${box?.height}`,
+      );
+      const itemBg = await strip
+        .locator('.logos__item')
+        .first()
+        .evaluate((el) => getComputedStyle(el).backgroundColor);
+      assert.equal(itemBg, 'rgba(0, 0, 0, 0)', `${mode}: strip items must not have opaque tiles`);
+      const imgFilter = await strip
+        .locator('img')
+        .first()
+        .evaluate((el) => getComputedStyle(el).filter);
+      if (mode === 'dark') {
+        assert.match(imgFilter, /invert\(1\)/, 'dark mode strip logos should invert to stay readable');
+      }
+    } finally {
+      await ctx.close();
+    }
+  }
+});

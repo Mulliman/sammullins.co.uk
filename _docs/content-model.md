@@ -394,7 +394,7 @@ Client or partner logos in a row, grey until hover, full-colour badges, or line 
 | Field | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `heading` | string | no | none | Section heading |
-| `variant` | `logos \| badges \| icons` | no | `logos` | Layout and visual style |
+| `variant` | `logos \| badges \| icons \| strip` | no | `logos` | Layout and visual style (`strip` is a compact single row of transparent logos that wraps on narrow screens) |
 | `hint` | string | no | none | Quiet line under the wall, e.g. telling readers the tiles open |
 | `note` | string | no | none | Quiet footnote under the block, e.g. a non-endorsement notice |
 | `logos` | list, at least 1 | yes | none | Each item below |
