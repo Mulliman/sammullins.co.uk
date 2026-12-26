@@ -112,7 +112,7 @@ export function parseSchema(source) {
   const text = stripComments(source);
 
   const shared = new Map();
-  for (const m of text.matchAll(/^const (\w+) = z\.(enum|object)\(/gm)) {
+  for (const m of text.matchAll(/^const (\w+) = z\.(enum|object|strictObject)\(/gm)) {
     const [head, name, kind] = m;
     const open = m.index + head.length - 1;
     const inner = text.slice(open + 1, matchClose(text, open)).trim();
@@ -127,9 +127,9 @@ export function parseSchema(source) {
   for (const m of text.matchAll(/\btype:\s*z\.literal\('([A-Za-z]+)'\)/g)) {
     const name = m[1];
     if (blocks.has(name)) continue;
-    // The enclosing object is the nearest `z.object({` before the literal.
-    const objStart = text.lastIndexOf('z.object({', m.index);
-    if (objStart < 0) throw new Error(`no z.object before literal '${name}'`);
+    // The enclosing object is the nearest `z.object({` or `z.strictObject({` before the literal.
+    const objStart = Math.max(text.lastIndexOf('z.object({', m.index), text.lastIndexOf('z.strictObject({', m.index));
+    if (objStart < 0) throw new Error(`no z.object or z.strictObject before literal '${name}'`);
     blocks.set(name, fieldsOf(text.slice(text.indexOf('{', objStart))));
   }
   return { blocks, shared };
@@ -156,6 +156,8 @@ export function describeField(expr, shared = new Map()) {
     .replace(/\.refine\([\s\S]*$/, '')
     .replace(/\s*\.and\(/, ' and (')
     .replace(/\bimg\b/g, 'imageRef')
+    .replace(/\bgalleryImg\b/g, 'imageRef and (z.object({ caption: string }))')
+    .replace(/\bz\s*\.strictObject\(/g, 'z.object(')
     .replace(/\bz\.string\(\)/g, 'string')
     .replace(/\bz\.coerce\.string\(\)/g, 'string (coerced)')
     .replace(/\bz\.coerce\.date\(\)/g, 'date')

@@ -137,7 +137,7 @@ limit: positive integer (optional)
 | `heading` | string | no |  |
 | `columns` | number (min 1) (max 4) | no | `3` |
 | `surface` | default \| muted \| inverse | no | `'default'` |
-| `images` | z.array(imageRef and (z.object({ caption: string }))) (min 1) | no |  |
+| `images` | z.array(imageRef and (z.object({ caption: string }))) (min 1) | yes |  |
 
 ## `cards`
 
@@ -168,7 +168,7 @@ limit: positive integer (optional)
 | `hint` | string | no |  |
 | `note` | string | no |  |
 | `surface` | default \| muted \| inverse | no | `'default'` |
-| `logos` | z .array(z .object({ name: string (min 1), sub: string (min 1), label: string (min 1), logo: image(), icon: z.enum(iconNames), href: url, details: string (min 1), })  (refined: see notes) | no |  |
+| `logos` | z .array(z.object({ name: string (min 1), sub: string (min 1), label: string (min 1), logo: image(), icon: z.enum(iconNames), href: url, details: string (min 1), })  (refined: see notes) | no |  |
 
 ## `quote`
 
@@ -196,7 +196,7 @@ limit: positive integer (optional)
 |---|---|---|---|
 | `prev` | seriesLink | no |  |
 | `next` | seriesLink | no |  |
-| `hub` | z.object({ title: string, text: string, href: string, cta: string }) | no |  |
+| `hub` | z.object({ title: string, text: string, href: string, cta: string })  | no |  |
 
 ## `timeline`
 
@@ -249,7 +249,7 @@ limit: positive integer (optional)
 | field | type | required | default |
 |---|---|---|---|
 | `heading` | string | no |  |
-| `items` | z .array(z.object({ text: string (min 1), code: z .object({ lang: string, code: string (min 1), filename: string, effect: codeEffect, }) , }),)  (min 1) | no | `'text'` |
+| `items` | z .array(z.object({ text: string (min 1), code: z.object({ lang: string, code: string (min 1), filename: string, effect: codeEffect, }) , }),)  (min 1) | no | `'text'` |
 
 ## `figures`
 

@@ -23,31 +23,33 @@ const align = z.enum(['center', 'left']);
 /** Section background, as the original site, with alternating light, grey and dark bands. */
 const surface = z.enum(['default', 'muted', 'inverse']);
 /** A button link (as the original "How it was made" and "View more" buttons). */
-const cta = z.object({ label: z.string().min(1), href: z.string().min(1) });
+const cta = z.strictObject({ label: z.string().min(1), href: z.string().min(1) });
+
+const imageFields = (image: ImageFn) => ({
+  src: image(),
+  alt: z.string(),
+  decorative: z.boolean().default(false),
+});
+
+const requireAltText = <T extends z.ZodType<{ alt: string; decorative: boolean }>>(schema: T) =>
+  schema.refine((v) => v.decorative || v.alt.trim().length > 0, {
+    message: 'Image needs alt text (or set decorative: true)',
+    path: ['alt'],
+  });
 
 /** An image with mandatory alt text. `alt: ""` only when explicitly decorative. */
-const imageRef = (image: ImageFn) =>
-  z
-    .object({
-      src: image(),
-      alt: z.string(),
-      decorative: z.boolean().default(false),
-    })
-    .refine((v) => v.decorative || v.alt.trim().length > 0, {
-      message: 'Image needs alt text (or set decorative: true)',
-      path: ['alt'],
-    });
+const imageRef = (image: ImageFn) => requireAltText(z.strictObject(imageFields(image)));
 
 const collectionName = z.enum(['articles', 'software', 'albums']);
 
 /** A short label (ticket 1005), e.g. a kind, a ticket id or "phone". The tone colours its edge; the text carries the meaning. */
-const badge = z.object({
+const badge = z.strictObject({
   label: z.string().min(1),
   tone: z.enum(['neutral', 'note', 'tip', 'warning']).default('neutral'),
 });
 
 /** Query used by `cards` and `listing` to pull items from a collection. */
-const query = z.object({
+const query = z.strictObject({
   from: collectionName,
   tags: z.array(z.string()).optional(),
   kind: z.enum(['article', 'note']).optional(),
@@ -65,8 +67,14 @@ const query = z.object({
 
 const leafBlocks = (image: ImageFn) => {
   const img = imageRef(image);
+  const galleryImg = requireAltText(
+    z.strictObject({
+      ...imageFields(image),
+      caption: z.string().optional(),
+    }),
+  );
 
-  const hero = z.object({
+  const hero = z.strictObject({
     type: z.literal('hero'),
     variant: z.enum(['blurred', 'plain']).default('blurred'),
     heading: z.string(),
@@ -79,7 +87,7 @@ const leafBlocks = (image: ImageFn) => {
     ctas: z.array(cta).max(2).optional(),
   });
 
-  const intro = z.object({
+  const intro = z.strictObject({
     type: z.literal('intro'),
     heading: z.string().optional(),
     lead: z.string().optional(),
@@ -94,7 +102,7 @@ const leafBlocks = (image: ImageFn) => {
     surface: surface.default('muted'),
   });
 
-  const prose = z.object({
+  const prose = z.strictObject({
     type: z.literal('prose'),
     markdown: z.string(),
     /** The first paragraph is a lead: larger and darker, to open a page or a band (509-symmetry). */
@@ -103,14 +111,14 @@ const leafBlocks = (image: ImageFn) => {
     surface: surface.default('default'),
   });
 
-  const callout = z.object({
+  const callout = z.strictObject({
     type: z.literal('callout'),
     tone: z.enum(['note', 'tip', 'warning', 'legacy']).default('note'),
     title: z.string().optional(),
     body: z.string(),
   });
 
-  const imageBlock = z.object({
+  const imageBlock = z.strictObject({
     type: z.literal('image'),
     image: img,
     caption: z.string().optional(),
@@ -122,15 +130,15 @@ const leafBlocks = (image: ImageFn) => {
     surface: surface.default('default'),
   });
 
-  const gallery = z.object({
+  const gallery = z.strictObject({
     type: z.literal('gallery'),
     heading: z.string().optional(),
     columns: z.number().int().min(1).max(4).default(3),
     surface: surface.default('default'),
-    images: z.array(img.and(z.object({ caption: z.string().optional() }))).min(1),
+    images: z.array(galleryImg).min(1),
   });
 
-  const cardItem = z.object({
+  const cardItem = z.strictObject({
     title: z.string(),
     text: z.string().optional(),
     image: img.optional(),
@@ -139,7 +147,7 @@ const leafBlocks = (image: ImageFn) => {
     cta: z.string().optional(),
     /** A rosette in the card's corner for an award the item won (ticket 509). */
     award: z
-      .object({
+      .strictObject({
         label: z.string().min(1),
         title: z.string().min(1),
         detail: z.string().optional(),
@@ -147,7 +155,7 @@ const leafBlocks = (image: ImageFn) => {
       .optional(),
   });
 
-  const cards = z.object({
+  const cards = z.strictObject({
     type: z.literal('cards'),
     heading: z.string().optional(),
     variant: z.enum(['full', 'image', 'text', 'row']).default('full'),
@@ -157,7 +165,7 @@ const leafBlocks = (image: ImageFn) => {
     query: query.optional(),
   });
 
-  const listing = z.object({
+  const listing = z.strictObject({
     type: z.literal('listing'),
     heading: z.string().optional(),
     variant: z.enum(['grid', 'list', 'notes']).default('grid'),
@@ -167,7 +175,7 @@ const leafBlocks = (image: ImageFn) => {
     query,
   });
 
-  const logoWall = z.object({
+  const logoWall = z.strictObject({
     type: z.literal('logoWall'),
     heading: z.string().optional(),
     /** logos: open logo grid in grey until hovered.
@@ -184,7 +192,7 @@ const leafBlocks = (image: ImageFn) => {
     logos: z
       .array(
         z
-          .object({
+          .strictObject({
             name: z.string().min(1),
             /** Optional secondary label shown quietly under the name in the `icons` variant (e.g. "now RNID"). */
             sub: z.string().min(1).optional(),
@@ -204,7 +212,7 @@ const leafBlocks = (image: ImageFn) => {
       .min(1),
   });
 
-  const quote = z.object({
+  const quote = z.strictObject({
     type: z.literal('quote'),
     /** display: large and centred, for a line that opens a band (ticket 509). */
     variant: z.enum(['default', 'display']).default('default'),
@@ -220,7 +228,7 @@ const leafBlocks = (image: ImageFn) => {
    */
   const codeEffect = z.enum(['read-only', 'changes', 'permanent']).optional();
 
-  const code = z.object({
+  const code = z.strictObject({
     type: z.literal('code'),
     lang: z.string().default('text'),
     code: z.string(),
@@ -233,27 +241,29 @@ const leafBlocks = (image: ImageFn) => {
   });
 
   /** A series link (ticket 1503): `label` replaces "Previous" or "Next" (e.g. "Day 2"), and `image` fills the tile. */
-  const seriesLink = z.object({
+  const seriesLink = z.strictObject({
     title: z.string(),
     href: z.string(),
     label: z.string().optional(),
     image: img.optional(),
   });
-  const nextPrev = z.object({
+  const nextPrev = z.strictObject({
     type: z.literal('nextPrev'),
     prev: seriesLink.optional(),
     next: seriesLink.optional(),
     /** The series itself (ticket 1503), shown between the two tiles, as the old site's PhotoShare21 card was. */
-    hub: z.object({ title: z.string(), text: z.string().optional(), href: z.string(), cta: z.string() }).optional(),
+    hub: z
+      .strictObject({ title: z.string(), text: z.string().optional(), href: z.string(), cta: z.string() })
+      .optional(),
   });
 
-  const timeline = z.object({
+  const timeline = z.strictObject({
     type: z.literal('timeline'),
     heading: z.string().optional(),
     surface: surface.default('default'),
     items: z
       .array(
-        z.object({
+        z.strictObject({
           when: z.coerce.string(),
           title: z.string(),
           org: z.string().optional(),
@@ -264,7 +274,7 @@ const leafBlocks = (image: ImageFn) => {
       .min(1),
   });
 
-  const embed = z.object({
+  const embed = z.strictObject({
     type: z.literal('embed'),
     provider: z.literal('youtube'),
     id: z.string().regex(/^[\w-]{6,20}$/),
@@ -274,7 +284,7 @@ const leafBlocks = (image: ImageFn) => {
   });
 
   const sliderItem = z.discriminatedUnion('kind', [
-    z.object({
+    z.strictObject({
       kind: z.literal('card'),
       eyebrow: z.string().optional(),
       title: z.string().min(1),
@@ -284,13 +294,13 @@ const leafBlocks = (image: ImageFn) => {
       cta: z.string().optional(),
       label: z.string().optional(),
     }),
-    z.object({
+    z.strictObject({
       kind: z.literal('image'),
       image: img,
       caption: z.string().optional(),
       label: z.string().optional(),
     }),
-    z.object({
+    z.strictObject({
       kind: z.literal('embed'),
       provider: z.literal('youtube'),
       id: z.string().regex(/^[\w-]{6,20}$/),
@@ -299,7 +309,7 @@ const leafBlocks = (image: ImageFn) => {
       poster: img.optional(),
       label: z.string().optional(),
     }),
-    z.object({
+    z.strictObject({
       kind: z.literal('quote'),
       variant: z.enum(['default', 'display']).default('default'),
       text: z.string().min(1),
@@ -307,12 +317,12 @@ const leafBlocks = (image: ImageFn) => {
       source: z.url().optional(),
       label: z.string().optional(),
     }),
-    z.object({
+    z.strictObject({
       kind: z.literal('prose'),
       markdown: z.string().min(1),
       label: z.string().optional(),
     }),
-    z.object({
+    z.strictObject({
       kind: z.literal('callout'),
       tone: z.enum(['note', 'tip', 'warning', 'legacy']).default('note'),
       title: z.string().optional(),
@@ -322,7 +332,7 @@ const leafBlocks = (image: ImageFn) => {
   ]);
 
   /** Horizontal carousel showing 1 to 3 active items across the container with neighbouring items faded at the edges. */
-  const slider = z.object({
+  const slider = z.strictObject({
     type: z.literal('slider'),
     heading: z.string().optional(),
     visible: z.number().int().min(1).max(3).default(2),
@@ -335,14 +345,14 @@ const leafBlocks = (image: ImageFn) => {
    * side in a viewer: a tab per version, each shown in a same-site iframe the reader can use (day 4 article).
    * The files live in public/demos/; netlify.toml lets only this site frame /demos/*.
    */
-  const liveCompare = z.object({
+  const liveCompare = z.strictObject({
     type: z.literal('liveCompare'),
     image: img,
     caption: z.string().optional(),
     button: z.string().default('Compare the real pages'),
     items: z
       .array(
-        z.object({
+        z.strictObject({
           label: z.string().min(1),
           src: z.string().regex(/^\/demos\/[\w/-]+\.(html|txt)$/),
         }),
@@ -351,7 +361,7 @@ const leafBlocks = (image: ImageFn) => {
   });
 
   /** Build-time Mermaid diagram rendered to accessible, theme-aware inline SVG via beautiful-mermaid. */
-  const diagram = z.object({
+  const diagram = z.strictObject({
     type: z.literal('diagram'),
     code: z.string().min(1),
     alt: z.string().min(1),
@@ -361,15 +371,15 @@ const leafBlocks = (image: ImageFn) => {
   });
 
   /** Numbered steps (ticket 1005). Each step is Markdown, optionally followed by a command or snippet with a Copy button. */
-  const steps = z.object({
+  const steps = z.strictObject({
     type: z.literal('steps'),
     heading: z.string().optional(),
     items: z
       .array(
-        z.object({
+        z.strictObject({
           text: z.string().min(1),
           code: z
-            .object({
+            .strictObject({
               lang: z.string().default('text'),
               code: z.string().min(1),
               filename: z.string().optional(),
@@ -382,7 +392,7 @@ const leafBlocks = (image: ImageFn) => {
   });
 
   /** Oversized editorial metrics and stepped scale progressions. */
-  const figures = z.object({
+  const figures = z.strictObject({
     type: z.literal('figures'),
     heading: z.string().optional(),
     variant: z.enum(['columns', 'ladder', 'cards']).default('columns'),
@@ -394,7 +404,7 @@ const leafBlocks = (image: ImageFn) => {
     surface: surface.default('default'),
     items: z
       .array(
-        z.object({
+        z.strictObject({
           title: z.string().min(1),
           value: z.string().min(1),
           /** A monochrome logo shown in place of the visible title (the title stays for screen readers). */
@@ -408,7 +418,7 @@ const leafBlocks = (image: ImageFn) => {
   });
 
   /** Hairline-ruled editorial list: titled two-column rows or a tabular numbered rail. */
-  const indexList = z.object({
+  const indexList = z.strictObject({
     type: z.literal('indexList'),
     heading: z.string().optional(),
     /** columns (ticket 509): centred columns, icon on top, like the original site's skill bands. */
@@ -420,7 +430,7 @@ const leafBlocks = (image: ImageFn) => {
     surface: surface.default('default'),
     items: z
       .array(
-        z.object({
+        z.strictObject({
           title: z.string().optional(),
           /** A line icon beside the row, from src/lib/icons.ts (ticket 509). */
           icon: z.enum(iconNames).optional(),
@@ -435,7 +445,7 @@ const leafBlocks = (image: ImageFn) => {
   /** Magazine-scale display statements, or an acrostic: lines whose bold first letters spell a word.
       `plain` (the default) gives every line the same weight; `manifesto` must be set explicitly to make
       the last line land in bold. `~~words~~` are struck through as the line scrolls into view (ticket 509). */
-  const statement = z.object({
+  const statement = z.strictObject({
     type: z.literal('statement'),
     heading: z.string().optional(),
     variant: z.enum(['plain', 'manifesto', 'acrostic']).default('plain'),
@@ -447,7 +457,7 @@ const leafBlocks = (image: ImageFn) => {
   /** An advent calendar (ticket 1501): a grid of doors, one per day. Articles whose `advent.calendar` matches
       fill the doors; a door with no article yet stays shut and shows the date it opens. Opening a door shows
       the day's outline in a dialog, and `?day=N` in the page URL opens that door on arrival. */
-  const adventCalendar = z.object({
+  const adventCalendar = z.strictObject({
     type: z.literal('adventCalendar'),
     heading: z.string().optional(),
     /** A short line under the heading. */
@@ -469,14 +479,14 @@ const leafBlocks = (image: ImageFn) => {
 
   /** The advent calendar's hub band: a strip of its night scene with the wordmark, its line and a button to
       open it. Shows only until the calendar's `promoteUntil` date, if it has one. */
-  const adventHub = z.object({
+  const adventHub = z.strictObject({
     type: z.literal('adventHub'),
     /** The `calendar` id of the `adventCalendar` block to link to, e.g. `aidvent-2026`. */
     calendar: z.string().regex(/^[a-z0-9-]+$/),
   });
 
   /** Places the file Markdown body (rendered by Astro, with Prism) at this position. */
-  const body = z.object({
+  const body = z.strictObject({
     type: z.literal('body'),
     surface: surface.default('default'),
   });
@@ -513,7 +523,7 @@ export const blockSchema = (image: ImageFn) => {
   const leaves = leafBlocks(image);
   const leaf = z.discriminatedUnion('type', leaves);
   // `split` holds exactly one level of nested (non-split) blocks.
-  const split = z.object({
+  const split = z.strictObject({
     type: z.literal('split'),
     ratio: z.enum(['1:1', '1:2', '2:1']).default('1:1'),
     reverseOnMobile: z.boolean().default(false),
@@ -534,7 +544,7 @@ export const blockSchema = (image: ImageFn) => {
   // `disclosure` (ticket 1005) is a closed-by-default row (<details>) that opens to show its blocks.
   // It needs no JS. `status: done` strikes the summary and adds a "Done" badge. It holds the same
   // blocks a section does (not sections, splits or other disclosures), and can sit inside a section.
-  const disclosure = z.object({
+  const disclosure = z.strictObject({
     type: z.literal('disclosure'),
     summary: z.string().min(1),
     badges: z.array(badge).optional(),
@@ -545,7 +555,7 @@ export const blockSchema = (image: ImageFn) => {
     width: z.enum(['narrow', 'wide']).default('narrow'),
     blocks: z.array(z.discriminatedUnion('type', nestable)).min(1),
   });
-  const section = z.object({
+  const section = z.strictObject({
     type: z.literal('section'),
     surface: surface.default('default'),
     spacing: z.enum(['none', 'small', 'normal']).default('normal'),
