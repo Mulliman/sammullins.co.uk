@@ -2,7 +2,7 @@
 id: "315"
 title: Articles and Software index pages
 epic: Content model
-status: ready
+status: done
 priority: p1
 size: M
 owner: agent
@@ -20,5 +20,5 @@ The Articles page shows only the archive. The Software page is a long single col
 
 ## Acceptance criteria
 
-- [ ] Both pages work without JS.
-- [ ] Both pages pass axe and the 320px check.
+- [x] Both pages work without JS.
+- [x] Both pages pass axe and the 320px check.

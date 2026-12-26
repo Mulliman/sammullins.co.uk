@@ -144,4 +144,23 @@ blocks:
         cta:
           label: "See all the party games"
           href: "/party-games/"
+  - type: "section"
+    surface: "muted"
+    blocks:
+      - type: "intro"
+        heading: "Earlier projects"
+        lead: "Older software I no longer actively maintain, kept here for reference."
+        align: "center"
+      - type: "listing"
+        variant: "list"
+        query:
+          from: "software"
+          status: "legacy"
+          archived: "include"
+          topLevelOnly: true
+          sort: "title"
+      - type: "intro"
+        cta:
+          label: "Browse the archive"
+          href: "/archive/"
 ---
