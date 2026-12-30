@@ -1,0 +1,160 @@
+<style>
+  .cover {
+    position: relative;
+    width: var(--cover-w);
+    height: var(--cover-h);
+    overflow: hidden;
+    font-family: "Figtree", sans-serif;
+    color: #f8fafc;
+    background: linear-gradient(135deg, #222933 0%, #141920 55%, #0c1015 100%);
+  }
+  .art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .words {
+    position: absolute;
+    left: var(--safe-x);
+    width: var(--safe-w);
+    top: calc(var(--safe-y) + 28px);
+    text-align: center;
+  }
+  .title {
+    font-size: 112px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    color: #ffffff;
+  }
+  .sub {
+    margin-top: 24px;
+    font-size: 46px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: #cbd5e1;
+  }
+</style>
+<div class="cover">
+  <svg class="art" viewBox="0 0 2400 1350" aria-hidden="true">
+    <defs>
+      <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2a3340"/>
+        <stop offset="50%" stop-color="#181f28"/>
+        <stop offset="100%" stop-color="#0e131a"/>
+      </linearGradient>
+      <linearGradient id="stickBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ff7a1a"/>
+        <stop offset="100%" stop-color="#d95300"/>
+      </linearGradient>
+      <linearGradient id="noteGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="100%" stop-color="#facc15"/>
+      </linearGradient>
+      <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#000000" flood-opacity="0.55"/>
+      </filter>
+    </defs>
+
+    <!-- Brushed stainless-steel fridge backdrop -->
+    <rect width="2400" height="1350" fill="url(#steel)"/>
+    <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="2">
+      <line x1="0" y1="140" x2="2400" y2="140"/>
+      <line x1="0" y1="290" x2="2400" y2="290"/>
+      <line x1="0" y1="440" x2="2400" y2="440"/>
+      <line x1="0" y1="590" x2="2400" y2="590"/>
+      <line x1="0" y1="740" x2="2400" y2="740"/>
+      <line x1="0" y1="890" x2="2400" y2="890"/>
+      <line x1="0" y1="1040" x2="2400" y2="1040"/>
+      <line x1="0" y1="1190" x2="2400" y2="1190"/>
+    </g>
+    <!-- Vertical fridge door seam in outer left band -->
+    <line x1="360" y1="0" x2="360" y2="1350" stroke="#080b0f" stroke-width="10"/>
+    <line x1="367" y1="0" x2="367" y2="1350" stroke="#ffffff" stroke-opacity="0.07" stroke-width="3"/>
+    <!-- Subtle brushed handle in outer right band -->
+    <rect x="2060" y="340" width="38" height="670" rx="19" fill="#334155" stroke="#64748b" stroke-width="4" opacity="0.65"/>
+
+    <!-- Central scene (fits safely inside the square crop below the title) -->
+    <g transform="translate(1200 805)" data-safe="square">
+      <!-- Wireless sync arc cleanly bridging above the StickS3 and the Keep note -->
+      <path d="M-70 -105 Q10 -205 115 -115" fill="none" stroke="#4ade80" stroke-width="10" stroke-dasharray="16 14" stroke-linecap="round" opacity="0.9"/>
+      <polygon points="128,-102 100,-124 114,-96" fill="#4ade80"/>
+
+      <!-- Left: M5Stack StickS3 in landscape orientation (240x135 LCD + front Button A on right) -->
+      <g transform="translate(-230 15)" filter="url(#drop)">
+        <!-- Top side buttons (power & Button B) -->
+        <rect x="-155" y="-142" width="64" height="16" rx="6" fill="#334155"/>
+        <rect x="85" y="-142" width="52" height="16" rx="6" fill="#334155"/>
+        <!-- Orange stick chassis (slim landscape stick proportion) -->
+        <rect x="-250" y="-128" width="465" height="248" rx="34" fill="url(#stickBody)" stroke="#ff9f4d" stroke-width="6"/>
+        <!-- Inner dark glass face -->
+        <rect x="-224" y="-102" width="413" height="196" rx="20" fill="#0f141c" stroke="#1e293b" stroke-width="5"/>
+        <!-- 240x135 LCD area on left -->
+        <rect x="-204" y="-82" width="268" height="156" rx="10" fill="#05080d" stroke="#334155" stroke-width="3"/>
+        <!-- Green Added header bar on LCD -->
+        <rect x="-204" y="-82" width="268" height="36" rx="8" fill="#22c55e"/>
+        <rect x="-204" y="-54" width="268" height="8" fill="#22c55e"/>
+        <!-- Abstract item lines on LCD (no SVG text) -->
+        <rect x="-182" y="-69" width="92" height="10" rx="5" fill="#052e16"/>
+        <rect x="-182" y="-26" width="174" height="14" rx="7" fill="#f8fafc"/>
+        <rect x="-182" y="4" width="126" height="12" rx="6" fill="#94a3b8"/>
+        <!-- Battery pill in LCD footer -->
+        <rect x="4" y="46" width="44" height="16" rx="4" fill="none" stroke="#4ade80" stroke-width="3"/>
+        <rect x="9" y="51" width="28" height="6" rx="2" fill="#4ade80"/>
+        <!-- Front push-to-talk Button A on right of bezel -->
+        <rect x="86" y="-58" width="84" height="108" rx="16" fill="#1e293b" stroke="#475569" stroke-width="4"/>
+        <!-- Mic icon on Button A -->
+        <g transform="translate(128 -4)" fill="none" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round">
+          <rect x="-8" y="-20" width="16" height="24" rx="8" fill="#f8fafc"/>
+          <path d="M-18 -2 A18 18 0 0 0 18 -2"/>
+          <line x1="0" y1="16" x2="0" y2="24"/>
+        </g>
+        <!-- Sound wave arcs on left -->
+        <g fill="none" stroke="#fb923c" stroke-width="10" stroke-linecap="round" opacity="0.85">
+          <path d="M-282 -36 Q-308 -4 -282 28"/>
+          <path d="M-318 -70 Q-358 -4 -318 62" opacity="0.55"/>
+        </g>
+      </g>
+
+      <!-- Right: Yellow shopping checklist note pinned by a fridge magnet -->
+      <g transform="translate(275 8) rotate(3)" filter="url(#drop)">
+        <rect x="-168" y="-190" width="336" height="378" rx="16" fill="url(#noteGrad)"/>
+        <!-- Fridge magnet at top centre -->
+        <circle cx="0" cy="-168" r="28" fill="#ef4444" stroke="#fecaca" stroke-width="5"/>
+        <circle cx="-8" cy="-176" r="8" fill="#ffffff" opacity="0.45"/>
+
+        <!-- Checklist rows -->
+        <!-- Row 1: checked -->
+        <g transform="translate(-120 -86)">
+          <rect width="32" height="32" rx="6" fill="#16a34a"/>
+          <path d="M7 16 L14 23 L25 9" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="52" y="9" width="174" height="14" rx="7" fill="#713f12" opacity="0.45"/>
+        </g>
+        <!-- Row 2: checked -->
+        <g transform="translate(-120 -16)">
+          <rect width="32" height="32" rx="6" fill="#16a34a"/>
+          <path d="M7 16 L14 23 L25 9" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="52" y="9" width="142" height="14" rx="7" fill="#713f12" opacity="0.45"/>
+        </g>
+        <!-- Row 3: freshly added unchecked item -->
+        <g transform="translate(-120 56)">
+          <rect x="-14" y="-12" width="268" height="56" rx="12" fill="#ffffff" opacity="0.58"/>
+          <rect width="32" height="32" rx="6" fill="none" stroke="#1e293b" stroke-width="4.5"/>
+          <rect x="52" y="9" width="184" height="14" rx="7" fill="#1e293b"/>
+        </g>
+        <!-- Row 4: unchecked item -->
+        <g transform="translate(-120 124)">
+          <rect width="32" height="32" rx="6" fill="none" stroke="#1e293b" stroke-width="4.5"/>
+          <rect x="52" y="9" width="148" height="14" rx="7" fill="#1e293b" opacity="0.82"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <div class="words">
+    <div class="title">Stick it on the fridge</div>
+    <div class="sub">Push-to-talk shopping list with M5Stack StickS3</div>
+  </div>
+</div>
