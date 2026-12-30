@@ -24,7 +24,7 @@ blocks:
           A fridge gadget only earns its space if three things hold up in daily use: the battery has to last weeks rather than hours, the server has to keep cloud AI calls narrow and private, and new items have to land in the exact app the rest of the household already opens in the supermarket.
       - type: "diagram"
         width: "wide"
-        alt: "End-to-end flow from the fridge to the phone: holding Button A on the M5Stack StickS3 records 16 kHz PCM WAV audio in PSRAM while Wi-Fi connects, posts it over the home LAN to the isolated voice container on port 8150, passes a 100 ms RMS silence gate, transcribes via Voxtral on OpenRouter with Zero Data Retention, parses and categorises deterministically with DeepSeek Flash only as a fallback, and writes through an internal Python Google Keep bridge so the checkbox appears on the Android Keep widget and the life web app about two seconds later."
+        alt: "End-to-end flow from the fridge to the phone: holding Button A on the M5Stack StickS3 records 16 kHz PCM WAV audio in PSRAM while Wi-Fi connects, posts it over the home LAN to the isolated voice container on port 8150, passes a 100 ms RMS silence gate, transcribes via Voxtral on OpenRouter with Zero Data Retention, parses and categorises deterministically with DeepSeek Flash only as a fallback, and writes through an isolated Python bridge so the checkbox appears on the Android Keep widget and the life web app about two seconds later."
         caption: "From pressing Button A on the fridge to a checkbox on the Android Keep widget, in about two seconds."
         code: |-
           flowchart LR
@@ -33,7 +33,7 @@ blocks:
             STT --> R["Deterministic parser<br/>+ 10 UK aisles"]
             R -.->|"Rambling or unknown"| LLM["DeepSeek V4.1 Flash<br/>fallback only"]
             LLM -.-> K
-            R -->|"Docker voice net"| K["keep container<br/>gkeepapi + burner account"]
+            R -->|"Docker voice net"| K["keep bridge<br/>isolated container"]
             K --> G["Shared Google Keep note<br/>Android widget + /shopping"]
             V -.->|"<= 15% battery"| N["app:8100 -> ntfy<br/>phone alert"]
   - type: "section"
@@ -122,7 +122,7 @@ blocks:
     surface: "muted"
     blocks:
       - type: "intro"
-        heading: "Meet people where they are: the burner-account Keep bridge"
+        heading: "Meet people where they are: the Google Keep trade-off"
         lead: "A clean self-hosted shopping page is useless if nobody else in the house wants to switch apps."
       - type: "prose"
         markdown: |-
@@ -145,15 +145,15 @@ blocks:
             text: "Google restricts the official Keep API to Workspace Enterprise domains, so IFTTT, Zapier, Make, and n8n cannot touch a consumer Keep note."
       - type: "prose"
         markdown: |-
-          ### Scoped to a single note
+          ### An imperfect bridge, kept tightly boxed in
 
-          The safe compromise was a dedicated burner Google account, completely outside our Google Family Group, invited as a collaborator on **only** that single shopping list note. On the server side, a tiny Python container (`keep/server.py`, built on `python:3.12-slim` with [gkeepapi](https://github.com/kiwiz/gkeepapi) `0.17.1` and [gpsoauth](https://github.com/simon-weber/gpsoauth) `1.1.1`) sits strictly on Docker's internal `voice` network with `read_only: true`, `cap_drop: [ALL]`, no host port, and no database login. A one-time helper script (`keep/get_token.py`) exchanges the burner account's EmbeddedSetup `oauth_token` cookie for an Android master token stored in `.env`.
+          For my own kitchen, I reluctantly went with an unofficial Python bridge (`keep/server.py`, using the open-source [gkeepapi](https://github.com/kiwiz/gkeepapi) library) running inside a locked-down `python:3.12-slim` container strictly on Docker's internal `voice` network, with `read_only: true`, `cap_drop: [ALL]`, no host port, and no database login. To limit the blast radius, I kept my personal Google account completely out of it and shared only that single shopping list note with a separate account outside our Google Family Group.
 
           When an item comes in, the bridge normalises names (stripping phrases like 'a pint of' or 'fresh'), reports a duplicate if it is already unchecked, and **unticks** previously bought items instead of appending a second copy. Because `life`'s `/shopping` web page also reads and toggles through the same bridge whenever `KEEP_URL` is set, the StickS3, her Android widget, and the web page all share one source of truth.
       - type: "callout"
         tone: "warning"
-        title: "Keep the blast radius to one checklist"
-        body: "Never put a personal Google account's master token into an unofficial `gkeepapi` container. Use a standalone burner account outside your Google Family Group and share only the shopping note; if that token ever leaks, the worst anyone learns is that you need bananas and bin bags."
+        title: "Not a pattern I would recommend copying"
+        body: "Because Google does not offer a public consumer Keep API, unofficial clients like `gkeepapi` sit outside Google's Terms of Service and can break or have accounts restricted without warning. I kept this part strictly for my own setup with PocketBase ready as a drop-in fallback. If your household is happy to use a list app with a supported API or a self-hosted alternative such as Home Assistant's to-do list, start there instead."
   - type: "section"
     surface: "default"
     blocks:
@@ -162,7 +162,7 @@ blocks:
         lead: "The project started as a general voice router for life and ended up as a dedicated shopping button after five real snags."
       - type: "prose"
         markdown: |-
-          The design evolved in stages over the Christmas break: an initial brainstorm, the battery maths, a general voice router for `life` tasks, then a pivot to a dedicated fridge shopping list with Button B scrolling once I realised shopping was the one thing we would actually press a fridge button for every day. Adding the burner-account Keep bridge came last, right after the family reality check.
+          The design evolved in stages over the Christmas break: an initial brainstorm, the battery maths, a general voice router for `life` tasks, then a pivot to a dedicated fridge shopping list with Button B scrolling once I realised shopping was the one thing we would actually press a fridge button for every day. Adding the isolated Keep bridge came last, right after the family reality check.
 
           Along the way, five specific bugs cost real debugging time:
       - type: "indexList"
