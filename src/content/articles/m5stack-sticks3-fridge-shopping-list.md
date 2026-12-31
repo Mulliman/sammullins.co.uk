@@ -158,19 +158,17 @@ blocks:
     surface: "default"
     blocks:
       - type: "intro"
-        heading: "The speech model that heard groceries in static"
-        lead: "Context in a transcription prompt is also what the model falls back on when there is nothing to hear."
+        heading: "What broke on the bench (and on the fridge)"
+        lead: "The project started as a general voice router for life and narrowed down to a fridge shopping button as each piece met real hardware."
       - type: "prose"
         markdown: |-
-          The strangest bug did not show up on the desk; it showed up in the kitchen. Early on, a silent press plus the mechanical click of Button A sailed past a naive peak threshold of `120`, and Voxtral filled the silence with debt-repayment advice ('The first is the "snowball" method...'). Skipping the first 150 ms and adding a loudness gate of peak `900` and 100 ms windowed RMS `350` looked like the fix.
+          ### The speech model that heard groceries in static
 
-          It did not hold. When I pressed Button A without speaking while the TV was on in the background, the log printed this:
+          Early on, a silent press plus the mechanical click of Button A sailed past a naive peak threshold of `120`, and Voxtral filled the silence with debt-repayment advice ('The first is the "snowball" method...'). Skipping the first 150 ms and adding a loudness gate of peak `900` and 100 ms windowed RMS `350` looked like the fix, until I pressed Button A without speaking while the TV was on in the background:
 
           `1.2s peak=4504 rms=588 heard="I need to get some milk, bread, eggs, and cheese." -> Added: Milk, Bread, Eggs, Cheese`
 
-          Nobody had said any of that. My first guess was that a new spelling-hint list of often-bought items was making the model too eager. That was wrong. Testing with synthetic clips (generated hiss and a text-to-speech news sentence standing in for a TV) turned plain hiss into `'I need to get some milk, bread, eggs, and butter.'` **without** the hint list at all.
-
-          The culprit was my own prompt (`TRANSCRIBE_PROMPT`): `'Transcribe this short UK English shopping-list voice note verbatim.'` It also told the model to return an empty string on silence, and the model ignored that instruction. Given noise and told it was listening to a shopping list, it invented a plausible shopping list. Every single prompt variation I tried broke in a different way:
+          Nobody had said any of that. My first guess was that a new spelling-hint list of often-bought items was making the model too eager, and I was wrong: synthetic clips of plain hiss and a text-to-speech news sentence turned hiss into `'I need to get some milk, bread, eggs, and butter.'` **without** the hint list. The culprit was my own prompt (`TRANSCRIBE_PROMPT`), which told Voxtral it was hearing a UK shopping-list voice note and to return an empty string on silence. It ignored the empty-string rule and used the shopping context to invent groceries out of static. Every prompt variation broke differently:
       - type: "indexList"
         variant: "ruled"
         width: "narrow"
@@ -178,24 +176,20 @@ blocks:
           - title: "Shopping prompt"
             icon: "mic"
             meta: ["TRANSCRIBE_PROMPT"]
-            text: "Accurate on real speech, especially with the spelling hint (which fixed 'Pasta' to 'Passata' and 'Parmigiano' to 'Padano'), but invents full grocery lists out of static. On 2 of the first 5 test clips, the model also recited the hint list back instead of transcribing."
+            text: "Accurate on real speech, and the spelling hint fixed 'Pasta' to 'Passata' and 'Parmigiano' to 'Padano', but it invents grocery lists from static and recited the hint list back on 2 of the first 5 test clips."
           - title: "Neutral prompt, no mention of shopping"
             icon: "review"
             meta: ["PLAIN_PROMPT"]
-            text: "Told to return `NO_SPEECH` on background noise, it still hallucinated on some hiss, but into unrelated chatter ('The first thing you need to do is to get a good night's sleep', 'Well, I think it's a great idea.'). It also heard rare food words worse: 'passata' became 'Paracetamol'."
+            text: "Told to return `NO_SPEECH` on noise, it still hallucinated on some hiss, just into unrelated lines ('The first thing you need to do is to get a good night's sleep', 'Well, I think it's a great idea.'). It also heard rare food words worse: 'passata' became 'Paracetamol'."
           - title: "Neutral prompt + item list as system message"
             icon: "test"
             meta: ["Failed"]
             text: "Returned `NO_SPEECH` for everything, including a clear recording of 'milk'."
       - type: "prose"
         markdown: |-
-          ### Two prompts that disagree, plus plain code guards
+          No single prompt worked, so the fix relies on the two prompts being wrong in different ways. Every clip now goes to both `TRANSCRIBE_PROMPT` and `PLAIN_PROMPT` in parallel. `confirmTranscript` drops the clip if the neutral pass returns `NO_SPEECH`, falls back to the plain transcript if the hinted pass recites the word list, and requires longer transcripts to roughly agree (edit distance at most half the length). Two plain-code guards back it up: the RMS cut-off jumped from `350` to `1500` (the TV-room noise was `588`; my two real spoken clips in the log were `11,541` and `16,862`), and `tooLongFor` rejects transcripts faster than about 20 characters a second plus 10 (catching that 49-character hallucination in a 1.2-second clip).
 
-          No single prompt worked, so the fix leans on the fact that the two prompts are wrong in different ways. Every clip now goes to both `TRANSCRIBE_PROMPT` and `PLAIN_PROMPT` in parallel. In `confirmTranscript`, if the neutral pass returns `NO_SPEECH`, nothing is added; if the hinted pass recites the word list (`looksLikeWordList`), it falls back to the plain transcript; and for longer transcripts, the two hearings have to roughly agree (edit distance at most half the length).
-
-          Two plain-code guards sit alongside it. First, the noise clip's RMS was `588`, while my two real spoken clips in the log measured `11,541` and `16,862`, so the RMS cut-off went up from `350` to `1500`. Second, `tooLongFor` rejects any transcript faster than about 20 characters a second (plus 10); that invented 49-character grocery sentence in a 1.2-second clip now fails on arithmetic alone.
-
-          Across 17 synthetic clips run twice, all 8 noise and fake-TV clips added nothing, and 8 of 9 spoken clips came through right (`Gochujang` still turned into `Goshu Yang`). Most spoken clips took 0.5 to 1.3 seconds on the server, and when I tried a silent button press on the fridge afterwards, it came back `No speech`. The limits are worth stating plainly: 17 synthetic clips is a small test set, a loud TV naming food right beside the stick could still get through, and every clip now costs two transcription calls. Either way, the lesson carries to any voice pipeline: always test transcription prompts with silence and static, not just clean speech.
+          Across 17 synthetic clips run twice, all 8 noise and fake-TV clips added nothing, and 8 of 9 spoken clips came through right (`Gochujang` still became `Goshu Yang`), with most spoken clips taking 0.5 to 1.3 seconds on the server; a real silent press on the fridge afterwards came back `No speech`. The limits are real: 17 synthetic clips is a small test set, a loud TV naming food beside the stick could still slip through, and every clip now costs two transcription calls. The transferable lesson is simple: context in a transcription prompt is also what the model falls back on when there is nothing to hear, so test speech prompts with silence and noise, not only speech.
       - type: "code"
         lang: "ts"
         filename: "app/src/voice/policy.ts"
@@ -212,31 +206,25 @@ blocks:
             if (hinted.trim().split(/\s+/).length <= 3) return hinted;
             return distance(a, b) <= Math.max(a.length, b.length) / 2 ? hinted : '';
           }
-  - type: "section"
-    surface: "muted"
-    blocks:
-      - type: "intro"
-        heading: "Five smaller snags on the bench"
-        lead: "The project started as a general voice router for life and narrowed down to a fridge shopping button as each piece met real hardware."
       - type: "prose"
         markdown: |-
-          Outside the speech-model hunt, five smaller hardware and parsing bugs cost real debugging time:
+          ### Four other snags along the way
+
+          Outside the speech model, four hardware and parsing bugs cost real debugging time:
       - type: "indexList"
         variant: "numbered"
         width: "narrow"
         items:
           - title: "The charge-only USB-C cable"
-            text: "Holding the side power button put the StickS3 straight into Download Mode with its blinking green internal LED, yet Windows showed zero `VID_303A` USB enumeration. Nothing was bricked; the first USB-C cable I grabbed from the desk was charge-only. Swapping to a data cable made it appear immediately."
+            text: "Holding the side power button put the StickS3 straight into Download Mode with its blinking green LED, yet Windows showed zero `VID_303A` USB enumeration until I swapped to a data cable."
           - title: "M5Unified registry lag and GCC 8.4 brace-init"
-            text: "In [PlatformIO](https://platformio.org/), the registry release `M5Unified@0.3.3` did not yet carry full StickS3 `ES8311` and `M5PM1` support without pulling [M5GFX](https://github.com/m5stack/M5GFX) and [M5Unified](https://github.com/m5stack/M5Unified) straight from git HEAD. Once those compiled, the ESP32 GCC 8.4 C++11 toolchain tripped on aggregate brace-initialising `StickReply` with default member values until I gave the struct an explicit constructor."
+            text: "In [PlatformIO](https://platformio.org/), `M5Unified@0.3.3` needed [M5GFX](https://github.com/m5stack/M5GFX) and [M5Unified](https://github.com/m5stack/M5Unified) pulled from git HEAD for native StickS3 `ES8311` and `M5PM1` support, and ESP32 GCC 8.4 tripped on C++11 aggregate brace-init until `StickReply` got an explicit constructor."
           - title: "ES8311 start-of-speech clipping ('...list, bread.')"
-            text: "My first build played a confirmation chirp on the speaker before switching the shared `ES8311` codec to the microphone. Switching directions ate 200 to 300 ms of speech, so 'add to the shopping list, bread' arrived as '...list, bread.'. Pre-arming the mic on boot and straight after every result chime fixed the start; keeping a 180 ms recording tail after Button A is released stopped the last syllable getting clipped too."
-          - title: "Deep sleep wake-up and the green LED that never went out"
-            text: "M5Stack's docs I read had no example of waking the StickS3 from Buttons A or B. Configuring `esp_sleep_enable_ext1_wakeup` on `G11` and `G12` with `ESP_EXT1_WAKEUP_ANY_LOW` worked once the firmware waited for both buttons to be released first, so a held button would not wake it again at once. Afterwards I noticed the green LED stayed lit in deep sleep because the `M5PM1` power chip holds it on; adding `M5.Power.M5pm1.setLedEnLevel(false)` finally switched it off."
-          - title: "Phrase-first aisles and safe near-miss matching"
-            text: "Single-word lookup sent 'fabric conditioner' to Personal care because it matched 'conditioner', and 'peanut butter' wanted to live in Dairy. Running multi-word `PHRASE_RULES` first, then scanning remaining tokens right-to-left from the head noun ('chicken soup' -> Cupboard, 'garlic bread' -> Bakery), fixed those cleanly. For near-miss spelling fixes against the household's regular items (`app/src/rules/regulars.ts`), 'Tomato pure' becomes 'Tomato puree', but only when the heard phrase contains a word the dictionary does not know, so 'peas' never turns into 'pears'."
+            text: "Playing a confirmation chirp before switching the shared `ES8311` codec to the microphone ate 200 to 300 ms of speech. Pre-arming the mic while idle (switching to the speaker only for the result chime, then re-arming) plus a 180 ms release tail stopped both ends getting clipped."
+          - title: "Phrase-first aisles and deep-sleep quirks"
+            text: "Single-word lookup sent 'fabric conditioner' to Personal care and 'peanut butter' to Dairy until multi-word `PHRASE_RULES` ran before right-to-left head-noun matching, with `matchRegular` fixing near misses like 'Tomato pure' to 'Tomato puree' only when a word is unknown (so 'peas' never becomes 'pears'). Moving to deep sleep on `G11`/`G12` (`esp_sleep_enable_ext1_wakeup` with `ANY_LOW`) also meant waiting for buttons to release before sleeping and calling `M5.Power.M5pm1.setLedEnLevel(false)` so the green power LED finally went off."
   - type: "section"
-    surface: "default"
+    surface: "muted"
     blocks:
       - type: "intro"
         heading: "Two seconds from fridge door to supermarket aisle"
@@ -248,7 +236,7 @@ blocks:
   - type: "cards"
     heading: "Related reading"
     variant: "text"
-    surface: "muted"
+    surface: "default"
     columns: 2
     items:
       - title: "Local AI data is for your family, not Silicon Valley"
